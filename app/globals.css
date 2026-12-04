@@ -765,6 +765,7 @@ html, body, * {
   font-weight: 700;
 }
 .note-doc .nt-mos-channel {
+  container-type: size;
   position: absolute;
   left: 24%;
   right: 24%;
@@ -794,7 +795,7 @@ html, body, * {
 }
 @keyframes nt-mos-flow {
   0% {
-    left: 0%;
+    transform: translateX(0);
     opacity: 0;
   }
   12% {
@@ -804,13 +805,14 @@ html, body, * {
     opacity: 1;
   }
   100% {
-    left: calc(100% - 10px);
+    transform: translateX(calc(100cqw - 10px));
     opacity: 0;
   }
 }
 
 /* ── Gradient descent: ball rolling into the valley ── */
 .note-doc .nt-gd {
+  container-type: size;
   position: relative;
   height: 210px;
   max-width: 540px;
@@ -836,8 +838,9 @@ html, body, * {
   margin: -9px;
   border-radius: 50%;
   background: var(--brand-emerald);
-  left: 50%;
-  top: 76%;
+  left: 0;
+  top: 0;
+  transform: translate(50cqw, 76cqh);
 }
 .note-doc .nt-gd-label {
   position: absolute;
@@ -855,36 +858,29 @@ html, body, * {
 @keyframes nt-gd-roll {
   0% {
     opacity: 0;
-    left: 15%;
-    top: 26%;
+    transform: translate(15cqw, 26cqh);
   }
   8% {
     opacity: 1;
   }
   42% {
-    left: 50%;
-    top: 80%;
+    transform: translate(50cqw, 80cqh);
   }
   55% {
-    left: 63%;
-    top: 62%;
+    transform: translate(63cqw, 62cqh);
   }
   68% {
-    left: 44%;
-    top: 78%;
+    transform: translate(44cqw, 78cqh);
   }
   80% {
-    left: 54%;
-    top: 73%;
+    transform: translate(54cqw, 73cqh);
   }
   92% {
-    left: 49%;
-    top: 76%;
+    transform: translate(49cqw, 76cqh);
   }
   100% {
     opacity: 1;
-    left: 50%;
-    top: 76%;
+    transform: translate(50cqw, 76cqh);
   }
 }
 
@@ -984,6 +980,7 @@ html, body, * {
 
 /* ── Traveling spark along Flow arrows ── */
 .note-doc .nt-flow-track {
+  container-type: inline-size;
   position: relative;
   /* overflow-x is auto (Tailwind) for step scroll on mobile; pin the
    * other axis so the moving spark can never toggle a scrollbar. */
@@ -1012,7 +1009,7 @@ html, body, * {
 }
 @keyframes nt-flow-run {
   0% {
-    left: 0%;
+    transform: translateX(0);
     opacity: 0;
   }
   8% {
@@ -1022,7 +1019,7 @@ html, body, * {
     opacity: 1;
   }
   100% {
-    left: calc(100% - 16px);
+    transform: translateX(calc(100cqw - 16px));
     opacity: 0;
   }
 }
@@ -1130,6 +1127,7 @@ html, body, * {
 
 /* ── PN junction: carriers drifting to the junction (forward current) ── */
 .note-doc .nt-pn {
+  container-type: size;
   position: relative;
   height: 150px;
   max-width: 520px;
@@ -1162,14 +1160,17 @@ html, body, * {
 }
 .note-doc .nt-pn-carrier {
   position: absolute;
+  left: 0;
   width: 11px;
   height: 11px;
   border-radius: 50%;
 }
 .note-doc .nt-pn-hole {
+  transform: translateX(6cqw);
   border: 2px solid var(--brand-violet);
 }
 .note-doc .nt-pn-elec {
+  transform: translateX(94cqw);
   background: var(--brand-cyan);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1185,7 +1186,7 @@ html, body, * {
 }
 @keyframes nt-pn-hole {
   0% {
-    left: 6%;
+    transform: translateX(6cqw);
     opacity: 0;
   }
   12% {
@@ -1195,13 +1196,13 @@ html, body, * {
     opacity: 1;
   }
   100% {
-    left: 47%;
+    transform: translateX(47cqw);
     opacity: 0;
   }
 }
 @keyframes nt-pn-elec {
   0% {
-    left: 94%;
+    transform: translateX(94cqw);
     opacity: 0;
   }
   12% {
@@ -1211,7 +1212,7 @@ html, body, * {
     opacity: 1;
   }
   100% {
-    left: 53%;
+    transform: translateX(53cqw);
     opacity: 0;
   }
 }

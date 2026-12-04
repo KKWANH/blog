@@ -1,5 +1,5 @@
 import type { ReactNode, CSSProperties } from 'react'
-import { Info, Lightbulb } from 'lucide-react'
+import { ChevronRight, Info, Lightbulb } from 'lucide-react'
 
 /**
  * Shared component library for the long-form study notes under /notes.
@@ -148,7 +148,7 @@ function Tint({
       }}
     >
       {tt ? (
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] mb-2 font-semibold" style={{ color }}>
+        <p className="text-xs mb-2 font-semibold" style={{ color }}>
           {tt}
         </p>
       ) : null}
@@ -210,10 +210,8 @@ export function Analogy({ children }: { emoji?: ReactNode; children: ReactNode }
 export function Quiz({ q, children }: { q: ReactNode; children: ReactNode }) {
   return (
     <details className="nt-quiz rounded-xl border border-dashed border-border bg-card/40 backdrop-blur-sm p-4 group">
-      <summary className="cursor-pointer text-sm font-medium flex items-center gap-2">
-        <span className="nt-chev text-[var(--nt-accent)]" aria-hidden>
-          ▶
-        </span>
+      <summary className="cursor-pointer text-sm font-medium flex items-center gap-2 min-h-11">
+        <ChevronRight className="nt-chev size-4 shrink-0 text-[var(--nt-accent)]" aria-hidden />
         <span className="nt-q-label text-foreground/80">{q}</span>
       </summary>
       <div className="mt-3 text-sm leading-7 text-muted-foreground pl-6">{children}</div>

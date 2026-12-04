@@ -26,7 +26,7 @@
 .skill-explorer { border: 0; background: transparent; box-shadow: none; padding: 0; }
 .skill-explorer-canvas { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.8rem 2.5rem; padding-block: 1.4rem; }
 .skill-family { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0; min-width: 0; }
-.skill-family > h3, .skill-practice-section > h3 { color: #d5dfc4; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 500; margin: 0 0 .6rem; }
+.skill-family > h3, .skill-practice-section > h3 { color: #d5dfc4; font-size: .875rem; font-weight: 600; margin: 0 0 .6rem; }
 .skill-family .skill-lenses { display: grid; grid-template-columns: 1fr; gap: 0; }
 .skill-lenses button { display: flex; width: 100%; min-width: 0; max-width: 100%; align-items: center; justify-content: flex-start; gap: .8rem; min-height: 52px; border: 0; border-radius: 3px; border-bottom: 1px solid #c5d8ac15; background: transparent; box-shadow: none; padding: .7rem .3rem; text-align: left; transform: none; }
 .skill-lenses button:hover, .skill-lenses button[aria-pressed="true"] { border-color: #b9d49748; background: linear-gradient(90deg,#adc78e16,transparent); box-shadow: none; transform: none; }
@@ -39,7 +39,7 @@
 .skill-practice-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 2.5rem; }
 .skill-practice-list button { align-items: flex-start; }
 .skill-level-filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .8rem 1.2rem; align-items: center; }
-.filter-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; min-height: 36px; border-radius: 9999px; font-size: .8rem; font-weight: 500; color: #a6bda3; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); cursor: pointer; transition: all 160ms ease; }
+.filter-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; min-height: 36px; border-radius: 9999px; font-size: .8rem; font-weight: 500; color: #a6bda3; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); cursor: pointer; transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease; }
 .filter-pill:hover, .filter-pill[aria-pressed="true"] { color: #f0f2e5; background: rgba(255, 255, 255, 0.1); border-color: #8da87c; }
 .filter-pill.filter-strong[aria-pressed="true"] { background: #2b3318; border-color: #c8a846; color: #fae498; }
 .filter-pill.filter-comfortable[aria-pressed="true"] { background: #113524; border-color: #439b66; color: #9df0b7; }
@@ -54,7 +54,6 @@
 .profile-portrait { max-width: 22rem; position: relative; }
 .profile-portrait::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 -35px 40px -35px #071b13; }
 .profile-portrait img { width: 100%; height: auto; display: block; aspect-ratio: 4/5; object-fit: cover; object-position: center; border-radius: 2px; }
-.profile-eyebrow { color: var(--ink-accent); letter-spacing: .12em; font-size: .8rem; text-transform: uppercase; }
 .profile-identity h1 { font-size: clamp(3rem, 6vw, 5rem); line-height: 1.05; font-weight: 550; letter-spacing: -.04em; margin-block: .8rem 1rem; }
 .profile-identity h1 span { color: var(--warm-accent); }
 .profile-location { display: flex; align-items: center; gap: .45rem; color: var(--muted-foreground); font-size: .9rem; }
@@ -328,7 +327,6 @@ html[data-motion="off"] .skill-lenses button > .career-icon { transform: none; t
   .profile-portrait { max-width: none; }
   .profile-portrait img { aspect-ratio: 1.3; object-position: center 27%; max-height: 19rem; }
   .profile-identity h1 { font-size: clamp(2.2rem, 11vw, 3.6rem); }
-  .profile-eyebrow { font-size: .75rem; }
   .profile-now { font-size: .95rem; line-height: 1.7; }
   .profile-primary-actions .action-button { flex: 1; }
   .profile-section-heading h2 { font-size: 1.5rem; }
@@ -448,7 +446,7 @@ html[data-theme="light"] .scope-jump {
   color: #23543b;
 }
 html[data-theme="light"] .career-evidence {
-  background: #ffffff;
+  background: var(--card);
   border-color: #cad9c6;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }

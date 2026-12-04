@@ -84,6 +84,17 @@ English is the default for current copy/UI. Korean study archives retain their l
 
 Owner tools have one public entrance, the footer's Owner tools link to `/admin`, which links on to `/about/manage` and `/travel/manage`. No other public page shows an owner control. Local editing and authenticated repository editing share validation/conflict handling. Published writes require the configured owner's encrypted GitHub session, origin and CSRF checks; see `docs/travel-owner.md`. Public visitors retain read-only access.
 
+## Floor rules
+
+Checked against the Hallmark, taste-skill and better-interface rule sets (December 2026). These hold for every new page and component:
+
+- Labels, captions and small headings are the body face in sentence case, untracked. Tracked capitals belong only to the exceptions below and to the printed CV.
+- Animation moves `transform` and `opacity` only. A dot that travels across a diagram uses container units (`cqw`, `cqh`) on a sized parent, never `left` or `top`. Transitions name their properties; never `transition: all`.
+- On phones every text field renders at 16px or more, so iOS does not zoom on focus.
+- A control outside running text is at least 44px tall, a disclosure row included. Icons come from lucide, never a text glyph such as ▶.
+- Light-theme surfaces and on-dark text use the ivory tints (`--card`, `#fbfaf3`), not pure white. Pure white stays for forced high contrast, print paper and diagrams drawn on white.
+- Counts that change use tabular figures.
+
 ## Deliberate exceptions
 
 These read as generated-UI patterns to a detector and are kept on purpose:

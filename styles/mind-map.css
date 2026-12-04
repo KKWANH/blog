@@ -184,7 +184,7 @@ html[data-theme="light"] .mind-map-scene {
   color: #14281c;
 }
 html[data-theme="light"] .map-search {
-  background: #ffffff;
+  background: var(--card);
   border-color: #cad9c6;
 }
 html[data-theme="light"] .map-search input {
@@ -194,7 +194,7 @@ html[data-theme="light"] .map-search input::placeholder {
   color: #4a6652;
 }
 html[data-theme="light"] .map-toolbar-actions button {
-  background: #ffffff;
+  background: var(--card);
   border-color: #cad9c6;
   color: #1c3c26;
 }
@@ -202,7 +202,7 @@ html[data-theme="light"] .mind-map-viewport {
   background: radial-gradient(circle, rgba(60, 100, 70, 0.15) .9px, transparent 1px) 0 0/24px 24px, #f7f9f4;
 }
 html[data-theme="light"] .map-node-face {
-  background: #ffffff;
+  background: var(--card);
   border-color: #9ab49d;
   color: #14281c;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
@@ -212,7 +212,7 @@ html[data-theme="light"] .map-node-face small {
 }
 html[data-theme="light"] .mind-map-node[data-kind="root"] .map-node-face {
   background: #173825;
-  color: #ffffff;
+  color: #fbfaf3;
   border-color: #235438;
 }
 html[data-theme="light"] .mind-map-node[data-kind="root"] small {
@@ -226,7 +226,7 @@ html[data-theme="light"] .mind-map-node[data-kind="group"] strong {
   color: #132e1d;
 }
 html[data-theme="light"] .mind-map-node[data-kind="repo"] .map-node-face {
-  background: #ffffff;
+  background: var(--card);
   border-color: #8dae93;
 }
 html[data-theme="light"] .map-camera-controls {
@@ -235,14 +235,14 @@ html[data-theme="light"] .map-camera-controls {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 html[data-theme="light"] .map-camera-controls button {
-  background: #ffffff;
+  background: var(--card);
   color: #183d26;
 }
 html[data-theme="light"] .map-camera-controls output {
   color: #183d26;
 }
 html[data-theme="light"] .map-inspector {
-  background: #ffffff;
+  background: var(--card);
   border-left-color: #cad9c6;
   color: #14281c;
 }
@@ -266,7 +266,7 @@ html[data-theme="light"] .repository-catalogue {
   border-color: #cad9c6;
 }
 html[data-theme="light"] .catalogue-list > button {
-  background: #ffffff;
+  background: var(--card);
   border-color: #cad9c6;
 }
 html[data-theme="light"] .catalogue-list strong {
@@ -279,7 +279,7 @@ html[data-theme="light"] .catalogue-list em {
   color: #55755e;
 }
 html[data-theme="light"] .catalogue-detail {
-  background: #ffffff;
+  background: var(--card);
   border-color: #cad9c6;
 }
 html[data-theme="light"] .repository-inspector h3 {
@@ -292,12 +292,12 @@ html[data-theme="light"] .repository-inspector h4 {
   color: #235438;
 }
 html[data-theme="light"] .skill-list-controls > label {
-  background: #ffffff;
+  background: var(--card);
   border-color: #cad9c6;
 }
 html[data-theme="light"] .skill-list-controls > button,
 html[data-theme="light"] .catalogue-filters select {
-  background: #ffffff;
+  background: var(--card);
   border-color: #cad9c6;
   color: #183d27;
 }

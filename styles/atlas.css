@@ -93,9 +93,8 @@
   color: var(--muted-foreground);
 }
 .atlas-stats-content h4 {
-  font-size: .75rem;
-  text-transform: uppercase;
-  letter-spacing: .08em;
+  font-size: .8125rem;
+  font-weight: 600;
   color: #a3baa8;
   margin: .8rem 0 .4rem;
 }

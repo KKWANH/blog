@@ -64,9 +64,9 @@ html[data-theme="light"], .light {
   --background: #f6f5ef;
   --foreground: #14281c;
   --paper: #eef2e7;
-  --card: #ffffff;
+  --card: #fdfdf8;
   --card-foreground: #14281c;
-  --popover: #ffffff;
+  --popover: #fdfdf8;
   --popover-foreground: #14281c;
   --sketch-surface: #e5ece0;
   --ink-accent: #23543b;
@@ -150,16 +150,16 @@ html[data-theme="light"] .notebook-header::after { background: linear-gradient(#
 html[data-theme="light"] .action-primary {
   background: #173825 !important;
   border-color: #173825 !important;
-  color: #ffffff !important;
+  color: #fbfaf3 !important;
 }
 html[data-theme="light"] .action-primary:hover {
   background: #255438 !important;
   border-color: #255438 !important;
-  color: #ffffff !important;
+  color: #fbfaf3 !important;
 }
 html[data-theme="light"] .action-button:not(.action-primary) {
   border-color: #cad9c6 !important;
-  background: #ffffff !important;
+  background: var(--card) !important;
   color: #14281c !important;
 }
 html[data-theme="light"] .action-button:not(.action-primary):hover {
@@ -238,7 +238,6 @@ html[data-motion="on"] .window-image::after, html[data-motion="on"] .identity-ph
 }
 .identity-front { transform: translateZ(2px); }
 .identity-back { transform: rotateY(180deg) translateZ(2px); background: linear-gradient(155deg, #1b3b2b, #0b2118 70%); }
-.identity-topline { display: flex; justify-content: space-between; gap: .75rem; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: #d2dfbc; line-height: 1.5; position: relative; z-index: 2; }
 .identity-photo { position: absolute; inset: 10px; border-radius: 14px; overflow: hidden; background: #193d2a; box-shadow: 0 1px 0 #fff3; }
 .identity-photo::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(180deg, #061a1cb3, transparent 30%, transparent 42%, #071a12f2 80%); }
 .identity-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 40%; transform: scale(1.025) translate(calc(var(--px) * -3px), calc(var(--py) * -2px)); }
@@ -340,7 +339,6 @@ html[data-motion="off"] .scene-scroll svg { transform: none; transition: none; }
   .identity-caption { left: 1.3rem; right: 1.3rem; bottom: 1.3rem; }
   .identity-caption h2 { font-size: 1.8rem; }
   .identity-back > h2 { font-size: 1.7rem; margin-top: .75rem; }
-  .identity-topline { font-size: .75rem; }
   .identity-history dt span { font-size: .75rem; }
   .identity-history dd { font-size: .78rem; }
   .identity-scope { font-size: .8rem; margin-top: .6rem; }
