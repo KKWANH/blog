@@ -105,3 +105,5 @@ These read as generated-UI patterns to a detector and are kept on purpose:
 - Moving dots in study diagrams, which show electrons and data flowing.
 - Timeline year grid and dashed ongoing band, which encode time and state.
 - Line length of the CV summary, set for an A4 page.
+- Middle-dot meta lines and arrows beside link text: tenure badges, the hero's employer line, Experience places, "View this work scope", the card's `kwanho.dev` link and the email-signature line. They are short and read as meta, not decoration.
+- Tracked capitals on the card's role line and the printed CV's section titles, a print convention.
