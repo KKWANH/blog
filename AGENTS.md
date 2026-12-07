@@ -32,7 +32,7 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 
 ### 2. Light Mode & Atmosphere Harmony
 - Excluded nocturnal window photo and murky green background overlays in light mode.
-- Grounded in serene Kyoto linen (`#f7f6f0`), soothing sage paper panels (`#f2f5ec`), and deep pine ink (`#122c1b`, `#14281c`, contrast > 12:1).
+- Three-colour rule (base 70 · main 25 · accent 5, see DESIGN.md): linen ground (`#f6f5ef`) and neutral ink (`#1c221e`, contrast > 12:1) as base, sage surfaces (`#ecf5e1`) as main, amber (`#835a18`) as accent. Dark mirrors it: charcoal ground (`#101412`), forest surfaces (`#0f2c1d`), amber (`#e6bf7d`).
 - Solved all axe-core contrast violations.
 - Snappy pointer spotlight tracking (90ms easing) with velocity-reactive bloom.
 - Transparent scrollbar tracks with thin custom rounded thumbs (`#2b5c3e` in dark, `#92ae95` in light).

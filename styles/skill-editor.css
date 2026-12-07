@@ -14,7 +14,7 @@
 .mind-map-node[data-kind="root"] .map-node-face > svg { color: #31573f; }
 .skill-management-page { padding-block: 2rem 5rem; }
 .skill-editor { margin-top: 2rem; }
-.skill-editor-savebar { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; position: sticky; top: calc(var(--site-header-height,5rem) + .4rem); z-index: 10; padding: .8rem; border: 1px solid #6d8c60; border-radius: 5px; background: #102b1ef5; margin-block: 1rem; box-shadow: 0 8px 22px #0005; }
+.skill-editor-savebar { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; position: sticky; top: calc(var(--site-header-height,5rem) + .4rem); z-index: 10; padding: .8rem; border: 1px solid #7f837d; border-radius: 5px; background: #102b1ef5; margin-block: 1rem; box-shadow: 0 8px 22px #0005; }
 .skill-editor-savebar > span { margin-right: auto; font-size: .85rem; }
 .skill-editor-savebar small { display: block; font-size: .75rem; color: var(--muted-foreground); margin-top: .2rem; }
 .skill-editor button:disabled { opacity: .5; cursor: not-allowed; }
@@ -22,7 +22,7 @@
 .skill-editor-filters > label:first-child { display: flex; gap: .6rem; align-items: center; flex: 1 1 18rem; border: 1px solid var(--border-strong); border-radius: 4px; padding-inline: .8rem; background: #0a2418; }
 .skill-editor-filters svg { width: 18px; height: 18px; flex-shrink: 0; }
 .skill-editor-filters input { min-height: 44px; min-width: 0; width: 100%; font-size: .9rem; background: transparent; }
-.skill-editor select { min-height: 44px; width: 100%; max-width: 100%; padding: .55rem .6rem; border: 1px solid #789767; background: #102c1c; color: #e7efd6; border-radius: 4px; font-size: .8rem; }
+.skill-editor select { min-height: 44px; width: 100%; max-width: 100%; padding: .55rem .6rem; border: 1px solid #8a8e88; background: #102c1c; color: #eaece5; border-radius: 4px; font-size: .8rem; }
 .skill-level-help { border: 1px solid var(--border); padding: .8rem 1rem; background: #0d291b; border-radius: 5px; font-size: .8rem; color: #c1d0af; }
 .skill-level-help summary { min-height: 28px; cursor: pointer; color: #dedbb7; }
 .skill-level-help p { margin-top: .7rem; }
@@ -42,7 +42,7 @@
 .skill-reset svg { width: 17px; height: 17px; }
 .skill-editor-error { border: 1px solid #c4a77d; border-radius: 4px; background: #3a3021; padding: 1rem; font-size: .85rem; margin-block: .8rem; }
 .skill-editor-error p + p, .skill-editor-error button { margin-top: .6rem; }
-.skill-editor-success { display: flex; align-items: center; gap: .5rem; color: #d7e9b5; font-size: .85rem; padding: .6rem 0; }
+.skill-editor-success { display: flex; align-items: center; gap: .5rem; color: #dfe2da; font-size: .85rem; padding: .6rem 0; }
 .skill-editor-success svg { width: 18px; height: 18px; }
 .skill-editor-file-note { color: var(--muted-foreground); font-size: .75rem; line-height: 1.8; border-top: 1px solid var(--border); margin-top: 1.5rem; padding-top: 1rem; overflow-wrap: anywhere; }
 @media(max-width:55rem) {

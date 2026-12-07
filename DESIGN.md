@@ -16,16 +16,27 @@ Display type stops at 6rem and tracking at -0.04em. Interface text stays at 12px
 
 Dark is the default. A saved light preference is honoured. Light mirrors dark's structure and is consolidated in `styles/light.css`: no control gets a filled box that dark does not have.
 
+The palette follows the three-colour rule (배색 3색 법칙): a neutral base about 70%, a main colour about 25%, an accent about 5% of what is on screen. Hue sits on surfaces, not on ink or lines.
+
+- **Base, neutral:** page ground, body and muted ink, rules and borders. OKLCH chroma 0.006–0.014, tinted slightly toward the green so it never reads as grey plastic.
+- **Main, forest green:** structure only: header, footer, cards and panels, the home page's experience band, pressed controls. Dark uses forest on charcoal; light uses sage on linen.
+- **Accent, amber:** the primary action, links on hover, active marks, timeline bars and the hero's full stop. Never a heading, never a large fill.
+
 | Role | Dark | Light |
 | --- | --- | --- |
-| Environment | `#071B13` | `#F6F5EF` (linen) |
-| Reading/card surface | `#10291E` | `#FCFBF6` |
-| Primary text | `#F0F2E5` | `#14281C` |
-| Secondary text | `#B4C7B8` | `#4A6652` |
-| Reflected green | `#C9DFB5` | `#23543B` |
-| Warm light | `#E6BF7D` | `#7D5A17` |
-| Rule | `#355344` | `#CAD9C6` |
-| Strong boundary | `#789682` | `#8FAE92` |
+| Ground (base) | `#101412` | `#F6F5EF` (linen) |
+| Primary ink (base) | `#F1F0EA` | `#1C221E` |
+| Secondary ink (base) | `#B9C0BA` | `#565D57` |
+| Rule (base) | `#393F3B` | `#D1D6D0` |
+| Strong boundary (base) | `#7B827D` | `#808982` |
+| Card, header, footer (main) | `#0F2C1D` | `#ECF5E1` (sage) |
+| Muted surface (main) | `#162F21` | `#E3EED7` |
+| Reflected green ink (main) | `#C9DFB5` | `#23543B` |
+| Accent | `#E6BF7D` | `#835A18` |
+
+Measured on `/`, `/about`, `/notes`, `/notes/ai` and `/photography` (pixels with OKLCH chroma under 0.02 count as base): dark desktop 71 / 25 / 2, light desktop 74 / 23 / 2, phones 64–68 / 27–29 / 2–4. The remainder is photographs. Every text token clears 4.5:1 on every surface in both themes.
+
+Restyling a component: take its colours from these tokens by role. A new hue is a semantic colour (study-guide categories, skill levels), never decoration.
 
 `/admin` stays in the dark cockpit under either theme. The business card inverts stock: ivory cotton under the dark theme, deep emerald under the light theme, with identical geometry.
 

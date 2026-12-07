@@ -3,19 +3,20 @@
  * Rule of thumb: light mirrors the dark theme's structure. Where dark draws a
  * transparent, outlined or underlined control, light does the same in pine ink
  * on linen — no control gets a lone filled box the dark theme does not have.
- * Surfaces: linen page (#f6f5ef) → warm paper panel (--card) → sage tint (--muted).
+ * Three-colour rule: linen ground and neutral ink are the base, sage surfaces (--card,
+ * --muted) carry the green, amber (--warm-accent) is the accent.
  */
 
 html[data-theme="light"], .light {
-  --card: #fcfbf6;
-  --popover: #fcfbf6;
-  --paper: #eef2e7;
-  --muted: #e8eee2;
-  --secondary: #e8eee2;
-  --secondary-foreground: #14281c;
-  --accent: #dfe9da;
-  --accent-foreground: #14281c;
-  --warm-accent: #7d5a17;
+  --card: #ecf5e1;
+  --popover: #ecf5e1;
+  --paper: #e7f1dc;
+  --muted: #e3eed7;
+  --secondary: #e3eed7;
+  --secondary-foreground: #1c221e;
+  --accent: #d9e7cd;
+  --accent-foreground: #1c221e;
+  --warm-accent: #835a18;
   --note-red: #b42318;
   --light-tint: rgba(35, 84, 59, 0.06);
 }
@@ -26,8 +27,8 @@ html[data-theme="light"] .header-cv,
 html[data-theme="light"] .motion-control { background: transparent; }
 html[data-theme="light"] .header-cv:hover,
 html[data-theme="light"] .motion-control:hover { background: var(--light-tint); }
-html[data-theme="light"] .theme-toggle { background: transparent; border-color: var(--border); color: #3b5a45; }
-html[data-theme="light"] .theme-toggle:hover { background: var(--light-tint); border-color: var(--border-strong); color: #0c2017; }
+html[data-theme="light"] .theme-toggle { background: transparent; border-color: var(--border); color: #4e534f; }
+html[data-theme="light"] .theme-toggle:hover { background: var(--light-tint); border-color: var(--border-strong); color: #171d1a; }
 
 /* ── Buttons: secondary is an outline, like dark ── */
 html[data-theme="light"] .action-button:not(.action-primary) {
@@ -37,7 +38,7 @@ html[data-theme="light"] .action-button:not(.action-primary) {
 }
 html[data-theme="light"] .action-button:not(.action-primary):hover {
   background: var(--light-tint) !important;
-  border-color: #5f8466 !important;
+  border-color: #757b76 !important;
 }
 
 /* ── About: skills read as rows, not white tiles ── */
@@ -54,7 +55,7 @@ html[data-theme="light"] .skill-lenses button[aria-pressed="true"] {
   border-color: var(--border-strong);
 }
 html[data-theme="light"] .skill-family > h3,
-html[data-theme="light"] .skill-practice-section > h3 { color: #122c1b !important; }
+html[data-theme="light"] .skill-practice-section > h3 { color: #222723 !important; }
 html[data-theme="light"] .skill-practice-section { border-top-color: var(--border); }
 html[data-theme="light"] .skill-practice-section > p { color: var(--muted-foreground); }
 html[data-theme="light"] .career-evidence { background: var(--card); }
@@ -65,24 +66,24 @@ html[data-theme="light"] .skill-level-badge[data-level="strong"] { color: #6a4f0
 html[data-theme="light"] .skill-level-badge[data-level="comfortable"] { color: #1b5e37; border-color: #74b38c; background: #e2f1e6; }
 html[data-theme="light"] .skill-level-badge[data-level="used"] { color: #3c5649; border-color: #9fb5a8; background: #edf2ee; }
 html[data-theme="light"] .skill-level-badge[data-level="learning"] { color: #1a5e67; border-color: #74b2ba; background: #e0f0f2; }
-html[data-theme="light"] .filter-pill { color: #3b5a45; background: transparent; }
+html[data-theme="light"] .filter-pill { color: #4e534f; background: transparent; }
 html[data-theme="light"] .filter-pill:hover,
-html[data-theme="light"] .filter-pill[aria-pressed="true"] { color: #0c2017; background: var(--light-tint); border-color: var(--border-strong); }
+html[data-theme="light"] .filter-pill[aria-pressed="true"] { color: #171d1a; background: var(--light-tint); border-color: var(--border-strong); }
 html[data-theme="light"] .filter-pill.filter-strong[aria-pressed="true"] { color: #6a4f06; border-color: #c8a846; background: #f6edcd; }
 html[data-theme="light"] .filter-pill.filter-comfortable[aria-pressed="true"] { color: #1b5e37; border-color: #74b38c; background: #e2f1e6; }
 html[data-theme="light"] .filter-pill.filter-used[aria-pressed="true"] { color: #3c5649; border-color: #9fb5a8; background: #edf2ee; }
 
 /* Selected work records */
 html[data-theme="light"] .selected-work-record { border-bottom-color: var(--border); }
-html[data-theme="light"] .project-record-icon { color: #2f6a47; }
-html[data-theme="light"] .project-record-titles strong { color: #11261a; }
+html[data-theme="light"] .project-record-icon { color: #585e5a; }
+html[data-theme="light"] .project-record-titles strong { color: #1d221f; }
 html[data-theme="light"] .project-record-titles small,
 html[data-theme="light"] .selected-work-topic { color: var(--muted-foreground); }
-html[data-theme="light"] .selected-work-chevron { color: #4a6b54; }
+html[data-theme="light"] .selected-work-chevron { color: #5e645f; }
 
 /* ── Home: project panels and atlas preview ── */
 html[data-theme="light"] .preview-land { fill: #dde6d6; stroke: #a3b9a5; }
-html[data-theme="light"] .preview-visit { fill: #2f6a47; opacity: .85; }
+html[data-theme="light"] .preview-visit { fill: #585e5a; opacity: .85; }
 html[data-theme="light"] .preview-home { fill: #b07a24; stroke: #f6f5ef; }
 
 /* ── CV route toolbar ── */
@@ -96,50 +97,50 @@ html[data-theme="light"] .skill-list-controls > button,
 html[data-theme="light"] .repository-catalogue-heading > button { background: transparent; }
 html[data-theme="light"] .skill-list-controls > button:hover,
 html[data-theme="light"] .repository-catalogue-heading > button:hover { background: var(--light-tint); }
-html[data-theme="light"] .skill-view-controls button { color: #3b5a45; }
-html[data-theme="light"] .skill-view-controls button[aria-pressed="true"] { background: #173825; border-color: #173825; color: #fbfaf3; }
+html[data-theme="light"] .skill-view-controls button { color: #4e534f; }
+html[data-theme="light"] .skill-view-controls button[aria-pressed="true"] { background: #173825; border-color: #2c322e; color: #fbfaf3; }
 html[data-theme="light"] .skill-view-controls button[aria-pressed="true"] .view-copy strong { color: #fbfaf3; }
 
 /* Mind map: chrome follows the light page; nodes keep their existing light faces. */
 html[data-theme="light"] .map-toolbar-actions button { background: transparent; border-color: var(--border-strong); color: var(--foreground); }
 html[data-theme="light"] .map-toolbar-actions button:hover { background: var(--light-tint); }
-html[data-theme="light"] .map-toolbar-actions button[aria-pressed="true"] { background: #173825; border-color: #173825; color: #fbfaf3; }
-html[data-theme="light"] .map-gesture-hint { background: #fcfbf6eb; color: #3b5a45; border: 1px solid var(--border); }
-html[data-theme="light"] .map-overview { background: #eef2e7; border-color: var(--border-strong); }
-html[data-theme="light"] .map-overview rect { fill: #9fbf9a; }
+html[data-theme="light"] .map-toolbar-actions button[aria-pressed="true"] { background: #173825; border-color: #2c322e; color: #fbfaf3; }
+html[data-theme="light"] .map-gesture-hint { background: #fcfbf6eb; color: #4e534f; border: 1px solid var(--border); }
+html[data-theme="light"] .map-overview { background: #e6f5e9; border-color: var(--border-strong); }
+html[data-theme="light"] .map-overview rect { fill: #b1b6b0; }
 html[data-theme="light"] .map-overview rect[data-kind="root"] { fill: #173825; }
 html[data-theme="light"] .map-overview rect[data-kind="repo"] { fill: #8fb6aa; }
 html[data-theme="light"] .map-overview rect[data-selected="true"] { fill: #b07a24; }
-html[data-theme="light"] .map-overview .overview-viewport { fill: #23543b10; stroke: #23543b; }
-html[data-theme="light"] .map-context-action { background: #173825; border-color: #173825; color: #fbfaf3; }
-html[data-theme="light"] .map-collapse-action { color: #23543b; }
+html[data-theme="light"] .map-overview .overview-viewport { fill: #444b4710; stroke: #444b47; }
+html[data-theme="light"] .map-context-action { background: #173825; border-color: #2c322e; color: #fbfaf3; }
+html[data-theme="light"] .map-collapse-action { color: #444b47; }
 
 /* Repository catalogue: raised items on the sage panel, as dark raises them on pine. */
 html[data-theme="light"] .catalogue-list > button,
 html[data-theme="light"] .catalogue-detail { background: var(--card); }
-html[data-theme="light"] .catalogue-list > button[aria-pressed="true"] { background: #e7efe1; border-color: #b08a3c; }
+html[data-theme="light"] .catalogue-list > button[aria-pressed="true"] { background: #e2f0e4; border-color: #b08a3c; }
 html[data-theme="light"] .catalogue-list > button > svg { color: #8a6a2a; }
 html[data-theme="light"] .catalogue-filters select { background: var(--card); color: var(--foreground); }
 html[data-theme="light"] .catalogue-technologies > button,
-html[data-theme="light"] .catalogue-technologies > span { background: #eef3ea; border-color: #b8ccb6; color: var(--foreground); }
-html[data-theme="light"] .catalogue-technologies > button:hover { background: #e2ecdd; border-color: var(--border-strong); }
+html[data-theme="light"] .catalogue-technologies > span { background: #eef3ea; border-color: #c2c7c1; color: var(--foreground); }
+html[data-theme="light"] .catalogue-technologies > button:hover { background: #deede1; border-color: var(--border-strong); }
 html[data-theme="light"] .skill-lenses button[data-repository-stack="true"] { background: #f1f4ee; }
 html[data-theme="light"] .repository-inspector .repository-context { color: #7d5a17; }
 html[data-theme="light"] .repository-source-files li + li { border-top-color: var(--border); }
-html[data-theme="light"] .repository-source-files a { color: #1d3b29; }
+html[data-theme="light"] .repository-source-files a { color: #303531; }
 html[data-theme="light"] .repository-source-files a:hover { color: #7d5a17; }
-html[data-theme="light"] .repository-source-files svg { color: #4f7a58; }
+html[data-theme="light"] .repository-source-files svg { color: #6a706b; }
 html[data-theme="light"] .repository-more-files { color: #7d5a17; }
 html[data-theme="light"] .repository-inspector .repository-review-note,
-html[data-theme="light"] .repository-review-note { color: #4a6652; border-left-color: #b8a46a; }
-html[data-theme="light"] .catalogue-list em { color: #4a6652; }
+html[data-theme="light"] .repository-review-note { color: #5a605b; border-left-color: #b8a46a; }
+html[data-theme="light"] .catalogue-list em { color: #5a605b; }
 
 /* Photo viewers are a dark viewing room in both themes; re-scope the dark ink inside them. */
 html[data-theme="light"] .photo-dialog {
-  --foreground: #f0f2e5;
-  --muted-foreground: #b4c7b8;
-  --border: #355344;
-  --border-strong: #789682;
+  --foreground: #f1f0ea;
+  --muted-foreground: #b9c0ba;
+  --border: #393f3b;
+  --border-strong: #7b827d;
   --warm-accent: #e6bf7d;
   color: var(--foreground);
 }
@@ -151,7 +152,7 @@ html[data-theme="light"] .privacy-dialog { background: var(--card); border-color
 html[data-theme="light"] .privacy-dialog::backdrop { background: #14281c66; }
 html[data-theme="light"] .privacy-dialog p { color: var(--muted-foreground); }
 html[data-theme="light"] .privacy-status { color: #7d5a17 !important; }
-html[data-theme="light"] .privacy-choice input { accent-color: #23543b; }
+html[data-theme="light"] .privacy-choice input { accent-color: #444b47; }
 html[data-theme="light"] .cookie-consent-banner { background: #fcfbf6f2; border-color: var(--border-strong); box-shadow: 0 16px 36px -14px rgba(20, 40, 28, 0.28); }
 html[data-theme="light"] .cookie-consent-inner p { color: #2e4a38; }
 html[data-theme="light"] .cookie-consent-inner strong { color: #11261a; }
@@ -205,7 +206,7 @@ html[data-motion="off"] :is(button, [role="button"], .action-button, .header-cv,
 @media (prefers-reduced-transparency: reduce) {
   .notebook-header, .cookie-consent-banner, .atlas-drawer, .atlas-finder ul { backdrop-filter: none !important; }
   .notebook-header::after { backdrop-filter: none; }
-  .notebook-header { background: #071b13 !important; }
+  .notebook-header { background: #101412 !important; }
   .cookie-consent-banner { background: #0d271b !important; }
   .atlas-stage { --atlas-glass: #071b13; }
   .atlas-stage :is(.atlas-title, .atlas-finder input, .atlas-key, .atlas-controls, .atlas-unit) { backdrop-filter: none; }
@@ -217,11 +218,11 @@ html[data-motion="off"] :is(button, [role="button"], .action-button, .header-cv,
 }
 
 @media (prefers-contrast: more) {
-  .notebook-header { background: #071b13 !important; border-bottom-color: #c9dfb5 !important; }
+  .notebook-header { background: #101412 !important; border-bottom-color: #d4d8d1 !important; }
   .notebook-header::after { display: none; }
   .atlas-stage { --atlas-glass: #071b13; --atlas-line: #c9dfb5; }
   .atlas-drawer { background: #071b13; }
-  html[data-theme="light"] .notebook-header { background: #ffffff !important; border-bottom-color: #14281c !important; }
+  html[data-theme="light"] .notebook-header { background: #ffffff !important; border-bottom-color: #1f2421 !important; }
   html[data-theme="light"] .atlas-stage { --atlas-glass: #ffffff; --atlas-line: #14281c; }
   html[data-theme="light"] .atlas-drawer { background: #ffffff; }
 }
@@ -266,3 +267,8 @@ input, textarea { caret-color: var(--warm-accent); }
 
 /* Counts that change keep their width. */
 :is(.atlas-stats-toggle, .atlas-stats-content, .tenure-summary-badge) { font-variant-numeric: tabular-nums; }
+
+/* Three-colour rule (base 70 · main 25 · accent 5). The ground, ink and lines are the neutral base;
+   the forest green is the main colour and lives on structure: header, footer, cards and the home
+   page's experience band; amber is the accent on actions, links and active marks. */
+#work.home-section { background: var(--card); box-shadow: 0 0 0 100vmax var(--card); clip-path: inset(0 -100vmax); border-top-color: transparent; }
