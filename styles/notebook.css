@@ -64,7 +64,7 @@
   text-underline-offset: .4rem;
 }
 .main-nav a:hover, .main-nav a[aria-current] { color: var(--foreground); text-decoration: underline; }
-.theme-button, .menu-button, .theme-toggle {
+.menu-button {
   display: inline-flex;
   min-width: 44px;
   min-height: 44px;
@@ -77,16 +77,6 @@
   cursor: pointer;
   transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
-.theme-toggle:hover {
-  color: var(--foreground);
-  border-color: var(--warm-accent);
-}
-.theme-toggle svg {
-  width: 17px;
-  height: 17px;
-}
-.theme-button:hover { border-color: var(--border); border-radius: 50%; }
-.theme-button svg { width: 18px; height: 18px; }
 .menu-button { display: none; gap: .5rem; font-size: .9rem; }
 
 .home-intro {
@@ -173,8 +163,8 @@
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: .82rem; color: var(--muted-foreground); }
 .footer-info { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .6rem; }
 .footer-info p { margin: 0; }
-.footer-dot { color: #636864; }
-.footer-last-updated { color: #a8aea8; font-variant-numeric: tabular-nums; }
+.footer-dot { color: #666666; }
+.footer-last-updated { color: #acacac; font-variant-numeric: tabular-nums; }
 .footer-actions { display: flex; align-items: center; gap: 1rem; }
 
 .content-back { padding-top: 2rem; font-size: .85rem; }
@@ -294,7 +284,7 @@
   @page cv { size: A4; margin: 0; }
   .notebook-header, .notebook-footer, .content-back, .reading-toc, .skip-link, .html-cv-toolbar, .site-atmosphere { display: none !important; }
   .site-width { width: 100%; }
-  body { background: white !important; color: #202725 !important; }
+  body { background: white !important; color: #252525 !important; }
   .cv-route-page { padding: 0 !important; background: transparent !important; min-height: auto !important; }
   .html-cv-container { max-width: none !important; padding: 0 !important; width: 100% !important; margin: 0 !important; }
   .html-cv-scroll { overflow: visible !important; padding: 0 !important; }
@@ -314,7 +304,7 @@
 }
 
 /* Native HTML CV Route */
-.cv-route-page { min-height: 100vh; background: #0c2017; padding-block: 2rem 5rem; }
+.cv-route-page { min-height: 100vh; background: var(--background); padding-block: 2rem 5rem; }
 .html-cv-container { max-width: 900px; margin: auto; padding-inline: 1rem; }
 .html-cv-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
 .cv-toolbar-back { display: inline-flex; align-items: center; gap: .5rem; color: #c4d9bc; font-size: .88rem; min-height: 44px; text-decoration: none; }

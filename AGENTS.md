@@ -22,20 +22,17 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
   - Location: `Leuven, Belgium`
   - Recessed hairline separator
   - Bottom row: Left has `contact@kwanho.dev`; Right has `kwanho.dev ↗` and vector QR code (`public/kwanho-qr.svg`).
-- **Dark vs. Light Theme Inversion:**
-  - Dark Mode: Warm ivory unbleached cotton paper (`linear-gradient(112deg, #f7f3e6, #eae4d3)`) with paper fibres and grain overlay.
-  - Light Mode: Flips to Studio 02 Forest Edge deep emerald stock (`linear-gradient(135deg, #133c27, #0a2416)`) with light ivory debossed lettering.
-  - Geometry is 100% identical; only color and contrast flip.
-- **Standalone Card:** `/card` (`app/card/page.tsx`) renders the same `components/business-card.tsx` face as About, so the two cannot drift; it adds theme toggle and an 85×55 mm print layout. `/business-card.html` permanently redirects there.
+- **Stock:** warm ivory unbleached cotton paper (`linear-gradient(112deg, #f7f3e6, #eae4d3)`) with paper fibres and grain overlay. The site has no light theme, so the former emerald inversion is gone; `public/signature/kwanho-card-emerald-v1.png` remains as a Gmail signature only.
+- **Standalone Card:** `/card` (`app/card/page.tsx`) renders the same `components/business-card.tsx` face as About, so the two cannot drift; it adds an 85×55 mm print layout. `/business-card.html` permanently redirects there.
 - **Dark-mode generators:** `<meta name="darkreader-lock">` in `app/layout.tsx`, and `.paper-business-card` declares `color-scheme: only light`, `forced-color-adjust: none` and `print-color-adjust: exact`, so extensions, browser force-dark and printing cannot repaint the card stock.
-- **Light theme:** consolidated in `styles/light.css` (loaded last). Rule: light mirrors dark's structure — no control gets a filled box that dark does not have.
+- **Dark only:** the light theme, its toggle and `styles/light.css` were removed (December 2026). `useTheme()` always returns `dark`; the travel map components still carry dead light branches.
 
-### 2. Light Mode & Atmosphere Harmony
-- Excluded nocturnal window photo and murky green background overlays in light mode.
-- Three-colour rule (base 70 · main 25 · accent 5, see DESIGN.md): linen ground (`#f6f5ef`) and neutral ink (`#1c221e`, contrast > 12:1) as base, sage surfaces (`#ecf5e1`) as main, amber (`#835a18`) as accent. Dark mirrors it: charcoal ground (`#101412`), forest surfaces (`#0f2c1d`), amber (`#e6bf7d`).
+### 2. Palette & Atmosphere
+- Graphite & Emerald, three-colour rule (see DESIGN.md): achromatic graphite ground (`#0c0c0c`) and ink (`#eeeeee`) as base, lifted graphite surfaces (`#171717`) as main, emerald (`#4bdc95`, token `--warm-accent`) as the only accent. Semantic hues (skill levels, study-guide categories, globe) sit outside the rule.
+- The window-photo atmosphere is desaturated; reflected light is neutral.
 - Solved all axe-core contrast violations.
 - Snappy pointer spotlight tracking (90ms easing) with velocity-reactive bloom.
-- Transparent scrollbar tracks with thin custom rounded thumbs (`#2b5c3e` in dark, `#92ae95` in light).
+- Transparent scrollbar tracks with thin custom rounded thumbs (`#3a3a3a`).
 
 ### 3. About Page Hierarchy & Content
 - Section Order: Business Card → Experience (`#work`) → Timeline → Education → Skills & Practice (`#skills`) → Selected Projects (`#selected-work`) → Exits.
@@ -47,7 +44,7 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 - Breadcrumbs: Removed redundant `Home / About` from top of About page.
 
 ### 4. Admin Telemetry & Multi-Device Deployment
-- **Edge-to-Edge Dark Cockpit:** Enforced via `.admin-viewport` with `background: #071b13 !important` so `/admin` stays in dark cockpit regardless of site theme.
+- **Edge-to-Edge Dark Cockpit:** Enforced via `.admin-viewport` with `background: #071b13 !important`; `/admin` keeps its own palette.
 - **Visual Analytics:**
   - Daily Traffic bar chart with interactive day inspection
   - Visual proportion bars with percentage fills on Referrals, Pages, Countries, Devices, and Browsers
@@ -72,7 +69,7 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 - Degrees clearly split into discrete rows.
 
 ### 6. Travel Globe (`/travel`) & Travel Photo Folders
-- **Public `/travel`:** full-bleed MapLibre globe (`components/travel/travel-atlas.tsx` + `travel-globe.tsx`, `styles/atlas.css`; light rules in `styles/light.css`). No hero, reading column or footer: `app/[...slug]/page.tsx` renders `bodyClassName: 'atlas-page'` full-bleed. Floating chrome: title/counts, keyboard place finder (combobox), Cities/Countries key, zoom/reset/owner-edit controls. Clicking a place opens a drawer (bottom sheet ≤760px) with its photos; `?place=<id>` deep-links. Slow auto-spin only when motion is enabled (`useMotion`), never under reduced motion.
+- **Public `/travel`:** full-bleed MapLibre globe (`components/travel/travel-atlas.tsx` + `travel-globe.tsx`, `styles/atlas.css`). No hero, reading column or footer: `app/[...slug]/page.tsx` renders `bodyClassName: 'atlas-page'` full-bleed. Floating chrome: title/counts, keyboard place finder (combobox), Cities/Countries key, zoom/reset/owner-edit controls. Clicking a place opens a drawer (bottom sheet ≤760px) with its photos; `?place=<id>` deep-links. Slow auto-spin only when motion is enabled (`useMotion`), never under reduced motion.
 - **Owner editing:** `/travel/manage` keeps the list-and-map `TravelExplorer`; unchanged.
 - **Folder convention (one folder per place/trip):**
   ```

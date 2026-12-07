@@ -1,6 +1,6 @@
 # Design: window light
 
-The site uses a single forest environment with ivory type and warm reflected light. The owner's window photograph supplies the atmosphere. The profile now gives its visual weight to open chronology, linked skills and actual work material rather than a portrait-card effect.
+The site uses a single graphite environment with near-white type and one emerald accent. The owner's window photograph supplies the atmosphere. The profile now gives its visual weight to open chronology, linked skills and actual work material rather than a portrait-card effect.
 
 ## Identity and type
 
@@ -14,35 +14,36 @@ Display type stops at 6rem and tracking at -0.04em. Interface text stays at 12px
 
 ## Colour
 
-Dark is the default. A saved light preference is honoured. Light mirrors dark's structure and is consolidated in `styles/light.css`: no control gets a filled box that dark does not have.
+The site ships one theme, dark. The light theme was removed in December 2026: one palette is easier to hold to a rule than two.
 
-The palette follows the three-colour rule (배색 3색 법칙): a neutral base about 70%, a main colour about 25%, an accent about 5% of what is on screen. Hue sits on surfaces, not on ink or lines.
+The palette follows the three-colour rule (배색 3색 법칙, the 60-30-10 rule in UI terms): base, main and accent by share of the screen. Graphite & Emerald puts all the hue in the accent. Base and main are achromatic (OKLCH chroma 0), told apart by lightness alone, so the one colour on screen is the one that means "act here". Emerald carries over from the business card's ink.
 
-- **Base, neutral:** page ground, body and muted ink, rules and borders. OKLCH chroma 0.006–0.014, tinted slightly toward the green so it never reads as grey plastic.
-- **Main, forest green:** structure only: header, footer, cards and panels, the home page's experience band, pressed controls. Dark uses forest on charcoal; light uses sage on linen.
-- **Accent, amber:** the primary action, links on hover, active marks, timeline bars and the hero's full stop. Never a heading, never a large fill.
+- **Base, graphite:** page ground, ink, rules and borders.
+- **Main, lifted graphite:** structure: header, footer, cards and panels, pressed controls. One lightness step above the ground, no hue.
+- **Accent, emerald:** the primary action, links, active and selected marks, work bars on the timeline and the hero's full stop. Never a heading, never a large fill.
 
-| Role | Dark | Light |
+| Role | Token | Value |
 | --- | --- | --- |
-| Ground (base) | `#101412` | `#F6F5EF` (linen) |
-| Primary ink (base) | `#F1F0EA` | `#1C221E` |
-| Secondary ink (base) | `#B9C0BA` | `#565D57` |
-| Rule (base) | `#393F3B` | `#D1D6D0` |
-| Strong boundary (base) | `#7B827D` | `#808982` |
-| Card, header, footer (main) | `#0F2C1D` | `#ECF5E1` (sage) |
-| Muted surface (main) | `#162F21` | `#E3EED7` |
-| Reflected green ink (main) | `#C9DFB5` | `#23543B` |
-| Accent | `#E6BF7D` | `#835A18` |
+| Ground (base) | `--background` | `#0C0C0C` |
+| Primary ink (base) | `--foreground` | `#EEEEEE` |
+| Secondary ink (base) | `--muted-foreground` | `#AEAEAE` |
+| Rule (base) | `--border` | `#2E2E2E` |
+| Strong boundary (base) | `--border-strong` | `#777777` |
+| Card, header, footer (main) | `--card` | `#171717` |
+| Raised surface (main) | `--sketch-surface` | `#1E1E1E` |
+| Hover surface (main) | `--accent` | `#282828` |
+| Accent | `--warm-accent` | `#4BDC95` (hover `#80EBB0`) |
+| Accent ink, light | `--ink-accent` | `#9EE3BB` |
 
-Measured on `/`, `/about`, `/notes`, `/notes/ai` and `/photography` (pixels with OKLCH chroma under 0.02 count as base): dark desktop 71 / 25 / 2, light desktop 74 / 23 / 2, phones 64–68 / 27–29 / 2–4. The remainder is photographs. Every text token clears 4.5:1 on every surface in both themes.
+`--warm-accent` keeps its historical name; it now holds the emerald. Text tokens clear 6.6:1 on every surface, the accent 8.4:1, the strong boundary 3.3:1. Button text is the ground colour on emerald (11:1).
 
 Restyling a component: take its colours from these tokens by role. A new hue is a semantic colour (study-guide categories, skill levels), never decoration.
 
-`/admin` stays in the dark cockpit under either theme. The business card inverts stock: ivory cotton under the dark theme, deep emerald under the light theme, with identical geometry.
+`/admin` keeps its own dark cockpit. The business card is ivory cotton stock; the emerald stock survives only as the second Gmail signature image.
 
-The study guides share semantic hues: emerald, steel blue (`--brand-cyan`), dusty rose (`--brand-violet`) and amber. The token names are historical; periwinkle and lavender are gone. Text is never filled with a gradient.
+Semantic hues sit outside the rule and keep their own colours: skill levels, the study-guide categories (emerald, steel blue `--brand-cyan`, dusty rose `--brand-violet`, amber), skill-map node kinds. The token names are historical; periwinkle and lavender are gone. Text is never filled with a gradient.
 
-The travel globe uses a sapphire ocean and a deep orbital sky by the owner's choice, outside the forest palette. It stays on `/travel`.
+The travel globe keeps its map colours (sapphire ocean, deep orbital sky, land and stay levels) by the owner's choice; only its floating chrome follows the graphite palette.
 
 ## Motion architecture
 
@@ -103,14 +104,13 @@ Checked against the Hallmark, taste-skill and better-interface rule sets (Decemb
 - Animation moves `transform` and `opacity` only. A dot that travels across a diagram uses container units (`cqw`, `cqh`) on a sized parent, never `left` or `top`. Transitions name their properties; never `transition: all`.
 - On phones every text field renders at 16px or more, so iOS does not zoom on focus.
 - A control outside running text is at least 44px tall, a disclosure row included. Icons come from lucide, never a text glyph such as ▶.
-- Light-theme surfaces and on-dark text use the ivory tints (`--card`, `#fbfaf3`), not pure white. Pure white stays for forced high contrast, print paper and diagrams drawn on white.
+- Text is `#EEEEEE`, not pure white. Pure white stays for forced high contrast, print paper and diagrams drawn on white.
 - Counts that change use tabular figures.
 
 ## Deliberate exceptions
 
 These read as generated-UI patterns to a detector and are kept on purpose:
 
-- Linen background in the light theme.
 - Business card: role line above the signature, small printed text and stepped edge shadows standing in for paper thickness. Its fibre and grain textures are the stock itself.
 - Pointer light on the page background, kept faint.
 - Moving dots in study diagrams, which show electrons and data flowing.

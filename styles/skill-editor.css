@@ -14,15 +14,15 @@
 .mind-map-node[data-kind="root"] .map-node-face > svg { color: #31573f; }
 .skill-management-page { padding-block: 2rem 5rem; }
 .skill-editor { margin-top: 2rem; }
-.skill-editor-savebar { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; position: sticky; top: calc(var(--site-header-height,5rem) + .4rem); z-index: 10; padding: .8rem; border: 1px solid #7f837d; border-radius: 5px; background: #102b1ef5; margin-block: 1rem; box-shadow: 0 8px 22px #0005; }
+.skill-editor-savebar { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; position: sticky; top: calc(var(--site-header-height,5rem) + .4rem); z-index: 10; padding: .8rem; border: 1px solid #818181; border-radius: 5px; background: #252525f5; margin-block: 1rem; box-shadow: 0 8px 22px #0005; }
 .skill-editor-savebar > span { margin-right: auto; font-size: .85rem; }
 .skill-editor-savebar small { display: block; font-size: .75rem; color: var(--muted-foreground); margin-top: .2rem; }
 .skill-editor button:disabled { opacity: .5; cursor: not-allowed; }
 .skill-editor-filters { display: flex; flex-wrap: wrap; gap: .8rem; margin-block: 1.5rem 1rem; }
-.skill-editor-filters > label:first-child { display: flex; gap: .6rem; align-items: center; flex: 1 1 18rem; border: 1px solid var(--border-strong); border-radius: 4px; padding-inline: .8rem; background: #0a2418; }
+.skill-editor-filters > label:first-child { display: flex; gap: .6rem; align-items: center; flex: 1 1 18rem; border: 1px solid var(--border-strong); border-radius: 4px; padding-inline: .8rem; background: #1e1e1e; }
 .skill-editor-filters svg { width: 18px; height: 18px; flex-shrink: 0; }
 .skill-editor-filters input { min-height: 44px; min-width: 0; width: 100%; font-size: .9rem; background: transparent; }
-.skill-editor select { min-height: 44px; width: 100%; max-width: 100%; padding: .55rem .6rem; border: 1px solid #8a8e88; background: #102c1c; color: #eaece5; border-radius: 4px; font-size: .8rem; }
+.skill-editor select { min-height: 44px; width: 100%; max-width: 100%; padding: .55rem .6rem; border: 1px solid #8c8c8c; background: #252525; color: #ebebeb; border-radius: 4px; font-size: .8rem; }
 .skill-level-help { border: 1px solid var(--border); padding: .8rem 1rem; background: #0d291b; border-radius: 5px; font-size: .8rem; color: #c1d0af; }
 .skill-level-help summary { min-height: 28px; cursor: pointer; color: #dedbb7; }
 .skill-level-help p { margin-top: .7rem; }
@@ -31,7 +31,7 @@
 .skill-level-help dd { font-size: .75rem; margin-top: .25rem; }
 .skill-editor-count { font-size: .75rem; color: var(--muted-foreground); margin-block: 1rem .6rem; }
 .skill-editor-row { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(9rem,.7fr) minmax(12rem,.9fr) 44px; gap: .9rem; align-items: center; border-top: 1px solid var(--border); padding: 1rem .6rem; scroll-margin-top: calc(var(--site-header-height,5rem) + 7rem); }
-.skill-editor-row[data-dirty="true"] { background: #c4d39514; }
+.skill-editor-row[data-dirty="true"] { background: #9cdcb614; }
 .skill-editor-identity { display: flex; align-items: center; gap: .75rem; min-width: 0; }
 .skill-editor-identity > .career-icon { width: 36px; height: 36px; flex-basis: 36px; padding: 5px; }
 .skill-editor-identity h2 { font-size: 1rem; font-weight: 500; overflow-wrap: anywhere; }
@@ -42,7 +42,7 @@
 .skill-reset svg { width: 17px; height: 17px; }
 .skill-editor-error { border: 1px solid #c4a77d; border-radius: 4px; background: #3a3021; padding: 1rem; font-size: .85rem; margin-block: .8rem; }
 .skill-editor-error p + p, .skill-editor-error button { margin-top: .6rem; }
-.skill-editor-success { display: flex; align-items: center; gap: .5rem; color: #dfe2da; font-size: .85rem; padding: .6rem 0; }
+.skill-editor-success { display: flex; align-items: center; gap: .5rem; color: #e1e1e1; font-size: .85rem; padding: .6rem 0; }
 .skill-editor-success svg { width: 18px; height: 18px; }
 .skill-editor-file-note { color: var(--muted-foreground); font-size: .75rem; line-height: 1.8; border-top: 1px solid var(--border); margin-top: 1.5rem; padding-top: 1rem; overflow-wrap: anywhere; }
 @media(max-width:55rem) {
