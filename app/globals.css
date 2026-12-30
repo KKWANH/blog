@@ -1,106 +1,34 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* There is no dark theme; this keeps the ui components' dark: variants off. */
 @custom-variant dark (&:is(.dark *));
 
-/* =====================================================================
- * kwanho.dev — paper, ink and a restrained pen-blue accent.
- * The brand aliases also support the existing study illustrations.
- * =====================================================================*/
-
+/* One white theme for the whole site (DESIGN.md, Colour). /admin sets its own dark tokens in styles/admin.css. */
 :root {
-  /* Surfaces */
-  --background: #f4f4f4;
-  --foreground: #292929;
-  --paper: #fffef8;
-  --sketch-surface: #ececec;
-  --ink-accent: #494949;
-  --ink-blue: var(--ink-accent);
-  --warm-accent: #1a764c;
-  --border-strong: #949494;
-  --card: #fffef8;
-  --card-foreground: #292929;
-  --popover: oklch(0.99 0.003 240);
-  --popover-foreground: oklch(0.16 0.01 250);
-  --primary: oklch(0.18 0.01 250);
-  --primary-foreground: oklch(0.98 0.003 240);
-  --secondary: oklch(0.94 0.006 240);
-  --secondary-foreground: oklch(0.2 0.01 250);
-  --muted: oklch(0.92 0.006 240);
-  --muted-foreground: #5c5c5c;
-  --accent: oklch(0.93 0.008 230);
-  --accent-foreground: oklch(0.2 0.01 250);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: #d5d5d5;
-  --input: oklch(0.92 0.006 240);
-  --ring: oklch(0.5 0.04 230);
-  --radius: 0.35rem;
-
-  /* Brand accents (constant across themes) */
-  --brand-emerald: #356d56;
-  --brand-cyan: #2b5f86;
-  --brand-violet: #94405f;
-  --brand-amber: #875f19;
-  --note-red: #b42318;
-  --note-pink: #a12067;
-
-  --sidebar: oklch(0.97 0.005 240);
-  --sidebar-foreground: oklch(0.16 0.01 250);
-  --sidebar-primary: oklch(0.18 0.01 250);
-  --sidebar-primary-foreground: oklch(0.98 0.003 240);
-  --sidebar-accent: oklch(0.94 0.006 240);
-  --sidebar-accent-foreground: oklch(0.2 0.01 250);
-  --sidebar-border: oklch(0.88 0.006 240);
-  --sidebar-ring: oklch(0.5 0.04 230);
+  color-scheme: light;
+  --background: #fff; --foreground: #17191c; --paper: #fff; --card: #fff; --card-foreground: #17191c;
+  --popover: #fff; --popover-foreground: #17191c; --sketch-surface: #f3f4f6;
+  --primary: #17191c; --primary-foreground: #fff; --secondary: #f3f4f6; --secondary-foreground: #17191c;
+  --muted: #f3f4f6; --muted-foreground: #5d636b; --accent: #e9ebee; --accent-foreground: #17191c;
+  --destructive: #b42318; --destructive-foreground: #fff;
+  --border: #dcdfe3; --border-strong: #868d96; --input: #868d96; --ring: #c8321b; --radius: .35rem;
+  --ink-accent: #17191c; --ink-blue: #17191c; --warm-accent: #c8321b;
+  --brand-emerald: #1f6f50; --brand-cyan: #1d5f96; --brand-violet: #94405f; --brand-amber: #875f19;
+  --note-red: #b42318; --note-pink: #a12067;
+  --scrollbar-thumb: #b9bec5; --scrollbar-thumb-hover: #8b929b;
 }
-
-.dark {
-  --background: #1a1a1a;
-  --foreground: #ededed;
-  --paper: #272727;
-  --sketch-surface: #323232;
-  --ink-accent: #cccccc;
-  --warm-accent: #86d5a8;
-  --border-strong: #939393;
-  --card: #272727;
-  --card-foreground: #ededed;
-  --popover: oklch(0.14 0.014 250);
-  --popover-foreground: oklch(0.965 0.005 240);
-  --primary: oklch(0.96 0.005 240);
-  --primary-foreground: oklch(0.135 0.012 250);
-  --secondary: oklch(0.2 0.014 250);
-  --secondary-foreground: oklch(0.92 0.006 240);
-  --muted: oklch(0.22 0.012 250);
-  --muted-foreground: #bfbfbf;
-  --accent: oklch(0.21 0.016 250);
-  --accent-foreground: oklch(0.92 0.006 240);
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(0.96 0.005 240);
-  --border: #474747;
-  --input: oklch(0.2 0.014 250);
-  --ring: oklch(0.55 0.04 230);
-
-  --sidebar: oklch(0.155 0.014 250);
-  --sidebar-foreground: oklch(0.965 0.005 240);
-  --sidebar-primary: oklch(0.96 0.005 240);
-  --sidebar-primary-foreground: oklch(0.135 0.012 250);
-  --sidebar-accent: oklch(0.2 0.014 250);
-  --sidebar-accent-foreground: oklch(0.92 0.006 240);
-  --sidebar-border: oklch(0.27 0.014 250);
-  --sidebar-ring: oklch(0.55 0.04 230);
-  --brand-emerald: #8dcbb0;
-  --brand-cyan: #8fb8d8;
-  --brand-violet: #d9a3b4;
-  --brand-amber: #dfbd78;
-  --note-red: #fda29b;
-  --note-pink: #f9a8d4;
-}
+/* Folder colours, shared by the desktop and the notes. */
+[data-color="yellow"] { --folder: #ffc92e; --folder-back: #dfa200; }
+[data-color="blue"] { --folder: #5b9bff; --folder-back: #2f6fdb; }
+[data-color="green"] { --folder: #4cc48d; --folder-back: #23905f; }
+[data-color="red"] { --folder: #ff7759; --folder-back: #d1452a; }
+[data-color="pink"] { --folder: #ff9cc8; --folder-back: #d95f97; }
 
 @theme inline {
-  --font-sans: var(--font-figtree), 'Spoqa Han Sans Neo', 'Malgun Gothic', sans-serif;
-  --font-serif: var(--font-figtree), 'Spoqa Han Sans Neo', sans-serif;
-  --font-display: var(--font-figtree), 'Spoqa Han Sans Neo', sans-serif;
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-serif: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-display: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -129,14 +57,6 @@
   --radius-md: 0.3rem;
   --radius-lg: var(--radius);
   --radius-xl: 0.55rem;
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 @layer base {

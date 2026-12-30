@@ -66,18 +66,10 @@ export const levelConfig: Record<
   },
 }
 
-/** Glow colours for the public globe: one warm ordinal ramp, the longer the stay the hotter the colour. */
-export const globePalette: Record<'dark' | 'light', Record<StayLevel, string>> = {
-  dark: {
-    [StayLevel.ShortVisit]: '#efe0b0',
-    [StayLevel.TwoPlusDays]: '#e9bb55',
-    [StayLevel.FivePlusDays]: '#ec8f45',
-    [StayLevel.LivedThere]: '#e2603f',
-  },
-  light: {
-    [StayLevel.ShortVisit]: '#b59a52',
-    [StayLevel.TwoPlusDays]: '#c38719',
-    [StayLevel.FivePlusDays]: '#c0611f',
-    [StayLevel.LivedThere]: '#a43c25',
-  },
+/** Stay colours on the public globe: one ramp from folder yellow to the site's red, darker for longer stays. */
+export const globePalette: Record<StayLevel, string> = {
+  [StayLevel.ShortVisit]: '#ffe08a',
+  [StayLevel.TwoPlusDays]: '#ffb938',
+  [StayLevel.FivePlusDays]: '#f07a2b',
+  [StayLevel.LivedThere]: '#b92a16',
 }

@@ -1,3 +1,12 @@
+/* Owner pages keep their own dark cockpit and the older typeface. */
+.admin-viewport {
+  color-scheme: dark; font-family: var(--font-figtree), sans-serif;
+  --background: #0c0c0c; --foreground: #eee; --paper: #171717; --card: #171717; --card-foreground: #eee;
+  --popover: #171717; --popover-foreground: #eee; --sketch-surface: #1e1e1e; --ink-accent: #9ee3bb; --ink-blue: #9ee3bb; --warm-accent: #4bdc95;
+  --muted-foreground: #aeaeae; --border: #2e2e2e; --border-strong: #777; --muted: #171717; --secondary: #171717;
+  --secondary-foreground: #eee; --accent: #282828; --accent-foreground: #eee; --note-red: #ffb4a8;
+}
+.admin-viewport .action-primary { background: var(--warm-accent); border-color: var(--warm-accent); color: #0c0c0c; }
 .admin-viewport {
   min-height: 100vh;
   width: 100%;

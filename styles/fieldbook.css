@@ -23,58 +23,10 @@
 .project-status { color: var(--warm-accent); border-left: 1px solid var(--border); padding-left: 1rem; }
 
 /* The card is an entry point. Longer information stays behind a deliberate action. */
-.contact-path { padding-block: 1.5rem; }
-.contact-page { padding-top: 0; }
-.contact-layout { margin-inline: auto; }
-.recruiter-trigger { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .9rem; text-decoration: underline; text-underline-offset: .3rem; }
-.recruiter-trigger svg { width: 16px; height: 16px; }
-.card-work { margin-top: 3rem; }
-.card-work .section-heading h2 { font-size: 1.7rem; }
-.work-disclosure { border-top: 1px solid var(--border); }
-.work-disclosure:last-child { border-bottom: 1px solid var(--border); }
-.work-disclosure summary { display: flex; align-items: center; gap: 1rem; padding-block: 1rem; list-style: none; min-height: 64px; }
-.work-disclosure summary::-webkit-details-marker { display: none; }
-.work-disclosure-name { font-size: 1.25rem; font-weight: 550; }
-.work-disclosure-name small { display: block; margin-top: .25rem; color: var(--muted-foreground); font-size: .85rem; font-weight: 400; }
-.work-disclosure-date { color: var(--muted-foreground); font-size: .85rem; margin-left: auto; }
-.disclosure-plus { color: var(--ink-accent); font-size: 1.7rem; width: 1.5rem; text-align: center; flex-shrink: 0; }
-.work-disclosure[open] .disclosure-plus { transform: rotate(45deg); }
-.work-disclosure-body { max-width: 65ch; padding: .25rem 0 1.5rem; font-size: .95rem; line-height: 1.75; }
-.work-disclosure-body p { color: var(--muted-foreground); font-size: .85rem; margin-bottom: .75rem; }
-.work-disclosure-body ul { list-style: disc; padding-left: 1.2rem; }
-.work-disclosure-body li + li { margin-top: .5rem; }
-.card-bottom-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; padding-block: 2.5rem; }
-.card-bottom-grid h2 { font-size: 1.5rem; font-weight: 550; letter-spacing: -.025em; }
-.card-bottom-grid p { font-size: .95rem; line-height: 1.75; margin-top: .6rem; }
-.education-disclosure { margin-top: .65rem; font-size: .9rem; }
-.education-disclosure summary { min-height: 44px; padding-block: .65rem; text-decoration: underline; text-underline-offset: .25rem; }
-.education-disclosure dl { margin-top: .7rem; }
-.education-disclosure dl > div { margin-bottom: 1rem; }
-.education-disclosure dt { font-weight: 550; }
-.education-disclosure dt span { display: block; font-size: .8rem; color: var(--muted-foreground); font-weight: 400; }
-.education-disclosure dd { margin-top: .3rem; color: var(--muted-foreground); line-height: 1.65; }
-.award-note { border-left: 1px solid var(--border); padding-left: 2rem; }
-.award-note .handwritten { display: block; margin-bottom: .6rem; font-size: 1.5rem; color: var(--warm-accent); }
-.card-exits { display: flex; flex-wrap: wrap; gap: .5rem 2rem; border-top: 1px solid var(--border); padding-top: 1rem; }
-.card-exits a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; text-underline-offset: .3rem; }
-.card-exits a:hover { text-decoration: underline; }
-.card-exits svg { width: 16px; height: 16px; }
-.brief-dialog, .place-dialog { display: block; width: min(43rem, calc(100% - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); overflow-y: auto; overflow-wrap: anywhere; background: var(--paper); padding: 2rem; border-radius: 4px; border-color: var(--border-strong); }
-.brief-dialog [data-slot="dialog-title"], .place-dialog [data-slot="dialog-title"] { font-size: 1.8rem; line-height: 1.2; letter-spacing: -.03em; padding-right: 2.5rem; }
-.brief-dialog [data-slot="dialog-description"], .place-dialog [data-slot="dialog-description"] { margin-top: .65rem; line-height: 1.7; color: var(--muted-foreground); font-size: .9rem; }
-.brief-dialog > [data-slot="dialog-close"], .place-dialog > [data-slot="dialog-close"] { width: 44px; height: 44px; display: grid; place-items: center; top: .55rem; right: .55rem; opacity: 1; }
-.brief-dialog h3 { font-size: 1rem; font-weight: 600; margin-block: 1.5rem .5rem; }
-.brief-dialog p { font-size: .95rem; line-height: 1.7; margin-top: .65rem; }
-.brief-focus { margin-top: 1.5rem; }
-.brief-focus strong { font-weight: 600; }
-.brief-focus p { color: var(--muted-foreground); }
-.brief-timeline > div { padding-block: .7rem; border-bottom: 1px solid var(--border); }
-.brief-timeline dt { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; font-weight: 600; }
-.brief-timeline dt span { color: var(--muted-foreground); font-size: .82rem; font-weight: 400; }
-.brief-timeline dd { color: var(--muted-foreground); font-size: .85rem; margin-top: .2rem; }
-.brief-dialog .brief-note { font-size: .85rem; color: var(--muted-foreground); }
-.brief-actions { display: flex; flex-wrap: wrap; align-items: start; gap: .65rem; border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.5rem; }
-.brief-actions .copy-email { flex-basis: 100%; }
+.place-dialog { display: block; width: min(43rem, calc(100% - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); overflow-y: auto; overflow-wrap: anywhere; background: var(--paper); padding: 2rem; border-radius: 4px; border-color: var(--border-strong); }
+.place-dialog [data-slot="dialog-title"] { font-size: 1.8rem; line-height: 1.2; letter-spacing: -.03em; padding-right: 2.5rem; }
+.place-dialog [data-slot="dialog-description"] { margin-top: .65rem; line-height: 1.7; color: var(--muted-foreground); font-size: .9rem; }
+.place-dialog > [data-slot="dialog-close"] { width: 44px; height: 44px; display: grid; place-items: center; top: .55rem; right: .55rem; opacity: 1; }
 
 /* An atlas and its index share state. Editing is an explicitly local mode. */
 .atlas-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -164,16 +116,8 @@
   .place-list { max-height: 25rem; }
 }
 @media (max-width: 47.99rem) {
-  .contact-path { padding-block: .8rem; }
-  .card-work { margin-top: 2rem; }
-  .work-disclosure summary { flex-wrap: wrap; gap: .4rem; }
-  .work-disclosure-name { flex: 1; font-size: 1.1rem; }
-  .work-disclosure-date { flex-basis: calc(100% - 2rem); margin-left: 0; font-size: .8rem; order: 2; }
-  .disclosure-plus { order: 1; }
-  .card-bottom-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .award-note { padding: 1.3rem 0 0; border-left: 0; border-top: 1px solid var(--border); }
-  .brief-dialog, .place-dialog { padding: 1.35rem; }
-  .brief-dialog [data-slot="dialog-title"], .place-dialog [data-slot="dialog-title"] { font-size: 1.5rem; }
+  .place-dialog { padding: 1.35rem; }
+  .place-dialog [data-slot="dialog-title"] { font-size: 1.5rem; }
   .atlas-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .6rem; }
   .atlas-search { grid-column: 1/-1; }
   .atlas-map { height: 23rem; }
@@ -188,5 +132,4 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .action-button, .place-select, .place-edit { transition: background-color 140ms ease, border-color 140ms ease; }
-  .disclosure-plus { transition: transform 140ms ease; }
 }

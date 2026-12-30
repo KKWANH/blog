@@ -4,12 +4,13 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { LeuvenClock } from '@/components/desktop/clock'
 import { photographyPublished } from '@/lib/photographs'
 
 const navigation = [
   { href: '/notes', label: 'Notes' },
   { href: '/about', label: 'About' },
-  { href: '/travel', label: 'Travel' },
+  { href: '/travel', label: 'Map' },
   ...(photographyPublished || process.env.NODE_ENV === 'development' ? [{ href: '/photography', label: 'Photos' }] : []),
 ] as const
 
@@ -72,16 +73,16 @@ export function SiteHeader() {
           </button>
           <nav id="main-navigation" className="main-nav" aria-label="Main navigation" data-open={open}>
             {navigation.map(({ href, label }) => {
-              const targetHref = href === '/#work' && pathname === '/about' ? '#work' : href
               const active = pathname === href || pathname.startsWith(`${href}/`)
               return (
-                <Link prefetch={false} key={href} href={targetHref} aria-current={active ? pathname === href ? 'page' : 'location' : undefined} onClick={() => setOpen(false)}>
+                <Link prefetch={false} key={href} href={href} aria-current={active ? pathname === href ? 'page' : 'location' : undefined} onClick={() => setOpen(false)}>
                   {label}
                 </Link>
               )
             })}
           </nav>
           <Link prefetch={false} href="/cv" className="header-cv">CV <ArrowUpRight aria-hidden="true" /></Link>
+          <LeuvenClock />
         </div>
       </div>
     </header>

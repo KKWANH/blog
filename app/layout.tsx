@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { MotionProvider } from '@/components/motion-provider'
-import { ThemeProvider } from '@/components/theme-provider'
-import { Atmosphere } from '@/components/atmosphere'
 import { VisitStatisticsProvider } from '@/components/visit-statistics'
 import { siteUrl } from '@/lib/site'
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import './globals.css'
 import '../styles/notebook.css'
 import '../styles/fieldbook.css'
@@ -15,18 +14,12 @@ import '../styles/skill-editor.css'
 import '../styles/stationery.css'
 import '../styles/admin.css'
 import '../styles/atlas.css'
+import '../styles/site.css'
 
 const figtree = localFont({
   src: '../public/font/Figtree.woff2',
   variable: '--font-figtree',
   weight: '300 900',
-  display: 'swap',
-})
-
-const caveat = localFont({
-  src: '../public/font/Caveat-500.woff2',
-  variable: '--font-hand',
-  weight: '500',
   preload: false,
   display: 'swap',
 })
@@ -72,7 +65,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0c0c0c',
+  themeColor: '#ffffff',
 }
 
 export default function RootLayout({
@@ -81,22 +74,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark" data-theme="dark" data-motion="off" suppressHydrationWarning>
+    <html lang="en" data-motion="off" suppressHydrationWarning>
       <head>
-        {/* The site ships its own dark theme; stop extension dark-mode generators
-            (Dark Reader) from re-tinting it and the printed business card. */}
+        {/* Stops extension dark-mode generators (Dark Reader) from repainting the business card. */}
         <meta name="darkreader-lock" />
       </head>
-      <body className={`${figtree.variable} ${caveat.variable} ${bastliga.variable} font-sans antialiased`}>
+      <body className={`${figtree.variable} ${bastliga.variable} font-sans antialiased`}>
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <ThemeProvider>
           <MotionProvider>
             <VisitStatisticsProvider possible={process.env.NODE_ENV !== 'production' || process.env.ANALYTICS_ENABLED === '1'}>
-              <Atmosphere />
               {children}
             </VisitStatisticsProvider>
           </MotionProvider>
-        </ThemeProvider>
       </body>
     </html>
   )

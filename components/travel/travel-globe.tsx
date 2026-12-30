@@ -9,7 +9,7 @@ import countriesAtlas from 'world-atlas/countries-110m.json'
 import { feature, mesh } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import type { FeatureCollection, Point } from 'geojson'
-import type { SkySpecification, StyleSpecification } from 'maplibre-gl'
+import type { StyleSpecification } from 'maplibre-gl'
 import MapView, { Layer, Source, type MapLayerMouseEvent, type MapRef } from 'react-map-gl/maplibre'
 import { StayLevel, globePalette, levelConfig, type MapUnit, type TravelCity } from './travel-types'
 
@@ -53,56 +53,34 @@ const glowRadius: Record<StayLevel, number> = {
   [StayLevel.LivedThere]: 20,
 }
 
-/* Night-garden surface in the site's greens: unvisited land stays quiet so the warm
-   stay ramp (travel-types.ts globePalette) is the only colour that reads as "visited". */
-const surface = {
-  dark: { ocean: '#0c2238', land: '#2a4b37', border: '#4e785b', ring: '#ffffff', sky: '#030811', horizon: '#2563eb' },
-  light: { ocean: '#8ec5e0', land: '#f4f2ea', border: '#a2bca8', ring: '#10291c', sky: '#f7f6f0', horizon: '#60a5fa' },
-}
-
-function skyFor(theme: 'dark' | 'light'): SkySpecification {
-  const colors = surface[theme]
-  return {
-    'sky-color': colors.sky,
-    'horizon-color': colors.horizon,
-    'fog-color': colors.sky,
-    'sky-horizon-blend': 0.8,
-    'horizon-fog-blend': 0.8,
-    'fog-ground-blend': 1,
-    'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.8, 4, 0.6, 7, 0],
-  }
-}
+/* Every globe colour that is not a stay level (those are in travel-types.ts). */
+const colors = { ocean: '#dbe7f3', land: '#ffffff', border: '#b4c1ce', ink: '#17191c' }
 
 /** Zoom at which the whole globe fits the shorter side with a little air around it. */
 function fittedZoom(width: number, height: number) {
   const side = Math.min(width, height)
-  return Math.max(0, Math.log2((side * 0.6 * Math.PI) / 512))
+  return Math.max(0, Math.log2((side * 0.84 * Math.PI) / 512))
 }
 
 export type GlobeHandle = { zoomIn: () => void; zoomOut: () => void; reset: () => void }
-export type GlobeInset = { right: number; bottom: number }
 
 export function TravelGlobe({
   ref,
   places,
-  theme,
   mapUnit,
   activeId,
   activeCountry,
   photoPlaceIds,
-  inset,
   motion,
   onSelectPlace,
   onSelectCountry,
 }: {
   ref?: Ref<GlobeHandle>
   places: TravelCity[]
-  theme: 'dark' | 'light'
   mapUnit: MapUnit
   activeId: string | null
   activeCountry: string | null
   photoPlaceIds: Set<string>
-  inset: GlobeInset
   motion: boolean
   onSelectPlace: (id: string | null) => void
   onSelectCountry: (code: string | null) => void
@@ -111,14 +89,9 @@ export function TravelGlobe({
   const [ready, setReady] = useState(false)
   const [touched, setTouched] = useState(false)
   const [hover, setHover] = useState<{ label: string; x: number; y: number } | null>(null)
-  const colors = surface[theme]
-  const palette = globePalette[theme]
   const [mapStyle] = useState<StyleSpecification>(() => ({
     version: 8,
     projection: { type: 'globe' },
-    sky: skyFor(theme),
-    // Light from the viewer's side keeps the atmosphere an even halo instead of a lopsided rim.
-    light: { anchor: 'viewport', position: [1.5, 0, 0] },
     sources: {
       world: { type: 'geojson', data: world },
       borders: { type: 'geojson', data: borders },
@@ -130,16 +103,6 @@ export function TravelGlobe({
     ],
   }))
 
-  // Recolour in place so a theme switch keeps the camera and sources.
-  useEffect(() => {
-    const map = mapRef.current?.getMap()
-    if (!map || !ready) return
-    map.setPaintProperty('ocean', 'background-color', colors.ocean)
-    map.setPaintProperty('land', 'fill-color', colors.land)
-    map.setPaintProperty('borders', 'line-color', colors.border)
-    map.setSky(skyFor(theme))
-  }, [colors, theme, ready])
-
   const placeData = useMemo<FeatureCollection<Point>>(() => ({
     type: 'FeatureCollection',
     features: places.map((place) => ({
@@ -148,13 +111,13 @@ export function TravelGlobe({
       properties: {
         id: place.id,
         label: `${place.city}, ${place.country}`,
-        color: palette[place.level],
+        color: globePalette[place.level],
         radius: glowRadius[place.level],
         photos: photoPlaceIds.has(place.id),
         priority: levelConfig[place.level].priority,
       },
     })),
-  }), [places, palette, photoPlaceIds])
+  }), [places, photoPlaceIds])
 
   const countryData = useMemo<FeatureCollection>(() => {
     const strongest = new Map<string, StayLevel>()
@@ -167,10 +130,10 @@ export function TravelGlobe({
       features: world.features.flatMap((country) => {
         const code = countries.numericToAlpha2(String(country.id ?? '').padStart(3, '0')) ?? ''
         const level = strongest.get(code)
-        return level ? [{ ...country, properties: { ...country.properties, countryCode: code, color: palette[level] } }] : []
+        return level ? [{ ...country, properties: { ...country.properties, countryCode: code, color: globePalette[level] } }] : []
       }),
     }
-  }, [places, palette])
+  }, [places])
 
   useImperativeHandle(ref, () => ({
     zoomIn: () => { setTouched(true); mapRef.current?.getMap().zoomIn({ animate: motion }) },
@@ -179,9 +142,9 @@ export function TravelGlobe({
       const map = mapRef.current?.getMap()
       if (!map) return
       setTouched(false)
-      map.easeTo({ center: [40, 32], zoom: fittedZoom(map.getContainer().clientWidth, map.getContainer().clientHeight), padding: { top: 0, left: 0, ...inset }, duration: motion ? 1100 : 0 })
+      map.easeTo({ center: [40, 32], zoom: fittedZoom(map.getContainer().clientWidth, map.getContainer().clientHeight), duration: motion ? 1100 : 0 })
     },
-  }), [motion, inset])
+  }), [motion])
 
   // A slow eastward drift while nobody is steering; it never runs under reduced motion.
   const spinning = motion && ready && !touched && !activeId && !activeCountry
@@ -199,24 +162,23 @@ export function TravelGlobe({
     return () => cancelAnimationFrame(frame)
   }, [spinning])
 
-  // Bring the selection into view beside the drawer rather than under it.
+  // Bring the selection into view.
   useEffect(() => {
     const map = mapRef.current?.getMap()
     if (!map || !ready) return
-    const padding = { top: 0, left: 0, ...inset }
     const duration = motion ? 1400 : 0
     const place = places.find((candidate) => candidate.id === activeId)
     if (place) {
-      map.flyTo({ center: [place.lng, place.lat], zoom: Math.max(map.getZoom(), 4.2), padding, duration, essential: false })
+      map.flyTo({ center: [place.lng, place.lat], zoom: Math.max(map.getZoom(), 4.2), duration, essential: false })
       return
     }
     if (!activeCountry) return
     const inCountry = places.filter((candidate) => candidate.countryCode === activeCountry)
     if (!inCountry.length) return
     const bounds = inCountry.reduce((box, candidate) => box.extend([candidate.lng, candidate.lat]), new maplibregl.LngLatBounds([inCountry[0].lng, inCountry[0].lat], [inCountry[0].lng, inCountry[0].lat]))
-    const side = Math.min(map.getContainer().clientWidth - inset.right, map.getContainer().clientHeight - inset.bottom)
-    map.fitBounds(bounds, { padding: { top: side * 0.2, left: side * 0.2, right: inset.right + side * 0.2, bottom: inset.bottom + side * 0.2 }, maxZoom: 5, duration })
-  }, [activeId, activeCountry, places, ready, inset, motion])
+    const side = Math.min(map.getContainer().clientWidth, map.getContainer().clientHeight)
+    map.fitBounds(bounds, { padding: side * 0.2, maxZoom: 5, duration })
+  }, [activeId, activeCountry, places, ready, motion])
 
   function select(event: MapLayerMouseEvent) {
     setTouched(true)
@@ -239,7 +201,7 @@ export function TravelGlobe({
       <MapView
         ref={mapRef}
         mapLib={maplibregl}
-        initialViewState={{ longitude: 40, latitude: 32, zoom: fittedZoom(innerWidth, innerHeight - 85) }}
+        initialViewState={{ longitude: 40, latitude: 32, zoom: fittedZoom(innerWidth, innerHeight - 57) }}
         minZoom={0}
         maxZoom={7}
         maxPitch={0}
@@ -253,7 +215,7 @@ export function TravelGlobe({
         onLoad={(event) => {
           const map = event.target
           map.jumpTo({ zoom: fittedZoom(map.getContainer().clientWidth, map.getContainer().clientHeight) })
-          map.getCanvas().setAttribute('aria-label', 'Globe of visited places. Drag or use arrow keys to turn it; use the place finder to open a place.')
+          map.getCanvas().setAttribute('aria-label', 'Globe of visited places. Drag or use arrow keys to turn it; use the list to open a place.')
           setReady(true)
         }}
         onDragStart={() => setTouched(true)}
@@ -266,10 +228,10 @@ export function TravelGlobe({
         <Source id="visited-countries" type="geojson" data={countryData}>
           <Layer id="country-fill" type="fill" paint={{
             'fill-color': ['get', 'color'],
-            'fill-opacity': showCities ? 0.14 : theme === 'dark' ? 0.78 : 0.62,
+            'fill-opacity': showCities ? 0.22 : 1,
           }} />
           <Layer id="country-active" type="line" filter={['==', ['get', 'countryCode'], activeCountry ?? '']} paint={{
-            'line-color': colors.ring,
+            'line-color': colors.ink,
             'line-width': 1.6,
           }} />
         </Source>
@@ -278,24 +240,24 @@ export function TravelGlobe({
             'circle-color': ['get', 'color'],
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, ['*', ['get', 'radius'], 0.55], 3, ['get', 'radius'], 7, ['*', ['get', 'radius'], 2]],
             'circle-blur': 1,
-            'circle-opacity': showCities ? (theme === 'dark' ? 0.6 : 0.42) : 0,
+            'circle-opacity': showCities ? 0.35 : 0,
             'circle-pitch-alignment': 'map',
           }} />
           <Layer id="place-photo-ring" type="circle" filter={['==', ['get', 'photos'], true]} paint={{
             'circle-color': 'rgba(0,0,0,0)',
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 5.5, 3, 8, 7, 11.5],
             'circle-stroke-width': 1.2,
-            'circle-stroke-color': colors.ring,
+            'circle-stroke-color': colors.ink,
             'circle-stroke-opacity': showCities ? 0.85 : 0,
             'circle-pitch-alignment': 'map',
           }} />
           <Layer id="place-core" type="circle" layout={{ 'circle-sort-key': ['get', 'priority'] }} paint={{
             'circle-color': ['get', 'color'],
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 2.8, 3, 4.2, 7, 6.5],
-            'circle-stroke-width': ['case', ['==', ['get', 'id'], activeId ?? ''], 2.5, 0],
-            'circle-stroke-color': colors.ring,
-            'circle-opacity': showCities ? 1 : 0,
-            'circle-stroke-opacity': showCities ? 1 : 0,
+            'circle-stroke-width': ['case', ['==', ['get', 'id'], activeId ?? ''], 3, 1],
+            'circle-stroke-color': colors.ink,
+            'circle-opacity': showCities ? 1 : ['case', ['==', ['get', 'id'], activeId ?? ''], 1, 0],
+            'circle-stroke-opacity': showCities ? 1 : ['case', ['==', ['get', 'id'], activeId ?? ''], 1, 0],
             'circle-pitch-alignment': 'map',
           }} />
         </Source>

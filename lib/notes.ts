@@ -7,6 +7,8 @@ export const noteColors = ['yellow', 'blue', 'green', 'red', 'pink'] as const
 export type NoteColor = (typeof noteColors)[number]
 export type NoteNode = {
   title: string
+  /** English folder name, for the home page and English translations. */
+  titleEn: string
   href: string
   kind: 'folder' | 'page'
   color: NoteColor
@@ -15,7 +17,7 @@ export type NoteNode = {
   draft: boolean
   children: NoteNode[]
 }
-type FolderFile = { title?: string; order?: number; color?: NoteColor; page?: boolean }
+type FolderFile = { title?: string; titleEn?: string; order?: number; color?: NoteColor; page?: boolean }
 
 export const showEmptyNotes = process.env.NODE_ENV === 'development'
 
@@ -35,6 +37,7 @@ function readChildren(slug: string[], inherited: NoteColor): NoteNode[] {
       const children = readChildren(next, color)
       const node: NoteNode = {
         title: meta.title ?? page?.title ?? entry.name,
+        titleEn: meta.titleEn ?? meta.title ?? page?.title ?? entry.name,
         href: `/${next.map(encodeURIComponent).join('/')}`,
         kind: page || meta.page ? 'page' : 'folder',
         color,
