@@ -7,12 +7,14 @@ import { PhotoGallery } from '@/components/photo-gallery'
 import { photographPreview, photographs, photographyPublished, portraitsPublished } from '@/lib/photographs'
 import { travelGalleries } from '@/lib/travel-galleries'
 import { visitedCities } from '@/contents/travel/cities'
+import { shareImage } from '@/lib/share-image'
 import { absoluteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Photographs',
   description: 'Photographs and travel collections by Kwanho Kim.',
   alternates: { canonical: absoluteUrl('/photography') },
+  openGraph: { url: absoluteUrl('/photography'), title: 'Photographs', images: [shareImage('/photography', 'Photographs')] },
   robots: { index: photographyPublished, follow: photographyPublished },
 }
 

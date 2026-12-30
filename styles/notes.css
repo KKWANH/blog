@@ -115,3 +115,14 @@
   .notes-main > main { padding-top: 28px; }
   .folder-view ul { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
 }
+
+/* Translator, the same on every note */
+.translate-control { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; font-size: 14px; }
+.translate-control > div { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 7px; overflow: hidden; }
+.translate-control button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; font-weight: 600; }
+.translate-control button + button { border-left: 1px solid var(--border); }
+.translate-control button:hover { background: var(--muted); }
+.translate-control button[aria-pressed="true"] { background: var(--foreground); color: #fff; }
+.translate-control button:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: -3px; }
+.translate-control small { font-size: 12.5px; font-weight: 400; }
+.translate-control p { color: var(--muted-foreground); }

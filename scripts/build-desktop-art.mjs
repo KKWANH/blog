@@ -73,6 +73,10 @@ function ico(images) {
 
 fs.mkdirSync(path.join(root, 'public/wallpapers'), { recursive: true })
 await Promise.all(Object.keys(scenes).map(wallpaper))
+// Backgrounds for the link previews (app/og): the day wallpaper at 3x and the Home portrait, cropped.
+const scaled = await sharp(path.join(root, 'public/wallpapers/day.png')).resize(1440, 810, { kernel: 'nearest' }).png().toBuffer()
+await sharp(scaled).extract({ left: 120, top: 150, width: 1200, height: 630 }).png({ palette: true, compressionLevel: 9 }).toFile(path.join(root, 'assets/og-ground.png'))
+await sharp(path.join(root, 'public/window-portrait.webp')).resize(660, 580, { fit: 'cover', position: 'attention' }).jpeg({ quality: 84 }).toFile(path.join(root, 'assets/og-portrait.jpg'))
 const logo = fs.readFileSync(path.join(root, 'app/icon.svg'))
 const draw = (size) => sharp(logo, { density: 72 * size / 16 }).resize(size, size).png().toBuffer()
 fs.writeFileSync(path.join(root, 'app/favicon.ico'), ico(await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await draw(size) })))))

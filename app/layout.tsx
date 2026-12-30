@@ -3,6 +3,7 @@ import localFont from 'next/font/local'
 import { MotionProvider } from '@/components/motion-provider'
 import { VisitStatisticsProvider } from '@/components/visit-statistics'
 import { displayScript } from '@/lib/display'
+import { shareImage } from '@/lib/share-image'
 import { siteUrl } from '@/lib/site'
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import './globals.css'
@@ -30,6 +31,7 @@ const bastliga = localFont({
   src: '../public/font/Bastliga-One.woff',
   variable: '--font-signature',
   weight: '400',
+  preload: false, // 150KB, and only the business card needs it
   display: 'swap',
 })
 
@@ -60,13 +62,13 @@ export const metadata: Metadata = {
     siteName: 'kwanho.dev',
     title: 'Kwanho Kim — kwanho.dev',
     description,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Kwanho Kim, software engineer at KLA' }],
+    images: [shareImage('/', 'Kwanho Kim, software engineer at KLA')],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Kwanho Kim — kwanho.dev',
     description,
-    images: ['/og-image.png'],
+    images: [shareImage('/', 'Kwanho Kim').url],
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,

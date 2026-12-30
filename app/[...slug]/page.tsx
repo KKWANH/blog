@@ -12,6 +12,7 @@ import {
   rewriteRelativeMedia,
   rewriteRelativeMediaInReactNode,
 } from '@/lib/content'
+import { shareImage } from '@/lib/share-image'
 import { absoluteUrl } from '@/lib/site'
 import { extractTocItemsFromMarkdown, type TocItem } from '@/lib/toc'
 
@@ -54,7 +55,7 @@ export async function generateMetadata({
       type: 'article',
       title: baseMetadata.title ?? page.title,
       description: baseMetadata.description ?? page.description ?? page.excerpt,
-      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630, alt: 'Kwanho Kim' }],
+      images: [shareImage(page.href, page.title)],
     },
   }
 }
