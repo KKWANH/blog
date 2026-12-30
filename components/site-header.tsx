@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { LeuvenClock } from '@/components/desktop/clock'
+import { DisplaySettings } from '@/components/desktop/display-settings'
 import { photographyPublished } from '@/lib/photographs'
 
 const navigation = [
@@ -82,6 +83,7 @@ export function SiteHeader() {
             })}
           </nav>
           <Link prefetch={false} href="/cv" className="header-cv">CV <ArrowUpRight aria-hidden="true" /></Link>
+          <DisplaySettings />
           <LeuvenClock />
         </div>
       </div>

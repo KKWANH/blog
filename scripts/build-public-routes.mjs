@@ -11,11 +11,6 @@ export function ensurePublicRoutes() {
     if (segments.some((segment) => /^[._]/.test(segment) || ['admin', 'api', 'studio', 'editor'].includes(segment))) return
     const names = fs.readdirSync(directory, { withFileTypes: true })
     if (segments.length && names.some((entry) => entry.isFile() && /^index\.(?:md|mdx|tsx|ts)$/.test(entry.name) && !draft(path.join(directory, entry.name)))) routes.add('/' + segments.map(encodeURIComponent).join('/'))
-    // Translations (index.ko.md, index.en.md) sit one step below a published original.
-    if (segments[0] === 'notes' && routes.has('/' + segments.map(encodeURIComponent).join('/'))) for (const entry of names) {
-      const language = entry.name.match(/^index\.(ko|en)\.md$/)?.[1]
-      if (language && !draft(path.join(directory, entry.name))) routes.add('/' + [...segments, language].map(encodeURIComponent).join('/'))
-    }
     // Note folders have a page of their own once something inside them is published.
     if (segments[0] === 'notes' && hasPage(directory)) routes.add('/' + segments.map(encodeURIComponent).join('/'))
     for (const entry of names) if (entry.isDirectory()) visit(path.join(directory, entry.name), [...segments, entry.name])

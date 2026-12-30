@@ -4,8 +4,8 @@ import { useId, useRef, useState, type PointerEvent, type ReactNode } from 'reac
 
 let front = 1
 
-/** A window on the home desktop. It rolls up into its title bar, and a mouse can drag it on wide screens. */
-export function DeskWindow({ title, className = '', children }: { title: string; className?: string; children: ReactNode }) {
+/** A window on the home desktop. It rolls up into its title bar, and a mouse can drag it by either bar on wide screens. */
+export function DeskWindow({ title, status, className = '', children }: { title: string; status: string; className?: string; children: ReactNode }) {
   const [rolled, setRolled] = useState(false)
   const frame = useRef<HTMLElement>(null), offset = useRef({ x: 0, y: 0 }), body = useId()
 
@@ -33,10 +33,11 @@ export function DeskWindow({ title, className = '', children }: { title: string;
   return (
     <section ref={frame} className={`desk-window ${className}`} data-rolled={rolled} aria-label={title}>
       <div className="desk-bar" onPointerDown={grab} onDoubleClick={() => setRolled(!rolled)}>
-        <button type="button" aria-expanded={!rolled} aria-controls={body} aria-label={rolled ? `Open the ${title} window` : `Roll up the ${title} window`} onClick={() => setRolled(!rolled)} onDoubleClick={(event) => event.stopPropagation()}><i aria-hidden="true" /></button>
+        <button type="button" className="bar-button" data-kind="roll" aria-expanded={!rolled} aria-controls={body} aria-label={rolled ? `Open the ${title} window` : `Roll up the ${title} window`} onClick={() => setRolled(!rolled)} onDoubleClick={(event) => event.stopPropagation()}><i aria-hidden="true" /></button>
         <span aria-hidden="true">{title}</span>
       </div>
       <div id={body} className="desk-body" hidden={rolled}>{children}</div>
+      {rolled ? null : <div className="desk-foot" onPointerDown={grab}>{status}</div>}
     </section>
   )
 }

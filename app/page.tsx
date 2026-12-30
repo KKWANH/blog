@@ -3,7 +3,7 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { CompanyMark } from '@/components/company-mark'
 import { DeskWindow } from '@/components/desktop/desk-window'
-import { AboutIcon, CardIcon, CvIcon, MailIcon, MapIcon, PhotoIcon } from '@/components/desktop/icons'
+import { DesktopIcon } from '@/components/desktop/icons'
 import { FolderIcon } from '@/components/notes-app/icons'
 import { getNoteTree } from '@/lib/notes'
 import { photographyPublished } from '@/lib/photographs'
@@ -19,8 +19,8 @@ export default function HomePage() {
     <div className="desk-page">
       <SiteHeader />
       <main id="main-content" className="desk">
-        <DeskWindow title="Hello" className="desk-hello">
-          <img src="/window-portrait.webp" alt="Kwanho looking down beside a sunlit window and green foliage" width="1024" height="576" fetchPriority="high" />
+        <DeskWindow title="Hello" status={profile.location} className="desk-hello">
+          <img src="/window-portrait-720.webp" alt="Kwanho looking down beside a sunlit window and green foliage" width="720" height="405" fetchPriority="high" />
           <div>
             <h1>Kwanho Kim</h1>
             <p className="desk-role">Software engineer at KLA in Leuven, Belgium.</p>
@@ -32,7 +32,7 @@ export default function HomePage() {
           </div>
         </DeskWindow>
 
-        <DeskWindow title="Work" className="desk-work">
+        <DeskWindow title="Work" status={`${experience.length} jobs`} className="desk-work">
           <ul>
             {experience.map((job) => (
               <li key={job.id}>
@@ -46,7 +46,7 @@ export default function HomePage() {
           </ul>
         </DeskWindow>
 
-        <DeskWindow title="Projects" className="desk-projects">
+        <DeskWindow title="Projects" status={`${projects.length} projects`} className="desk-projects">
           <ul>
             {projects.map((project) => (
               <li key={project.name}>
@@ -62,12 +62,12 @@ export default function HomePage() {
         <nav className="desk-icons folder-view" aria-label="Desktop">
           <ul>
             {getNoteTree().map((node) => <li key={node.href}><Link href={node.href} data-color={node.color}><FolderIcon papers={Math.min(node.children.length, 3)} /><span>{node.titleEn}</span></Link></li>)}
-            <li><Link href="/about"><AboutIcon /><span>About me</span></Link></li>
-            <li><Link href="/travel"><MapIcon /><span>Map</span></Link></li>
-            <li><Link prefetch={false} href="/cv"><CvIcon /><span>CV</span></Link></li>
-            <li><Link prefetch={false} href="/card"><CardIcon /><span>Business card</span></Link></li>
-            {photographyPublished ? <li><Link href="/photography"><PhotoIcon /><span>Photos</span></Link></li> : null}
-            <li><a href={`mailto:${profile.contact}`}><MailIcon /><span>Email me</span></a></li>
+            <li><Link href="/about"><DesktopIcon name="about" /><span>About me</span></Link></li>
+            <li><Link href="/travel"><DesktopIcon name="map" /><span>Map</span></Link></li>
+            <li><Link prefetch={false} href="/cv"><DesktopIcon name="cv" /><span>CV</span></Link></li>
+            <li><Link prefetch={false} href="/card"><DesktopIcon name="card" /><span>Business card</span></Link></li>
+            {photographyPublished ? <li><Link href="/photography"><DesktopIcon name="photos" /><span>Photos</span></Link></li> : null}
+            <li><a href={`mailto:${profile.contact}`}><DesktopIcon name="mail" /><span>Email me</span></a></li>
           </ul>
         </nav>
       </main>

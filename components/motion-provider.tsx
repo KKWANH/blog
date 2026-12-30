@@ -1,6 +1,7 @@
 'use client'
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Pause, Play } from 'lucide-react'
 
 type MotionContextValue = { enabled: boolean; reduced: boolean; paused: boolean; toggle: () => void }
@@ -37,6 +38,14 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.motion = enabled ? 'on' : 'off'
   }, [enabled])
+
+  // A page window opens with a short animation when it is reached from another page, not on the first load.
+  const path = usePathname(), shown = useRef(path)
+  useLayoutEffect(() => {
+    if (shown.current === path) return
+    shown.current = path
+    document.documentElement.toggleAttribute('data-opened', enabled)
+  }, [path, enabled])
 
   const value = useMemo(() => ({
     enabled, reduced, paused,

@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MapPin } from 'lucide-react'
-import { SiteHeader } from '@/components/site-header'
-import { SiteFooter } from '@/components/site-footer'
+import { PageWindow } from '@/components/desktop/page-window'
 import { PhotoGallery } from '@/components/photo-gallery'
 import { photographPreview, photographs, photographyPublished, portraitsPublished } from '@/lib/photographs'
 import { travelGalleries } from '@/lib/travel-galleries'
@@ -23,8 +22,7 @@ export default function PhotographyPage() {
   const portraits = portraitsPublished ? photographs : preview ? photographPreview : []
   const places = new Set(visitedCities.map((place) => place.id))
   return (
-    <>
-      <SiteHeader />
+    <PageWindow title="Photos" icon="photos">
       <main id="main-content" className="site-width photography-page">
         <header className="photography-intro">
           <h1>Frames to keep.</h1>
@@ -49,7 +47,6 @@ export default function PhotographyPage() {
           </section>
         ) : null}
       </main>
-      <SiteFooter />
-    </>
+    </PageWindow>
   )
 }

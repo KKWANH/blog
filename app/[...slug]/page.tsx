@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
+import { PageWindow } from '@/components/desktop/page-window'
 import {
   ContentFooterMeta,
   ContentHero,
@@ -82,22 +81,21 @@ export default async function ContentPage({
   const html =
     page.kind === 'markdown' ? rewriteRelativeMedia(page.html ?? '', decodedSlug) : ''
 
-  // The travel atlas is a full-bleed globe under the header, not a reading page.
+  const isAbout = page.slugPath === 'about'
+
+  // The travel atlas fills its window, without a reading column or a footer.
   if (page.bodyClassName === 'atlas-page' && Component) {
     return (
-      <div className="atlas-shell">
-        <SiteHeader />
+      <PageWindow title="Map" icon="map" className="atlas-window" footer={false}>
         <main id="main-content" className="atlas-page">
           <Component />
         </main>
-      </div>
+      </PageWindow>
     )
   }
 
   return (
-    <div>
-      <SiteHeader />
-
+    <PageWindow title={isAbout ? 'About me' : page.title} icon={isAbout ? 'about' : undefined}>
       <main id="main-content" className="site-width">
         <ContentHero page={page} decodedSlug={decodedSlug} />
 
@@ -116,9 +114,7 @@ export default async function ContentPage({
           {page.bodyClassName !== 'profile-page' ? <ContentFooterMeta page={page} /> : null}
         </article>
       </main>
-
-      <SiteFooter />
-    </div>
+    </PageWindow>
   )
 }
 

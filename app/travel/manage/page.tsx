@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SiteHeader } from '@/components/site-header'
-import { SiteFooter } from '@/components/site-footer'
+import { PageWindow } from '@/components/desktop/page-window'
 import { TravelExplorer } from '@/components/travel/travel-explorer'
 import { travelStore } from '@/lib/travel-store'
 
@@ -13,8 +12,7 @@ export const metadata: Metadata = {
 
 export default async function ManageTravelPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams
-  return <>
-    <SiteHeader />
+  return <PageWindow title="Map editor" icon="map">
     <main id="main-content" className="site-width travel-management-page">
       <header className="management-heading">
         <Link href="/travel" className="text-link">← Public atlas</Link>
@@ -24,6 +22,5 @@ export default async function ManageTravelPage({ searchParams }: { searchParams:
       {error ? <p className="owner-auth-error" role="alert">Sign-in did not complete. Use the site owner&apos;s GitHub account and check the app configuration.</p> : null}
       <TravelExplorer initialSnapshot={travelStore().read()} ownerMode />
     </main>
-    <SiteFooter />
-  </>
+    </PageWindow>
 }

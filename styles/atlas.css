@@ -1,6 +1,7 @@
 /* Map: a globe with a list beside it. On phones the globe stays on top and the list scrolls below. */
 .atlas-page { padding: 0; }
-.atlas-stage { display: grid; grid-template-columns: 400px minmax(0, 1fr); height: calc(100dvh - var(--site-header-height, 57px)); min-height: 30rem; }
+.atlas-stage { display: grid; grid-template-columns: 400px minmax(0, 1fr); height: calc(100dvh - var(--site-header-height, 57px) - var(--taskbar, 0px) - 85px); min-height: 30rem; border-radius: 0 0 7px 7px; overflow: clip; }
+.atlas-window.atlas-window { margin-bottom: 0; }
 .atlas-globe { position: relative; grid-column: 2; grid-row: 1; overflow: hidden; background: #f4f5f7; }
 .globe-canvas { position: absolute; inset: 0; }
 .globe-canvas .maplibregl-canvas:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: -4px; }
@@ -27,8 +28,8 @@
 .atlas-finder svg { position: absolute; left: 13px; top: 14px; width: 17px; height: 17px; color: var(--muted-foreground); pointer-events: none; }
 .atlas-finder input { width: 100%; height: 44px; padding: 0 12px 0 40px; border: 1px solid var(--border-strong); border-radius: 8px; background: #fff; font-size: 1rem; }
 .atlas-finder input::placeholder { color: var(--muted-foreground); }
-.atlas-panel h1 { margin-top: 28px; font-size: 2.3rem; line-height: 1.12; letter-spacing: -.03em; font-weight: 750; outline: none; }
-.atlas-panel h2 { margin: 32px 0 6px; font-size: 1.1rem; font-weight: 700; }
+.atlas-panel h1 { margin-top: 28px; font-size: 2.3rem; line-height: 1.12; outline: none; }
+.atlas-panel h2 { margin: 32px 0 6px; font-size: 1.25rem; }
 .atlas-lead { margin-top: 8px; font-size: 1.05rem; line-height: 1.55; color: var(--muted-foreground); }
 .atlas-note { margin-top: 24px; color: var(--muted-foreground); }
 .atlas-back { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: 12px 0 -22px; color: var(--muted-foreground); }
@@ -53,7 +54,7 @@
 
 @media (max-width: 1100px) { .atlas-stage { grid-template-columns: 330px minmax(0, 1fr); } }
 @media (max-width: 860px) {
-  .atlas-stage { display: block; height: auto; }
+  .atlas-stage { display: block; height: auto; overflow: visible; }
   .atlas-globe { position: sticky; top: var(--site-header-height, 57px); z-index: 2; height: 46dvh; min-height: 280px; border-bottom: 1px solid var(--border); }
   .atlas-panel { overflow: visible; padding: 18px 16px 48px; border-right: 0; }
   .atlas-panel h1 { font-size: 2rem; }

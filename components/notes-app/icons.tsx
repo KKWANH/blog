@@ -14,9 +14,10 @@ export function FolderIcon({ papers = 0 }: { papers?: number }) {
 export function PageIcon() {
   return (
     <svg className="page-icon" viewBox="0 0 96 80" aria-hidden="true">
-      <path d="M24 6h34l16 16v48a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5Z" fill="#fff" stroke="#17191c" strokeWidth="2.5" />
-      <path d="M58 6v12a4 4 0 0 0 4 4h12Z" fill="var(--folder)" stroke="#17191c" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M29 36h34M29 47h34M29 58h21" stroke="#17191c" strokeWidth="3" strokeLinecap="round" />
+      <path d="M24 6h40l14 14v49a7 7 0 0 1-7 7H24a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7Z" fill="#c3cedd" />
+      <path d="M24 3h36l18 18v45a7 7 0 0 1-7 7H24a7 7 0 0 1-7-7V10a7 7 0 0 1 7-7Z" fill="#e8eef6" />
+      <path d="M60 3v11a7 7 0 0 0 7 7h11Z" fill="var(--folder)" />
+      <path d="M28 32h38M28 43h38M28 54h22" stroke="#aebdd0" strokeWidth="4" strokeLinecap="round" />
     </svg>
   )
 }

@@ -1,5 +1,4 @@
 /* The notes workspace. */
-.notes-app { min-height: 100vh; }
 
 /* Frame */
 .notes-frame { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 48px; max-width: 1400px; margin: 0 auto; padding: 0 28px; }
@@ -51,7 +50,7 @@
 
 /* Folder page */
 .notes-main > main { padding-top: 40px; }
-.notes-main h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.15; letter-spacing: -.03em; font-weight: 750; text-wrap: balance; }
+.notes-main h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.15; text-wrap: balance; }
 /* Page */
 .note-page { display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 48px; }
 .note-page > article { max-width: 820px; min-width: 0; }
@@ -116,9 +115,3 @@
   .notes-main > main { padding-top: 28px; }
   .folder-view ul { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
 }
-
-/* Language switch, shown only when a post has a translation */
-.note-languages { display: flex; gap: 4px; margin-top: 14px; }
-.note-languages a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 7px; font-size: 15px; font-weight: 600; text-decoration: none; }
-.note-languages a:hover { background: var(--muted); }
-.note-languages a[aria-current] { background: var(--foreground); border-color: var(--foreground); color: #fff; }

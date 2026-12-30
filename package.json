@@ -10,7 +10,6 @@
     "preview": "node scripts/dev-server.mjs --production",
     "photos:add": "node scripts/add-photo.mjs",
     "photos:travel": "node scripts/build-travel-galleries.mjs",
-    "notes:translate": "node scripts/translate-note.mjs",
     "skills:sync": "node --use-system-ca scripts/sync-repositories.mjs",
     "skills:sync:check": "node --use-system-ca scripts/sync-repositories.mjs --check",
     "skills:validate": "node scripts/check-content.mjs",
@@ -24,6 +23,7 @@
     "cv:submission": "node scripts/print-submission-cv.mjs"
   },
   "dependencies": {
+    "@fontsource/jua": "^6.0.1",
     "@hookform/resolvers": "^3.9.1",
     "@radix-ui/react-accordion": "1.2.12",
     "@radix-ui/react-alert-dialog": "1.1.15",

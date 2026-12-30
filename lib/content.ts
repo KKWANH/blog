@@ -47,10 +47,6 @@ export type ContentTreeNode = {
   children?: ContentTreeNode[]
 }
 
-/** Languages a page can be written in beside its original, as index.<language>.md in the same folder. */
-export const translationLanguages = ['ko', 'en'] as const
-export type TranslationLanguage = (typeof translationLanguages)[number]
-
 type FrontmatterValue = boolean | string
 
 type TsxContentModule = {
@@ -310,20 +306,6 @@ export function getContentPage(slug: string[]): ContentPage | null {
     : buildTsxPage(normalizedSlug)
 }
 
-/** The translation of a page. Its address is the original's plus the language: /notes/dev/example/ko. */
-export function getTranslation(page: ContentPage, lang: TranslationLanguage): ContentPage | null {
-  const file = path.join(CONTENT_ROOT, ...page.slug, `index.${lang}.md`)
-  if (page.lang === lang || !fs.existsSync(file) || !pathWithin(fs.realpathSync(CONTENT_ROOT), fs.realpathSync(file))) return null
-  const translated = buildMarkdownPage(page.slug, file)
-  return { ...translated, lang, href: `${page.href}/${lang}`, date: translated.date ?? page.date, category: translated.category ?? page.category }
-}
-
-/** Translations a visitor can open. Drafts appear while developing only. */
-export function getTranslations(page: ContentPage): ContentPage[] {
-  return translationLanguages.map((lang) => getTranslation(page, lang))
-    .filter((translated): translated is ContentPage => translated !== null && (!translated.draft || process.env.NODE_ENV === 'development'))
-}
-
 function collectPages(dir: string, slug: string[] = []): ContentPage[] {
   if (!fs.existsSync(dir)) {
     return []
@@ -399,8 +381,8 @@ export function getContentTree(dir = CONTENT_ROOT, slug: string[] = []): Content
   })
 }
 
-export function formatContentDate(date: string, lang = 'en') {
-  return new Date(date).toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'en-US', {
+export function formatContentDate(date: string) {
+  return new Date(date).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

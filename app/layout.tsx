@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { MotionProvider } from '@/components/motion-provider'
 import { VisitStatisticsProvider } from '@/components/visit-statistics'
+import { displayScript } from '@/lib/display'
 import { siteUrl } from '@/lib/site'
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import './globals.css'
@@ -27,6 +28,14 @@ const figtree = localFont({
 const bastliga = localFont({
   src: '../public/font/Bastliga-One.woff',
   variable: '--font-signature',
+  weight: '400',
+  display: 'swap',
+})
+
+// The Korean part of the same face is loaded by the notes only (app/notes/layout.tsx).
+const jua = localFont({
+  src: '../node_modules/@fontsource/jua/files/jua-latin-400-normal.woff2',
+  variable: '--font-jua',
   weight: '400',
   display: 'swap',
 })
@@ -61,7 +70,6 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
   },
-  // The original green-window favicon uses Next.js file conventions.
 }
 
 export const viewport: Viewport = {
@@ -78,8 +86,9 @@ export default function RootLayout({
       <head>
         {/* Stops extension dark-mode generators (Dark Reader) from repainting the business card. */}
         <meta name="darkreader-lock" />
+        <script dangerouslySetInnerHTML={{ __html: displayScript }} />
       </head>
-      <body className={`${figtree.variable} ${bastliga.variable} font-sans antialiased`}>
+      <body className={`${figtree.variable} ${bastliga.variable} ${jua.variable} font-sans antialiased`}>
         <a className="skip-link" href="#main-content">Skip to content</a>
           <MotionProvider>
             <VisitStatisticsProvider possible={process.env.NODE_ENV !== 'production' || process.env.ANALYTICS_ENABLED === '1'}>

@@ -9,13 +9,11 @@ const flatten = (nodes: NoteNode[]): NoteNode[] => nodes.flatMap((node) => [node
 const STORE = 'kwanho-open-notes'
 
 export function NotesShell({ tree, canCreate, children }: { tree: NoteNode[]; canCreate: boolean; children: ReactNode }) {
-  const address = usePathname(), router = useRouter()
+  const path = usePathname(), router = useRouter()
   const [menu, setMenu] = useState(false)
   const [toggled, setToggled] = useState<Record<string, boolean>>({})
   const [tabs, setTabs] = useState<string[]>([])
-  // A translation (/notes/…/en) belongs to its original in the list and the tabs.
-  const nodes = flatten(tree), path = nodes.some((node) => node.href === address) ? address : address.replace(/\/(ko|en)$/, '')
-  const current = nodes.find((node) => node.href === path)
+  const nodes = flatten(tree), current = nodes.find((node) => node.href === path)
 
   // Pages stay open as tabs until the browser tab closes.
   useEffect(() => {
