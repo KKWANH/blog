@@ -10,6 +10,7 @@
     "preview": "node scripts/dev-server.mjs --production",
     "photos:add": "node scripts/add-photo.mjs",
     "photos:travel": "node scripts/build-travel-galleries.mjs",
+    "notes:translate": "node scripts/translate-note.mjs",
     "skills:sync": "node --use-system-ca scripts/sync-repositories.mjs",
     "skills:sync:check": "node --use-system-ca scripts/sync-repositories.mjs --check",
     "skills:validate": "node scripts/check-content.mjs",

@@ -22,24 +22,21 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
   - Location: `Leuven, Belgium`
   - Recessed hairline separator
   - Bottom row: Left has `contact@kwanho.dev`; Right has `kwanho.dev ↗` and vector QR code (`public/kwanho-qr.svg`).
-- **Stock:** warm ivory unbleached cotton paper (`linear-gradient(112deg, #f7f3e6, #eae4d3)`) with paper fibres and grain overlay. The site has no light theme, so the former emerald inversion is gone; `public/signature/kwanho-card-emerald-v1.png` remains as a Gmail signature only.
+- **Stock:** warm ivory unbleached cotton paper (`linear-gradient(112deg, #f7f3e6, #eae4d3)`) with paper fibres and grain overlay. `public/signature/kwanho-card-emerald-v1.png` remains as a Gmail signature only.
 - **Standalone Card:** `/card` (`app/card/page.tsx`) renders the same `components/business-card.tsx` face as About, so the two cannot drift; it adds an 85×55 mm print layout. `/business-card.html` permanently redirects there.
 - **Dark-mode generators:** `<meta name="darkreader-lock">` in `app/layout.tsx`, and `.paper-business-card` declares `color-scheme: only light`, `forced-color-adjust: none` and `print-color-adjust: exact`, so extensions, browser force-dark and printing cannot repaint the card stock.
-- **Dark only (except `/notes`):** the light theme, its toggle and `styles/light.css` were removed (December 2026). `useTheme()` always returns `dark`; the travel map components still carry dead light branches.
+- **White only:** the site has one white theme (tokens in `app/globals.css`, frame and home desktop in `styles/site.css`). `/admin`, the CV sheet and the card keep their own colours.
 
-### 2. Palette & Atmosphere
-- Graphite & Emerald, three-colour rule (see DESIGN.md): achromatic graphite ground (`#0c0c0c`) and ink (`#eeeeee`) as base, lifted graphite surfaces (`#171717`) as main, emerald (`#4bdc95`, token `--warm-accent`) as the only accent. Semantic hues (skill levels, study-guide categories, globe) sit outside the rule.
-- The window-photo atmosphere is desaturated; reflected light is neutral.
-- Solved all axe-core contrast violations.
-- Snappy pointer spotlight tracking (90ms easing) with velocity-reactive bloom.
-- Transparent scrollbar tracks with thin custom rounded thumbs (`#3a3a3a`).
+### 2. Palette, Type & Home
+- White ground, ink `#17191c`, one accent `#c8321b` (token `--warm-accent`); primary buttons are ink. Rules and exceptions are in DESIGN.md.
+- Pretendard everywhere; Figtree only on the card, the CV sheet and `/admin`.
+- **Home (`app/page.tsx`) is a light desktop:** windows (`components/desktop/desk-window.tsx`) roll up and drag with a mouse; icons are real links; folder icons come from `getNoteTree()` with `titleEn` from `folder.json`. The wallpaper (`app/wallpaper.svg/route.ts`) is drawn from `contents/travel` at build time.
+- Icons are original drawings. Do not copy Apple, Microsoft or ryOS artwork.
 
 ### 3. About Page Hierarchy & Content
-- Section Order: Business Card → Experience (`#work`) → Timeline → Education → Skills & Practice (`#skills`) → Selected Projects (`#selected-work`) → Exits.
-- Experience Header: Includes dual tenure badges:
-  - `Industry: 2+ yrs (KLA · Pickit · Bosch)`
-  - `Software practice: 6+ yrs (since 2020)`
-- Skills: Sorted strictly within each group by self-assessed familiarity:
+- Section Order: Business Card → Experience (`#work`) → Projects (`#selected-work`) → Education (`#education`) → Skills (`#skills`).
+- Tenure beside the Experience heading is calculated from `lib/profile.ts` (`components/tenure.tsx`).
+- Skills shows a short summary by self-assessed familiarity. The button below it loads `components/skill-workbench.tsx` (icon list, mind map, repositories); `?view=map` or `?view=repositories` opens it directly. Within each group the icon list is sorted
   `◆ Strong` → `▲ Comfortable` → `◈ Used before` → `○ Learning` → unrated.
 - Breadcrumbs: Removed redundant `Home / About` from top of About page.
 
@@ -69,7 +66,7 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 - Degrees clearly split into discrete rows.
 
 ### 6. Travel Globe (`/travel`) & Travel Photo Folders
-- **Public `/travel`:** full-bleed MapLibre globe (`components/travel/travel-atlas.tsx` + `travel-globe.tsx`, `styles/atlas.css`). No hero, reading column or footer: `app/[...slug]/page.tsx` renders `bodyClassName: 'atlas-page'` full-bleed. Floating chrome: title/counts, keyboard place finder (combobox), Cities/Countries key, zoom/reset/owner-edit controls. Clicking a place opens a drawer (bottom sheet ≤760px) with its photos; `?place=<id>` deep-links. Slow auto-spin only when motion is enabled (`useMotion`), never under reduced motion.
+- **Public `/travel` ("Map" in the menu):** a MapLibre globe beside a list (`components/travel/travel-atlas.tsx` + `travel-globe.tsx`, `styles/atlas.css`). The list goes overview → country → place, with a search box and west/east steps; on phones the globe stays on top and the list scrolls below. `?place=<id>` deep-links. Colours: `globePalette` and the `colors` constant in `travel-globe.tsx`. Slow auto-spin only when motion is enabled (`useMotion`), never under reduced motion.
 - **Owner editing:** `/travel/manage` keeps the list-and-map `TravelExplorer`; unchanged.
 - **Folder convention (one folder per place/trip):**
   ```
@@ -82,10 +79,11 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 - A place with no folder has no gallery. Any gallery publishes `/photography` (portraits from `photos.json` still optional).
 
 ### 7. Notes workspace (`/notes`)
-- White, folder-based workspace inside the dark site: `app/notes/`, `components/notes-app/`, `lib/notes.ts`, `styles/notes.css` (everything scoped to `.notes-app`).
-- **Folders are the menu and the addresses.** Each directory under `contents/notes` may hold `folder.json` (`title`, `order`, `color`: yellow, blue, green, red or pink; `page: true` for a planned page). Names starting with `_` or `.` are skipped.
+- Folder-based workspace: `app/notes/`, `components/notes-app/`, `lib/notes.ts`, `styles/notes.css` (everything scoped to `.notes-app`).
+- **Folders are the menu and the addresses.** Each directory under `contents/notes` may hold `folder.json` (`title`, `titleEn` for English pages, `order`, `color`: yellow, blue, green, red or pink; `page: true` for a planned page). Names starting with `_` or `.` are skipped.
 - A page is `index.md` (Markdown, HTML blocks, and ` ```chart ` JSON bar charts) or a registered `index.tsx`. New pages start from `contents/notes/_template/index.md`.
 - **Drafts:** `draft: true` pages, planned pages and empty folders appear in development only, never on the public site.
+- **Translations:** put `index.ko.md` or `index.en.md` beside the original `index.md`/`index.tsx`. It appears at `<address>/ko` or `/en`, with a language switch on both versions, `hreflang` and a sitemap entry. `draft: true` hides a translation the same way. `npm run notes:translate -- <folder> <ko|en>` drafts one from a Markdown original with a local Ollama model (`NOTES_TRANSLATE_MODEL`, default `gemma4:12b-nvfp4`); the owner reads it before it is published. Folder addresses `ko` and `en` are reserved.
 - The "새로 만들기" form posts to `/api/notes`, which answers only on localhost in development.
 - Old addresses (`/notes/kla`, `/notes/ai`, `/notes/device-readback`) redirect in `next.config.mjs`.
 

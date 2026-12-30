@@ -2,6 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { CONTENT_ROOT } from '@/lib/content-paths'
 import { HttpInputError, readJsonBody, sameOriginJson } from '@/lib/http-input'
+import { translationLanguages } from '@/lib/content'
 import { findNote, getNoteTree } from '@/lib/notes'
 import { localDevelopmentRequest } from '@/lib/travel-editor-access'
 
@@ -22,6 +23,7 @@ export async function POST(request: Request) {
   const { kind, slug, parent } = body, title = typeof body.title === 'string' ? body.title.trim() : ''
   if (!title || title.length > 60 || /[\u0000-\u001f\u007f]/.test(title)) return reply({ error: '이름을 60자 안으로 적어 주세요.' }, 400)
   if (typeof slug !== 'string' || slug.length > 60 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return reply({ error: '주소는 영문 소문자, 숫자, 붙임표로 적어 주세요.' }, 400)
+  if (translationLanguages.some((lang) => lang === slug)) return reply({ error: 'ko와 en은 번역 글의 주소로 쓰입니다. 다른 주소를 적어 주세요.' }, 400)
   if (kind !== 'folder' && kind !== 'page') return reply({ error: '폴더나 글을 골라 주세요.' }, 400)
   // The parent must be a folder already in the tree, so no path from the request reaches the disk unchecked.
   if (typeof parent !== 'string' || (parent !== '/notes' && findNote(getNoteTree(), parent)?.node.kind !== 'folder')) return reply({ error: '넣을 폴더를 찾지 못했습니다.' }, 400)

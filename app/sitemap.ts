@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getAllContentPages } from '@/lib/content'
+import { getAllContentPages, getTranslations } from '@/lib/content'
 import { absoluteUrl } from '@/lib/site'
 import { photographyPublished } from '@/lib/photographs'
 
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
-  const contentRoutes: MetadataRoute.Sitemap = getAllContentPages().filter((page) => page.href !== '/projects').map((page) => ({
+  const contentRoutes: MetadataRoute.Sitemap = getAllContentPages().filter((page) => page.href !== '/projects').flatMap((page) => [page, ...(page.slug[0] === 'notes' ? getTranslations(page) : [])]).map((page) => ({
     url: absoluteUrl(page.href),
     lastModified: page.date ? new Date(page.date) : new Date(),
     changeFrequency: 'monthly',

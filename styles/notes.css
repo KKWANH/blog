@@ -116,3 +116,9 @@
   .notes-main > main { padding-top: 28px; }
   .folder-view ul { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
 }
+
+/* Language switch, shown only when a post has a translation */
+.note-languages { display: flex; gap: 4px; margin-top: 14px; }
+.note-languages a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 7px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.note-languages a:hover { background: var(--muted); }
+.note-languages a[aria-current] { background: var(--foreground); border-color: var(--foreground); color: #fff; }
