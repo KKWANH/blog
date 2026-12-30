@@ -25,7 +25,7 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 - **Stock:** warm ivory unbleached cotton paper (`linear-gradient(112deg, #f7f3e6, #eae4d3)`) with paper fibres and grain overlay. The site has no light theme, so the former emerald inversion is gone; `public/signature/kwanho-card-emerald-v1.png` remains as a Gmail signature only.
 - **Standalone Card:** `/card` (`app/card/page.tsx`) renders the same `components/business-card.tsx` face as About, so the two cannot drift; it adds an 85×55 mm print layout. `/business-card.html` permanently redirects there.
 - **Dark-mode generators:** `<meta name="darkreader-lock">` in `app/layout.tsx`, and `.paper-business-card` declares `color-scheme: only light`, `forced-color-adjust: none` and `print-color-adjust: exact`, so extensions, browser force-dark and printing cannot repaint the card stock.
-- **Dark only:** the light theme, its toggle and `styles/light.css` were removed (December 2026). `useTheme()` always returns `dark`; the travel map components still carry dead light branches.
+- **Dark only (except `/notes`):** the light theme, its toggle and `styles/light.css` were removed (December 2026). `useTheme()` always returns `dark`; the travel map components still carry dead light branches.
 
 ### 2. Palette & Atmosphere
 - Graphite & Emerald, three-colour rule (see DESIGN.md): achromatic graphite ground (`#0c0c0c`) and ink (`#eeeeee`) as base, lifted graphite surfaces (`#171717`) as main, emerald (`#4bdc95`, token `--warm-accent`) as the only accent. Semantic hues (skill levels, study-guide categories, globe) sit outside the rule.
@@ -80,6 +80,14 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
   `<place-id>` is the `id` in `contents/travel/places.json` (e.g. `leuven-belgium`); for a second trip to the same place use any slug folder and set `"place"` in `gallery.json`. See `contents/photography/travel/_example/gallery.json` for every field (`place`, `title`, `date` YYYY[-MM[-DD]], `summary`, `cover`, per-file `alt`/`title`). Folders starting with `_` or `.` are skipped.
 - **Publish:** run `npm run photos:travel` (also runs when the local dev launcher starts). It writes metadata-free WebP derivatives (2400px + 900px thumb) to `public/photography/travel/<folder>/` and the manifest `contents/photography/travel-galleries.json`; commit those plus `gallery.json`. A clone without the originals keeps already-published galleries. To remove a gallery, delete both its `contents/…` and `public/…` folders and rerun.
 - A place with no folder has no gallery. Any gallery publishes `/photography` (portraits from `photos.json` still optional).
+
+### 7. Notes workspace (`/notes`)
+- White, folder-based workspace inside the dark site: `app/notes/`, `components/notes-app/`, `lib/notes.ts`, `styles/notes.css` (everything scoped to `.notes-app`).
+- **Folders are the menu and the addresses.** Each directory under `contents/notes` may hold `folder.json` (`title`, `order`, `color`: yellow, blue, green, red or pink; `page: true` for a planned page). Names starting with `_` or `.` are skipped.
+- A page is `index.md` (Markdown, HTML blocks, and ` ```chart ` JSON bar charts) or a registered `index.tsx`. New pages start from `contents/notes/_template/index.md`.
+- **Drafts:** `draft: true` pages, planned pages and empty folders appear in development only, never on the public site.
+- The "새로 만들기" form posts to `/api/notes`, which answers only on localhost in development.
+- Old addresses (`/notes/kla`, `/notes/ai`, `/notes/device-readback`) redirect in `next.config.mjs`.
 
 ## Verification Suites
 Run all tests before committing:

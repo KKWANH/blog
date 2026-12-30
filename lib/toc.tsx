@@ -13,7 +13,7 @@ export function toTocId(value: string) {
     .toLowerCase()
     .replace(/<[^>]+>/g, '')
     .replace(/&[a-z0-9#]+;/gi, '')
-    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/[^a-z0-9가-힣\s-]/g, '')
     .trim()
     .replace(/\s+/g, '-')
 }

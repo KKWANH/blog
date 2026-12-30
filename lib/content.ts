@@ -24,6 +24,8 @@ export type ContentPage = {
   date?: string
   category?: string
   featured?: boolean
+  /** Visible while developing only. */
+  draft?: boolean
   readTime?: string
   showToc?: boolean
   toc?: TocItem[]
@@ -194,6 +196,7 @@ function buildMarkdownPage(slug: string[], filePath: string): ContentPage {
     date: typeof frontmatter.date === 'string' ? frontmatter.date : undefined,
     category: typeof frontmatter.category === 'string' ? frontmatter.category : undefined,
     featured: typeof frontmatter.featured === 'boolean' ? frontmatter.featured : undefined,
+    draft: frontmatter.draft === true,
     readTime: typeof frontmatter.readTime === 'string' ? frontmatter.readTime : undefined,
     showToc: typeof frontmatter.showToc === 'boolean' ? frontmatter.showToc : undefined,
     tocVariant: frontmatter.tocVariant === 'inline' ? 'inline' : 'rail',
@@ -337,7 +340,7 @@ function collectPages(dir: string, slug: string[] = []): ContentPage[] {
 }
 
 export function getAllContentPages() {
-  return collectPages(CONTENT_ROOT)
+  return collectPages(CONTENT_ROOT).filter((page) => !page.draft || process.env.NODE_ENV === 'development')
 }
 
 export function getContentTree(dir = CONTENT_ROOT, slug: string[] = []): ContentTreeNode[] {

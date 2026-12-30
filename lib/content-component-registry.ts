@@ -24,7 +24,7 @@ import KlaPage, {
   subtitle as klaSubtitle,
   title as klaTitle,
   toc as klaToc,
-} from '@/contents/notes/kla/index'
+} from '@/contents/notes/semiconductor/companies/kla/index'
 import SemiconductorPage, {
   lang as semiLang,
   category as semiCategory,
@@ -36,7 +36,7 @@ import SemiconductorPage, {
   subtitle as semiSubtitle,
   title as semiTitle,
   toc as semiToc,
-} from '@/contents/notes/semiconductor/index'
+} from '@/contents/notes/semiconductor/basics/index'
 import AiPage, {
   lang as aiLang,
   category as aiCategory,
@@ -48,7 +48,7 @@ import AiPage, {
   subtitle as aiSubtitle,
   title as aiTitle,
   toc as aiToc,
-} from '@/contents/notes/ai/index'
+} from '@/contents/notes/dev/ai/index'
 
 export type BundledContentModule = {
   default: React.ComponentType
@@ -87,7 +87,7 @@ const bundledContentModules: Record<string, BundledContentModule> = {
     showToc: travelShowToc,
     bodyClassName: travelBodyClassName,
   },
-  'notes/kla': {
+  'notes/semiconductor/companies/kla': {
     lang: klaLang,
     default: KlaPage,
     title: klaTitle,
@@ -100,7 +100,7 @@ const bundledContentModules: Record<string, BundledContentModule> = {
     showToc: klaShowToc,
     toc: klaToc,
   },
-  'notes/semiconductor': {
+  'notes/semiconductor/basics': {
     lang: semiLang,
     default: SemiconductorPage,
     title: semiTitle,
@@ -113,7 +113,7 @@ const bundledContentModules: Record<string, BundledContentModule> = {
     showToc: semiShowToc,
     toc: semiToc,
   },
-  'notes/ai': {
+  'notes/dev/ai': {
     lang: aiLang,
     default: AiPage,
     title: aiTitle,

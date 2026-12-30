@@ -63,10 +63,10 @@ export default function HomePage() {
           </div>
           <div className="study-index">
             {archive.map((note, index) => {
-              const Icon = note.slugPath === 'notes/ai' ? BrainCircuit : note.slugPath === 'notes/kla' ? ScanLine : Cpu
+              const Icon = note.slugPath === 'notes/dev/ai' ? BrainCircuit : note.slugPath === 'notes/semiconductor/companies/kla' ? ScanLine : Cpu
               return <Link href={note.href} key={note.href} className="study-index-entry">
                 <Icon className="study-subject-icon" aria-hidden="true" />
-                <span><small>0{index + 1} · Korean study archive</small><strong>{note.title}</strong>{note.slugPath === 'notes/kla' ? <em>Public-source study material</em> : null}</span>
+                <span><small>0{index + 1} · Korean study archive</small><strong>{note.title}</strong>{note.slugPath === 'notes/semiconductor/companies/kla' ? <em>Public-source study material</em> : null}</span>
                 <ArrowUpRight aria-hidden="true" />
               </Link>
             })}

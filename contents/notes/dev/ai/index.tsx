@@ -1167,7 +1167,7 @@ export default function AIPage() {
           두 주제가 만나는 지점. AI의 발전은 알고리즘만의 이야기가 아니다. <B>그것을 굴릴 하드웨어(반도체)가 없으면 한 줄도
           학습 못 한다.</B>{' '}
           <a
-            href="/notes/semiconductor"
+            href="/notes/semiconductor/basics"
             style={{ color: 'var(--brand-violet)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
           >
             반도체 완전정복

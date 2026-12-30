@@ -38,7 +38,7 @@ export function ContentHero({ page, decodedSlug }: { page: ContentPage; decodedS
         <p className="archive-notice">
           This guide was written and organised with AI assistance in June 2026.
           It is study material based on public information
-          {page.slugPath === 'notes/kla' ? ', separate from my work at KLA' : ''}.
+          {page.slugPath === 'notes/semiconductor/companies/kla' ? ', separate from my work at KLA' : ''}.
         </p>
       ) : null}
     </header>

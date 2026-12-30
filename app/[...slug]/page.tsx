@@ -29,7 +29,8 @@ function decodeSlug(slug: string[]) {
 }
 
 export async function generateStaticParams() {
-  return getAllContentPages().map((page) => ({ slug: page.slug }))
+  // /notes has its own workspace route.
+  return getAllContentPages().filter((page) => page.slug[0] !== 'notes').map((page) => ({ slug: page.slug }))
 }
 
 export async function generateMetadata({

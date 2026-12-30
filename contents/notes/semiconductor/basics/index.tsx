@@ -962,7 +962,7 @@ export default function SemiconductorPage() {
           나눠 가진다. 그중 검사·계측은 거의 독점적이다(광학 웨이퍼 검사 점유율 85% 이상, 공정 제어 전체 56% 이상). 화려하진
           않지만 없으면 공장이 멈추는 위치다.{' '}
           <a
-            href="/notes/kla"
+            href="/notes/semiconductor/companies/kla"
             style={{ color: 'var(--brand-cyan)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
           >
             KLA 노트에서 자세히 →
@@ -1233,7 +1233,7 @@ export default function SemiconductorPage() {
           2000년대 중반, 칩 발전의 방향이 크게 꺾였다. 이 장은 그 전환을 설명하고, 자연스럽게 <B>AI 시대</B>로 다리를 놓는다
           (
           <a
-            href="/notes/ai"
+            href="/notes/dev/ai"
             style={{ color: 'var(--brand-cyan)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
           >
             AI 완전정복
