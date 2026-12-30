@@ -7,16 +7,19 @@ import { visitedCities } from '@/contents/travel/cities'
 export const dynamic = 'force-static'
 
 const topology = countriesAtlas as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>
-const point = ([lon, lat]: number[]) => [((lon + 180) / 360) * 1440, ((84 - lat) / 180) * 720]
+// Whole numbers on a 2880-wide sheet and relative steps keep the file small.
+const point = ([lon, lat]: number[]) => [Math.round(((lon + 180) / 360) * 2880), Math.round(((84 - lat) / 180) * 1440)]
 
 function ring(points: number[][]) {
-  let previous: number | null = null
-  return points.map((coordinates) => {
-    const [x, y] = point(coordinates), jump = previous !== null && Math.abs(coordinates[0] - previous) > 180
-    const command = previous === null || jump ? 'M' : 'L'
-    previous = coordinates[0]
-    return `${command}${x.toFixed(1)} ${y.toFixed(1)}`
-  }).join('')
+  let longitude: number | null = null, at = [0, 0], path = ''
+  for (const coordinates of points) {
+    const next = point(coordinates), jump = longitude !== null && Math.abs(coordinates[0] - longitude) > 180
+    if (longitude === null || jump) path += `M${next[0]} ${next[1]}`
+    else if (next[0] !== at[0] || next[1] !== at[1]) path += `l${next[0] - at[0]} ${next[1] - at[1]}`
+    longitude = coordinates[0]
+    at = next
+  }
+  return path
 }
 
 /** The desktop picture on the home page: the places from contents/travel, on a flat map. */
@@ -31,8 +34,8 @@ export function GET() {
   }
   const dots = visitedCities.map((city) => {
     const [x, y] = point([city.lng, city.lat])
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${city.level === 'lived-there' ? 3.4 : 1.5}"/>`
+    return `<circle cx="${x}" cy="${y}" r="${city.level === 'lived-there' ? 7 : 3}"/>`
   }).join('')
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 570"><g stroke="#f4f5f7" stroke-width=".7" stroke-linejoin="round"><path fill="#e3e6ea" d="${land.other}"/><path fill="#ffe08a" d="${land.visited}"/></g><g fill="#c8321b">${dots}</g></svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 1140"><g stroke="#f4f5f7" stroke-width="1.4" stroke-linejoin="round"><path fill="#e3e6ea" d="${land.other}"/><path fill="#ffe08a" d="${land.visited}"/></g><g fill="#c8321b">${dots}</g></svg>`
   return new Response(svg, { headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' } })
 }

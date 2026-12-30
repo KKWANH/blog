@@ -29,8 +29,12 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 
 ### 2. Palette, Type & Home
 - White ground, ink `#17191c`, one accent `#c8321b` (token `--warm-accent`); primary buttons are ink. Rules and exceptions are in DESIGN.md.
-- Pretendard everywhere; Figtree only on the card, the CV sheet and `/admin`.
-- **Home (`app/page.tsx`) is a light desktop:** windows (`components/desktop/desk-window.tsx`) roll up and drag with a mouse; icons are real links; folder icons come from `getNoteTree()` with `titleEn` from `folder.json`. The wallpaper (`app/wallpaper.svg/route.ts`) is drawn from `contents/travel` at build time.
+- Pretendard for text; Jua (`--font-play`, one weight, never bold) for names, page titles and window titles; Figtree only on the card, the CV sheet and `/admin`.
+- **Every page is a window:** `components/desktop/page-window.tsx` holds the menu bar, title bar, close button (back to Home) and footer. New pages use it instead of placing the header and footer themselves.
+- **Display settings** (monitor button in the menu bar): look (Light, Retro) and wallpaper, kept in localStorage and applied by `lib/display.ts` before the first paint. Retro lives entirely in `styles/retro.css`; its first lines say how to remove it. Neither touches `/card`, `/cv` or `/admin`.
+- **Generated art:** `node scripts/build-desktop-art.mjs` draws the pixel wallpapers, `favicon.ico`, `apple-icon.png` and the link-preview backgrounds. The logo source is `app/icon.svg`.
+- **Link previews:** `app/og/[...path]/route.tsx` draws one picture per published page at build time; pages point to it with `shareImage()`.
+- **Home (`app/page.tsx`) is a light desktop:** windows (`components/desktop/desk-window.tsx`) roll up and drag with a mouse, by the title bar or the lower bar; icons are real links; folder icons come from `getNoteTree()` with `titleEn` from `folder.json`. The wallpaper (`app/wallpaper.svg/route.ts`) is drawn from `contents/travel` at build time.
 - Icons are original drawings. Do not copy Apple, Microsoft or ryOS artwork.
 
 ### 3. About Page Hierarchy & Content
@@ -83,7 +87,7 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 - **Folders are the menu and the addresses.** Each directory under `contents/notes` may hold `folder.json` (`title`, `titleEn` for English pages, `order`, `color`: yellow, blue, green, red or pink; `page: true` for a planned page). Names starting with `_` or `.` are skipped.
 - A page is `index.md` (Markdown, HTML blocks, and ` ```chart ` JSON bar charts) or a registered `index.tsx`. New pages start from `contents/notes/_template/index.md`.
 - **Drafts:** `draft: true` pages, planned pages and empty folders appear in development only, never on the public site.
-- **Translations:** put `index.ko.md` or `index.en.md` beside the original `index.md`/`index.tsx`. It appears at `<address>/ko` or `/en`, with a language switch on both versions, `hreflang` and a sitemap entry. `draft: true` hides a translation the same way. `npm run notes:translate -- <folder> <ko|en>` drafts one from a Markdown original with a local Ollama model (`NOTES_TRANSLATE_MODEL`, default `gemma4:12b-nvfp4`); the owner reads it before it is published. Folder addresses `ko` and `en` are reserved.
+- **Translation:** one control on every note (`components/translate-control.tsx`), no translated files. It uses the translator built into desktop Chrome and Edge and changes only text nodes, so images, code and charts stay. `lib/translate.ts` is the one place to swap in a keyed service. Mark text that must stay with `translate="no"`.
 - The "새로 만들기" form posts to `/api/notes`, which answers only on localhost in development.
 - Old addresses (`/notes/kla`, `/notes/ai`, `/notes/device-readback`) redirect in `next.config.mjs`.
 

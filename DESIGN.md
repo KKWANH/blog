@@ -8,7 +8,7 @@ The desktop idea is an entrance, not an operating system. Windows roll up and ca
 
 The name/domain is the wordmark. There is no separate K monogram. Browser icons use a quiet crop of the window photograph.
 
-Pretendard is the typeface for Korean and English. Figtree stays on the business card, the CV sheet and `/admin`. Bastliga One is reserved for the business-card signature. OFL notices accompany the font files.
+Pretendard is the typeface for Korean and English text. Jua, a round face with a single weight, sets names, page titles and window titles; never ask it for bold or tight tracking. Galmuri14 appears only in the Retro look, at 15, 30 or 45px. Figtree stays on the business card, the CV sheet and `/admin`. Bastliga One is reserved for the business-card signature. OFL notices accompany the font files.
 
 Name/type hierarchy is responsive. Headings carry their own weight: no tracked label sits above a heading, except the printed role line on the business card. Facts that used to live in such labels sit below the heading.
 
@@ -38,7 +38,8 @@ Three things keep their own look: `/admin` (dark cockpit, tokens in `styles/admi
 
 - `motion-provider.tsx`: system reduced-motion preference, pause persistence, page visibility and shared availability.
 - `tilt-surface.tsx`: stable hit area; frame-scheduled CSS-variable updates; touch direction threshold; offscreen reset.
-- `desktop/desk-window.tsx`: mouse drag from the title bar at 1000px and wider, clamped so the bar stays reachable; the roll-up button works everywhere.
+- `desktop/page-window.tsx`: the window every page opens in. `desktop/icons.tsx`: flat two-tone shapes without outlines, like the note folders; a darker shape sits behind a lighter one.
+- `desktop/desk-window.tsx`: mouse drag from the title bar or the lower bar at 1000px and wider, clamped so the bar stays reachable; the roll-up button works everywhere.
 - `lib/physics.ts`: springs (damping ratio + response), momentum projection, rubber-banding and release velocity, shared by the gestures below.
 - `use-photo-swipe.ts`: the photo viewer pages sideways and dismisses downwards; buttons and keys hint the same direction.
 
@@ -74,7 +75,7 @@ Color Saves Life uses actual team screenshots and a silent demonstration with de
 
 The future gallery uses a contact sheet, collection filters and a keyboard-operable image viewer. A clearly labelled local preview does not become a public empty gallery. See `docs/photography.md`.
 
-The site's interface is English; `/notes` is Korean. A post can have both languages (see AGENTS.md, Translations); the switch appears only when the other version exists. Korean study archives keep their AI/public-source provenance. Career descriptions distinguish contribution, current stage and validation limits. Ariadne is an AI-built/configured experiment, not evidence of retrieval-system expertise.
+The site's interface is English; `/notes` is Korean. Every note has the same translate control (see AGENTS.md, Translation). Korean study archives keep their AI/public-source provenance. Career descriptions distinguish contribution, current stage and validation limits. Ariadne is an AI-built/configured experiment, not evidence of retrieval-system expertise.
 
 Owner tools have one public entrance, the footer's Owner tools link to `/admin`, which links on to `/about/manage` and `/travel/manage`. No other public page shows an owner control. Local editing and authenticated repository editing share validation/conflict handling. Published writes require the configured owner's encrypted GitHub session, origin and CSRF checks; see `docs/travel-owner.md`. Public visitors retain read-only access.
 
