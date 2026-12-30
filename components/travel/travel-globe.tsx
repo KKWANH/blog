@@ -87,6 +87,7 @@ export function TravelGlobe({
 }) {
   const mapRef = useRef<MapRef | null>(null)
   const [ready, setReady] = useState(false)
+  const [drawn, setDrawn] = useState(false)
   const [touched, setTouched] = useState(false)
   const [hover, setHover] = useState<{ label: string; x: number; y: number } | null>(null)
   const [mapStyle] = useState<StyleSpecification>(() => ({
@@ -146,8 +147,9 @@ export function TravelGlobe({
     },
   }), [motion])
 
-  // A slow eastward drift while nobody is steering; it never runs under reduced motion.
-  const spinning = motion && ready && !touched && !activeId && !activeCountry
+  // A slow eastward drift while nobody is steering; it never runs under reduced motion. It waits for the first full
+  // drawing: moving the map on every frame before that keeps the countries from ever appearing.
+  const spinning = motion && drawn && !touched && !activeId && !activeCountry
   useEffect(() => {
     const map = mapRef.current?.getMap()
     if (!map || !spinning) return
@@ -212,6 +214,7 @@ export function TravelGlobe({
         interactiveLayerIds={showCities ? ['place-core'] : ['country-fill']}
         mapStyle={mapStyle}
         cursor={hover ? 'pointer' : 'grab'}
+        onIdle={() => setDrawn(true)}
         onLoad={(event) => {
           const map = event.target
           map.jumpTo({ zoom: fittedZoom(map.getContainer().clientWidth, map.getContainer().clientHeight) })
