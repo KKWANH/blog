@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Monitor } from 'lucide-react'
 import { DISPLAY_KEYS } from '@/lib/display'
 
-const looks = [['light', 'Light']] as const
+const looks = [['light', 'Light'], ['retro', 'Retro']] as const
 const wallpapers = [['map', 'Travel map'], ['day', 'Leuven, day'], ['night', 'Leuven, night'], ['plain', 'Plain']] as const
 type Setting = keyof typeof DISPLAY_KEYS
 
@@ -16,7 +16,7 @@ export function DisplaySettings() {
 
   function read() {
     const { look = 'light', wallpaper } = document.documentElement.dataset
-    setChosen({ look, wallpaper: wallpaper ?? 'map' })
+    setChosen({ look, wallpaper: wallpaper ?? (look === 'retro' ? 'day' : 'map') })
   }
   function choose(setting: Setting, value: string) {
     document.documentElement.dataset[setting] = value

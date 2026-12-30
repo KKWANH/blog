@@ -16,6 +16,7 @@ import '../styles/stationery.css'
 import '../styles/admin.css'
 import '../styles/atlas.css'
 import '../styles/site.css'
+import '../styles/retro.css'
 
 const figtree = localFont({
   src: '../public/font/Figtree.woff2',

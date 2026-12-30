@@ -46,7 +46,7 @@ html { --paper-scale: 3; --desk: #f4f5f7; --wallpaper: url('/wallpaper.svg') 50%
 @media (min-width: 1921px), (min-height: 1081px) { html { --paper-scale: 5; } }
 @media (min-width: 2401px), (min-height: 1351px) { html { --paper-scale: 6; } }
 @media (min-width: 2881px), (min-height: 1621px) { html { --paper-scale: 8; } }
-html[data-wallpaper="day"] { --desk: #6aa9e6; --wallpaper: url('/wallpapers/day.png') 50% 100% / calc(480px * var(--paper-scale)) auto no-repeat; }
+html:is([data-wallpaper="day"], [data-look="retro"]:not([data-wallpaper])) { --desk: #6aa9e6; --wallpaper: url('/wallpapers/day.png') 50% 100% / calc(480px * var(--paper-scale)) auto no-repeat; }
 html[data-wallpaper="night"] { --desk: #1a1b4b; --wallpaper: url('/wallpapers/night.png') 50% 100% / calc(480px * var(--paper-scale)) auto no-repeat; }
 html[data-wallpaper="plain"] { --wallpaper: none; }
 .desk-page { position: relative; isolation: isolate; }

@@ -1,0 +1,84 @@
+/* The Retro look (Display settings, top right). An extra coat over the same markup: delete this file, its import in
+   app/layout.tsx and the "retro" entry in components/desktop/display-settings.tsx to remove it.
+   Everything is scoped to .desk-page, so /card, /cv and /admin never change. Galmuri14 is a pixel face: only 15, 30 or 45px. */
+@font-face { font-family: 'Galmuri14'; src: url('/font/Galmuri14-latin.woff2') format('woff2'); font-display: swap; unicode-range: U+20-7E, U+A0-FF, U+2010-2026, U+2190-2193; }
+@font-face { font-family: 'Galmuri14'; src: url('/font/Galmuri14-hangul.woff2') format('woff2'); font-display: swap; unicode-range: U+3131-318E, U+AC00-D7A3; }
+
+html[data-look="retro"] {
+  --face: #cdcac3; --lit: #fff; --shade: #85827b; --edge: #1b1b1b; --title: #20408f;
+  --up: inset -1px -1px var(--edge), inset 1px 1px var(--lit), inset -2px -2px var(--shade), inset 2px 2px #e6e3dc;
+  --down: inset -1px -1px var(--lit), inset 1px 1px var(--shade), inset -2px -2px #e6e3dc, inset 2px 2px var(--edge);
+}
+html[data-look="retro"] body { --font-play: 'Galmuri14', var(--font-sans); }
+html[data-look="retro"] .desk-page {
+  --border-strong: #6d6a63; --muted: #e4e1da; --muted-foreground: #4b4943; --warm-accent: #b3240f;
+
+  /* The menu bar becomes a taskbar at the bottom of the screen. */
+  & .notebook-header { position: fixed; inset: auto 0 0; background: var(--face); border: 0; box-shadow: inset 0 1px var(--lit); backdrop-filter: none; font-family: var(--font-play); }
+  & .header-inner { min-height: 44px; max-width: none; padding-inline: 6px; }
+  & .wordmark, & .main-nav a, & .header-cv, & .menu-button, & .display-settings > button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 0; background: var(--face); box-shadow: var(--up); font-size: 15px; font-weight: 400; color: #000; text-decoration: none; }
+  & .wordmark { display: inline-flex; align-items: center; gap: 8px; }
+  & .wordmark::before { content: ''; width: 20px; height: 20px; background: url('/icon.svg') 50% / contain no-repeat; }
+  & .wordmark-name { font-size: 15px; }
+  & .wordmark-domain { color: inherit; }
+  & .main-nav { gap: 4px; }
+  & .header-controls { gap: 4px; }
+  & :is(.main-nav a, .header-cv) { display: inline-flex; align-items: center; }
+  & :is(.main-nav a[aria-current], .display-settings > button[aria-expanded="true"], .menu-button[aria-expanded="true"]) { box-shadow: var(--down); background: #dedbd4; }
+  & .display-settings > button { width: 40px; height: 34px; padding: 0; }
+  & .header-clock { min-width: 124px; padding: 9px 12px; box-shadow: inset -1px -1px var(--lit), inset 1px 1px var(--shade); text-align: center; font-size: 15px; line-height: 16px; color: #000; }
+  & .display-panel { top: auto; bottom: calc(100% + 8px); }
+
+  /* Windows */
+  & :is(.desk-window, .display-panel) { border: 0; border-radius: 0; background: var(--face); box-shadow: var(--up), 4px 4px 0 #0003; }
+  & .desk-window { padding: 4px; }
+  & .desk-bar { justify-content: flex-start; height: 30px; padding: 0 6px; border: 0; background: var(--title); color: #fff; }
+  & .desk-bar::before { display: none; }
+  & .desk-bar span { padding: 0 2px; background: none; font-size: 15px; }
+  & .bar-button { left: auto; right: -6px; top: -7px; }
+  & .bar-button i { width: 22px; height: 20px; background: var(--face); box-shadow: var(--up); }
+  & .bar-button i::before { width: 10px; height: 10px; border: 0; border-radius: 0; background-color: transparent; }
+  & .bar-button[data-kind="roll"] i::before { background: linear-gradient(#000, #000) 50% 100% / 8px 2px no-repeat; }
+  & .bar-button:hover i::before { background-color: transparent; }
+  & .bar-button:active i { box-shadow: var(--down); }
+  & .bar-button:focus-visible { outline-color: #fff; }
+  & .desk-body, & .page-window > :is(main, .notes-frame) { background: #fff; box-shadow: inset 1px 1px var(--shade); }
+  & .desk-body > img { border-bottom: 0; }
+  & .desk-foot { height: 26px; margin-top: 4px; border: 0; border-radius: 0; background-color: transparent; box-shadow: inset -1px -1px var(--lit), inset 1px 1px var(--shade); font: 15px/1 var(--font-play); color: #000; }
+  & .page-window > main { width: 100%; max-width: none !important; padding-inline: max(28px, (100% - 70rem) / 2); }
+  & .page-window > .atlas-page { padding: 0; }
+  & :is(.atlas-stage, .notes-tabs) { border-radius: 0; }
+
+  /* Type and controls */
+  & h1:not(.paper-business-card *) { font-size: 30px; line-height: 1.3; }
+  & .profile-section-heading h2, & .atlas-panel h2 { font-size: 30px; }
+  & .atlas-panel h2 { font-size: 15px; }
+  & .action-button, & .create-open, & .atlas-steps button, & .notes-menu { border: 0; border-radius: 0; background: var(--face); box-shadow: var(--up); font: 15px/1 var(--font-play); color: #000; }
+  & :is(.action-button, .create-open, .atlas-steps button):active { box-shadow: var(--down); }
+  & .action-primary { outline: 1px solid #000; }
+  & :is(.atlas-unit, .atlas-controls, .atlas-finder input, .atlas-key ul) { border-radius: 0; }
+  & .display-panel { padding: 14px; font: 15px/1.2 var(--font-play); }
+  & .display-panel legend { font-weight: 400; }
+  & .display-panel label { border: 0; border-radius: 0; background: var(--face); box-shadow: var(--up); font-weight: 400; }
+  & .display-panel label:has(:checked) { box-shadow: var(--down); background: #dedbd4; }
+  & .display-wallpapers label { font-size: 15px; padding: 6px 4px 8px; }
+
+  /* Desktop icons */
+  & .desk-icons a > span { border-radius: 0; background: #000a; color: #fff; font: 15px/1.35 var(--font-play); white-space: nowrap; }
+  & .desk-icons a:is(:hover, :focus-visible) > span { background: var(--title); outline: 1px dotted #fff; }
+  & :is(.tree-row[data-current="true"], .tree-home[aria-current], .atlas-list button[aria-current]) { border-radius: 0; background: var(--title); }
+  & .notebook-footer { background: var(--face); margin-top: 0; padding-bottom: 68px; box-shadow: inset 0 1px var(--lit); }
+}
+/* The taskbar sits at the bottom, so nothing has to stay clear of a bar at the top. */
+html[data-look="retro"]:has(.desk-page) { --site-header-height: 0px !important; --taskbar: 44px; scroll-padding-bottom: 60px; }
+/* The window buttons sit on the right here, so the Work window must not cover Hello's. */
+@media (min-width: 1241px) { html[data-look="retro"] .desk-work { margin-top: 48px; } }
+@media (min-width: 861px) { html[data-look="retro"] .desk-hello h1 { font-size: 45px !important; line-height: 1.15; } }
+@media (max-width: 47.99rem) {
+  html[data-look="retro"] .desk-page {
+    & .main-nav { top: auto; bottom: 100%; padding: 6px; background: var(--face); box-shadow: var(--up); }
+    & .main-nav a { min-height: 44px; }
+    & .menu-button { gap: 8px; }
+  }
+}
+@media (max-width: 860px) { html[data-look="retro"] .desk-page .page-window .bar-button { right: 0; } html[data-look="retro"] .desk-page .page-window:not(.alert-window) { padding: 0; box-shadow: none; } html[data-look="retro"] .desk-page .page-window > main:not(.atlas-page) { padding-inline: 16px; } }
