@@ -64,12 +64,8 @@ export const metadata: Metadata = {
     description,
     images: [shareImage('/', 'Kwanho Kim, software engineer at KLA')],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Kwanho Kim — kwanho.dev',
-    description,
-    images: [shareImage('/', 'Kwanho Kim').url],
-  },
+  // Title, text and picture come from each page's openGraph.
+  twitter: { card: 'summary_large_image' },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
   },

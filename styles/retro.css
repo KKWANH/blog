@@ -1,5 +1,6 @@
-/* The Retro look (Display settings, top right). An extra coat over the same markup: delete this file, its import in
-   app/layout.tsx and the "retro" entry in components/desktop/display-settings.tsx to remove it.
+/* The Retro look (Display settings, top right). An extra coat over the same markup. To remove it: delete
+   this file and its import in app/layout.tsx, the "retro" entries in components/desktop/display-settings.tsx, and the
+   [data-look="retro"] condition on the day wallpaper in styles/site.css.
    Everything is scoped to .desk-page, so /card, /cv and /admin never change. Galmuri14 is a pixel face: only 15, 30 or 45px. */
 @font-face { font-family: 'Galmuri14'; src: url('/font/Galmuri14-latin.woff2') format('woff2'); font-display: swap; unicode-range: U+20-7E, U+A0-FF, U+2010-2026, U+2190-2193; }
 @font-face { font-family: 'Galmuri14'; src: url('/font/Galmuri14-hangul.woff2') format('woff2'); font-display: swap; unicode-range: U+3131-318E, U+AC00-D7A3; }
@@ -84,3 +85,5 @@ html[data-look="retro"]:has(.desk-page) { --site-header-height: 0px !important; 
 }
 @media (max-width: 860px) { html[data-look="retro"] .desk-page .page-window .bar-button { right: 0; } html[data-look="retro"] .desk-page .page-window:not(.alert-window) { padding: 0; box-shadow: none; } html[data-look="retro"] .desk-page .page-window > main:not(.atlas-page) { padding-inline: 16px; } }
 @media (max-width: 400px) { html[data-look="retro"] .desk-page .wordmark-name { display: none; } }
+/* Eight icons share one row here, so the wide pixel labels may wrap. */
+@media (min-width: 861px) and (max-width: 1240px) { html[data-look="retro"] .desk-page .desk-icons a > span { white-space: normal; } }
