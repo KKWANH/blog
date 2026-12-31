@@ -13,7 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 const portraits = [
   { id: 'camera', src: '/portraits/camera-print.webp', full: '/photography-preview-camera.webp', width: 480, height: 320, alt: 'Kwanho photographing his reflection with a camera', label: 'Open the camera portrait' },
   { id: 'professional', src: '/portraits/professional-print.webp', full: '/contact-portrait.webp', width: 480, height: 480, alt: 'Kwanho Kim against a green background', label: 'Open the professional portrait' },
-  { id: 'window', src: '/portraits/window-print.webp', full: '/window-portrait.webp', width: 480, height: 270, alt: 'Kwanho looking down beside a green window', label: 'Open the window portrait' },
+  { id: 'train', src: '/portraits/train-print.webp', full: '/train-portrait.webp', width: 640, height: 400, alt: 'Kwanho on a train, hand on chin, looking out of the window', label: 'Open the train portrait' },
 ] as const
 
 export function PaperIntroduction() {

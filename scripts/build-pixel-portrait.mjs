@@ -1,18 +1,17 @@
-// Turns the window portrait into pixel art for Home and its link preview: node scripts/build-pixel-portrait.mjs
+// Turns the train portrait into pixel art for Home and its link preview: node scripts/build-pixel-portrait.mjs
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), photo = path.join(root, 'public/window-portrait.webp')
-const WIDE = 144, HIGH = 69, COLOURS = 36
-// Roughly the person. The leaves around are smoothed much more, or they turn into noise at this size.
-const person = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576"><path d="M448 235 L460 170 490 128 540 112 600 116 650 140 668 190 664 240 700 250 735 270 770 310 800 380 840 500 840 576 355 576 365 500 385 420 420 360 480 315 480 280Z"/></svg>')
-const sharpPart = await sharp(photo).median(3).ensureAlpha().composite([{ input: person, blend: 'dest-in' }]).png().toBuffer()
-const calm = await sharp(photo).median(13).composite([{ input: sharpPart }]).png().toBuffer()
-const small = await sharp(calm).extract({ left: 172, top: 90, width: 760, height: 364 }).resize(WIDE, HIGH, { kernel: 'cubic', fit: 'fill' })
-  .gamma(1.15).modulate({ saturation: 1.2, brightness: 1.1 }).png({ palette: true, colours: COLOURS, dither: 0 }).toBuffer()
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), photo = path.join(root, 'public/train-portrait.webp')
+const WIDE = 144, HIGH = 84, COLOURS = 40
+// Sharpened at three times the final size first, or thin lines such as the glasses disappear.
+const lines = await sharp(photo).extract({ left: 0, top: 400, width: 1420, height: 828 }).resize(WIDE * 3, HIGH * 3, { kernel: 'lanczos3', fit: 'fill' })
+  .sharpen({ sigma: 1.6, m1: 2, m2: 6 }).png().toBuffer()
+const small = await sharp(lines).resize(WIDE, HIGH, { kernel: 'mitchell', fit: 'fill' }).modulate({ saturation: 1.1, brightness: 1.35 })
+  .png({ palette: true, colours: COLOURS, dither: 0 }).toBuffer()
 
-const enlarge = (image, width, height, scale, file) => image.resize(width * scale, height * scale, { kernel: 'nearest' }).png({ palette: true, colours: COLOURS, dither: 0, effort: 10 }).toFile(path.join(root, file))
-await enlarge(sharp(small), WIDE, HIGH, 9, 'public/window-portrait-pixel.png')
-await enlarge(sharp(small).extract({ left: 35, top: 0, width: 79, height: HIGH }), 79, HIGH, 11, 'assets/og-portrait.png')
+const enlarge = (image, width, height, file) => image.resize(width * 9, height * 9, { kernel: 'nearest' }).png({ palette: true, colours: COLOURS, dither: 0, effort: 10 }).toFile(path.join(root, file))
+await enlarge(sharp(small), WIDE, HIGH, 'public/portrait-pixel.png')
+await enlarge(sharp(small).extract({ left: 12, top: 0, width: 96, height: HIGH }), 96, HIGH, 'assets/og-portrait.png')
 console.log('Pixel portrait written.')
