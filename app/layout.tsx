@@ -19,6 +19,7 @@ import '../styles/admin.css'
 import '../styles/atlas.css'
 import '../styles/side-list.css'
 import '../styles/site.css'
+import '../styles/stickers.css'
 import '../styles/retro.css'
 
 const figtree = localFont({

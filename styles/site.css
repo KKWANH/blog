@@ -65,7 +65,16 @@ html[data-motion="on"] .tasks a:hover > svg { transform: translateY(-2px); }
 .folder-view a[data-empty="true"] { color: var(--muted-foreground); }
 .folder-view a[data-empty="true"] .page-icon { opacity: .4; }
 .folder-view small { font-weight: 400; font-size: 13px; margin-top: -4px; }
-.folder-view h2 { margin-top: 56px; font-size: 1.35rem; font-weight: 700; }
+.folder-view h2 { margin-top: 44px; font-size: 1.35rem; font-weight: 700; }
+.album-section h2 a { display: inline; padding: 0; font: inherit; }
+.album-section > p { margin-top: 6px; max-width: 42em; line-height: 1.65; color: var(--muted-foreground); }
+.folder-view .page-rows ol { list-style: none; margin: 14px 0 0; padding: 0; max-width: 1060px; }
+.page-rows:first-of-type ol { margin-top: 28px; }
+.folder-view .page-rows a { flex-direction: row; gap: 16px; min-height: 72px; padding: 12px 8px; border-top: 1px solid var(--border); border-radius: 0; text-align: left; font-weight: 400; line-height: 1.55; color: var(--muted-foreground); }
+.folder-view .page-rows a > svg { flex: none; width: 46px; height: 38px; }
+.page-rows a > span { flex: 1; min-width: 0; }
+.page-rows strong { display: block; color: var(--foreground); font-size: 1.02rem; font-weight: 650; }
+.folder-view .page-rows small { margin: 0; white-space: nowrap; }
 .paper { fill: #fff; stroke: #c3cedd; stroke-width: 1.5; transform-box: fill-box; transform-origin: 50% 100%; transition: transform 220ms cubic-bezier(.3, 1.5, .5, 1); }
 .folder-front { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 220ms cubic-bezier(.3, 1.5, .5, 1); }
 @media (prefers-reduced-motion: no-preference) {

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
+import { Sticker } from '@/components/desktop/sticker'
 import { ArrowUpRight, ChevronDown, Gauge, Trophy } from 'lucide-react'
 
 const ProjectEvidence = dynamic(() => import('@/components/project-evidence').then((module) => module.ProjectEvidence), { loading: () => <p role="status">Opening project material…</p> })
@@ -70,7 +71,7 @@ export function SelectedWork() {
                   </span>
                   <span className="selected-work-topic">{project.summary}</span>
                   {/* Collapsed rows carry the result too; the open detail repeats it in its own header. */}
-                  {project.award ? <span className="track-award selected-work-award"><strong>{project.award.rank}</strong><span>{project.award.scope}</span></span> : null}
+                  {project.award ? <span className="track-award selected-work-award"><Sticker name="first" /><strong className="sr-only">{project.award.rank}</strong><span>{project.award.scope}</span></span> : null}
                   <ChevronDown className="selected-work-chevron" aria-hidden="true" />
                 </button>
               </h3>

@@ -1,5 +1,6 @@
 {
   "title": "공정",
   "titleEn": "Process steps",
-  "order": 2
+  "order": 2,
+  "summary": "웨이퍼 한 장이 칩이 되는 순서입니다. 글 하나를 마칠 때마다 스티커가 한 장 붙습니다."
 }

@@ -1,6 +1,7 @@
 {
   "title": "식각",
   "titleEn": "Etching",
-  "order": 3,
-  "page": true
+  "order": 4,
+  "page": true,
+  "stage": "층마다 되풀이"
 }

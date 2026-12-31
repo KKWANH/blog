@@ -4,6 +4,8 @@ import { CompanyMark } from '@/components/company-mark'
 import { Desk } from '@/components/desktop/desk'
 import { DeskWindow } from '@/components/desktop/desk-window'
 import { DeskPet } from '@/components/desktop/desk-pet'
+import { LooseStickers } from '@/components/desktop/loose-stickers'
+import { Sticker } from '@/components/desktop/sticker'
 import { DesktopIcon } from '@/components/desktop/icons'
 import { FolderIcon } from '@/components/notes-app/icons'
 import { getNoteTree } from '@/lib/notes'
@@ -20,6 +22,7 @@ export default function HomePage() {
     <div className="desk-page">
       <SiteHeader />
       <Desk>
+        <LooseStickers />
         <DeskWindow title="Hello" status={profile.location} className="desk-hello">
           <img src="/portrait-pixel.png" alt="Pixel version of a photo: Kwanho in round glasses on a train, hand on chin, looking out of a blue window" width="1008" height="1674" fetchPriority="high" />
           <div>
@@ -31,6 +34,7 @@ export default function HomePage() {
               <Link className="action-button" href="/about">About me</Link>
             </p>
           </div>
+          <Sticker name="hello" className="hello-sticker" />
         </DeskWindow>
 
         <DeskWindow title="Work" status={`${experience.length} jobs`} className="desk-work">

@@ -2,5 +2,6 @@
   "title": "테스트",
   "titleEn": "Test",
   "order": 9,
-  "page": true
+  "page": true,
+  "stage": "칩으로 마무리"
 }

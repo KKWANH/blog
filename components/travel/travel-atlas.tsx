@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import dynamic from 'next/dynamic'
 import { ArrowLeft, ArrowRight, Camera, Minus, Plus, RotateCcw, Search } from 'lucide-react'
+import { Sticker } from '@/components/desktop/sticker'
 import { MapBoundary } from './map-boundary'
 import { globePalette, levelConfig, StayLevel, type MapUnit, type TravelCity } from './travel-types'
 import type { GlobeHandle } from './travel-globe'
@@ -158,6 +159,7 @@ export function TravelAtlas({ places, galleries }: { places: TravelCity[]; galle
           </>
         ) : (
           <>
+            <Sticker name="globe" className="atlas-sticker" />
             <h1 ref={heading} tabIndex={-1}>Places I&apos;ve been</h1>
             <p className="atlas-lead">{places.length} towns and cities in {countries.length} countries. {lived.length} of the towns have been home.</p>
             <h2>Where I&apos;ve lived</h2>

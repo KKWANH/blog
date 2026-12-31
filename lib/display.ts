@@ -1,4 +1,4 @@
-export const DISPLAY_KEYS = { look: 'kwanho-look', wallpaper: 'kwanho-wallpaper', pet: 'kwanho-pet', window: 'kwanho-window' } as const
+export const DISPLAY_KEYS = { look: 'kwanho-look', wallpaper: 'kwanho-wallpaper', pet: 'kwanho-pet', window: 'kwanho-window', stickers: 'kwanho-sticker-sheet' } as const
 export type DisplaySetting = keyof typeof DISPLAY_KEYS
 
 export const looks = [['light', 'Light'], ['retro', 'Retro']] as const
@@ -12,8 +12,8 @@ export const petNames = [['cat', 'Cat'], ['shadow', 'Black cat'], ['grey', 'Grey
 export const wallpaperImage = (name: string) => name === 'plain' ? undefined : name === 'map' ? 'url(/wallpaper.svg)' : `url(/wallpapers/${name}.png)`
 
 export function currentDisplay() {
-  const { look = 'light', wallpaper = wallpapers[0][0], pet = petNames[0][0], window = 'normal' } = document.documentElement.dataset
-  return { look, wallpaper, pet, window }
+  const { look = 'light', wallpaper = wallpapers[0][0], pet = petNames[0][0], window = 'normal', stickers = 'on' } = document.documentElement.dataset
+  return { look, wallpaper, pet, window, stickers }
 }
 export function setDisplay(setting: DisplaySetting, value: string) {
   document.documentElement.dataset[setting] = value

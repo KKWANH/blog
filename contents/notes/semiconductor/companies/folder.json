@@ -1,5 +1,6 @@
 {
   "title": "회사",
   "titleEn": "Companies",
-  "order": 4
+  "order": 4,
+  "summary": "누가 무엇을 만드는지 회사별로 봅니다."
 }

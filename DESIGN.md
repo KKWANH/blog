@@ -34,6 +34,33 @@ The map's stay levels are one ramp, `globePalette` in `components/travel/travel-
 
 Three things keep their own look: `/admin` (dark cockpit, tokens in `styles/admin.css`), the business card (ivory cotton stock) and the CV sheet. The photo viewer stays dark so the picture is the brightest thing on screen.
 
+## Composition
+
+Seven habits, checked on every page in both looks:
+
+- **Hierarchy:** one thing is seen first. On Home that is the Hello window, in an article the title, on the map the globe.
+- **Balance:** a heavy shape on the left (portrait, list) is answered by lighter ones on the right. Check it by squinting at a screenshot.
+- **Contrast:** size and weight first, colour last. Text keeps 4.5:1 on whatever is behind it.
+- **Alignment:** everything in a window starts on one left edge. Only stickers may sit askew, by 4 to 8 degrees.
+- **Rhythm:** less space inside a group than between groups; repeated rows share one height.
+- **Proportion:** big things are clearly bigger. Avoid two neighbours of nearly the same size.
+- **Colour:** the page is white, ink and one red. Pictures, folders and stickers carry the rest.
+
+## Stickers
+
+Die-cut stickers (`components/desktop/sticker.tsx`, `styles/stickers.css`) are how the site is not too serious. They have a white border and a hard shadow, flat shapes and no gradients.
+
+- Each one stands for something true: a job, a place, a prize, a process step. If it says nothing, leave it out.
+- Few at a time: at most four on Home, one on any other screen. The album is the exception, because there the stickers are the content.
+- They sit on empty ground or on a window's edge, never over text or a control. They are decoration for screen readers, so the same fact is always in the text too.
+- None on the card, the CV or `/admin`, and none in print.
+- Three on Home can be moved; the place is kept in localStorage and "Tidy up" resets it. They are hidden where there is no room, and the display settings can peel off the decorative ones.
+- Diagrams in articles (`components/notes-app/drawings.tsx`) use the same flat shapes and colours, with short labels beside the parts.
+
+## Retro inside pages
+
+Retro reaches every detail, not only the frame: square corners, bevels for buttons and tabs, sunken boxes for diagrams, black outlines and no tilt for stickers, no blurred shadows. Round dots that mean something (map levels, status) stay round. A new component gets its Retro lines in `styles/retro.css` together with its Light ones.
+
 ## Motion architecture
 
 - `motion-provider.tsx`: system reduced-motion preference, pause persistence, page visibility and shared availability.

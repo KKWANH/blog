@@ -1,5 +1,6 @@
 'use client'
 
+import { Sticker } from '@/components/desktop/sticker'
 import { useState } from 'react'
 import { ArrowUpRight, Monitor, Route, Workflow, Play } from 'lucide-react'
 import Link from 'next/link'
@@ -19,7 +20,7 @@ export function ProjectEvidence({ compact = false }: { compact?: boolean }) {
     <section className={`project-evidence ${compact ? 'compact-evidence' : ''}`} aria-label="Color Saves Life project evidence">
       <div className="evidence-heading">
         <div><h2>Color Saves Life</h2><span className="evidence-meta">BCX 2024 · Team project</span></div>
-        <div className="track-award"><strong>1st</strong><span>digital.auto &amp;<br />mobility challenge</span></div>
+        <div className="track-award"><Sticker name="first" /><strong className="sr-only">1st place</strong><span>digital.auto &amp;<br />mobility challenge</span></div>
       </div>
       <p className="evidence-summary">A team prototype exploring visual assistance for drivers through eye-tracking, image processing and simulation.</p>
       <div className="evidence-views" aria-label="Prototype views">

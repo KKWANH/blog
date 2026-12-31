@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { PageWindow } from '@/components/desktop/page-window'
+import { Sticker } from '@/components/desktop/sticker'
 import { ArrowLeft } from 'lucide-react'
 
 export default function NotFound() {
@@ -7,6 +8,7 @@ export default function NotFound() {
     <PageWindow title="Not found" className="alert-window">
       <main id="main-content" className="site-width notebook-error">
         <div>
+          <Sticker name="lost" />
           <h1>
             Not found.
           </h1>

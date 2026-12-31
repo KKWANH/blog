@@ -12,12 +12,16 @@ export type NoteNode = {
   href: string
   kind: 'folder' | 'page'
   color: NoteColor
+  /** One line about a folder, or the subtitle of a page. */
+  summary?: string
+  /** The stage a process step belongs to; a folder whose children have one is shown as a sticker album. */
+  stage?: string
   /** Nothing published yet: no text, or a draft. Shown while developing, left out of the public site. */
   empty: boolean
   draft: boolean
   children: NoteNode[]
 }
-type FolderFile = { title?: string; titleEn?: string; order?: number; color?: NoteColor; page?: boolean }
+type FolderFile = { title?: string; titleEn?: string; order?: number; color?: NoteColor; page?: boolean; summary?: string; stage?: string }
 
 export const showEmptyNotes = process.env.NODE_ENV === 'development'
 
@@ -41,6 +45,8 @@ function readChildren(slug: string[], inherited: NoteColor): NoteNode[] {
         href: `/${next.map(encodeURIComponent).join('/')}`,
         kind: page || meta.page ? 'page' : 'folder',
         color,
+        summary: meta.summary ?? page?.subtitle,
+        stage: meta.stage,
         draft: page?.draft ?? false,
         empty: (!page || page.draft === true) && children.every((child) => child.empty),
         children,

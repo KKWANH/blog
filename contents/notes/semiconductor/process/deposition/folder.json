@@ -1,6 +1,7 @@
 {
   "title": "증착",
   "titleEn": "Deposition",
-  "order": 4,
-  "page": true
+  "order": 2,
+  "page": true,
+  "stage": "층마다 되풀이"
 }

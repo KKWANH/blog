@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { FolderIcon, PageIcon } from '@/components/notes-app/icons'
+import { isSticker, Sticker, type StickerName } from '@/components/desktop/sticker'
 import { NoteBody } from '@/components/notes-app/note-body'
 import { formatContentDate, getContentPage, rewriteRelativeMediaInReactNode } from '@/lib/content'
 import { findNote, flattenNotes, getNoteTree, type NoteNode } from '@/lib/notes'
@@ -33,22 +34,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function NotePage({ params }: Props) {
   const segments = segmentsOf((await params).path), tree = getNoteTree()
-  if (segments.length === 1) return <Folder title="노트" nodes={tree} />
+  if (segments.length === 1) return <Folder title="노트" summary="반도체와 소프트웨어를 공부하며 적어 둔 글입니다." nodes={tree} />
   const found = findNote(tree, hrefOf(segments))
   if (!found) notFound()
   const { node, trail } = found
-  if (node.kind === 'folder') return <><Trail trail={trail} /><Folder title={node.title} nodes={node.children} /></>
+  if (node.kind === 'folder') return <><Trail trail={trail} /><Folder title={node.title} summary={node.summary} nodes={node.children} /></>
 
   const page = getContentPage(segments)
   if (!page) {
     return <><Trail trail={trail} /><h1>{node.title}</h1><p className="note-empty">아직 글이 없습니다. <code>contents/{segments.join('/')}/index.md</code>에 쓰면 여기에 나타납니다.</p></>
   }
   const toc = page.kind === 'tsx' ? page.toc ?? [] : extractTocItemsFromMarkdown(page.content ?? '')
-  const Component = page.Component
+  const Component = page.Component, name = segments[segments.length - 1]
   return (
     <div key={node.href} className="note-page">
       <article lang={page.lang}>
         <Trail trail={trail} />
+        {isSticker(name) ? <Sticker name={name} className="note-sticker" /> : null}
         <h1>{page.title}</h1>
         {page.subtitle ? <p className="note-lead">{page.subtitle}</p> : null}
         {page.date ? <p className="note-date"><time dateTime={page.date}>{formatContentDate(page.date)}</time></p> : null}
@@ -77,24 +79,83 @@ function Trail({ trail }: { trail: NoteNode[] }) {
   )
 }
 
-function Folder({ title, nodes, nested = false }: { title: string; nodes: NoteNode[]; nested?: boolean }) {
+function Folder({ title, summary, nodes, nested = false }: { title: string; summary?: string; nodes: NoteNode[]; nested?: boolean }) {
   const Heading = nested ? 'h2' : 'h1'
+  const folders = nodes.filter((node) => node.kind === 'folder' && !isAlbum(node))
+  const albums = nodes.filter(isAlbum), steps = nodes.some((node) => node.stage)
+  // Every page below, so a folder is never just a few icons on an empty sheet. Album steps have their own place.
+  const pages = steps ? [] : flattenNotes(nodes).filter((node) => node.kind === 'page' && !node.stage)
   return (
     <section className="folder-view" lang="ko">
       <Heading>{title}</Heading>
-      {nodes.length ? (
+      {summary ? <p className="note-lead">{summary}</p> : null}
+      {albums.map((node) => (
+        <section key={node.href} className="album-section">
+          <h2><Link href={node.href}>{node.title}</Link></h2>
+          {node.summary ? <p>{node.summary}</p> : null}
+          <Album steps={node.children} />
+        </section>
+      ))}
+      {folders.length ? (
         <ul>
-          {nodes.map((node) => (
+          {folders.map((node) => (
             <li key={node.href}>
               <Link href={node.href} data-color={node.color} data-empty={node.empty}>
-                {node.kind === 'folder' ? <FolderIcon papers={Math.min(node.children.length, 3)} /> : <PageIcon />}
+                <FolderIcon papers={Math.min(node.children.length, 3)} />
                 <span>{node.title}</span>
-                {node.empty ? <small>{node.draft ? '초안' : '비어 있음'}</small> : null}
+                {node.empty ? <small>준비 중</small> : null}
               </Link>
             </li>
           ))}
         </ul>
-      ) : <p className="note-empty">이 폴더는 비어 있습니다.</p>}
+      ) : null}
+      {steps ? <Album steps={nodes} /> : null}
+      {pages.length ? (
+        <section className="page-rows">
+          {folders.length || albums.length ? <h2>{'글'}</h2> : null}
+          <ol>
+            {pages.map((node) => (
+              <li key={node.href}>
+                <Link href={node.href} data-color={node.color} data-empty={node.empty}>
+                  <PageIcon />
+                  <span><strong>{node.title}</strong>{node.summary}</span>
+                  {node.empty ? <small>{node.draft ? '초안' : '준비 중'}</small> : null}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+      {nodes.length ? null : <p className="note-empty">이 폴더는 비어 있습니다.</p>}
     </section>
+  )
+}
+
+const isAlbum = (node: NoteNode) => node.children.some((child) => child.stage)
+
+const Place = () => <svg className="album-place" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="14" width="92" height="92" rx="12" /></svg>
+
+/** The process steps in order. A finished article shows its sticker; an unfinished one is still an empty place on the sheet. */
+function Album({ steps }: { steps: NoteNode[] }) {
+  const stages = [...new Set(steps.map((step) => step.stage))]
+  return (
+    <div className="album">
+      {stages.map((stage) => (
+        <section key={stage}>
+          <h3>{stage}</h3>
+          <ol>
+            {steps.map((step, index) => step.stage === stage ? (
+              <li key={step.href} value={index + 1}>
+                <Link href={step.href} data-state={step.draft ? 'draft' : step.empty ? 'empty' : 'done'}>
+                  {step.empty && !step.draft ? <Place /> : <Sticker name={step.href.split('/').pop() as StickerName} />}
+                  <span>{index + 1}. {step.title}</span>
+                  {step.empty ? <small>{step.draft ? '초안' : '준비 중'}</small> : null}
+                </Link>
+              </li>
+            ) : null)}
+          </ol>
+        </section>
+      ))}
+    </div>
   )
 }

@@ -2,5 +2,6 @@
   "title": "반도체",
   "titleEn": "Semiconductors",
   "order": 1,
-  "color": "yellow"
+  "color": "yellow",
+  "summary": "모래에서 칩까지. 공정을 한 단계씩 따라가며 정리합니다."
 }

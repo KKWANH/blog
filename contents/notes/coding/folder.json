@@ -2,5 +2,6 @@
   "title": "코딩",
   "titleEn": "Coding",
   "order": 2,
-  "color": "blue"
+  "color": "blue",
+  "summary": "C++와 언어, 도구를 다룹니다."
 }

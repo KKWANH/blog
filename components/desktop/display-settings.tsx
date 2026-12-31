@@ -36,6 +36,12 @@ function Settings() {
           {petNames.map(([value, label]) => <label key={value}><input type="radio" name="pet" checked={chosen.pet === value} onChange={() => choose('pet', value)} />{value === 'none' ? null : <PetPicture kind={value} act="sit" scale={2} />}{label}</label>)}
         </div>
       </fieldset>
+      <fieldset>
+        <legend>Stickers</legend>
+        <div className="display-looks">
+          {[['on', 'Stuck on'], ['off', 'Peeled off']].map(([value, label]) => <label key={value}><input type="radio" name="stickers" checked={chosen.stickers === value} onChange={() => choose('stickers', value)} />{label}</label>)}
+        </div>
+      </fieldset>
       <div className="display-more"><MotionControl /><StatisticsPreference /></div>
     </>
   )

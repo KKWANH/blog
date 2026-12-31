@@ -68,6 +68,23 @@ html[data-look="retro"] .desk-page {
   & .display-wallpapers label { font-size: 15px; padding: 6px 4px 8px; }
 
 
+  /* Details inside pages: square corners, bevels instead of tints and pills. Round dots stay round. */
+  & .window-body :is(.note-notice, .note-body pre, .note-body code, .note-empty code, .note-drawing > div, .create, .create input, .create-actions button, .skill-evidence, .skill-view-controls button, .skill-list-controls :is(label, button), .filter-pill, .skill-level-badge, .career-icon, .evidence-views button, .track-badge, .portrait-open, .company-mark, .atlas-list button, .desk-body img, .nt-card, .nt-box, .nt-quiz, .nt-table, .nt-num, .note-doc [class*="rounded"]:not(.rounded-full), .note-chart i, .folder-view a) { border-radius: 0; }
+  & :is(.tree-row, .tree-home) { border-radius: 0; }
+  & .evidence-heading h2 { font: 400 30px/1.3 var(--font-play); letter-spacing: 0; }
+  & .note-notice { background: #ffffe1; box-shadow: inset 0 0 0 1px #000; }
+  & .note-drawing > div { border: 0; box-shadow: var(--down); padding: 24px; }
+  & .note-chart i { background: var(--title); }
+  & .note-body h2, & .folder-view h2 { font: 400 30px/1.35 var(--font-play); letter-spacing: 0; }
+  & .folder-view .album-section h2 { font-size: 30px; }
+  & .note-body h3, & .album h3 { font: 400 15px/1.5 var(--font-play); }
+  & .notes-tabs { gap: 3px; padding-top: 6px; border-bottom: 1px solid var(--shade); }
+  & .notes-tabs > span { border: 0; background: var(--face); box-shadow: var(--up); }
+  & .notes-tabs > span[data-current="true"] { background: #fff; box-shadow: inset 1px 1px var(--lit), inset -1px 0 var(--edge), inset 0 2px var(--title); }
+  & :is(.skill-view-controls button, .evidence-views button, .skill-list-controls button, .filter-pill, .atlas-unit button, .atlas-controls button) { border: 0; background: var(--face); box-shadow: var(--up); color: #000; }
+  & :is(.skill-view-controls button, .evidence-views button, .filter-pill, .atlas-unit button):is([aria-pressed="true"], [aria-selected="true"], [data-active="true"]) { background: #dedbd4; box-shadow: var(--down); color: #000; }
+  & .portrait-contact-sheet a { rotate: none; transform: none; box-shadow: 0 0 0 1px #000, 4px 4px 0 #0003; }
+
   /* Desktop icons */
   & .desk-icons a > span { border-radius: 0; font: 15px/1.35 var(--font-play); }
   & .desk-icons a:is(:hover, :focus-visible) > span { background: var(--title); outline: 1px dotted #fff; }

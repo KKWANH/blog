@@ -71,6 +71,9 @@
 .note-body :is(th, td) { padding: 12px 16px 12px 0; vertical-align: top; }
 .note-body td { border-bottom: 1px solid var(--border); }
 .note-body td:first-child { font-weight: 650; }
+.note-drawing > div { overflow-x: auto; padding: 24px 20px 14px; border: 1px solid var(--border); border-radius: 10px; }
+.note-drawing svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.note-drawing text { fill: var(--foreground); font: 600 15px/1 var(--font-sans); }
 .note-chart .chart-title { margin: 0 0 14px; font-weight: 650; font-size: 1.1rem; }
 .chart-title span { margin-left: 8px; font-weight: 400; font-size: 14px; color: var(--muted-foreground); }
 .note-chart dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; align-items: center; }

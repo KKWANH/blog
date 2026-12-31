@@ -2,5 +2,6 @@
   "title": "개발 자료",
   "titleEn": "Dev notes",
   "order": 3,
-  "color": "green"
+  "color": "green",
+  "summary": "장비 소프트웨어를 만들며 배운 것을 적습니다."
 }

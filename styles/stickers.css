@@ -1,0 +1,65 @@
+/* Die-cut stickers: white border, hard shadow. Rules for using them are in DESIGN.md. */
+.sticker { display: block; width: 84px; height: auto; overflow: visible; font-family: var(--font-sans); --tilt: -5deg; rotate: var(--tilt); }
+.sticker-cut, .sticker-edge, .sticker-shadow { stroke-linejoin: round; stroke-linecap: round; }
+.sticker-cut { fill: #fff; stroke: #fff; stroke-width: 11; }
+.sticker-edge { fill: #b9bec6; stroke: #b9bec6; stroke-width: 13.5; }
+.sticker-shadow { fill: #17191c; stroke: #17191c; stroke-width: 13; opacity: .2; transition: transform 160ms cubic-bezier(.2, .8, .3, 1); }
+html[data-stickers="off"] :is(.loose-stickers, .hello-sticker, .atlas-sticker, .note-sticker) { display: none !important; }
+
+/* Home: a badge on the Hello window and three loose ones on the desk below the windows */
+.desk-hello .hello-sticker { position: absolute; z-index: 1; right: -18px; bottom: -26px; width: 132px; --tilt: -6deg; pointer-events: none; }
+.desk > .desk-hello[data-full="true"] .hello-sticker { right: 32px; bottom: 56px; }
+.desk-window[data-rolled="true"] .hello-sticker { display: none; }
+.loose-stickers { display: contents; }
+.loose-stickers > span { position: absolute; z-index: 999990; width: calc(92px * var(--ui)); touch-action: none; cursor: grab; user-select: none; -webkit-tap-highlight-color: transparent; bottom: calc(var(--taskbar) + 34px * var(--ui)); left: calc(max(24px, (100% - 1192px * var(--ui)) / 2) + var(--at) * var(--ui)); }
+.loose-stickers .sticker { width: 100%; transition: scale 160ms cubic-bezier(.2, .8, .3, 1); }
+.loose-stickers [data-name="wafer"] { --at: 26px; }
+.loose-stickers [data-name="wafer"] .sticker { --tilt: 8deg; }
+.loose-stickers [data-name="cpp"] { --at: 138px; margin-bottom: -10px; }
+.loose-stickers [data-name="fries"] { --at: 248px; margin-bottom: 4px; }
+.loose-stickers [data-name="fries"] .sticker { --tilt: 7deg; }
+.loose-stickers [data-held="true"] { cursor: grabbing; }
+.loose-stickers [data-held="true"] .sticker { scale: 1.08; }
+.loose-stickers [data-held="true"] .sticker-shadow { transform: translate(8px, 13px); }
+@media (max-width: 1060px), (max-height: 699px) { .loose-stickers { display: none; } }
+@media (max-width: 700px) { .desk-hello .hello-sticker { right: 4px; bottom: 34px; width: 104px; } }
+
+/* About, Map, not found and note titles */
+.track-award.track-award { align-items: center; gap: 12px; padding: 0; border: 0; }
+.track-award .sticker { flex: none; width: 72px; margin: -10px 0; }
+.selected-work-award .sticker { width: 58px; }
+.atlas-sticker { float: right; width: 74px; margin: 20px 0 0 8px; --tilt: 6deg; }
+.alert-window .notebook-error .sticker { width: 104px; margin-bottom: 18px; }
+.note-sticker { float: right; width: 112px; margin: -4px 6px 8px 24px; --tilt: 5deg; }
+@media (max-width: 700px) { .note-sticker { width: 76px; } }
+
+/* The process album */
+.album { margin-top: 22px; padding: 26px 28px 30px; border: 1px solid var(--border); border-radius: 10px; background: radial-gradient(#d5dae2 1.2px, transparent 1.4px) 0 0 / 18px 18px, #fafbfc; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 2fr); gap: 28px; max-width: 1060px; }
+.album > section { min-width: 0; }
+.album > section + section { padding-left: 28px; border-left: 2px dashed #c3cad4; }
+.album h3 { font-size: .95rem; font-weight: 650; }
+.folder-view .album ol { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 18px 8px; }
+.folder-view .album a { padding: 8px 2px; gap: 8px; font-size: .9rem; }
+.folder-view .album a > svg { width: 82px; height: 82px; }
+.album li:nth-child(even) .sticker { --tilt: 4deg; }
+.folder-view .album a:hover { background: none; }
+.folder-view .album a:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* Not written yet: only the place where it will go. A draft is there, but still pale. */
+.album-place { fill: #fff; stroke: #98a0ab; stroke-width: 2.5; stroke-dasharray: 7 6; }
+.album [data-state="empty"] { color: var(--muted-foreground); }
+.album [data-state="draft"] .sticker { opacity: .55; }
+@media (hover: hover) { html[data-motion="on"] .album a .sticker { transition: scale 160ms cubic-bezier(.2, .8, .3, 1); } html[data-motion="on"] .album a:hover .sticker { scale: 1.08; } }
+@media (max-width: 1000px) { .album { grid-template-columns: minmax(0, 1fr); padding: 20px; } .album > section + section { padding: 22px 0 0; border: 0; border-top: 2px dashed #c3cad4; } }
+
+/* Retro: cut with a knife, not a plotter. Straight, black outline, no soft edges. */
+html[data-look="retro"] {
+  & .sticker { rotate: none; shape-rendering: crispEdges; font-family: 'Galmuri14', var(--font-sans); }
+  & [data-sticker="hello"] text:first-of-type { font-size: 14px; letter-spacing: -.6px; }
+  & .sticker-edge { fill: #000; stroke: #000; stroke-width: 15; }
+  & .sticker-shadow { opacity: .35; }
+  & :is(.sticker-cut, .sticker-edge, .sticker-shadow) { stroke-linejoin: miter; }
+  & .album { border: 0; border-radius: 0; background: #fff; box-shadow: var(--down); padding: 24px; }
+  & .album-place { stroke: #6d6a63; shape-rendering: crispEdges; }
+  & .album-place rect { rx: 0; }
+}
+@media print { .sticker { display: none !important; } }
