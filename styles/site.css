@@ -158,7 +158,7 @@ html[data-window="full"] .page-window > :is(.desk-bar, .window-body), .desk-wind
 /* Home */
 .desk-body a:focus-visible, .desk-icons a:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: 2px; }
 .desk-hello { grid-row: 1 / 3; }
-.desk-hello .desk-body > img { display: block; width: 100%; aspect-ratio: 128 / 61; object-fit: cover; object-position: 50% 30%; image-rendering: pixelated; }
+.desk-hello .desk-body > img { display: block; width: 100%; aspect-ratio: 144 / 69; object-fit: cover; object-position: 50% 30%; image-rendering: pixelated; }
 .desk-hello .desk-body > div { padding: 20px 22px 22px; }
 .desk-hello h1 { font-size: 2.1rem; line-height: 1.15; }
 .desk-hello .desk-role { margin-top: 6px; font-size: 1.02rem; line-height: 1.45; font-weight: 600; color: var(--foreground); }
