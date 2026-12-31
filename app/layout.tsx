@@ -17,6 +17,7 @@ import '../styles/skill-editor.css'
 import '../styles/stationery.css'
 import '../styles/admin.css'
 import '../styles/atlas.css'
+import '../styles/side-list.css'
 import '../styles/site.css'
 import '../styles/retro.css'
 

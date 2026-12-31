@@ -179,8 +179,6 @@
 .cv-route-page { min-height: 100vh; background: var(--background); padding-block: 2rem 5rem; }
 .html-cv-container { max-width: 900px; margin: auto; padding-inline: 1rem; }
 .html-cv-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
-.cv-toolbar-back { display: inline-flex; align-items: center; gap: .5rem; color: var(--foreground); font-size: .88rem; min-height: 44px; text-decoration: none; }
-.cv-toolbar-back:hover { color: var(--warm-accent); }
 .cv-toolbar-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
 .html-cv-scroll { overflow-x: auto; padding: 4px; }
 /* Static Figtree cuts (same face as the site). Chrome embeds variable fonts in PDFs as

@@ -46,14 +46,15 @@ html[data-look="retro"] .desk-page {
   & .bar-button:active i { box-shadow: var(--down); }
   & .bar-button:focus-visible { outline-color: #fff; }
   & .desk-body, & .window-body { background: #fff; box-shadow: inset 1px 1px var(--shade); }
+  & .cv-window .window-body { background: #b9b6ae; }
   & .desk-foot { height: 26px; margin-top: 4px; border: 0; border-radius: 0; background-color: transparent; box-shadow: inset -1px -1px var(--lit), inset 1px 1px var(--shade); font: 15px/1 var(--font-play); color: #000; }
   & .window-body > main { width: 100%; max-width: none !important; padding-inline: max(28px, (100% - 66rem) / 2); }
-  & .window-body > .atlas-page { padding: 0; }
+  & .window-body > :is(.atlas-page, .cv-route-page) { padding-inline: 0; }
   & :is(.atlas-stage, .notes-tabs) { border-radius: 0; }
 
   /* Type and controls */
-  & :is(h1:not(.paper-business-card *), .profile-section-heading h2, .atlas-panel h2) { font-weight: 400; letter-spacing: 0; }
-  & h1:not(.paper-business-card *) { font-size: 30px; line-height: 1.3; }
+  & :is(h1:not(.paper-business-card *, .html-cv-paper *), .profile-section-heading h2, .atlas-panel h2) { font-weight: 400; letter-spacing: 0; }
+  & h1:not(.paper-business-card *, .html-cv-paper *) { font-size: 30px; line-height: 1.3; }
   & .profile-section-heading h2, & .atlas-panel h2 { font-size: 30px; }
   & .atlas-panel h2 { font-size: 15px; }
   & .action-button, & .create-open, & .atlas-steps button, & .notes-menu { border: 0; border-radius: 0; background: var(--face); box-shadow: var(--up); font: 15px/1 var(--font-play); color: #000; }
@@ -68,7 +69,7 @@ html[data-look="retro"] .desk-page {
 
 
   /* Desktop icons */
-  & .desk-icons a > span { border-radius: 0; background: #000a; color: #fff; font: 15px/1.35 var(--font-play); }
+  & .desk-icons a > span { border-radius: 0; font: 15px/1.35 var(--font-play); }
   & .desk-icons a:is(:hover, :focus-visible) > span { background: var(--title); outline: 1px dotted #fff; }
   & :is(.tree-row[data-current="true"], .tree-home[aria-current], .atlas-list button[aria-current]) { border-radius: 0; background: var(--title); }
 }

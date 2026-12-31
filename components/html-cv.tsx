@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
-import { ArrowLeft, Download, Printer, Copy, Check } from 'lucide-react'
+import { Download, Printer, Copy, Check } from 'lucide-react'
 import content from '@/contents/cv-content.json'
 
 /* `gpa` is only passed by the local submission route (app/cv/submission), never by the public /cv. */
@@ -42,10 +41,7 @@ export function HtmlCv({ gpa }: { gpa?: Record<string, string> } = {}) {
   return (
     <div className="html-cv-container">
       <div className="html-cv-toolbar">
-        <Link href="/about" className="cv-toolbar-back">
-          <ArrowLeft aria-hidden="true" />
-          <span>About Kwanho</span>
-        </Link>
+        <p>One page, A4</p>
         <div className="cv-toolbar-actions">
           <button type="button" onClick={handleCopy} className="action-button">
             {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}

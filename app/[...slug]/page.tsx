@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { AboutWindow } from '@/components/about-window'
 import { PageWindow } from '@/components/desktop/page-window'
 import {
   ContentFooterMeta,
@@ -95,8 +96,18 @@ export default async function ContentPage({
     )
   }
 
+  if (isAbout && Component) {
+    return (
+      <PageWindow title="About me" icon="about" className="about-window">
+        <AboutWindow>
+          <article lang={page.lang} className="content-body profile-page">{rewriteRelativeMediaInReactNode(<Component />, decodedSlug)}</article>
+        </AboutWindow>
+      </PageWindow>
+    )
+  }
+
   return (
-    <PageWindow title={isAbout ? 'About me' : page.title} icon={isAbout ? 'about' : undefined}>
+    <PageWindow title={page.title}>
       <main id="main-content" className="site-width">
         <ContentHero page={page} decodedSlug={decodedSlug} />
 

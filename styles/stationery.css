@@ -109,6 +109,7 @@
 .portrait-contact-sheet a:nth-child(2) { transform: rotate(2.6deg) translateX(12px); margin-top: -36px; z-index: 2; }
 .portrait-contact-sheet a:nth-child(3) { transform: rotate(-1.8deg) translateX(-4px); margin-top: -30px; z-index: 3; }
 .portrait-contact-sheet img { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; }
+.portrait-contact-sheet a[data-portrait="train"] img { aspect-ratio: 5 / 7; }
 .portrait-contact-sheet a[data-portrait="professional"] img { object-position: center 25%; }
 .portrait-contact-sheet a:hover, .portrait-contact-sheet a:focus-visible { transform: translateY(-6px) rotate(0deg) scale(1.02); box-shadow: 0 18px 32px -10px rgba(0, 0, 0, 0.75); z-index: 10; }
 .portrait-contact-sheet a:focus-visible { outline-color: #e6bf7d; outline-offset: 6px; }
@@ -146,7 +147,8 @@ html[data-motion="off"] .portrait-contact-sheet a { transform: none; transition:
 }
 @media (max-width: 47.99rem) {
   .portrait-contact-sheet { display: flex; flex-direction: row; gap: .8rem; overflow-x: auto; padding: 7px 5px 14px; scroll-snap-type: x proximity; scroll-padding-inline: 5px; }
-  .portrait-contact-sheet a { flex: 0 0 min(76vw, 260px); scroll-snap-align: start; margin-top: 0 !important; transform: none !important; }
+  .portrait-contact-sheet img { width: auto; height: 170px; }
+  .portrait-contact-sheet a { flex: none; scroll-snap-align: start; margin-top: 0 !important; transform: none !important; }
   .portrait-contact-sheet a:focus-visible { outline-offset: 3px; }
   .portrait-contact-sheet a .portrait-open span { display: inline; }
   .portrait-strip-hint { display: block; color: var(--muted-foreground); font-size: .75rem; margin-top: .45rem; }

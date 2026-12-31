@@ -55,7 +55,7 @@ html[data-motion="on"] .tasks a:hover > svg { transform: translateY(-2px); }
 .action-button:hover { background: var(--muted); border-color: var(--foreground); color: var(--foreground); transform: none; }
 .action-primary:hover { background: #3a3e44; color: #fff; }
 .site-width.site-width { max-width: 66rem; }
-.desk-page :is(h1:not(.paper-business-card *), .profile-section-heading h2, .atlas-panel h2) { font-family: var(--font-play); font-weight: 700; letter-spacing: -.025em; }
+.desk-page :is(h1:not(.paper-business-card *, .html-cv-paper *), .profile-section-heading h2, .atlas-panel h2) { font-family: var(--font-play); font-weight: 700; letter-spacing: -.025em; }
 
 /* Folder grid: note folders and the desktop icons */
 .folder-view ul { list-style: none; margin: 24px 0 0 -12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 8px; }
@@ -90,12 +90,15 @@ html[data-wallpaper="wafer"] { --desk: #141a2e; --scene: url('/wallpapers/wafer.
 html[data-wallpaper="confetti"] { --desk: #fff4dc; --scene: url('/wallpapers/confetti.png'); }
 html[data-wallpaper="map"] { --desk: #f4f5f7; --wallpaper: url('/wallpaper.svg') 50% 96px / max(100%, 1300px) auto no-repeat; }
 html[data-wallpaper="plain"] { --desk: #f4f5f7; --wallpaper: none; }
+/* Icon names have no box: light with a dark edge, or plain ink on the light wallpapers. */
+.desk-icons { --name: #fff; --edge: #14233fd9; }
+html:is([data-wallpaper="snow"], [data-wallpaper="confetti"], [data-wallpaper="map"], [data-wallpaper="plain"]) .desk-icons { --name: #17191c; --edge: #ffffffd9; }
 /* The page itself never scrolls: Home and every window scroll inside, so bars stay where they are. */
 .desk-page { position: relative; isolation: isolate; display: flow-root; height: 100dvh; overflow: clip; }
 .desk-page::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--wallpaper); background-color: var(--desk); image-rendering: pixelated; }
 .desk {
   position: relative; isolation: isolate; box-sizing: border-box; height: 100%; overflow: hidden auto; outline: none; scrollbar-width: none !important; padding: calc(60px * var(--ui)) max(24px, (100% - 1192px * var(--ui)) / 2) calc(var(--taskbar) + 28px);
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) calc(var(--icons, 184px) * var(--ui)); grid-template-rows: auto 1fr; gap: calc(20px * var(--ui)); align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) calc(var(--icons, 208px) * var(--ui)); grid-template-rows: auto 1fr; gap: calc(20px * var(--ui)); align-items: start;
 }
 .desk-window { position: relative; min-width: 0; background: #fff; border: 1px solid #17191c38; border-radius: 10px; box-shadow: 0 1px 3px #17191c1f, 0 16px 40px -14px #17191c61; }
 .desk-bar { display: flex; align-items: center; justify-content: space-between; height: 32px; padding-left: 12px; border-bottom: 1px solid var(--line); border-radius: 9px 9px 0 0; background: var(--bar); touch-action: none; user-select: none; }
@@ -133,7 +136,8 @@ html[data-window="full"] .page-window:not(.alert-window) { --window-height: calc
 html[data-window="full"] .page-window > :is(.desk-bar, .window-body), .desk-window[data-full="true"] > * { border-radius: 0; cursor: auto; }
 .desk > .desk-window[data-full="true"] { position: fixed; z-index: 1000000 !important; display: flex; flex-direction: column; }
 .desk > .desk-window[data-full="true"] .desk-body { flex: 1; min-height: 0; overflow-y: auto; }
-.desk > .desk-hello[data-full="true"] .desk-body > img { max-height: calc(55vh / var(--ui)); }
+.desk > .desk-hello[data-full="true"] .desk-body { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.desk > .desk-hello[data-full="true"] .desk-body > img { width: auto; min-height: 0; }
 @keyframes window-open { from { opacity: 0; transform: translateY(10px) scale(.985); } }
 @media (prefers-reduced-motion: no-preference) { html[data-opened] .page-window { animation: window-open 200ms cubic-bezier(.2, .8, .3, 1); } }
 
@@ -158,7 +162,8 @@ html[data-window="full"] .page-window > :is(.desk-bar, .window-body), .desk-wind
 /* Home */
 .desk-body a:focus-visible, .desk-icons a:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: 2px; }
 .desk-hello { grid-row: 1 / 3; }
-.desk-hello .desk-body > img { display: block; width: 100%; aspect-ratio: 144 / 84; object-fit: cover; object-position: 50% 30%; image-rendering: pixelated; }
+.desk-hello .desk-body { display: grid; grid-template-columns: 41% minmax(0, 1fr); align-items: center; }
+.desk-hello .desk-body > img { display: block; width: 100%; height: 100%; aspect-ratio: 112 / 186; object-fit: cover; object-position: 50% 40%; image-rendering: pixelated; }
 .desk-hello .desk-body > div { padding: 20px 22px 22px; }
 .desk-hello h1 { font-size: 2.1rem; line-height: 1.15; }
 .desk-hello .desk-role { margin-top: 6px; font-size: 1.02rem; line-height: 1.45; font-weight: 600; color: var(--foreground); }
@@ -177,9 +182,9 @@ html[data-window="full"] .page-window > :is(.desk-bar, .window-body), .desk-wind
 .desk-icons.folder-view ul { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
 .desk-icons.folder-view a { padding: 8px 2px; gap: 5px; font-size: .8rem; }
 .desk-icons.folder-view a > svg { width: 58px; height: 48px; transition: transform 200ms cubic-bezier(.3, 1.5, .5, 1); }
-.desk-icons a > span { padding: 1px 6px; border-radius: 4px; background: #ffffffe0; }
+.desk-icons a > span { padding: 1px 6px; border-radius: 4px; color: var(--name); font-weight: 600; white-space: nowrap; text-shadow: 0 0 2px var(--edge), 0 0 2px var(--edge), 0 0 3px var(--edge), 0 1px 4px var(--edge); }
 .desk-icons.folder-view a:hover { background: none; }
-.desk-icons a:is(:hover, :focus-visible) > span { background: #2f6fdb; color: #fff; }
+.desk-icons a:is(:hover, :focus-visible) > span { background: #2f6fdb; color: #fff; text-shadow: none; }
 html[data-motion="on"] .desk-icons a:is(:hover, :focus-visible) > svg { transform: translateY(-3px); }
 
 /* The pet: components/desktop/pet.tsx places it; it stands on its own bottom edge. */
@@ -201,16 +206,22 @@ html[data-motion="on"] .desk-pet {
   &[data-act="sleep"] > span { transform-origin: 50% 100%; animation: pet-doze 3s ease-in-out infinite; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1060px) {
+  .desk-hello { grid-column: 1 / -1; grid-row: auto; }
+  .desk-hello .desk-body { grid-template-columns: 28% minmax(0, 1fr); }
+  .desk-hello .desk-body > img { aspect-ratio: 3 / 4; }
   .desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .desk-icons { grid-column: 1 / -1; grid-row: auto; }
   .desk-icons.folder-view ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
   .header-clock { display: none; }
 }
 @media (max-width: 700px) {
   html:has(.desk-page) { --taskbar: 54px; }
   .desk { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 58px 12px calc(var(--taskbar) + 20px); gap: 16px; }
-  .desk-hello { grid-row: auto; }
+  .desk-hello .desk-body { grid-template-columns: minmax(0, 1fr); }
+  .desk-hello .desk-body > img { aspect-ratio: 1; object-position: 50% 45%; }
   .desk-icons { order: 1; }
   .desk-work, .desk-projects { order: 2; }
   .desk-icons.folder-view ul { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -227,6 +238,35 @@ html[data-motion="on"] .desk-pet {
   .bar-panel { position: fixed; bottom: calc(var(--taskbar) + 8px); right: 8px; }
   .start-menu .bar-panel { left: 8px; }
 }
+
+/* CV: the sheet lies in its own window, like a document viewer */
+.cv-window.page-window { width: min(100% - 40px, 980px * var(--ui)); }
+.cv-window .window-body { background: #e6e8eb; }
+.cv-window .cv-route-page { min-height: 0; padding-block: 0 40px; background: none; }
+.cv-window .html-cv-container { max-width: none; padding: 0; }
+.cv-window .html-cv-toolbar { position: sticky; top: 0; z-index: 2; margin-bottom: 24px; padding: 8px 16px; border-bottom: 1px solid var(--border); background: #fff; font-size: .875rem; color: var(--muted-foreground); }
+.cv-window .html-cv-toolbar .action-button { min-height: 38px; padding: 0 12px; font-size: .875rem; }
+.cv-window .html-cv-scroll { padding: 4px 4px 24px; }
+.cv-window .html-cv-paper { box-shadow: 0 1px 3px #17191c29, 0 14px 34px -14px #17191c73; }
+@media (max-width: 560px) {
+  .cv-window .html-cv-toolbar { display: block; margin-bottom: 14px; padding: 8px 10px; }
+  .cv-window .html-cv-toolbar p { display: none; }
+  .cv-window .cv-toolbar-actions { display: grid; grid-template-columns: repeat(3, auto); gap: 6px; }
+  .cv-window .html-cv-toolbar .action-button { justify-content: center; min-height: 44px; padding: 0 8px; font-size: .8rem; white-space: nowrap; }
+}
+
+/* About: the side list of Notes, then the page */
+.page-window.about-window { width: min(100% - 40px, 1320px * var(--ui)); }
+.about-frame { grid-template-columns: 224px minmax(0, 1fr); gap: 44px; padding: 0 44px 0 20px; }
+.about-frame > main { min-width: 0; }
+.about-frame .tree-row a { padding-left: 10px; }
+.about-frame .tree-row a > svg { width: 17px; height: 17px; stroke-width: 1.8; }
+.about-frame .notes-side ul ul { padding-left: 27px; }
+.about-frame .notes-side nav > ul > li > .tree-row a { font-weight: 600; }
+.about-frame .notes-side :focus-visible { outline: 2px solid var(--warm-accent); outline-offset: -2px; border-radius: 6px; }
+.paper-introduction { scroll-margin-top: 40px; }
+@media (max-width: 1100px) { .about-frame { grid-template-columns: 184px minmax(0, 1fr); gap: 28px; padding: 0 24px 0 12px; } }
+@media (max-width: 800px) { .about-frame { padding: 0 20px; } }
 
 /* About */
 .profile-page.content-body { padding-block: 0 5rem; }

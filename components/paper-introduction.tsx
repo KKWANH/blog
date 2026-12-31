@@ -13,7 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 const portraits = [
   { id: 'camera', src: '/portraits/camera-print.webp', full: '/photography-preview-camera.webp', width: 480, height: 320, alt: 'Kwanho photographing his reflection with a camera', label: 'Open the camera portrait' },
   { id: 'professional', src: '/portraits/professional-print.webp', full: '/contact-portrait.webp', width: 480, height: 480, alt: 'Kwanho Kim against a green background', label: 'Open the professional portrait' },
-  { id: 'train', src: '/portraits/train-print.webp', full: '/train-portrait.webp', width: 640, height: 400, alt: 'Kwanho on a train, hand on chin, looking out of the window', label: 'Open the train portrait' },
+  { id: 'train', src: '/portraits/train-print.webp', full: '/train-portrait.webp', width: 500, height: 704, alt: 'Kwanho on a train, hand on chin, looking out of the window', label: 'Open the train portrait' },
 ] as const
 
 export function PaperIntroduction() {
@@ -25,7 +25,7 @@ export function PaperIntroduction() {
     setActivePortrait((current) => current === null ? null : (current + direction + portraits.length) % portraits.length)
   }
   return (
-    <header className="paper-introduction" aria-labelledby="profile-name">
+    <header id="card" className="paper-introduction" aria-labelledby="profile-name">
       <div className="paper-introduction-main">
         <div className="business-card-holder">
           <TiltSurface className="business-card-tilt" pitch={7} yaw={9} lift={6} scale={1.012}>
