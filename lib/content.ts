@@ -22,6 +22,8 @@ export type ContentPage = {
   description?: string
   excerpt: string
   date?: string
+  /** The day the text last changed (YYYY-MM-DD). */
+  updated?: string
   category?: string
   featured?: boolean
   /** Visible while developing only. */
@@ -59,6 +61,7 @@ type TsxContentModule = {
   excerpt?: string
   summary?: string
   date?: string
+  updated?: string
   category?: string
   featured?: boolean
   readTime?: string
@@ -194,6 +197,7 @@ function buildMarkdownPage(slug: string[], filePath: string): ContentPage {
     description,
     excerpt: excerptSource,
     date: typeof frontmatter.date === 'string' ? frontmatter.date : undefined,
+    updated: typeof frontmatter.updated === 'string' ? frontmatter.updated : undefined,
     category: typeof frontmatter.category === 'string' ? frontmatter.category : undefined,
     featured: typeof frontmatter.featured === 'boolean' ? frontmatter.featured : undefined,
     draft: frontmatter.draft === true,
@@ -227,6 +231,7 @@ function buildTsxPage(slug: string[]): ContentPage {
     description: module.description,
     excerpt,
     date: module.date,
+    updated: module.updated,
     category: module.category,
     featured: module.featured,
     readTime: module.readTime,

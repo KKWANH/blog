@@ -41,6 +41,31 @@ const drawings: Record<string, { view: string; label: string; caption: string; a
       <Label x={40} y={64}>감광막</Label><Label x={48} y={192}>깎을 층</Label><Label x={175} y={258} middle>약품이 사방으로 파고듦</Label><Label x={545} y={258} middle>이온이 바닥을 먼저 두드림</Label>
     </>,
   },
+  packaging: {
+    view: '0 0 720 262', label: '와이어 본딩, 플립칩, TSV 적층 패키지의 단면 비교', caption: '칩과 기판을 잇는 세 방법입니다. 크기와 비율은 실제와 다릅니다.',
+    art: <>
+      <path d="M24 84h200v78H24ZM264 84h200v78H264ZM504 34h192v128H504Z" fill="#dfe3e9" />
+      <path d="M24 162h200v18H24ZM264 162h200v18H264ZM504 162h192v18H504Z" fill="#23905f" />
+      <path d="M72 128h104v26H72ZM312 118h104v26H312Z" fill="#8c9de0" /><path d="M72 154h104v8H72Z" fill="#ffc92e" />
+      <path d="M82 128C76 96 44 104 40 162M166 128c6-32 38-24 42 34" fill="none" stroke="#dfa200" strokeWidth="4" />
+      <g fill="#ff7759">{[326, 345, 364, 383, 402].map((x) => <circle key={x} cx={x} cy="153" r="8" />)}</g>
+      {[136, 112, 88, 64].map((y, index) => <path key={y} d={`M546 ${y}h108v18H546Z`} fill={index ? '#aebcf2' : '#8c9de0'} />)}
+      <path d="M570 64v98M600 64v98M630 64v98" stroke="#ff7759" strokeWidth="5" />
+      <g fill="#c3cad4">{[44, 84, 124, 164, 204, 284, 324, 364, 404, 444, 524, 562, 600, 638, 676].map((x) => <circle key={x} cx={x} cy="190" r="9" />)}</g>
+      <Label x={124} y={226} middle>와이어 본딩</Label><Label x={364} y={226} middle>플립칩</Label><Label x={600} y={226} middle>TSV 적층</Label>
+      <Label x={124} y={248} middle>금속 선</Label><Label x={364} y={248} middle>범프</Label><Label x={600} y={248} middle>칩을 관통하는 전극</Label>
+    </>,
+  },
+  test: {
+    view: '0 0 720 270', label: '시간에 따른 고장률: 초기에 높고, 한동안 낮고, 수명이 다하면 다시 높아지는 욕조 곡선', caption: '번인은 초기 고장이 날 칩을 공장에서 미리 골라내는 시험입니다. 모양을 보이려고 그린 것으로 실제 자료가 아닙니다.',
+    art: <>
+      <path d="M90 30h150v178H90Z" fill="#ffd2c4" /><path d="M240 30h270v178H240Z" fill="#e3f3ea" /><path d="M510 30h150v178H510Z" fill="#ffe9a8" />
+      <path d="M96 44C120 150 170 172 240 176H510C570 172 620 140 652 50" fill="none" stroke="#17191c" strokeWidth="5" strokeLinecap="round" />
+      <path d="M90 24v184h580" fill="none" stroke="#868d96" strokeWidth="2.5" />
+      <Label x={165} y={236} middle>초기 고장</Label><Label x={375} y={236} middle>우발 고장</Label><Label x={585} y={236} middle>마모 고장</Label>
+      <Label x={76} y={44} end>고장률</Label><Label x={670} y={260} end>시간</Label>
+    </>,
+  },
 }
 
 export function Drawing({ name }: { name: string }) {

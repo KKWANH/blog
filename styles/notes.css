@@ -66,13 +66,13 @@
 .note-body img { width: 100%; height: auto; }
 .note-body .slot { aspect-ratio: 2; display: grid; place-items: center; background: var(--muted); color: var(--muted-foreground); }
 .note-body .table { display: block; margin-top: 20px; overflow-x: auto; }
-.note-body table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 1rem; }
+.note-body table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 1rem; }
 .note-body th { text-align: left; font-size: 14px; font-weight: 600; color: var(--muted-foreground); border-bottom: 2px solid var(--foreground); }
 .note-body :is(th, td) { padding: 12px 16px 12px 0; vertical-align: top; }
 .note-body td { border-bottom: 1px solid var(--border); }
 .note-body td:first-child { font-weight: 650; }
 .note-drawing > div { overflow-x: auto; padding: 24px 20px 14px; border: 1px solid var(--border); border-radius: 10px; }
-.note-drawing svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.note-drawing svg { display: block; width: 100%; min-width: 500px; height: auto; }
 .note-drawing text { fill: var(--foreground); font: 600 15px/1 var(--font-sans); }
 .note-chart .chart-title { margin: 0 0 14px; font-weight: 650; font-size: 1.1rem; }
 .chart-title span { margin-left: 8px; font-weight: 400; font-size: 14px; color: var(--muted-foreground); }
@@ -89,4 +89,19 @@
   .notes-app .header-inner { padding-inline: 20px; }
   .notes-main > main { padding-top: 28px; }
   .folder-view ul { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+}
+
+/* Glossary: the columns line up from one table to the next. */
+.glossary table { table-layout: fixed; }
+.glossary th:nth-child(1) { width: 21%; }
+.glossary th:nth-child(2) { width: 25%; }
+.glossary th:nth-child(4) { width: 13%; }
+.glossary [lang="en"] { color: var(--muted-foreground); font-size: 15px; }
+@media (max-width: 700px) {
+  .glossary table { min-width: 0; }
+  .glossary thead { display: none; }
+  .glossary tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .glossary td { display: inline; padding: 0 8px 0 0; border: 0; }
+  .glossary td:nth-child(3) { display: block; padding: 2px 0; }
+  .glossary td:empty { display: none; }
 }

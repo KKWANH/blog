@@ -33,7 +33,7 @@ export async function POST(request: Request) {
   await fs.writeFile(path.join(directory, 'folder.json'), `${JSON.stringify({ title, ...(kind === 'page' ? { page: true } : {}) }, null, 2)}\n`, { flag: 'wx' })
   if (kind === 'page') {
     const template = await fs.readFile(path.join(CONTENT_ROOT, 'notes/_template/index.md'), 'utf8')
-    await fs.writeFile(path.join(directory, 'index.md'), template.replace('{{title}}', () => title), { flag: 'wx' })
+    await fs.writeFile(path.join(directory, 'index.md'), template.replace('{{title}}', () => title).replace('{{today}}', new Date().toLocaleDateString('sv-SE')), { flag: 'wx' })
   }
   return reply({ href: `${parent}/${slug}` }, 201)
 }

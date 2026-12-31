@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { FolderIcon, PageIcon } from '@/components/notes-app/icons'
 import { isSticker, Sticker, type StickerName } from '@/components/desktop/sticker'
 import { NoteBody } from '@/components/notes-app/note-body'
-import { formatContentDate, getContentPage, rewriteRelativeMediaInReactNode } from '@/lib/content'
+import { getContentPage, rewriteRelativeMediaInReactNode } from '@/lib/content'
 import { findNote, flattenNotes, getNoteTree, type NoteNode } from '@/lib/notes'
 import { shareImage } from '@/lib/share-image'
 import { absoluteUrl } from '@/lib/site'
@@ -53,7 +53,7 @@ export default async function NotePage({ params }: Props) {
         {isSticker(name) ? <Sticker name={name} className="note-sticker" /> : null}
         <h1>{page.title}</h1>
         {page.subtitle ? <p className="note-lead">{page.subtitle}</p> : null}
-        {page.date ? <p className="note-date"><time dateTime={page.date}>{formatContentDate(page.date)}</time></p> : null}
+        {node.updated ? <p className="note-date" lang="ko">마지막 업데이트 <time dateTime={node.updated} translate="no">{node.updated}</time></p> : null}
         {page.draft ? <p className="note-notice" lang="ko">초안입니다. 공개 사이트에는 나오지 않습니다. 다 쓰면 <code>index.md</code>에서 <code>draft: true</code> 줄을 지우세요.</p> : null}
         {page.category === 'Study archive' ? (
           <p className="note-notice" lang="ko">2026년 6월에 AI의 도움을 받아 공개 자료로 정리한 글입니다.{node.href.endsWith('/kla') ? ' KLA에서 하는 제 업무와는 관계가 없습니다.' : ''}</p>
@@ -120,6 +120,7 @@ function Folder({ title, summary, nodes, nested = false }: { title: string; summ
                   <PageIcon />
                   <span><strong>{node.title}</strong>{node.summary}</span>
                   {node.empty ? <small>{node.draft ? '초안' : '준비 중'}</small> : null}
+                  {node.updated ? <time dateTime={node.updated} translate="no">{node.updated}</time> : null}
                 </Link>
               </li>
             ))}

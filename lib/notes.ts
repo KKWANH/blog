@@ -16,6 +16,8 @@ export type NoteNode = {
   summary?: string
   /** The stage a process step belongs to; a folder whose children have one is shown as a sticker album. */
   stage?: string
+  /** The day the text last changed, YYYY-MM-DD. */
+  updated?: string
   /** Nothing published yet: no text, or a draft. Shown while developing, left out of the public site. */
   empty: boolean
   draft: boolean
@@ -47,6 +49,7 @@ function readChildren(slug: string[], inherited: NoteColor): NoteNode[] {
         color,
         summary: meta.summary ?? page?.subtitle,
         stage: meta.stage,
+        updated: page?.updated ?? page?.date,
         draft: page?.draft ?? false,
         empty: (!page || page.draft === true) && children.every((child) => child.empty),
         children,

@@ -9,6 +9,7 @@ export function problems(text) {
   if (/^draft\s*:\s*true\s*$/m.test(front)) return []
   const found = [], [main, sources = ''] = body.split(/^## 출처\s*$/m)
   for (const [blank] of body.matchAll(/\[(?:직접 쓰기|확인 필요)[^\]]*\]/g)) found.push(`a blank is left: ${blank.slice(0, 60)}`)
+  if (!/^updated\s*:\s*\d{4}-\d{2}-\d{2}\s*$/m.test(front)) found.push('the "updated: YYYY-MM-DD" line is missing')
   const listed = [...sources.matchAll(/^(\d+)\. (.*)$/gm)]
   if (!listed.length) found.push('the "## 출처" list is missing or empty')
   for (const [, number, line] of listed) if (!/https?:\/\//.test(line)) found.push(`source ${number} has no link`)
