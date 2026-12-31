@@ -62,6 +62,7 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
   - 24-hour UTC activity histogram
   - Recruiter engagement funnel (Page Views → Sessions → High-intent CTA interactions)
   - Toggle between Visual Bars and Data Tuples
+- **AI usage (`/admin/ai`):** how much more Claude, Gemini and the local models can be used. `npm run ai:usage` (`scripts/ai-usage.mjs`) reads the Mac: limits from `claude -p /usage` (needs `claude auth login` once; by hand with `--claude=`) and `agy -p /usage`, Claude tokens with subagents apart from `~/.claude/projects`, Ollama's models and log. It stores only counts and percentages in `~/.kwanho-portfolio/ai-usage.json` and asks no model anything. The advice (go ahead, ease off, almost out, used up) is `lib/ai-usage.ts`. For the public site run it once with `--connect`, put the printed fingerprint in Vercel as `AI_USAGE_KEY_HASH`; from then on each run also sends the figures.
 - **Owner Exclusion:** Auto-sets `kwanho-admin-device=1` cookie and `localStorage` on authenticated admin sessions so owner devices (phones, home PC, work PC) are permanently excluded from viewer counts.
 - **Vercel Setup:**
   - Helper scripts: `setup-admin.cmd` and `setup-admin.ps1`

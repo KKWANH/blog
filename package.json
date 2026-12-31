@@ -16,6 +16,7 @@
     "skills:index": "node scripts/build-repository-index.mjs",
     "build": "next build",
     "translate": "node scripts/translate-pages.mjs",
+    "ai:usage": "node scripts/ai-usage.mjs",
     "typecheck": "tsc --noEmit",
     "test:content": "node scripts/check-content.mjs",
     "test:security": "node scripts/check-security.mjs",

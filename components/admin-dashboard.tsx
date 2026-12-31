@@ -4,11 +4,12 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowUpRight, LockKeyhole, LogOut, RefreshCw, ShieldCheck } from 'lucide-react'
 import type { AnalyticsReport } from '@/lib/admin-types'
 import { AdminInsights } from '@/components/admin-insights'
+import { AiUsageBoard } from '@/components/ai-usage'
 
 type SessionStatus = { configured: boolean; authenticated: boolean; setupAvailable: boolean; csrf?: string; expires?: number; analyticsEnabled?: boolean; error?: string }
 type Report = AnalyticsReport & { analyticsEnabled: boolean }
 
-export function AdminDashboard() {
+export function AdminDashboard({ view = 'statistics' }: { view?: 'statistics' | 'ai' }) {
   const [session, setSession] = useState<SessionStatus | null>(null), [password, setPassword] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('')
   const [days, setDays] = useState(7), [report, setReport] = useState<Report | null>(null)
   const [sessionRead, setSessionRead] = useState(0)
@@ -36,7 +37,7 @@ export function AdminDashboard() {
     finally { if (pendingMetrics.current === controller) pendingMetrics.current = null }
   }, [days, status])
   useEffect(() => { void status() }, [status])
-  useEffect(() => { if (session?.authenticated) void metrics() }, [session?.authenticated, metrics, sessionRead])
+  useEffect(() => { if (session?.authenticated && view === 'statistics') void metrics() }, [session?.authenticated, metrics, sessionRead, view])
   useEffect(() => {
     const visible = () => {
       if (document.visibilityState === 'hidden') { pendingMetrics.current?.abort(); setReport(null) }
@@ -89,9 +90,14 @@ export function AdminDashboard() {
     <p className="admin-muted">Public visitors can read the site. Editing and private statistics require owner access.</p>
   </section>
 
+  if (view === 'ai') return <div className="admin-dashboard">
+    <AiUsageBoard csrf={session.csrf} signedOut={status} />
+    <div className="admin-toolbar"><span><ShieldCheck aria-hidden="true" />Private owner session</span><button type="button" className="action-button" disabled={busy} onClick={() => void signOut()}><LogOut aria-hidden="true" />Sign out</button></div>
+  </div>
+
   return <div className="admin-dashboard">
     <div className="admin-toolbar"><span><ShieldCheck aria-hidden="true" />Private owner session</span><label><span className="sr-only">Statistics range</span><select value={days} onChange={(event) => setDays(Number(event.target.value))}><option value={7}>7 days</option><option value={30}>30 days</option><option value={90}>90 days</option></select></label><button type="button" className="action-button" onClick={() => void metrics()}><RefreshCw aria-hidden="true" />Refresh</button><button type="button" className="action-button" disabled={busy} onClick={() => void signOut()}><LogOut aria-hidden="true" />Sign out</button></div>
-    <nav className="admin-tools" aria-label="Content management"><a href="/about/manage">Skill familiarity &amp; visibility <ArrowUpRight aria-hidden="true" /></a><a href="/travel/manage">Travel records <ArrowUpRight aria-hidden="true" /></a></nav>
+    <nav className="admin-tools" aria-label="Owner tools"><a href="/admin/ai">AI usage <ArrowUpRight aria-hidden="true" /></a><a href="/about/manage">Skill familiarity &amp; visibility <ArrowUpRight aria-hidden="true" /></a><a href="/travel/manage">Travel records <ArrowUpRight aria-hidden="true" /></a></nav>
     <p className="admin-muted">Content publishing uses the existing GitHub owner connection. Local editor saves stay on this computer until publication.</p>
     {error ? <p role="alert" className="admin-error">{error}</p> : null}
     {!report ? <p role="status">Loading statistics…</p> : <>

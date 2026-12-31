@@ -5,7 +5,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="admin-viewport">
       <header className="admin-site-header site-width">
         <a href="/"><span className="site-mark" aria-hidden="true" />kwanho.dev</a>
-        <a href="/admin">Owner workspace</a>
+        <nav aria-label="Owner"><a href="/admin">Statistics</a><a href="/admin/ai">AI usage</a></nav>
       </header>
       <main id="main-content" className="site-width admin-page">
         {children}
