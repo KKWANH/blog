@@ -1,7 +1,7 @@
 # Portfolio & Career Platform Guide (`blog`)
 
 ## Overview
-This repository powers Kwanho Kim's personal engineering portfolio and career platform (`https://www.kwanho.dev`). Built with Next.js 16.4.3 (Turbopack, React 19, TypeScript, Tailwind CSS v4).
+This repository powers Kwanho Kim's personal engineering portfolio and career platform (`https://www.kwanho.dev`). Built with Next.js 16.4.6 (Turbopack, React 19, TypeScript, Tailwind CSS v4).
 
 ## Architecture & Workspaces
 - **Blog Repo:** `C:\Projects\blog` (Next.js app)
