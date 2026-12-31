@@ -165,7 +165,7 @@
   .content-hero, .content-body { padding-block: 1rem; }
   .markdown-body { max-width: none; }
   h2, h3 { break-after: avoid; }
-  figure, li, .award-project { break-inside: avoid; }
+  figure, li { break-inside: avoid; }
 }
 
 @media (max-width: 480px) {
@@ -188,22 +188,19 @@
 @font-face { font-family: 'Figtree CV'; src: url('/font/Figtree-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: block; }
 @font-face { font-family: 'Figtree CV'; src: url('/font/Figtree-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
 .html-cv-paper {
-  /* One ink, one accent, one muted grey, one rule. Green marks only the role and section titles. */
-  --ink: #14281C;
-  --accent: #1B4D3A;
-  --muted: #59655E;
-  --rule: #9AAE9B;
-  --hair: .75pt;
-  /* Type: 30 name / 12 headings / 10.5 body / 9.5 meta; weights 400 / 500 / 600 / 700 (name).
-     One 14pt line everywhere; gaps only 3.5 / 7 / 14pt, top to bottom. */
+  /* The site's ink, grey and red. Red marks only the section names. */
+  --ink: #17191c;
+  --accent: #b92d18;
+  --muted: #565c64;
+  --rule: #c9cdd2;
+  /* Type: 34 name / 11.5 headings / 10 body and meta. One 13.6pt line everywhere. */
   width: 210mm;
   min-height: 297mm;
-  padding: 15mm 18mm 16mm;
+  padding: 14mm 15mm 12mm;
   margin: auto;
-  background: #ffffff;
+  background: #fff;
   color: var(--ink);
-  font: 400 10.5pt/14pt 'Figtree CV', system-ui, sans-serif;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  font: 400 10pt/13.6pt 'Figtree CV', system-ui, sans-serif;
   display: flex;
   flex-direction: column;
   /* Printed paper: never recoloured by browser force-dark or dark-mode extensions. */
@@ -211,48 +208,27 @@
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
-.html-cv-paper h1, .html-cv-paper h2, .html-cv-paper h3, .html-cv-paper h4, .html-cv-paper p { margin: 0; }
-.html-cv-paper a { color: inherit; text-decoration: underline; text-decoration-color: #5f7d62; text-decoration-thickness: var(--hair); text-underline-offset: 1.6pt; }
-.html-cv-paper strong { font-weight: 500; }
-.html-cv-paper .cv-header { padding-bottom: 7pt; border-bottom: var(--hair) solid var(--rule); }
-/* Figtree, the site's own face (loaded by app/layout.tsx), so CV, site and card share one sans. */
-.html-cv-paper .cv-name { font-size: 30pt; font-weight: 700; line-height: 31pt; letter-spacing: -.015em; color: var(--ink); }
-/* The card's tracked-caps role line, carried over to tie CV and card together. */
-.html-cv-paper .cv-role { font-size: 9.5pt; font-weight: 600; line-height: 14pt; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-top: 3.5pt !important; }
-.html-cv-paper .cv-role span { display: block; }
-.html-cv-paper .cv-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; }
-.html-cv-paper .cv-contact { text-align: right; white-space: nowrap; font-size: 9.5pt; line-height: 14pt; color: var(--muted); }
-.html-cv-paper .cv-contact a { color: var(--ink); text-decoration: none; }
-.html-cv-paper .cv-contact .cv-sep { color: var(--rule); }
-.html-cv-paper .cv-summary { margin-top: 7pt; }
-.html-cv-paper .cv-section { margin-top: 14pt; }
-.html-cv-paper .section-title { font: 600 9.5pt/14pt 'Figtree CV', system-ui, sans-serif; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 3.5pt !important; }
-.html-cv-paper .cv-job + .cv-job { margin-top: 7pt; }
-.html-cv-paper .job-linear-heading { display: flex; gap: 3mm; align-items: baseline; }
-.html-cv-paper .job-linear-heading h3 { font-size: 12pt; line-height: 14pt; font-weight: 600; color: var(--ink); }
-.html-cv-paper .job-linear-heading > strong { font-size: 10.5pt; font-weight: 400; color: var(--ink); }
-.html-cv-paper .job-linear-heading time { margin-left: auto; font-size: 9.5pt; color: var(--muted); white-space: nowrap; }
-/* One hanging indent: dash markers in the gutter, text on a single left edge. */
-.html-cv-paper .job-body ul { list-style: none; padding: 0 0 0 3.6mm; margin: 0; }
-.html-cv-paper .job-body li { margin: 0; }
-/* In-flow marker (not absolutely positioned) so PDF text order keeps each dash with its line. */
-.html-cv-paper .job-body li::before { content: '–'; display: inline-block; width: 3.6mm; margin-left: -3.6mm; color: var(--rule); }
-.html-cv-paper .job-progress > span { color: var(--muted); }
-/* Award: plain text; its text column starts at 30mm, the same edge as the skills values. */
-.html-cv-paper .award-project { display: grid; grid-template-columns: 26mm minmax(0, 1fr); gap: 4mm; align-items: baseline; }
-.html-cv-paper .award-result > span { font-size: 9.5pt; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
-.html-cv-paper .award-result > strong { font-size: 12pt; font-weight: 600; }
-.html-cv-paper .award-heading { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; }
-.html-cv-paper .award-heading h3 { font-size: 12pt; line-height: 14pt; font-weight: 600; }
-.html-cv-paper .award-heading h3 a { text-decoration: none; }
-.html-cv-paper .award-heading > span { font-size: 9.5pt; color: var(--muted); }
-.html-cv-paper .award-scope { color: var(--muted); }
-/* Skills as capability rows; the label is an inline-block so each row extracts as one line. */
-.html-cv-paper .skills-list > p { padding-left: 30mm; text-indent: -30mm; }
-.html-cv-paper .skills-list > p > strong { display: inline-block; width: calc(30mm - .25em); text-indent: 0; font-weight: 600; }
-.html-cv-paper .cv-row { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
-.html-cv-paper .cv-row > span:first-child { color: var(--muted); }
-.html-cv-paper .cv-row strong { color: var(--ink); font-weight: 600; }
-.html-cv-paper .cv-row-date { font-size: 9.5pt; color: var(--muted); white-space: nowrap; }
-.html-cv-paper > section:last-of-type { margin-bottom: 7pt; }
-.html-cv-paper .cv-footer { margin-top: auto; padding-top: 7pt; border-top: var(--hair) solid var(--rule); font-size: 9.5pt; line-height: 14pt; color: var(--muted); }
+.html-cv-paper :is(h1, h2, h3, p, ul) { margin: 0; }
+.html-cv-paper a { color: inherit; text-decoration: none; }
+.html-cv-paper a:hover { text-decoration: underline; text-underline-offset: 2pt; }
+.html-cv-paper strong { font-weight: 600; }
+.html-cv-paper .cv-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12pt; }
+.html-cv-paper .cv-name { margin: 0 0 9pt -1.5pt; font-size: 34pt; font-weight: 700; line-height: 34pt; letter-spacing: -.015em; word-spacing: .06em; }
+.html-cv-paper .cv-role { font-size: 11.5pt; line-height: 15pt; font-weight: 500; }
+.html-cv-paper .cv-role + .cv-role { font-weight: 400; color: var(--muted); }
+/* Two columns of three, so the block is as low as the name beside it. */
+.html-cv-paper .cv-contact { display: grid; grid-template: repeat(3, auto) / auto auto; grid-auto-flow: column; column-gap: 8mm; white-space: nowrap; }
+.html-cv-paper .cv-section { display: grid; grid-template-columns: 24mm minmax(0, 1fr); padding: 8.5pt 0; border-top: .75pt solid var(--rule); }
+.html-cv-paper .cv-header + .cv-section { border-top: 1.5pt solid var(--ink); }
+.html-cv-paper .cv-section:last-child { padding-bottom: 0; }
+.html-cv-paper h2 { font: 600 10pt/13.6pt 'Figtree CV', system-ui, sans-serif; color: var(--accent); }
+.html-cv-paper h3 { font: 600 11.5pt/13.6pt 'Figtree CV', system-ui, sans-serif; }
+.html-cv-paper h3 span { font-weight: 400; }
+.html-cv-paper p, .html-cv-paper li { text-wrap: pretty; }
+.html-cv-paper .cv-entry + .cv-entry { margin-top: 8pt; }
+.html-cv-paper .cv-line { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
+.html-cv-paper time { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.html-cv-paper .cv-meta { color: var(--muted); }
+.html-cv-paper ul { margin-top: 2pt; padding: 0 0 0 3.6mm; list-style: none; }
+.html-cv-paper li::before { content: '•'; display: inline-block; width: 3.6mm; margin-left: -3.6mm; color: var(--muted); }
+.html-cv-paper .cv-skill { display: grid; grid-template-columns: 29mm minmax(0, 1fr); }

@@ -2,7 +2,7 @@
 // Run after a production build, whenever texts changed: npm run build && npm run translate
 // Only new or changed texts are sent; a translation corrected by hand in those files is kept.
 //   npm run translate -- --lang=fr,nl --page=/about   a part only
-//   npm run translate -- --check                      count what is missing, translate nothing
+//   npm run translate -- --check                      count what is missing, translate nothing (--list shows the texts)
 //   npm run translate -- --with=ollama                use the local model (OLLAMA_MODEL) instead of Gemini
 // Gemini is reached through the signed-in Antigravity command line (agy), so there is no API key. Texts are read from
 // the production pages in Chrome, so a draft is never sent.
@@ -112,6 +112,7 @@ async function finish(language) {
   const save = () => { for (const [page, keys] of texts) { const own = keys.filter((key) => known[key]); if (own.length) fs.writeFileSync(file(language, page), `${JSON.stringify(Object.fromEntries(own.map((key) => [key, known[key]])), null, 1)}\n`) } }
   let missing = needed.filter((key) => !known[key])
   console.log(`${language}: ${needed.length} texts, ${missing.length} to translate`)
+  if (process.argv.includes('--list')) missing.forEach((key) => console.log(`  ${JSON.stringify(key)}`))
   if (process.argv.includes('--check')) return
   for (let round = 0; round < 3 && missing.length && !limit; round++) {
     const batches = [[]], most = option('with') === 'ollama' ? 1400 : round ? 2500 : 5000

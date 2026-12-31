@@ -69,7 +69,7 @@ html[data-look="retro"] .desk-page {
 
 
   /* Details inside pages: square corners, bevels instead of tints and pills. Round dots stay round. */
-  & .window-body :is(.note-notice, .note-body pre, .note-body code, .note-empty code, .note-drawing > div, .create, .create input, .create-actions button, .skill-evidence, .skill-view-controls button, .skill-list-controls :is(label, button), .filter-pill, .skill-level-badge, .career-icon, .evidence-views button, .track-badge, .portrait-open, .company-mark, .atlas-list button, .desk-body img, .nt-card, .nt-box, .nt-quiz, .nt-table, .nt-num, .note-doc [class*="rounded"]:not(.rounded-full), .note-chart i, .folder-view a) { border-radius: 0; }
+  & .window-body :is(.note-notice, .note-body pre, .note-body code, .note-empty code, .note-drawing > div, .create, .create input, .create-actions button, .skill-evidence, .skill-view-controls button, .skill-list-controls :is(label, button), .filter-pill, .skill-level-badge, .career-icon, .skill-chips li, .work-picture, .work-more img, .selected-work-detail, .evidence-views button, .track-badge, .portrait-open, .company-mark, .atlas-list button, .desk-body img, .nt-card, .nt-box, .nt-quiz, .nt-table, .nt-num, .note-doc [class*="rounded"]:not(.rounded-full), .note-chart i, .folder-view a) { border-radius: 0; }
   & :is(.tree-row, .tree-home) { border-radius: 0; }
   & .evidence-heading h2 { font: 400 30px/1.3 var(--font-play); letter-spacing: 0; }
   & .note-notice { background: #ffffe1; box-shadow: inset 0 0 0 1px #000; }
@@ -83,6 +83,8 @@ html[data-look="retro"] .desk-page {
   & .notes-tabs > span[data-current="true"] { background: #fff; box-shadow: inset 1px 1px var(--lit), inset -1px 0 var(--edge), inset 0 2px var(--title); }
   & :is(.skill-view-controls button, .evidence-views button, .skill-list-controls button, .filter-pill, .atlas-unit button, .atlas-controls button) { border: 0; background: var(--face); box-shadow: var(--up); color: #000; }
   & :is(.skill-view-controls button, .evidence-views button, .filter-pill, .atlas-unit button):is([aria-pressed="true"], [aria-selected="true"], [data-active="true"]) { background: #dedbd4; box-shadow: var(--down); color: #000; }
+  & .work-picture { box-shadow: 0 0 0 1px #000; }
+  & .skill-chips li { background: var(--face); box-shadow: inset 0 0 0 1px var(--shade); }
   & .portrait-contact-sheet a { rotate: none; transform: none; box-shadow: 0 0 0 1px #000, 4px 4px 0 #0003; }
 
   /* Desktop icons */

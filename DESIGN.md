@@ -32,7 +32,7 @@ The accent marks the current page, the selected item and focus. It is never a la
 
 The map's stay levels are one ramp, `globePalette` in `components/travel/travel-types.ts`: pale yellow for a short visit to dark red for places lived in. Ocean, land and borders are the `colors` constant in `travel-globe.tsx`.
 
-Three things keep their own look: `/admin` (dark cockpit, tokens in `styles/admin.css`), the business card (ivory cotton stock) and the CV sheet. The photo viewer stays dark so the picture is the brightest thing on screen.
+Three things keep their own look: `/admin` (dark cockpit, tokens in `styles/admin.css`), the business card (ivory cotton stock) and the CV sheet (white paper, ink, red section names). The photo viewer stays dark so the picture is the brightest thing on screen.
 
 ## Composition
 
@@ -73,7 +73,7 @@ Retro reaches every detail, not only the frame: square corners, bevels for butto
 
 The About introduction uses a landscape 85:55 paper calling card, with a signature, dark green ink, static grain and a fine edge. Three supplied portraits appear as separate prints. Skill icons still highlight supported role/project relationships; there are no proficiency scores or invented metrics.
 
-Projects without real media are plain rows, not cards: name and summary on the left, ways in on the right. They carry no generated illustration and no sequence numbers; a screenshot is added when one exists. Button lift eases over 170ms; every control answers on press, faster than on release. Work sections translate slightly on entry where scroll timelines are supported; text is never faded away.
+Projects with a real picture are cards led by it, two beside each other, and open below. Projects without real media are plain rows, not cards: name and summary on the left, ways in on the right. They carry no generated illustration and no sequence numbers; a screenshot is added when one exists. Button lift eases over 170ms; every control answers on press, faster than on release. Work sections translate slightly on entry where scroll timelines are supported; text is never faded away.
 
 ## Reading and input
 
@@ -111,7 +111,7 @@ Owner tools have one public entrance, the start menu's Owner tools link to `/adm
 
 These hold for every new page and component:
 
-- Labels, captions and small headings are the body face in sentence case, untracked. Tracked capitals belong only to the exceptions below and to the printed CV.
+- Labels, captions and small headings are the body face in sentence case, untracked. Tracked capitals belong only to the exceptions below.
 - Animation moves `transform` and `opacity` only. A dot that travels across a diagram uses container units (`cqw`, `cqh`) on a sized parent, never `left` or `top`. Transitions name their properties; never `transition: all`.
 - On phones every text field renders at 16px or more, so iOS does not zoom on focus.
 - A control outside running text is at least 44px tall, a disclosure row included. Icons come from lucide, never a text glyph such as ▶.
@@ -125,4 +125,4 @@ These read as generated-UI patterns to a detector and are kept on purpose:
 - Moving dots in study diagrams, which show electrons and data flowing.
 - Line length of the CV summary, set for an A4 page.
 - Middle-dot meta lines and arrows beside link text: Experience places, "View this work scope", the card's `kwanho.dev` link and the email-signature line. They are short and read as meta, not decoration.
-- Tracked capitals on the card's role line and the printed CV's section titles, a print convention.
+- Tracked capitals on the card's role line, a print convention.

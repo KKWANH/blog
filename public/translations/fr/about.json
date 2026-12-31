@@ -17,8 +17,20 @@
  "About me": [
   "À propos de moi"
  ],
- "Device software & machine interfaces": [
-  "Logiciels d’équipements et interfaces machine"
+ "Business card": [
+  "Carte de visite"
+ ],
+ "Experience": [
+  "Expérience"
+ ],
+ "Projects": [
+  "Projets"
+ ],
+ "Education": [
+  "Formation"
+ ],
+ "Skills": [
+  "Compétences"
  ],
  "Read the CV": [
   "Consulter le CV"
@@ -29,23 +41,17 @@
  "Save contact": [
   "Enregistrer le contact"
  ],
- "Standalone card & QR": [
-  "Carte autonome et QR code"
- ],
  "LinkedIn": [
   "LinkedIn"
  ],
- "Copy profile summary": [
-  "Copier le résumé du profil"
+ "GitHub": [
+  "GitHub"
  ],
  "View portrait": [
   "Voir le portrait"
  ],
  "Scroll the portraits · Tap to expand": [
   "Faire défiler les portraits · Appuyer pour agrandir"
- ],
- "Experience": [
-  "Expérience"
  ],
  "1.5+ yrs‖ in industry, ‖6+ yrs‖ of writing software.": [
   "Plus de 1,5 an",
@@ -119,44 +125,8 @@
   "Juin–Nov. 2024",
   "6 mois"
  ],
- "Projects": [
-  "Projets"
- ],
- "Open one for the demo film, photos and diagrams.": [
-  "Ouvrez un projet pour voir la vidéo de démo, les photos et les schémas."
- ],
- "Color Saves Life‖Feb 2024 · BCX Hackathon Team Project": [
-  "Color Saves Life",
-  "Févr. 2024 · Projet d’équipe du hackathon BCX"
- ],
- "Driver visual-assistance prototype: eye tracking, image processing and simulation": [
-  "Prototype d’assistance visuelle à la conduite : suivi oculaire, traitement d’image et simulation"
- ],
- "1st‖digital.auto & mobility challenge": [
-  "1er",
-  "digital.auto & mobility challenge"
- ],
- "PiRacer Instrument Cluster‖SEA:ME Automotive Project · Embedded Systems": [
-  "PiRacer Instrument Cluster",
-  "Projet automobile SEA:ME · Systèmes embarqués"
- ],
- "Real-time digital speedometer cluster with CAN bus, D-Bus IPC & Qt/QML on Raspberry Pi": [
-  "Compteur de vitesse numérique temps réel avec bus CAN, IPC D-Bus et Qt/QML sur Raspberry Pi"
- ],
- "Earprint‖Personal project, on hold‖Explore a YouTube Music library through artists, listening patterns and recommendations": [
-  "Earprint",
-  "Projet personnel, en pause",
-  "Explorer une bibliothèque YouTube Music à travers ses artistes, ses habitudes d’écoute et des recommandations"
- ],
- "Education": [
-  "Formation"
- ],
  "Mechatronics": [
   "Mécatronique"
- ],
- "Korea National Open University, Prime College‖Bachelor’s degree in progress.": [
-  "Korea National Open University, Prime College",
-  "Licence en cours."
  ],
  "Feb 2026–Present": [
   "Févr. 2026–Aujourd’hui"
@@ -164,49 +134,20 @@
  "Artificial Intelligence": [
   "Intelligence artificielle"
  ],
- "Korea National Open University‖Bachelor’s degree.": [
-  "Korea National Open University",
-  "Licence."
- ],
- "Graduated Feb 2025": [
-  "Diplômé en févr. 2025"
+ "Business Administration": [
+  "Administration des affaires"
  ],
  "Computer Engineering": [
   "Génie informatique"
  ],
- "Academic Credit Bank System‖Bachelor’s degree.": [
-  "Academic Credit Bank System",
-  "Licence."
- ],
- "Graduated Aug 2020": [
-  "Diplômé en août 2020"
- ],
- "Business Administration": [
-  "Administration des affaires"
- ],
- "Graduated Aug 2022": [
-  "Diplômé en août 2022"
- ],
- "42 Seoul / Wolfsburg": [
-  "42 Seoul / Wolfsburg"
- ],
- "Software engineering program": [
-  "Programme d’ingénierie logicielle"
- ],
- "Completed": [
-  "Terminé"
- ],
  "SEA:ME": [
   "SEA:ME"
- ],
- "Automotive & Mobility": [
-  "Automobile et mobilité"
  ],
  "Jul 2023–Jun 2024": [
   "Juil. 2023–juin 2024"
  ],
- "Skills": [
-  "Compétences"
+ "Completed": [
+  "Terminé"
  ],
  "My own rating of how well I know each one.": [
   "Ma propre évaluation de mon niveau de maîtrise pour chacune."
@@ -214,86 +155,32 @@
  "Strong": [
   "Solide"
  ],
- "C++, C, Python, Git": [
-  "C++, C, Python, Git"
- ],
  "Comfortable": [
   "À l'aise"
- ],
- "Shell / Bash, JavaScript, TypeScript, React, HTML, CSS, Software interfaces, Fault recovery, CARLA, Docker, Linux, Docker Compose, Processes & pipes, Network programming, Figma, UI design basics": [
-  "Shell / Bash, JavaScript, TypeScript, React, HTML, CSS, Interfaces logicielles, Reprise sur panne, CARLA, Docker, Linux, Docker Compose, Processus et pipes, Programmation réseau, Figma, Bases du design UI"
  ],
  "Learning now": [
   "En cours d'apprentissage"
  ],
- "C#, Java, NGINX, Unity, Matplotlib, MNE": [
-  "C#, Java, NGINX, Unity, Matplotlib, MNE"
- ],
  "See all 39 skills and where I used them": [
   "Voir les 39 compétences et où je les ai utilisées"
- ],
- "Get in touch": [
-  "Me contacter"
- ],
- "contact@kwanho.dev": [
-  "contact@kwanho.dev"
- ],
- "Copy email address": [
-  "Copier l'adresse e-mail"
- ],
- "GitHub": [
-  "GitHub"
- ],
- "Instagram": [
-  "Instagram"
- ],
- "CV (PDF)": [
-  "CV (PDF)"
- ],
- "Owner tools": [
-  "Outils propriétaire"
- ],
- "Kwanho Kim": [
-  "Kwanho Kim"
- ],
- "Last updated: ‖⟦⟧": [
-  "Dernière mise à jour : "
- ],
- "Privacy & statistics": [
-  "Confidentialité et statistiques"
- ],
- "Visit statistics": [
-  "Statistiques de visite"
- ],
- "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
-  "Lorsqu'elles sont activées, ce site comptabilise les vues de pages publiques, les sources de provenance générales telles que Google ou LinkedIn et les totaux de navigation d'une page à l'autre. Les sites inconnus partagent une catégorie « Autre site externe ». Les statistiques ne conservent ni adresse IP, ni chaîne de requête d'URL, ni historique de navigation individuel."
- ],
- "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
-  "Des cookies optionnels utilisent un identifiant aléatoire pour compter chaque jour les navigateurs récurrents et les sessions. Ces chiffres ne concernent que les visiteurs qui y consentent. Vous pouvez retirer votre consentement ici à tout moment."
- ],
- "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
-  "Ces paramètres utilisent un cookie de contrôle nécessaire pour garder vos choix cohérents d'un onglet à l'autre. Un cookie de préférence mémorise le retrait. Si le serveur est indisponible, un jeton scellé réservé à la révocation permet de réessayer sans reprendre le comptage des visites."
- ],
- "Statistics are not enabled on this deployment.": [
-  "Les statistiques ne sont pas activées sur ce déploiement."
- ],
- "Close": [
-  "Fermer"
- ],
- "Pause motion": [
-  "Suspendre les animations"
  ],
  "Desktop": [
   "Bureau"
  ],
- "Business card": [
-  "Carte de visite"
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Instagram": [
+  "Instagram"
  ],
  "Next wallpaper": [
   "Fond d'écran suivant"
  ],
  "Switch between Light and Retro": [
   "Basculer entre Clair et Rétro"
+ ],
+ "Owner tools": [
+  "Outils propriétaire"
  ],
  "Look": [
   "Apparence"
@@ -340,11 +227,11 @@
  "Cat": [
   "Chat"
  ],
- "At home": [
-  "À la maison"
+ "Pause motion": [
+  "Suspendre les animations"
  ],
- "Out": [
-  "Dehors"
+ "Privacy & statistics": [
+  "Confidentialité et statistiques"
  ],
  "Opening project material…": [
   "Ouverture des documents du projet…"
@@ -354,5 +241,214 @@
  ],
  "Opening the skills…": [
   "Ouverture des compétences…"
+ ],
+ "On this page": [
+  "Sur cette page"
+ ],
+ "Software engineer at KLA, working on device software, machine interfaces and failure recovery.": [
+  "Ingénieur logiciel chez KLA : logiciels embarqués, interfaces machine et reprise après défaillance."
+ ],
+ "Card & QR code": [
+  "Carte et code QR"
+ ],
+ "Copy summary": [
+  "Copier le résumé"
+ ],
+ "Software interfaces": [
+  "Interfaces logicielles"
+ ],
+ "Fault recovery": [
+  "Reprise après défaut"
+ ],
+ "Each one opens to photos and diagrams.": [
+  "Chaque projet s’ouvre sur des photos et des schémas."
+ ],
+ "Team project at the BCX hackathon, February 2024": [
+  "Projet d’équipe au hackathon BCX, février 2024"
+ ],
+ "1st place, digital.auto & mobility challenge": [
+  "1re place, digital.auto & mobility challenge"
+ ],
+ "Driver visual-assistance prototype with eye tracking, image processing and simulation.": [
+  "Prototype d’aide visuelle à la conduite avec suivi du regard, traitement d’image et simulation."
+ ],
+ "See how it works‖: Color Saves Life": [
+  "Voir le fonctionnement",
+  " : Color Saves Life"
+ ],
+ "SEA:ME automotive project": [
+  "Projet automobile SEA:ME"
+ ],
+ "Digital speedometer on a Raspberry Pi, built with CAN bus, D-Bus and Qt/QML.": [
+  "Compteur de vitesse numérique sur Raspberry Pi, réalisé avec un bus CAN, D-Bus et Qt/QML."
+ ],
+ "Earprint‖Explore a YouTube Music library through artists, listening patterns and recommendations. Personal project, on hold.": [
+  "Earprint",
+  "Explorer une bibliothèque YouTube Music par artistes, habitudes d’écoute et recommandations. Projet personnel, en pause."
+ ],
+ "Bachelor’s degrees": [
+  "Licences"
+ ],
+ "Korea National Open University, Prime College": [
+  "Korea National Open University, Prime College"
+ ],
+ "Korea National Open University": [
+  "Korea National Open University"
+ ],
+ "Academic Credit Bank System": [
+  "Academic Credit Bank System"
+ ],
+ "Feb 2025": [
+  "Févr. 2025"
+ ],
+ "Aug 2022": [
+  "Août 2022"
+ ],
+ "Aug 2020": [
+  "Août 2020"
+ ],
+ "Training programs": [
+  "Formations"
+ ],
+ "Automotive and mobility software, Wolfsburg": [
+  "Logiciels pour l’automobile et la mobilité, Wolfsbourg"
+ ],
+ "Software engineering, Seoul and Wolfsburg": [
+  "Génie logiciel, Séoul et Wolfsbourg"
+ ],
+ "Processes & pipes": [
+  "Processus et pipes"
+ ],
+ "Network programming": [
+  "Programmation réseau"
+ ],
+ "UI design basics": [
+  "Bases du design d’interface"
+ ],
+ "Updated ‖⟦⟧": [
+  "Mis à jour "
+ ],
+ "Pet": [
+  "Animal"
+ ],
+ "Black cat": [
+  "Chat noir"
+ ],
+ "Grey cat": [
+  "Chat gris"
+ ],
+ "Husky": [
+  "Husky"
+ ],
+ "Puppy": [
+  "Chiot"
+ ],
+ "Fox": [
+  "Renard"
+ ],
+ "None": [
+  "Aucun"
+ ],
+ "Stickers": [
+  "Autocollants"
+ ],
+ "Stuck on": [
+  "Collés"
+ ],
+ "Peeled off": [
+  "Décollés"
+ ],
+ "Close‖: Color Saves Life": [
+  "Fermer",
+  " : Color Saves Life"
+ ],
+ "Close‖: PiRacer Instrument Cluster": [
+  "Fermer",
+  " : PiRacer Instrument Cluster"
+ ],
+ "See how it works‖: PiRacer Instrument Cluster": [
+  "Voir le fonctionnement",
+  " : PiRacer Instrument Cluster"
+ ],
+ "KLA": [
+  "KLA"
+ ],
+ "Pickit 3D": [
+  "Pickit 3D"
+ ],
+ "Bosch": [
+  "Bosch"
+ ],
+ "Color Saves Life": [
+  "Color Saves Life"
+ ],
+ "PiRacer Instrument Cluster": [
+  "PiRacer Instrument Cluster"
+ ],
+ "C++": [
+  "C++"
+ ],
+ "Python": [
+  "Python"
+ ],
+ "WebSocket": [
+  "WebSocket"
+ ],
+ "React": [
+  "React"
+ ],
+ "C": [
+  "C"
+ ],
+ "Git": [
+  "Git"
+ ],
+ "Shell / Bash": [
+  "Shell / Bash"
+ ],
+ "JavaScript": [
+  "JavaScript"
+ ],
+ "TypeScript": [
+  "TypeScript"
+ ],
+ "HTML": [
+  "HTML"
+ ],
+ "CSS": [
+  "CSS"
+ ],
+ "CARLA": [
+  "CARLA"
+ ],
+ "Docker": [
+  "Docker"
+ ],
+ "Linux": [
+  "Linux"
+ ],
+ "Docker Compose": [
+  "Docker Compose"
+ ],
+ "Figma": [
+  "Figma"
+ ],
+ "C#": [
+  "C#"
+ ],
+ "Java": [
+  "Java"
+ ],
+ "NGINX": [
+  "NGINX"
+ ],
+ "Unity": [
+  "Unity"
+ ],
+ "Matplotlib": [
+  "Matplotlib"
+ ],
+ "MNE": [
+  "MNE"
  ]
 }

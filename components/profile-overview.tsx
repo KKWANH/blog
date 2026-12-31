@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { PaperIntroduction } from '@/components/paper-introduction'
 import { CompanyMark } from '@/components/company-mark'
+import { CareerIcon } from '@/components/career-icons'
 import { JobPeriod, TenureSummary } from '@/components/tenure'
 import { SelectedWork } from '@/components/selected-work'
 import { SkillProfileProvider, useSkillPreferences } from '@/components/skill-profile-provider'
@@ -15,10 +16,19 @@ const SkillWorkbench = dynamic(() => import('@/components/skill-workbench').then
   loading: () => <p role="status">Opening the skills…</p>,
 })
 
+/* Newest first; the degree still in progress has no end. */
+const degrees = [...education].sort((a, b) => (b.end ?? '9999').localeCompare(a.end ?? '9999'))
 const programs = [
-  { subject: '42 Seoul / Wolfsburg', institution: 'Software engineering program', period: 'Completed' },
-  { subject: 'SEA:ME', institution: 'Automotive & Mobility', period: 'Jul 2023–Jun 2024' },
+  { subject: 'SEA:ME', institution: 'Automotive and mobility software, Wolfsburg', period: 'Jul 2023–Jun 2024' },
+  { subject: '42', institution: 'Software engineering, Seoul and Wolfsburg', period: 'Completed' },
 ]
+
+const skillLabels = new Map(careerSkills.map((skill) => [skill.id, skill.label]))
+
+/** A row of tools with their marks. */
+function SkillChips({ skills }: { skills: readonly string[] }) {
+  return <ul className="skill-chips">{skills.map((id) => <li key={id}><CareerIcon skill={id} />{skillLabels.get(id) ?? id}</li>)}</ul>
+}
 
 export function ProfileOverview() {
   return (
@@ -35,7 +45,8 @@ export function ProfileOverview() {
                 <div>
                   <h3>{job.role}, {job.company}</h3>
                   <p className="job-place">{job.field}, {job.location}</p>
-                  <ul>{job.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                  <ul className="job-details">{job.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                  <SkillChips skills={job.skills} />
                 </div>
                 <p className="job-period"><JobPeriod job={job} /></p>
               </li>
@@ -47,10 +58,16 @@ export function ProfileOverview() {
 
         <section className="about-section" id="education" aria-labelledby="education-title">
           <div className="profile-section-heading"><h2 id="education-title">Education</h2></div>
-          <ul className="study-list">
-            {education.map((item) => <li key={item.id} id={item.id}><h3>{item.subject}</h3><p>{item.institution}. {item.end ? 'Bachelor’s degree.' : 'Bachelor’s degree in progress.'}</p><p className="job-period">{item.period}</p></li>)}
-            {programs.map((item) => <li key={item.subject}><h3>{item.subject}</h3><p>{item.institution}</p><p className="job-period">{item.period}</p></li>)}
-          </ul>
+          <div className="study-groups">
+            <div>
+              <h3>Bachelor’s degrees</h3>
+              <ul className="study-list">{degrees.map((item) => <li key={item.id} id={item.id}><h4>{item.subject}</h4><p className="job-period">{item.period.replace('Graduated ', '')}</p><p>{item.institution}</p></li>)}</ul>
+            </div>
+            <div>
+              <h3>Training programs</h3>
+              <ul className="study-list">{programs.map((item) => <li key={item.subject}><h4>{item.subject}</h4><p className="job-period">{item.period}</p><p>{item.institution}</p></li>)}</ul>
+            </div>
+          </div>
         </section>
 
         <Skills />
@@ -77,7 +94,7 @@ function Skills() {
       <dl className="skill-summary">
         {summaryLevels.map(({ level, label }) => {
           const skills = shown.filter((skill) => preference(skill.id).level === level)
-          return skills.length ? <div key={level}><dt>{label}</dt><dd>{skills.map((skill) => skill.label).join(', ')}</dd></div> : null
+          return skills.length ? <div key={level} data-level={level}><dt>{label}</dt><dd><SkillChips skills={skills.map((skill) => skill.id)} /></dd></div> : null
         })}
       </dl>
       <button type="button" className="action-button" aria-expanded={open} aria-controls="skill-workbench" onClick={() => setOpen(!open)}>{open ? 'Close the full list' : `See all ${shown.length} skills and where I used them`}</button>

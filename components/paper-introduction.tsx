@@ -32,17 +32,18 @@ export function PaperIntroduction() {
             <BusinessCardFace />
           </TiltSurface>
         </div>
-        <p className="paper-mobile-focus">{profile.focus}</p>
+        <p className="paper-lead">{profile.introduction}</p>
         <div className="paper-card-actions">
           <Link prefetch={false} className="action-button action-primary" href="/cv" onClick={() => trackAction('cta_read_cv')}><ArrowDownToLine aria-hidden="true" />Read the CV</Link>
           <a className="action-button" href={`mailto:${profile.contact}`} onClick={() => trackAction('cta_email')}><Mail aria-hidden="true" />Email Kwanho</a>
         </div>
         <div className="paper-card-links">
           <a href="/contact.vcf" download="Kwanho_Kim.vcf" onClick={() => trackAction('cta_save_vcf')}><ContactRound aria-hidden="true" />Save contact</a>
-          <a href="/card" target="_blank" onClick={() => trackAction('cta_standalone_card')}><QrCode aria-hidden="true" />Standalone card &amp; QR</a>
+          <a href="/card" target="_blank" onClick={() => trackAction('cta_standalone_card')}><QrCode aria-hidden="true" />Card &amp; QR code</a>
           <a href={profile.linkedin} onClick={() => trackAction('outbound_linkedin')}>LinkedIn <ArrowUpRight aria-hidden="true" /></a>
+          <a href={profile.github}>GitHub <ArrowUpRight aria-hidden="true" /></a>
+          <CopyText text={recruiterBrief} label="Copy summary" success="Summary copied." />
         </div>
-        <CopyText text={recruiterBrief} label="Copy profile summary" success="Profile summary copied." />
       </div>
       <div className="portrait-companion">
       <aside ref={portraitStrip} className="portrait-contact-sheet" aria-label="Portraits of Kwanho">

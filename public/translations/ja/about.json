@@ -17,8 +17,20 @@
  "About me": [
   "自己紹介"
  ],
- "Device software & machine interfaces": [
-  "デバイスソフトウェア & マシンインターフェース"
+ "Business card": [
+  "名刺"
+ ],
+ "Experience": [
+  "職務経歴"
+ ],
+ "Projects": [
+  "プロジェクト"
+ ],
+ "Education": [
+  "学歴"
+ ],
+ "Skills": [
+  "スキル"
  ],
  "Read the CV": [
   "CVを読む"
@@ -29,23 +41,17 @@
  "Save contact": [
   "連絡先を保存"
  ],
- "Standalone card & QR": [
-  "単体カード & QR"
- ],
  "LinkedIn": [
   "LinkedIn"
  ],
- "Copy profile summary": [
-  "プロフィール概要をコピー"
+ "GitHub": [
+  "GitHub"
  ],
  "View portrait": [
   "ポートレートを見る"
  ],
  "Scroll the portraits · Tap to expand": [
   "ポートレートをスクロール · タップで拡大"
- ],
- "Experience": [
-  "職務経歴"
  ],
  "1.5+ yrs‖ in industry, ‖6+ yrs‖ of writing software.": [
   "1.5年以上",
@@ -119,44 +125,8 @@
   "2024年6月〜11月",
   "6か月"
  ],
- "Projects": [
-  "プロジェクト"
- ],
- "Open one for the demo film, photos and diagrams.": [
-  "各項目を開くと、デモ動画や写真、図解を見られます。"
- ],
- "Color Saves Life‖Feb 2024 · BCX Hackathon Team Project": [
-  "Color Saves Life",
-  "2024年2月 · BCX Hackathon チームプロジェクト"
- ],
- "Driver visual-assistance prototype: eye tracking, image processing and simulation": [
-  "ドライバー向け視覚支援プロトタイプ：視線追跡・画像処理・シミュレーション"
- ],
- "1st‖digital.auto & mobility challenge": [
-  "1位",
-  "digital.auto & mobility challenge"
- ],
- "PiRacer Instrument Cluster‖SEA:ME Automotive Project · Embedded Systems": [
-  "PiRacer Instrument Cluster",
-  "SEA:ME 自動車プロジェクト · 組み込みシステム"
- ],
- "Real-time digital speedometer cluster with CAN bus, D-Bus IPC & Qt/QML on Raspberry Pi": [
-  "Raspberry Pi上でCANバス、D-Bus IPC、Qt/QMLを用いたリアルタイムデジタルスピードメータークラスター"
- ],
- "Earprint‖Personal project, on hold‖Explore a YouTube Music library through artists, listening patterns and recommendations": [
-  "Earprint",
-  "個人プロジェクト（休止中）",
-  "アーティストや再生傾向、おすすめを通じてYouTube Musicライブラリを探索"
- ],
- "Education": [
-  "学歴"
- ],
  "Mechatronics": [
   "メカトロニクス"
- ],
- "Korea National Open University, Prime College‖Bachelor’s degree in progress.": [
-  "韓国放送通信大学 プライムカレッジ",
-  "学士課程に在学中です。"
  ],
  "Feb 2026–Present": [
   "2026年2月〜現在"
@@ -164,49 +134,20 @@
  "Artificial Intelligence": [
   "人工知能"
  ],
- "Korea National Open University‖Bachelor’s degree.": [
-  "韓国放送通信大学",
-  "学士号を取得しています。"
- ],
- "Graduated Feb 2025": [
-  "2025年2月卒業"
+ "Business Administration": [
+  "経営学"
  ],
  "Computer Engineering": [
   "コンピュータ工学"
  ],
- "Academic Credit Bank System‖Bachelor’s degree.": [
-  "学点銀行制",
-  "学士号を取得しています。"
- ],
- "Graduated Aug 2020": [
-  "2020年8月卒業"
- ],
- "Business Administration": [
-  "経営学"
- ],
- "Graduated Aug 2022": [
-  "2022年8月卒業"
- ],
- "42 Seoul / Wolfsburg": [
-  "42 Seoul / Wolfsburg"
- ],
- "Software engineering program": [
-  "ソフトウェアエンジニアリングプログラム"
- ],
- "Completed": [
-  "修了"
- ],
  "SEA:ME": [
   "SEA:ME"
- ],
- "Automotive & Mobility": [
-  "自動車 & モビリティ"
  ],
  "Jul 2023–Jun 2024": [
   "2023年7月〜2024年6月"
  ],
- "Skills": [
-  "スキル"
+ "Completed": [
+  "修了"
  ],
  "My own rating of how well I know each one.": [
   "それぞれの習熟度に対する自己評価です。"
@@ -214,83 +155,32 @@
  "Strong": [
   "得意"
  ],
- "C++, C, Python, Git": [
-  "C++, C, Python, Git"
- ],
  "Comfortable": [
   "使い慣れている技術"
- ],
- "Shell / Bash, JavaScript, TypeScript, React, HTML, CSS, Software interfaces, Fault recovery, CARLA, Docker, Linux, Docker Compose, Processes & pipes, Network programming, Figma, UI design basics": [
-  "Shell / Bash, JavaScript, TypeScript, React, HTML, CSS, ソフトウェアインターフェース, 障害復旧, CARLA, Docker, Linux, Docker Compose, プロセスとパイプ, ネットワークプログラミング, Figma, UIデザインの基礎"
  ],
  "Learning now": [
   "学習中"
  ],
- "C#, Java, NGINX, Unity, Matplotlib, MNE": [
-  "C#, Java, NGINX, Unity, Matplotlib, MNE"
- ],
  "See all 39 skills and where I used them": [
   "全39のスキルと使用箇所を見る"
- ],
- "Get in touch": [
-  "お問い合わせ"
- ],
- "contact@kwanho.dev": [
-  "contact@kwanho.dev"
- ],
- "Copy email address": [
-  "メールアドレスをコピー"
- ],
- "GitHub": [
-  "GitHub"
- ],
- "Instagram": [
-  "Instagram"
- ],
- "CV (PDF)": [
-  "CV (PDF)"
- ],
- "Owner tools": [
-  "管理者ツール"
- ],
- "Kwanho Kim": [
-  "Kwanho Kim"
- ],
- "Privacy & statistics": [
-  "プライバシーと統計"
- ],
- "Visit statistics": [
-  "アクセス統計"
- ],
- "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
-  "有効な場合、このサイトは公開ページの閲覧数、GoogleやLinkedInなどの大まかな参照元、ページ間の遷移数の合計を集計します。不明なサイトは「その他の外部サイト」としてまとめてカウントされます。統計データにはIPアドレス、URLクエリ文字列、個人の閲覧履歴は保存されません。"
- ],
- "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
-  "オプションのCookieでは、ランダムな識別子を使って日次のリピートブラウザ数とセッション数を集計します。これらの数値は同意した訪問者のみが対象です。同意はいつでもここで取り消せます。"
- ],
- "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
-  "これらの設定では、タブ間で選択内容を一貫させるために必須の制御用Cookieを使用します。同意の取り消しは設定用Cookieに記録されます。サーバーが利用できない場合でも、封印された取り消し専用トークンにより、アクセス集計を再開することなく再試行できます。"
- ],
- "Statistics are not enabled on this deployment.": [
-  "このデプロイでは統計機能が無効になっています。"
- ],
- "Close": [
-  "閉じる"
- ],
- "Pause motion": [
-  "アニメーションを一時停止"
  ],
  "Desktop": [
   "デスクトップ"
  ],
- "Business card": [
-  "名刺"
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Instagram": [
+  "Instagram"
  ],
  "Next wallpaper": [
   "次の壁紙"
  ],
  "Switch between Light and Retro": [
   "ライトとレトロを切り替え"
+ ],
+ "Owner tools": [
+  "管理者ツール"
  ],
  "Look": [
   "外観"
@@ -337,11 +227,11 @@
  "Cat": [
   "猫"
  ],
- "At home": [
-  "自宅"
+ "Pause motion": [
+  "アニメーションを一時停止"
  ],
- "Out": [
-  "外出"
+ "Privacy & statistics": [
+  "プライバシーと統計"
  ],
  "Opening project material…": [
   "プロジェクト資料を開いています…"
@@ -351,5 +241,214 @@
  ],
  "Opening the skills…": [
   "スキル一覧を開いています…"
+ ],
+ "On this page": [
+  "このページの内容"
+ ],
+ "Software engineer at KLA, working on device software, machine interfaces and failure recovery.": [
+  "KLAのソフトウェアエンジニアとして、デバイスソフトウェア、装置インターフェース、障害復旧を担当しています。"
+ ],
+ "Card & QR code": [
+  "名刺とQRコード"
+ ],
+ "Copy summary": [
+  "概要をコピー"
+ ],
+ "Software interfaces": [
+  "ソフトウェアインターフェース"
+ ],
+ "Fault recovery": [
+  "障害復旧"
+ ],
+ "Each one opens to photos and diagrams.": [
+  "開くと写真と図が表示されます。"
+ ],
+ "Team project at the BCX hackathon, February 2024": [
+  "BCXハッカソンのチームプロジェクト、2024年2月"
+ ],
+ "1st place, digital.auto & mobility challenge": [
+  "1位、digital.auto & mobility challenge"
+ ],
+ "Driver visual-assistance prototype with eye tracking, image processing and simulation.": [
+  "視線追跡、画像処理、シミュレーションを使った運転者向け視覚支援の試作品です。"
+ ],
+ "See how it works‖: Color Saves Life": [
+  "詳しく見る",
+  ": Color Saves Life"
+ ],
+ "SEA:ME automotive project": [
+  "SEA:MEの自動車プロジェクト"
+ ],
+ "Digital speedometer on a Raspberry Pi, built with CAN bus, D-Bus and Qt/QML.": [
+  "CANバス、D-Bus、Qt/QMLで作ったRaspberry Piのデジタル速度計です。"
+ ],
+ "Earprint‖Explore a YouTube Music library through artists, listening patterns and recommendations. Personal project, on hold.": [
+  "Earprint",
+  "YouTube Musicのライブラリをアーティスト、聴取傾向、おすすめから見ていきます。個人プロジェクトで、現在は休止中です。"
+ ],
+ "Bachelor’s degrees": [
+  "学士号"
+ ],
+ "Korea National Open University, Prime College": [
+  "Korea National Open University, Prime College"
+ ],
+ "Korea National Open University": [
+  "Korea National Open University"
+ ],
+ "Academic Credit Bank System": [
+  "Academic Credit Bank System"
+ ],
+ "Feb 2025": [
+  "2025年2月"
+ ],
+ "Aug 2022": [
+  "2022年8月"
+ ],
+ "Aug 2020": [
+  "2020年8月"
+ ],
+ "Training programs": [
+  "研修プログラム"
+ ],
+ "Automotive and mobility software, Wolfsburg": [
+  "自動車・モビリティソフトウェア、ヴォルフスブルク"
+ ],
+ "Software engineering, Seoul and Wolfsburg": [
+  "ソフトウェア工学、ソウルとヴォルフスブルク"
+ ],
+ "Processes & pipes": [
+  "プロセスとパイプ"
+ ],
+ "Network programming": [
+  "ネットワークプログラミング"
+ ],
+ "UI design basics": [
+  "UIデザインの基礎"
+ ],
+ "Updated ‖⟦⟧": [
+  "更新 "
+ ],
+ "Pet": [
+  "ペット"
+ ],
+ "Black cat": [
+  "黒猫"
+ ],
+ "Grey cat": [
+  "灰色の猫"
+ ],
+ "Husky": [
+  "ハスキー"
+ ],
+ "Puppy": [
+  "子犬"
+ ],
+ "Fox": [
+  "キツネ"
+ ],
+ "None": [
+  "なし"
+ ],
+ "Stickers": [
+  "ステッカー"
+ ],
+ "Stuck on": [
+  "貼る"
+ ],
+ "Peeled off": [
+  "はがす"
+ ],
+ "Close‖: Color Saves Life": [
+  "閉じる",
+  ": Color Saves Life"
+ ],
+ "Close‖: PiRacer Instrument Cluster": [
+  "閉じる",
+  ": PiRacer Instrument Cluster"
+ ],
+ "See how it works‖: PiRacer Instrument Cluster": [
+  "詳しく見る",
+  ": PiRacer Instrument Cluster"
+ ],
+ "KLA": [
+  "KLA"
+ ],
+ "Pickit 3D": [
+  "Pickit 3D"
+ ],
+ "Bosch": [
+  "Bosch"
+ ],
+ "Color Saves Life": [
+  "Color Saves Life"
+ ],
+ "PiRacer Instrument Cluster": [
+  "PiRacer Instrument Cluster"
+ ],
+ "C++": [
+  "C++"
+ ],
+ "Python": [
+  "Python"
+ ],
+ "WebSocket": [
+  "WebSocket"
+ ],
+ "React": [
+  "React"
+ ],
+ "C": [
+  "C"
+ ],
+ "Git": [
+  "Git"
+ ],
+ "Shell / Bash": [
+  "Shell / Bash"
+ ],
+ "JavaScript": [
+  "JavaScript"
+ ],
+ "TypeScript": [
+  "TypeScript"
+ ],
+ "HTML": [
+  "HTML"
+ ],
+ "CSS": [
+  "CSS"
+ ],
+ "CARLA": [
+  "CARLA"
+ ],
+ "Docker": [
+  "Docker"
+ ],
+ "Linux": [
+  "Linux"
+ ],
+ "Docker Compose": [
+  "Docker Compose"
+ ],
+ "Figma": [
+  "Figma"
+ ],
+ "C#": [
+  "C#"
+ ],
+ "Java": [
+  "Java"
+ ],
+ "NGINX": [
+  "NGINX"
+ ],
+ "Unity": [
+  "Unity"
+ ],
+ "Matplotlib": [
+  "Matplotlib"
+ ],
+ "MNE": [
+  "MNE"
  ]
 }

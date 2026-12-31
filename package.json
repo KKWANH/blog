@@ -21,7 +21,8 @@
     "test:security": "node scripts/check-security.mjs",
     "start": "next start",
     "lint": "eslint .",
-    "cv:submission": "node scripts/print-submission-cv.mjs"
+    "cv:pdf": "node scripts/print-cv.mjs",
+    "cv:submission": "node scripts/print-cv.mjs --submission"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

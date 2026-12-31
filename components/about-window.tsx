@@ -24,14 +24,20 @@ export function AboutWindow({ children }: { children: ReactNode }) {
     const look = () => {
       wait = 0
       const line = body.getBoundingClientRect().top + 60
-      const passed = ids.filter((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= line)
+      // The two projects stand side by side: of parts at one height the linked one counts, otherwise the first.
+      let found = 'card', height = -Infinity
+      for (const id of ids) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top ?? Infinity
+        if (top <= line && (top > height + 1 || (top > height - 1 && `#${id}` === location.hash))) { found = id; height = top }
+      }
       const end = body.scrollTop > 0 && body.scrollTop + body.clientHeight >= body.scrollHeight - 4
-      setCurrent(end ? 'skills' : passed.at(-1) ?? 'card')
+      setCurrent(end ? 'skills' : found)
     }
     const scrolled = () => { wait ||= requestAnimationFrame(look) }
     look()
     body.addEventListener('scroll', scrolled, { passive: true })
-    return () => { cancelAnimationFrame(wait); body.removeEventListener('scroll', scrolled) }
+    window.addEventListener('hashchange', scrolled)
+    return () => { cancelAnimationFrame(wait); body.removeEventListener('scroll', scrolled); window.removeEventListener('hashchange', scrolled) }
   }, [])
 
   const row = (id: string, label: string, icon?: ReactNode) => (

@@ -76,7 +76,7 @@
   user-select: text;
 }
 .paper-card-focus { margin: 0; font-size: max(.74rem, 2.85cqi); line-height: 1.4; letter-spacing: .02em; color: #31533c; }
-.paper-mobile-focus { display: none; color: var(--muted-foreground); font-size: .76rem; line-height: 1.6; margin-top: .8rem; }
+.paper-lead { max-width: 34em; margin-top: 28px; font-size: 1.15rem; line-height: 1.6; text-wrap: pretty; }
 
 /* Ginza base: no rule; the contact block sits bottom-left, the QR seal bottom-right. */
 .paper-card-base { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; width: 100%; text-align: left; }
@@ -96,9 +96,9 @@
 /* Light site theme: the same card on Forest Edge stock. */
 /* The QR keeps dark-on-light modules so every reader scans it: a small ivory seal on the green stock. */
 
-.paper-card-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.7rem; }
+.paper-card-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 20px; }
 .paper-card-links { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .5rem; }
-.paper-card-links a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--muted-foreground); font-size: .8rem; }
+.paper-card-links :is(a, button) { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--muted-foreground); font-size: .9rem; text-decoration: none; }
 .paper-card-links svg { width: 15px; height: 15px; }
 .paper-card-links a:hover { color: var(--warm-accent); }
 .paper-card-links a:hover svg { transform: translate(1px, -1px); }
@@ -129,7 +129,6 @@ html[data-motion="off"] .portrait-contact-sheet a { transform: none; transition:
   .paper-card-actions { margin-top: 1.4rem; }
   .paper-card-actions .action-button { flex: 1 1 8rem; font-size: .85rem; padding-inline: .7rem; }
   .paper-card-links { gap: .2rem 1rem; }
-  .paper-card-links a { font-size: .76rem; }
   .portrait-companion { max-width: 100%; min-width: 0; overflow: hidden; justify-self: stretch; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -137,7 +136,6 @@ html[data-motion="off"] .portrait-contact-sheet a { transform: none; transition:
 }
 @container (max-width:310px) {
   .paper-card-focus { display: none; }
-  .paper-mobile-focus { display: block; }
 }
 /* Container-relative rem thresholds also respond to enlarged text. Keep this
    after viewport rules so the readable stacked arrangement remains authoritative. */

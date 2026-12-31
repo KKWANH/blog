@@ -47,6 +47,8 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 ### 3. About Page Hierarchy & Content
 - Section Order: Business Card → Experience (`#work`) → Projects (`#selected-work`) → Education (`#education`) → Skills (`#skills`).
 - Tenure beside the Experience heading is calculated from `lib/profile.ts` (`components/tenure.tsx`).
+- **Projects** with real pictures are cards (`components/selected-work.tsx`, picture first, details open below both); a project without one is the plain row under them. Jobs and Skills show tools as chips with their marks (`SkillChips`); the ids come from `skill-definitions.json`.
+- **Education** is two lists, degrees (sorted by end date) and training programs.
 - Skills shows a short summary by self-assessed familiarity. The button below it loads `components/skill-workbench.tsx` (icon list, mind map, repositories); `?view=map` or `?view=repositories` opens it directly. Within each group the icon list is sorted
   `◆ Strong` → `▲ Comfortable` → `◈ Used before` → `○ Learning` → unrated.
 - Breadcrumbs: Removed redundant `Home / About` from top of About page.
@@ -70,9 +72,10 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
   - Free Vercel KV / Upstash Redis database provides `KV_REST_API_URL` and `KV_REST_API_TOKEN` which are natively recognized.
 
 ### 5. CV (`/cv` & `/CV.pdf`)
-- Standalone HTML route at `/cv` using modern architectural display typography (`Syne` 800 Ultra-Bold) for name.
-- Proper hackathon award wording: `1st Place` / `WINNER` for Color Saves Life at BCX 2024.
-- Clean language line: `Korean: Native · English: Fluent (IELTS 7.5, 2025) · Japanese: Learner`.
+- `/cv` (`components/html-cv.tsx`, styles at the end of `styles/notebook.css`, text in `contents/cv-content.json`): one A4 sheet in Figtree. Section names stand in a narrow left column in red, everything else on one edge beside them. Each entry keeps its date in the same line of the source, so text taken from the PDF reads in order.
+- **`public/CV.pdf` is printed from that page.** After any change to the CV run `npm run cv:pdf` (dev server running; `CV_ORIGIN=http://localhost:<port>` if not 3100), check that it is one page, and commit the file. The local copy with grades: `npm run cv:submission`.
+- Hackathon award wording: `1st place` for Color Saves Life at BCX 2024.
+- Language line: `Korean: Native, English: Fluent (IELTS 7.5, 2025), Japanese: Learner`.
 - Full URLs for LinkedIn (`linkedin.com/in/kwanhokim`) and GitHub (`github.com/KKWANH`).
 - Degrees clearly split into discrete rows.
 

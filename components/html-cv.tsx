@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Download, Printer, Copy, Check } from 'lucide-react'
 import content from '@/contents/cv-content.json'
 
@@ -36,7 +36,7 @@ export function HtmlCv({ gpa }: { gpa?: Record<string, string> } = {}) {
     return () => observer.disconnect()
   }, [])
 
-  const selectedProjects = content.projects.filter((p) => (p as { includeInCV?: boolean }).includeInCV !== false)
+  const selectedProjects = content.projects.filter((project) => project.includeInCV)
 
   return (
     <div className="html-cv-container">
@@ -63,145 +63,81 @@ export function HtmlCv({ gpa }: { gpa?: Record<string, string> } = {}) {
           <header className="cv-header">
             <div>
               <h1 className="cv-name">{content.name}</h1>
-              <p className="cv-role">{content.role.split(' · ').map((part) => <span key={part}>{part}</span>)}</p>
+              {content.role.split(' · ').map((part) => <p key={part} className="cv-role">{part}</p>)}
             </div>
-            {/* Three right-aligned lines beside the name: both header edges are used and the page keeps its line budget. */}
             <div className="cv-contact">
-              <p>{content.location}<span className="cv-sep" aria-hidden="true">{" \u00b7 "}</span><a href={`tel:${content.phone.replace(/\s/g, '')}`}>{content.phone}</a></p>
-              <p><a href={`mailto:${content.email}`}>{content.email}</a><span className="cv-sep" aria-hidden="true">{" \u00b7 "}</span><a href={content.website}>kwanho.dev</a></p>
-              <p><a href={content.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/kwanhokim</a><span className="cv-sep" aria-hidden="true">{" \u00b7 "}</span><a href={content.github} target="_blank" rel="noopener noreferrer">github.com/KKWANH</a></p>
+              <p>{content.location}</p>
+              <p><a href={`tel:${content.phone.replace(/\s/g, '')}`}>{content.phone}</a></p>
+              <p><a href={`mailto:${content.email}`}>{content.email}</a></p>
+              <p><a href={content.website}>kwanho.dev</a></p>
+              <p><a href={content.linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/kwanhokim</a></p>
+              <p><a href={content.github} target="_blank" rel="noopener noreferrer">github.com/KKWANH</a></p>
             </div>
           </header>
 
-          <p className="cv-summary">{(content as { summary?: string }).summary}</p>
+          {/* Section names stand in the left column, everything else on one edge beside them. In the source each entry
+              keeps its own date and place, so text taken from the PDF reads in order. */}
+          <Section title="Profile"><p>{content.summary}</p></Section>
 
-          <section className="cv-section">
-            <h2 className="section-title">Experience</h2>
+          <Section title="Experience">
             {content.experience.map((job) => (
-              <article key={job.company} className="cv-job">
-                <div className="job-linear-heading">
-                  <h3>{job.company}</h3>{' '}
-                  <strong>{job.role}</strong>{' '}
-                  <time>
-                    {job.dates}
-                    <span> · {job.location}</span>
-                  </time>
+              <article key={job.company} className="cv-entry">
+                <div className="cv-line">
+                  <h3>{job.company}, <span>{job.role}</span></h3>{' '}
+                  <time>{job.dates}</time>
                 </div>
-                <div className="job-body">
-                  <ul>
-                    {(job as { currentFocus?: string }).currentFocus ? (
-                      <li className="job-progress">
-                        {(job as { currentFocus?: string }).currentFocus} <span>(in progress)</span>
-                      </li>
-                    ) : null}
-                    {job.bullets.map((bullet) => (
-                      <li key={bullet}>
-                        {renderEmphasized(bullet, (job as { emphasis?: string[] }).emphasis || [])}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <p className="cv-meta">{job.domain}, {job.location}</p>
+                <ul>
+                  {job.currentFocus ? <li>{job.currentFocus} (in progress).</li> : null}
+                  {job.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                </ul>
               </article>
             ))}
-          </section>
+          </Section>
 
-          <section className="cv-section">
-            <h2 className="section-title">Projects</h2>
-            {selectedProjects.map((project) => {
-              const award = (project as { award?: { credit: string; rank: string; scope: string; event: string } }).award
-              return (
-                <article key={project.name} className="award-project">
-                  {award ? (
-                    <div className="award-result">
-                      <span>Winner</span>{' '}
-                      <strong>{award.rank}</strong>
-                    </div>
-                  ) : null}
-                  <div>
-                    <div className="award-heading">
-                      <h3>
-                        <a href={project.link} target="_blank" rel="noopener noreferrer">
-                          {project.name}
-                        </a>
-                      </h3>
-                      <span>{project.dates}</span>
-                    </div>
-                    {award ? (
-                      <p className="award-scope">
-                        {award.scope} · {award.event}
-                      </p>
-                    ) : null}
-                    <p className="award-contribution">{project.description}</p>
-                  </div>
-                </article>
-              )
-            })}
-          </section>
+          <Section title={selectedProjects.length > 1 ? 'Projects' : 'Project'}>
+            {selectedProjects.map((project) => (
+              <article key={project.name} className="cv-entry">
+                <div className="cv-line">
+                  <h3><a href={project.link} target="_blank" rel="noopener noreferrer">{project.name}</a>{project.award ? <>, <span>{project.award.rank} place</span></> : null}</h3>{' '}
+                  <time>{project.dates}</time>
+                </div>
+                {project.award ? <p className="cv-meta">{project.award.scope}, {project.award.event}</p> : null}
+                <p>{project.description}</p>
+              </article>
+            ))}
+          </Section>
 
-          <section className="cv-section">
-            <h2 className="section-title">Technical skills</h2>
+          <Section title="Skills">
             {/* One paragraph per row so text extraction keeps each label with its values. */}
-            <div className="skills-list">
-              {content.skills.map((skill) => (
-                <p key={skill.label}>
-                  <strong>{skill.label}</strong> {skill.text}
-                </p>
-              ))}
-            </div>
-          </section>
+            {content.skills.map((skill) => <p key={skill.label} className="cv-skill"><strong>{skill.label}</strong> <span>{skill.text}</span></p>)}
+          </Section>
 
-          {/* Single column rows: PDF text extraction reads each entry with its own date. */}
-          <section className="cv-section">
-            <h2 className="section-title">Education</h2>
+          <Section title="Education">
             {content.education.map((edu) => (
-              <p key={edu.name} className="cv-row">
-                <span><strong>{edu.name}</strong> · {((edu as { detailLines?: string[] }).detailLines || [edu.detail]).join(' · ')}{gpa?.[edu.name] ? ` · GPA ${gpa[edu.name]}` : null}</span>{' '}
-                <span className="cv-row-date">{edu.date}</span>
+              <p key={edu.name} className="cv-line">
+                <span><strong>{edu.name}</strong>, {edu.detail.replace(' · ', ', ')}{gpa?.[edu.name] ? `, GPA ${gpa[edu.name]}` : null}</span>{' '}
+                <time>{edu.date}</time>
               </p>
             ))}
-          </section>
+          </Section>
 
-          <section className="cv-section">
-            <h2 className="section-title">Training</h2>
-            {content.training.map((prog) => (
-              <p key={prog.id} className="cv-row">
-                <span><strong>{prog.name}</strong> · {prog.program} · {prog.location}</span>{' '}
-                <span className="cv-row-date">{prog.period || prog.status}</span>
+          <Section title="Training">
+            {content.training.map((program) => (
+              <p key={program.id} className="cv-line">
+                <span><strong>{program.name}</strong>, {program.program}, {program.location}</span>{' '}
+                <time>{program.period || program.status}</time>
               </p>
             ))}
-          </section>
+          </Section>
 
-          <footer className="cv-footer">
-            {content.languages}
-          </footer>
+          <Section title="Languages"><p>{content.languages.replaceAll(' · ', ', ')}</p></Section>
         </article>
       </div>
     </div>
   )
 }
 
-function renderEmphasized(text: string, phrases: string[]): React.ReactNode {
-  if (!phrases || phrases.length === 0) return text
-  let parts: React.ReactNode[] = [text]
-  for (const phrase of phrases) {
-    const next: React.ReactNode[] = []
-    for (const part of parts) {
-      if (typeof part !== 'string') {
-        next.push(part)
-        continue
-      }
-      const index = part.indexOf(phrase)
-      if (index === -1) {
-        next.push(part)
-      } else {
-        const before = part.slice(0, index)
-        const after = part.slice(index + phrase.length)
-        if (before) next.push(before)
-        next.push(<strong key={phrase}>{phrase}</strong>)
-        if (after) next.push(after)
-      }
-    }
-    parts = next
-  }
-  return parts
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return <section className="cv-section"><h2>{title}</h2><div>{children}</div></section>
 }

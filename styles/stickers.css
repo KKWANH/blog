@@ -25,7 +25,6 @@ html[data-stickers="off"] :is(.loose-stickers, .hello-sticker, .atlas-sticker, .
 /* About, Map, not found and note titles */
 .track-award.track-award { align-items: center; gap: 12px; padding: 0; border: 0; }
 .track-award .sticker { flex: none; width: 72px; margin: -10px 0; }
-.selected-work-award .sticker { width: 58px; }
 .atlas-sticker { float: right; width: 74px; margin: 20px 0 0 8px; --tilt: 6deg; }
 .alert-window .notebook-error .sticker { width: 104px; margin-bottom: 18px; }
 .note-sticker { float: right; width: 112px; margin: -4px 6px 8px 24px; --tilt: 5deg; }

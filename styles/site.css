@@ -288,26 +288,67 @@ html[data-motion="on"] .desk-pet {
 .profile-section-heading { margin-bottom: 14px; }
 .profile-section-heading h2 { font-size: 1.55rem; }
 .profile-section-heading > p { font-size: 1rem; }
-.job-list > li { display: grid; grid-template-columns: 112px minmax(0, 1fr) max-content; gap: 24px; padding: 22px 0; border-top: 1px solid var(--border); }
-.job-list .company-mark { margin-top: 3px; }
-.job-list h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 700; letter-spacing: -.015em; }
+.job-list > li { display: grid; grid-template-columns: 112px minmax(0, 1fr) max-content; gap: 24px; padding: 28px 0; border-top: 1px solid var(--border); }
+.job-list .company-mark { width: 112px; height: 56px; padding: 10px; }
+.job-list h3 { font-size: 1.2rem; line-height: 1.35; font-weight: 700; letter-spacing: -.015em; }
 .job-place, .job-period, .study-list p { color: var(--muted-foreground); line-height: 1.6; }
 .job-period { text-align: right; font-variant-numeric: tabular-nums; }
-.job-list > li > .job-period { padding-top: 4px; }
-.job-list ul { margin-top: 14px; padding-left: 18px; list-style: disc; max-width: 42em; line-height: 1.65; font-size: .97rem; }
-.job-list ul li + li { margin-top: 7px; }
-.job-list ul li::marker { color: var(--warm-accent); }
+.job-list > li > .job-period { padding-top: 3px; }
+.job-details { margin-top: 14px; padding-left: 18px; list-style: disc; max-width: 42em; line-height: 1.65; }
+.job-details li + li { margin-top: 6px; }
+.job-details li::marker { color: var(--border-strong); }
 :is(.job-list > li, .study-list > li):target { background: linear-gradient(90deg, transparent, #fff3cf 3% 97%, transparent); }
-.study-list > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 190px; gap: 28px; align-items: baseline; padding: 15px 0; border-top: 1px solid var(--border); }
-.study-list h3 { font-size: 1.1rem; font-weight: 650; }
-.selected-work-record { border-bottom: 0; border-top: 1px solid var(--border); }
-.selected-work-record h3 > :is(button, a) { display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 64px; padding: 14px 0; text-align: left; }
-.selected-work-record h3 > :is(button, a):hover .project-record-titles strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--warm-accent); }
-.project-record-titles small, .selected-work-topic { font-size: .95rem; font-weight: 400; }
-.selected-work-topic { max-width: 44ch; }
+
+/* Tools as marks with names */
+.skill-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.skill-chips li { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px 0 6px; border-radius: 6px; background: var(--muted); font-size: .9rem; line-height: 1.2; }
+.skill-chips .career-icon { border: 0; background: none; padding: 2px; }
+.job-list .skill-chips { margin-top: 18px; }
 .skill-summary { margin-bottom: 24px; }
-.skill-summary > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 28px; padding: 15px 0; border-top: 1px solid var(--border); line-height: 1.6; }
-.skill-summary dt { font-weight: 650; }
+.skill-summary > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--border); }
+.skill-summary dt { padding-top: 5px; font-weight: 650; }
+.skill-summary [data-level="strong"] dt { padding-top: 11px; }
+.skill-summary [data-level="strong"] li { min-height: 44px; padding: 0 18px 0 10px; font-size: 1.05rem; font-weight: 650; }
+.skill-summary [data-level="strong"] .career-icon { width: 28px; height: 28px; flex-basis: 28px; }
+
+/* Projects show the real thing first */
+.selected-work-detail { grid-column: 1 / -1; order: 1; min-width: 0; padding: 24px; border-radius: 10px; background: var(--muted); }
+/* The card above already has the name, the prize and the summary. */
+.selected-work-detail :is(.evidence-heading, .evidence-summary) { display: none; }
+.selected-work-detail .evidence-views button { background: #fff; font-size: .9rem; }
+.selected-work-detail .evidence-views button[aria-pressed="true"] { background: var(--foreground); border-color: var(--foreground); color: #fff; }
+.selected-work-detail .evidence-image > a { aspect-ratio: auto; }
+.selected-work-detail .evidence-image img { max-height: 560px; }
+.selected-work-detail :is(figcaption, .evidence-contribution p, .evidence-contribution .text-link) { font-size: .9rem; }
+.selected-work-detail .evidence-image figcaption a { display: inline-flex; align-items: center; gap: 4px; }
+.selected-work-detail figcaption svg { width: 14px; height: 14px; }
+.work-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.work-card { position: relative; display: flex; flex-direction: column; min-width: 0; line-height: 1.6; scroll-margin-top: 24px; }
+.work-picture { aspect-ratio: 16 / 9; margin-bottom: 18px; overflow: hidden; border-radius: 10px; background: var(--muted); }
+.work-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.work-picture[data-project="piracer-instrument"] img { object-position: 50% 42%; }
+.work-award { position: absolute; top: -18px; right: -10px; width: 92px; --tilt: 7deg; }
+.work-card h3 { font-size: 1.2rem; line-height: 1.35; font-weight: 700; letter-spacing: -.015em; }
+.work-context { color: var(--muted-foreground); }
+.work-result { font-weight: 650; }
+.work-card p:last-of-type { margin-top: 8px; }
+.work-card button { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; margin-top: auto; font-weight: 650; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px; }
+.work-card button:hover { text-decoration-color: var(--warm-accent); }
+.work-card button svg { width: 17px; height: 17px; transition: transform 160ms ease-out; }
+.work-card[data-open="true"] button svg { transform: rotate(180deg); }
+.work-more { display: grid; grid-template-columns: 40px minmax(0, 1fr) 18px; align-items: center; gap: 16px; margin-top: 32px; padding: 18px 0; border-block: 1px solid var(--border); line-height: 1.55; }
+.work-more img { border-radius: 8px; }
+.work-more :is(strong, small) { display: block; }
+.work-more strong { font-size: 1.05rem; font-weight: 700; }
+.work-more small { color: var(--muted-foreground); font-size: 1rem; }
+.work-more > svg { width: 18px; height: 18px; }
+.work-more:hover strong { text-decoration: underline; text-decoration-color: var(--warm-accent); text-underline-offset: 4px; }
+
+.study-groups { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; }
+.study-groups h3 { padding-bottom: 12px; color: var(--muted-foreground); font-weight: 600; }
+.study-list > li { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 2px 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--border); }
+.study-list h4 { font-size: 1.05rem; font-weight: 650; }
+.study-list > li > p:last-child { grid-column: 1 / -1; }
 #skill-workbench .skill-explorer { margin-top: 36px; }
 .skill-evidence { margin-top: 28px; padding: 22px 26px 28px; border: 1px solid var(--border-strong); border-radius: 9px; scroll-margin-top: calc(var(--site-header-height, 57px) + 20px); outline: none; }
 .skill-evidence-head { display: flex; align-items: center; gap: 12px; }
@@ -323,12 +364,13 @@ html[data-motion="on"] .desk-pet {
   .job-list > li { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
   .job-list > li > div { grid-column: 1 / -1; grid-row: 2; }
   .job-list > li > .job-period { grid-column: 2; grid-row: 1; align-self: center; padding: 0; }
-  .study-list .job-period { text-align: left; }
-  .selected-work-record h3 > :is(button, a) { display: grid; grid-template-columns: 24px minmax(0, 1fr) 18px; gap: 6px 14px; }
-  .selected-work-topic, .selected-work-award { grid-column: 2 / -1; margin: 0; }
-  .selected-work-chevron { grid-column: 3; grid-row: 1; margin: 0; }
-  .study-list > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .skill-summary > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .job-list .company-mark { width: 88px; height: 44px; padding: 7px; }
+  .work-cards, .study-groups { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .selected-work-detail { order: 0; padding: 16px; }
+  .work-cards { margin-top: 22px; }
+  .work-award { right: -4px; }
+  .skill-summary > div { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .skill-summary > div > dt { padding: 0 !important; }
 }
 
 /* The photo viewer stays dark so the picture, not the page, is the brightest thing. */
