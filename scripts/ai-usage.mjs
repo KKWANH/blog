@@ -65,13 +65,13 @@ async function claudeWork() {
   return { days: [...days.values()], models: [...models.values()].sort((a, b) => b.main.output + b.agents.output - a.main.output - a.agents.output) }
 }
 
-/** "Jan 4, 5am (Asia/Seoul)" or "2:40am (Asia/Seoul)" as a moment, in this computer's own time. */
+/** "Jan 4, 2027 at 5am (Asia/Seoul)", "Jan 4, 5am" or "2:40am (Asia/Seoul)" as a moment, in this computer's own time. */
 export function resetTime(text, now = new Date()) {
-  const found = /(?:([A-Z][a-z]{2}) (\d{1,2})(?:,| at)? )?(\d{1,2})(?::(\d{2}))?\s?(am|pm)/i.exec(text ?? '')
+  const found = /(?:([A-Z][a-z]{2}) (\d{1,2})(?:, (\d{4}))?(?:,| at)? )?(\d{1,2})(?::(\d{2}))?\s?(am|pm)/i.exec(text ?? '')
   if (!found) return null
-  const [, month, day, hour, minute = '0', half] = found, at = new Date(now)
+  const [, month, day, year, hour, minute = '0', half] = found, at = new Date(now)
   at.setHours(Number(hour) % 12 + (half.toLowerCase() === 'pm' ? 12 : 0), Number(minute), 0, 0)
-  if (month) { at.setMonth(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(month.toLowerCase()), Number(day)); if (at < now) at.setFullYear(at.getFullYear() + 1) }
+  if (month) { if (year) at.setFullYear(Number(year), 0, 1); at.setMonth(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(month.toLowerCase()), Number(day)); if (!year && at < now) at.setFullYear(at.getFullYear() + 1) }
   else if (at < now) at.setDate(at.getDate() + 1)
   return at.toISOString()
 }
