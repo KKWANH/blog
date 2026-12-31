@@ -1,6 +1,6 @@
 /* Map: a globe with a list beside it. On phones the globe stays on top and the list scrolls below. */
 .atlas-page { height: 100%; padding: 0; }
-.atlas-stage { display: grid; grid-template-columns: 400px minmax(0, 1fr); height: 100%; min-height: 18rem; border-radius: 0 0 9px 9px; overflow: clip; }
+.atlas-stage { display: grid; grid-template-columns: calc(400px * var(--ui)) minmax(0, 1fr); height: 100%; min-height: 18rem; border-radius: 0 0 9px 9px; overflow: clip; }
 .atlas-globe { position: relative; grid-column: 2; grid-row: 1; overflow: hidden; background: #f4f5f7; }
 .globe-canvas { position: absolute; inset: 0; }
 .globe-canvas .maplibregl-canvas:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: -4px; }
