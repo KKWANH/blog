@@ -210,6 +210,8 @@ html[data-motion="on"] .desk-icons a:is(:hover, :focus-visible) > svg { transfor
 .desk-pet > span { display: block; }
 .pet-picture { display: block; background-repeat: no-repeat; image-rendering: pixelated; transform-origin: 50% 100%; }
 .desk-pet > b { position: absolute; left: 50%; bottom: calc(100% + 3px); padding: 3px 7px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px #17191c38; color: #17191c; font: 600 12px/1.2 var(--font-sans); white-space: nowrap; translate: -50% 0; pointer-events: none; }
+.desk-pet[data-words] > b { left: calc(100% + 4px); bottom: 40%; translate: none; }
+.desk-pet[data-words="left"] > b { left: auto; right: calc(100% + 4px); }
 @keyframes pet-frames { to { background-position-x: var(--end); } }
 @keyframes pet-hop { 30% { transform: translateY(-12px); } 60%, 100% { transform: none; } }
 @keyframes pet-land { 0% { transform: scale(1.18, .75); } 60% { transform: scale(.96, 1.05); } }
@@ -221,6 +223,19 @@ html[data-motion="on"] .desk-pet {
   &[data-act="held"] > span { transform-origin: 50% 0; animation: pet-held 340ms ease-in-out infinite alternate; }
   &[data-act="sleep"] > span { transform-origin: 50% 100%; animation: pet-doze 3s ease-in-out infinite; }
 }
+
+/* New Year: a box of fireworks on the Profile window, and the evening that falls while they fly (components/desktop/new-year.tsx) */
+.new-year { position: absolute; z-index: 2; right: 128px; bottom: 100%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.new-year svg { display: block; transform-origin: 50% 100%; transition: transform 140ms ease-out; }
+.new-year:active svg { transform: scale(1.08, .88); }
+.new-year:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: 3px; }
+.desk-window[data-full="true"] .new-year { display: none; }
+@keyframes new-year-spark { 50% { fill: #ff5d2e; } }
+html[data-motion="on"] .new-year-spark { animation: new-year-spark 700ms steps(1) infinite; }
+@media (hover: hover) { html[data-motion="on"] .new-year:hover svg { transform: translateY(-3px); } }
+.new-year-sky { position: fixed; inset: 0; z-index: 30; pointer-events: none; background: #080b24d1; opacity: 0; transition: opacity 600ms; }
+.new-year-sky[data-lit="true"] { opacity: 1; }
+.new-year-sky canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
 
 @media (max-width: 1060px) {
   .desk-hello { grid-column: 1 / -1; grid-row: auto; }
@@ -396,7 +411,7 @@ html[data-motion="on"] .translate-notice i { animation: translate-bar 500ms line
 /* On paper a page is only its text: no wallpaper, window or menus. */
 @media print {
   .desk-page, .page-window.page-window, .window-body, .desk { display: block !important; width: auto !important; height: auto !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; overflow: visible !important; }
-  .desk-page::before, .desk-page::after, .page-window > .desk-bar, .bar-buttons, .desk-pet, .desk-icons, .translate-notice, .notes-side, .notes-tabs, .notes-menu, .note-toc { display: none !important; }
+  .desk-page::before, .desk-page::after, .page-window > .desk-bar, .bar-buttons, .desk-pet, .new-year, .new-year-sky, .desk-icons, .translate-notice, .notes-side, .notes-tabs, .notes-menu, .note-toc { display: none !important; }
   .notes-frame, .note-page { display: block !important; padding: 0 !important; }
 }
 @media (max-width: 700px) {

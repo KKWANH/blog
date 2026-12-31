@@ -47,6 +47,8 @@ export default function Pet({ kind }: { kind: string }) {
       spot.current.x = clamp(spot.current.x, HALF, width - HALF)
       const now = here()
       put(now.x, now.top, spot.current.node === bar)
+      // No room for words above its head: they go beside it.
+      if (now.top - TALL > 28) delete node.dataset.words; else node.dataset.words = now.x > innerWidth - 170 ? 'left' : 'right'
     }
     function stop() { clearTimeout(timer); cancelAnimationFrame(tick) }
     function pose(next: Act, words = '', time = 0, then = decide) {
@@ -128,6 +130,13 @@ export default function Pet({ kind }: { kind: string }) {
 
     pat.current = () => { if (dragged) { dragged = false; return } stop(); clearTimeout(timer); setAct('happy'); setSay('♥'); timer = window.setTimeout(decide, 1700) }
 
+    /** Something on the desk speaks through the pet, when it is not busy in the air or in the hand. */
+    const speak = (event: Event) => {
+      if (['held', 'air'].includes(node.dataset.act ?? '')) return
+      stop(); setAct(enabled ? 'happy' : 'sit'); setSay((event as CustomEvent<string>).detail)
+      timer = window.setTimeout(() => { setSay(''); decide() }, 6000)
+    }
+
     function take(event: PointerEvent) {
       if (event.button !== 0) return
       dragged = false
@@ -163,11 +172,12 @@ export default function Pet({ kind }: { kind: string }) {
     page.querySelectorAll('.desk-window').forEach((ledge) => { moved.observe(ledge, { attributes: true, attributeFilter: ['style'] }); resized.observe(ledge) })
     resized.observe(page)
     addEventListener('resize', resting)
+    addEventListener('desk:pet-say', speak)
     addEventListener('pointermove', watch, { passive: true })
     node.addEventListener('pointerdown', take)
     return () => {
       stop(); moved.disconnect(); resized.disconnect()
-      removeEventListener('resize', resting); removeEventListener('pointermove', watch); node.removeEventListener('pointerdown', take)
+      removeEventListener('resize', resting); removeEventListener('desk:pet-say', speak); removeEventListener('pointermove', watch); node.removeEventListener('pointerdown', take)
     }
   }, [enabled, kind, sheet, HALF, TALL])
 
