@@ -1,0 +1,358 @@
+{
+ "Home": [
+  "홈"
+ ],
+ "Notes": [
+  "노트"
+ ],
+ "About": [
+  "소개"
+ ],
+ "Map": [
+  "지도"
+ ],
+ "CV": [
+  "이력서"
+ ],
+ "About me": [
+  "소개"
+ ],
+ "Device software & machine interfaces": [
+  "디바이스 소프트웨어 및 머신 인터페이스"
+ ],
+ "Read the CV": [
+  "이력서 보기"
+ ],
+ "Email Kwanho": [
+  "Kwanho에게 이메일 보내기"
+ ],
+ "Save contact": [
+  "연락처 저장"
+ ],
+ "Standalone card & QR": [
+  "단독 명함 및 QR"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Copy profile summary": [
+  "프로필 요약 복사"
+ ],
+ "View portrait": [
+  "인물 사진 보기"
+ ],
+ "Scroll the portraits · Tap to expand": [
+  "인물 사진 스크롤 · 탭하여 확대"
+ ],
+ "Experience": [
+  "경력"
+ ],
+ "1.5+ yrs‖ in industry, ‖6+ yrs‖ of writing software.": [
+  "1.5년 이상",
+  "의 실무 경력, ",
+  "6년 이상",
+  "의 소프트웨어 개발 경력이 있습니다."
+ ],
+ "C++ Engineer‖KLA": [
+  "C++ 엔지니어",
+  "KLA"
+ ],
+ "ICOS Division · Zeta team‖Leuven, Belgium": [
+  "ICOS 사업부 · Zeta 팀",
+  "벨기에 루벤"
+ ],
+ "Designing and implementing fault recovery for the equipment’s lift mechanism in C++, with team review (in progress).": [
+  "장비 리프트 메커니즘의 장애 복구 기능을 C++로 설계 및 구현하고 있으며, 팀 리뷰를 받고 있습니다(진행 중)."
+ ],
+ "Exposed the camera’s device-reported white-balance settings in the operator UI.": [
+  "카메라 장치가 보고하는 화이트 밸런스 설정을 작업자 UI에 노출했습니다."
+ ],
+ "Refactored serial device control and logging into a shared equipment layer.": [
+  "시리얼 장치 제어 및 로깅 코드를 공통 장비 계층으로 리팩토링했습니다."
+ ],
+ "Aug 2026–Present‖5 mos": [
+  "2026년 8월–현재",
+  "5개월"
+ ],
+ "Research & Software Engineer‖Pickit 3D": [
+  "리서치 및 소프트웨어 엔지니어",
+  "Pickit 3D"
+ ],
+ "System design & integration‖Leuven, Belgium": [
+  "시스템 설계 및 통합",
+  "벨기에 루벤"
+ ],
+ "Traced a field communication failure to a port conflict, shipped the fix and documented checks against recurrence.": [
+  "현장에서 발생한 통신 장애의 원인이 포트 충돌임을 파악해 수정 사항을 배포하고, 재발 방지 점검 항목을 문서화했습니다."
+ ],
+ "Built a reusable Python WebSocket client with reconnect, backoff and message validation, shared across internal tools.": [
+  "재연결, 백오프, 메시지 검증 기능을 갖춘 재사용 가능한 Python WebSocket 클라이언트를 구현해 내부 도구 전반에서 공유했습니다."
+ ],
+ "Built a timezone-aware log download and conversion workflow with a multilingual UI for incident triage.": [
+  "장애 분석을 위해 시간대를 반영한 로그 다운로드 및 변환 워크플로우와 다국어 UI를 구축했습니다."
+ ],
+ "Developed system and network configuration screens with input validation and safe defaults.": [
+  "입력값 검증과 안전한 기본값을 적용한 시스템 및 네트워크 설정 화면을 개발했습니다."
+ ],
+ "Aug 2025–Mar 2026‖8 mos": [
+  "2025년 8월–2026년 3월",
+  "8개월"
+ ],
+ "V2X Communication Intern‖Bosch": [
+  "V2X 통신 인턴",
+  "Bosch"
+ ],
+ "Vehicle communication‖Hildesheim, Germany": [
+  "차량 통신",
+  "독일 힐데스하임"
+ ],
+ "Built a V2X demonstrator for safety-critical scenarios; defined message interfaces and validated end-to-end behaviour in test runs.": [
+  "안전 중요 시나리오용 V2X 데모를 구축하고 메시지 인터페이스를 정의했으며, 테스트 실행을 통해 종단 간 동작을 검증했습니다."
+ ],
+ "Integrated communication modules behind explicit data contracts between components.": [
+  "컴포넌트 간 명시적인 데이터 계약을 기반으로 통신 모듈을 통합했습니다."
+ ],
+ "Built the operator interface for an eBike safety prototype in React.": [
+  "React로 eBike 안전 프로토타입의 작업자 인터페이스를 구축했습니다."
+ ],
+ "Jun–Nov 2024‖6 mos": [
+  "2024년 6월–11월",
+  "6개월"
+ ],
+ "Projects": [
+  "프로젝트"
+ ],
+ "Open one for the demo film, photos and diagrams.": [
+  "항목을 열면 데모 영상, 사진, 다이어그램을 볼 수 있습니다."
+ ],
+ "Color Saves Life‖Feb 2024 · BCX Hackathon Team Project": [
+  "Color Saves Life",
+  "2024년 2월 · BCX 해커톤 팀 프로젝트"
+ ],
+ "Driver visual-assistance prototype: eye tracking, image processing and simulation": [
+  "운전자 시각 보조 프로토타입: 시선 추적, 영상 처리 및 시뮬레이션"
+ ],
+ "1st‖digital.auto & mobility challenge": [
+  "1위",
+  "digital.auto & mobility challenge"
+ ],
+ "PiRacer Instrument Cluster‖SEA:ME Automotive Project · Embedded Systems": [
+  "PiRacer Instrument Cluster",
+  "SEA:ME 자동차 프로젝트 · 임베디드 시스템"
+ ],
+ "Real-time digital speedometer cluster with CAN bus, D-Bus IPC & Qt/QML on Raspberry Pi": [
+  "Raspberry Pi 기반 CAN 버스, D-Bus IPC 및 Qt/QML 실시간 디지털 속도계 클러스터"
+ ],
+ "Earprint‖Personal project, on hold‖Explore a YouTube Music library through artists, listening patterns and recommendations": [
+  "Earprint",
+  "개인 프로젝트, 보류 중",
+  "아티스트, 청취 패턴, 추천을 통해 YouTube Music 라이브러리 탐색"
+ ],
+ "Education": [
+  "학력"
+ ],
+ "Mechatronics": [
+  "메카트로닉스"
+ ],
+ "Korea National Open University, Prime College‖Bachelor’s degree in progress.": [
+  "한국방송통신대학교 프라임칼리지",
+  "학사 학위 과정 재학 중입니다."
+ ],
+ "Feb 2026–Present": [
+  "2026년 2월–현재"
+ ],
+ "Artificial Intelligence": [
+  "인공지능"
+ ],
+ "Korea National Open University‖Bachelor’s degree.": [
+  "한국방송통신대학교",
+  "학사 학위."
+ ],
+ "Graduated Feb 2025": [
+  "2025년 2월 졸업"
+ ],
+ "Computer Engineering": [
+  "컴퓨터공학"
+ ],
+ "Academic Credit Bank System‖Bachelor’s degree.": [
+  "학점은행제",
+  "학사 학위."
+ ],
+ "Graduated Aug 2020": [
+  "2020년 8월 졸업"
+ ],
+ "Business Administration": [
+  "경영학"
+ ],
+ "Graduated Aug 2022": [
+  "2022년 8월 졸업"
+ ],
+ "42 Seoul / Wolfsburg": [
+  "42 Seoul / Wolfsburg"
+ ],
+ "Software engineering program": [
+  "소프트웨어 엔지니어링 과정"
+ ],
+ "Completed": [
+  "수료"
+ ],
+ "SEA:ME": [
+  "SEA:ME"
+ ],
+ "Automotive & Mobility": [
+  "자동차 및 모빌리티"
+ ],
+ "Jul 2023–Jun 2024": [
+  "2023년 7월–2024년 6월"
+ ],
+ "Skills": [
+  "기술"
+ ],
+ "My own rating of how well I know each one.": [
+  "각 기술의 숙련도를 스스로 평가한 기준입니다."
+ ],
+ "Strong": [
+  "능숙"
+ ],
+ "C++, C, Python, Git": [
+  "C++, C, Python, Git"
+ ],
+ "Comfortable": [
+  "활용 가능"
+ ],
+ "Shell / Bash, JavaScript, TypeScript, React, HTML, CSS, Software interfaces, Fault recovery, CARLA, Docker, Linux, Docker Compose, Processes & pipes, Network programming, Figma, UI design basics": [
+  "Shell / Bash, JavaScript, TypeScript, React, HTML, CSS, 소프트웨어 인터페이스, 장애 복구, CARLA, Docker, Linux, Docker Compose, 프로세스 및 파이프, 네트워크 프로그래밍, Figma, UI 디자인 기초"
+ ],
+ "Learning now": [
+  "학습 중"
+ ],
+ "C#, Java, NGINX, Unity, Matplotlib, MNE": [
+  "C#, Java, NGINX, Unity, Matplotlib, MNE"
+ ],
+ "See all 39 skills and where I used them": [
+  "39개 기술 전체와 활용 내역 보기"
+ ],
+ "Get in touch": [
+  "연락하기"
+ ],
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Copy email address": [
+  "이메일 주소 복사"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "CV (PDF)": [
+  "이력서 (PDF)"
+ ],
+ "Owner tools": [
+  "관리자 도구"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Last updated: ‖⟦⟧": [
+  "마지막 업데이트: "
+ ],
+ "Privacy & statistics": [
+  "개인정보 및 통계"
+ ],
+ "Visit statistics": [
+  "방문 통계"
+ ],
+ "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
+  "활성화하면 이 사이트는 공개 페이지 조회수, Google이나 LinkedIn 같은 대략적인 유입 경로, 페이지 간 이동 합계를 집계합니다. 알 수 없는 사이트는 “기타 외부” 항목에 함께 집계됩니다. 통계에는 IP 주소, URL 쿼리 문자열 또는 개별 방문 기록이 저장되지 않습니다."
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "선택적 쿠키는 무작위 식별자를 사용해 일일 재방문 브라우저 수와 세션을 집계합니다. 해당 수치는 동의한 방문자만 포함합니다. 언제든지 여기에서 동의를 철회할 수 있습니다."
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "이 설정은 탭 간에 선택 상태를 일관되게 유지하기 위해 필수 제어 쿠키를 사용합니다. 환경설정 쿠키는 동의 철회 여부를 기억합니다. 서버를 사용할 수 없는 경우, 방문자 집계를 재개하지 않고 재시도할 수 있도록 봉인된 철회 전용 토큰을 사용합니다."
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "이 배포 환경에서는 통계가 활성화되어 있지 않습니다."
+ ],
+ "Close": [
+  "닫기"
+ ],
+ "Pause motion": [
+  "움직임 일시정지"
+ ],
+ "Desktop": [
+  "데스크톱"
+ ],
+ "Business card": [
+  "명함"
+ ],
+ "Next wallpaper": [
+  "다음 배경화면"
+ ],
+ "Switch between Light and Retro": [
+  "라이트와 레트로 전환"
+ ],
+ "Look": [
+  "테마"
+ ],
+ "Light": [
+  "라이트"
+ ],
+ "Retro": [
+  "레트로"
+ ],
+ "Wallpaper": [
+  "배경화면"
+ ],
+ "Day": [
+  "낮"
+ ],
+ "Sunset": [
+  "노을"
+ ],
+ "Night": [
+  "밤"
+ ],
+ "Snow": [
+  "눈"
+ ],
+ "Sea": [
+  "바다"
+ ],
+ "Space": [
+  "우주"
+ ],
+ "Wafer": [
+  "웨이퍼"
+ ],
+ "Confetti": [
+  "컨페티"
+ ],
+ "Travel map": [
+  "여행 지도"
+ ],
+ "Plain": [
+  "단색"
+ ],
+ "Cat": [
+  "고양이"
+ ],
+ "At home": [
+  "집에 있음"
+ ],
+ "Out": [
+  "외출 중"
+ ],
+ "Opening project material…": [
+  "프로젝트 자료를 여는 중…"
+ ],
+ "Close the full list": [
+  "전체 목록 닫기"
+ ],
+ "Opening the skills…": [
+  "스킬 여는 중…"
+ ]
+}

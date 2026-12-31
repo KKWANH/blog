@@ -84,7 +84,7 @@ const run = (command, args, cwd) => new Promise((resolve, reject) => execFile(co
 }).stdin?.end())
 const ask = {
   gemini: (prompt) => run('agy', ['-p', prompt, '--mode', 'plan', '--sandbox', ...(process.env.AGY_MODEL ? ['--model', process.env.AGY_MODEL] : [])], work),
-  async ollama(prompt) { const response = await fetch('http://localhost:11434/api/generate', { method: 'POST', body: JSON.stringify({ model: process.env.OLLAMA_MODEL ?? 'gemma4:12b-nvfp4', prompt, stream: false, format: 'json', think: false, options: { num_ctx: 16384, temperature: 0.2 } }) }); return (await response.json()).response },
+  async ollama(prompt) { const response = await fetch('http://localhost:11434/api/generate', { method: 'POST', body: JSON.stringify({ model: process.env.OLLAMA_MODEL ?? 'gemma4:12b-nvfp4', prompt, stream: false, format: 'json', think: false, options: { num_ctx: 8192, num_predict: 3500, temperature: 0.2 } }) }); return (await response.json()).response },
 }[option('with') ?? 'gemini']
 
 async function translate(keys, language) {

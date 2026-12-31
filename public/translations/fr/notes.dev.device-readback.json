@@ -1,0 +1,226 @@
+{
+ "Home": [
+  "Accueil"
+ ],
+ "Notes": [
+  "Notes"
+ ],
+ "About": [
+  "À propos"
+ ],
+ "Map": [
+  "Carte"
+ ],
+ "CV": [
+  "CV"
+ ],
+ "글 목록": [
+  "Liste des articles"
+ ],
+ "노트": [
+  "Notes"
+ ],
+ "반도체": [
+  "Semi-conducteurs"
+ ],
+ "기초 이론 가이드": [
+  "Guide des bases théoriques"
+ ],
+ "회사": [
+  "Entreprise"
+ ],
+ "개발 자료": [
+  "Ressources de développement"
+ ],
+ "설정값과 실제값": [
+  "Consigne et valeur réelle"
+ ],
+ "AI 학습 가이드": [
+  "Guide d'apprentissage de l'IA"
+ ],
+ "A setting is not a readback": [
+  "Un réglage n'est pas une valeur relue"
+ ],
+ "Sending a value to a device is only part of changing it.": [
+  "Envoyer une valeur à un appareil n'est qu'une partie de sa modification."
+ ],
+ "A user enters a value in a camera settings panel and presses Apply. The call returns without an error. What should the panel show?": [
+  "Un utilisateur saisit une valeur dans le panneau de réglages d'une caméra et appuie sur Appliquer. L'appel se termine sans erreur. Que doit afficher le panneau ?"
+ ],
+ "Keeping the number the user typed is tempting. But the device may have rounded it, clamped it to a limit or rejected it in its current mode. A successful call and an unchanged input field do not, by themselves, tell the user which value is now in use.": [
+  "Il est tentant de conserver le nombre saisi par l'utilisateur. Mais l'appareil peut l'avoir arrondi, borné à une limite ou rejeté dans son mode actuel. Un appel réussi et un champ de saisie inchangé ne suffisent pas, à eux seuls, à indiquer quelle valeur est effectivement utilisée."
+ ],
+ "The example here is generic. The numbers are illustrative and do not describe a particular camera or equipment configuration.": [
+  "L'exemple présenté ici est générique. Les nombres sont fournis à titre illustratif et ne décrivent pas une caméra ni une configuration d'équipement particulière."
+ ],
+ "Keep the request and the readback separate": [
+  "Séparer la valeur demandée et la valeur relue"
+ ],
+ "Suppose a user requests a gain of ‖⟦1.237⟧‖. A device with coarser steps might report ‖⟦1.24⟧‖ after the write.": [
+  "Supposons qu'un utilisateur demande un gain de ",
+  ". Un appareil avec des pas plus larges pourrait renvoyer ",
+  " après l'écriture."
+ ],
+ "That difference is useful information. The interface can show the accepted value and explain the adjustment. If it continues to display ‖⟦1.237⟧‖, a later comparison with the camera can look like a fault even when the device behaved as specified.": [
+  "Cette différence est une information utile. L'interface peut afficher la valeur acceptée et expliquer l'ajustement. Si elle continue d'afficher ",
+  ", une comparaison ultérieure avec la caméra peut passer pour un défaut, même lorsque l'appareil s'est comporté conformément aux spécifications."
+ ],
+ "The software should keep the requested value long enough to compare it with the readback. Updating a cached field before the device responds makes that comparison harder.": [
+  "Le logiciel doit conserver la valeur demandée assez longtemps pour la comparer à la valeur relue. Mettre à jour un champ en cache avant la réponse de l'appareil rend cette comparaison plus difficile."
+ ],
+ "Check the device's mode": [
+  "Vérifier le mode de l'appareil"
+ ],
+ "Some settings depend on other settings. A manual value may be unavailable while automatic adjustment is enabled. A parameter may only be writable when acquisition has stopped.": [
+  "Certains réglages dépendent d'autres réglages. Une valeur manuelle peut être indisponible lorsque le réglage automatique est activé. Un paramètre peut n'être accessible en écriture que lorsque l'acquisition est arrêtée."
+ ],
+ "The relevant question is which operations the device allows in its current state. The interface should explain a known restriction before the user tries to apply an impossible change. The device response still needs checking: state can change between reading a capability and sending a command.": [
+  "La question pertinente est de savoir quelles opérations l'appareil autorise dans son état actuel. L'interface doit expliquer une restriction connue avant que l'utilisateur n'essaie d'appliquer une modification impossible. Il faut tout de même vérifier la réponse de l'appareil : l'état peut changer entre la lecture d'une capacité et l'envoi d'une commande."
+ ],
+ "Treat a failed read as a separate outcome": [
+  "Traiter un échec de lecture comme un résultat distinct"
+ ],
+ "Writing can succeed while the following read fails. Calling the entire operation a success hides the uncertainty. Calling it a failed write can be misleading too: the device may already have changed.": [
+  "L'écriture peut réussir alors que la lecture qui suit échoue. Présenter toute l'opération comme un succès masque l'incertitude. La qualifier d'échec d'écriture peut aussi être trompeur : l'appareil a peut-être déjà changé d'état."
+ ],
+ "A useful message is specific: “The setting was sent, but its current value could not be read.” Keep the last confirmed value distinct from a newly requested one. If the application offers a retry, make clear whether it repeats the read or the write.": [
+  "Un message utile est précis : « Le réglage a été envoyé, mais sa valeur actuelle n'a pas pu être lue. » Distinguez la dernière valeur confirmée d'une nouvelle valeur demandée. Si l'application propose de réessayer, précisez si elle répète la lecture ou l'écriture."
+ ],
+ "This distinction matters beyond cameras. Motor controllers, network devices and laboratory instruments can all have a gap between a command being sent and a state being confirmed.": [
+  "Cette distinction dépasse le cadre des caméras. Les contrôleurs de moteurs, les équipements réseau et les instruments de laboratoire peuvent tous présenter un décalage entre l'envoi d'une commande et la confirmation d'un état."
+ ],
+ "Know what the readback proves": [
+  "Savoir ce que prouve la valeur relue"
+ ],
+ "A matching readback confirms something about the device's reported configuration. It does not establish that an image is correct, that a value will survive a restart, or that every supported device behaves identically.": [
+  "Une valeur relue conforme confirme un élément de la configuration rapportée par l'appareil. Elle n'établit pas qu'une image est correcte, qu'une valeur persistera après un redémarrage, ni que tous les appareils pris en charge se comportent de manière identique."
+ ],
+ "Those questions need their own checks. Inspect an acquired frame for image behaviour. Restart and read again for persistence. Exercise another supported backend for compatibility. A simulator can help test how the application handles a response; it does not replace a check on the device.": [
+  "Ces questions demandent chacune leurs propres vérifications. Inspectez une image acquise pour le comportement de l'image. Redémarrez et relisez pour la persistance. Testez un autre backend pris en charge pour la compatibilité. Un simulateur peut aider à tester la façon dont l'application traite une réponse ; il ne remplace pas une vérification sur l'appareil."
+ ],
+ "Public reference": [
+  "Référence publique"
+ ],
+ "The ‖GenICam standard‖ provides background on camera feature access and control. A particular device's documentation remains the source for its supported ranges, access modes and acquisition restrictions.": [
+  "La ",
+  "norme GenICam",
+  " apporte des bases sur l'accès aux fonctionnalités et le contrôle des caméras. La documentation propre à chaque appareil reste la référence pour les plages prises en charge, les modes d'accès et les restrictions liées à l'acquisition."
+ ],
+ "Get in touch": [
+  "Me contacter"
+ ],
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Copy email address": [
+  "Copier l'adresse e-mail"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "CV (PDF)": [
+  "CV (PDF)"
+ ],
+ "Owner tools": [
+  "Outils propriétaire"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Last updated: ‖⟦⟧": [
+  "Dernière mise à jour : "
+ ],
+ "Privacy & statistics": [
+  "Confidentialité et statistiques"
+ ],
+ "Visit statistics": [
+  "Statistiques de visite"
+ ],
+ "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
+  "Lorsqu'elles sont activées, ce site comptabilise les vues de pages publiques, les sources de provenance générales telles que Google ou LinkedIn et les totaux de navigation d'une page à l'autre. Les sites inconnus partagent une catégorie « Autre site externe ». Les statistiques ne conservent ni adresse IP, ni chaîne de requête d'URL, ni historique de navigation individuel."
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "Des cookies optionnels utilisent un identifiant aléatoire pour compter chaque jour les navigateurs récurrents et les sessions. Ces chiffres ne concernent que les visiteurs qui y consentent. Vous pouvez retirer votre consentement ici à tout moment."
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "Ces paramètres utilisent un cookie de contrôle nécessaire pour garder vos choix cohérents d'un onglet à l'autre. Un cookie de préférence mémorise le retrait. Si le serveur est indisponible, un jeton scellé réservé à la révocation permet de réessayer sans reprendre le comptage des visites."
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "Les statistiques ne sont pas activées sur ce déploiement."
+ ],
+ "Close": [
+  "Fermer"
+ ],
+ "Pause motion": [
+  "Suspendre les animations"
+ ],
+ "Desktop": [
+  "Bureau"
+ ],
+ "Business card": [
+  "Carte de visite"
+ ],
+ "Next wallpaper": [
+  "Fond d'écran suivant"
+ ],
+ "Switch between Light and Retro": [
+  "Basculer entre Clair et Rétro"
+ ],
+ "Look": [
+  "Apparence"
+ ],
+ "Light": [
+  "Clair"
+ ],
+ "Retro": [
+  "Rétro"
+ ],
+ "Wallpaper": [
+  "Fond d'écran"
+ ],
+ "Day": [
+  "Jour"
+ ],
+ "Sunset": [
+  "Coucher de soleil"
+ ],
+ "Night": [
+  "Nuit"
+ ],
+ "Snow": [
+  "Neige"
+ ],
+ "Sea": [
+  "Mer"
+ ],
+ "Space": [
+  "Espace"
+ ],
+ "Wafer": [
+  "Wafer"
+ ],
+ "Confetti": [
+  "Confettis"
+ ],
+ "Travel map": [
+  "Carte de voyages"
+ ],
+ "Plain": [
+  "Uni"
+ ],
+ "Cat": [
+  "Chat"
+ ],
+ "At home": [
+  "À la maison"
+ ],
+ "Out": [
+  "Dehors"
+ ]
+}

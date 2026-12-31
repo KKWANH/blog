@@ -1,0 +1,155 @@
+{
+ "Home": [
+  "ホーム"
+ ],
+ "Notes": [
+  "ノート"
+ ],
+ "About": [
+  "プロフィール"
+ ],
+ "Map": [
+  "マップ"
+ ],
+ "CV": [
+  "CV"
+ ],
+ "글 목록": [
+  "記事一覧"
+ ],
+ "노트": [
+  "ノート"
+ ],
+ "반도체": [
+  "半導体"
+ ],
+ "기초 이론 가이드": [
+  "基礎理論ガイド"
+ ],
+ "회사": [
+  "会社"
+ ],
+ "개발 자료": [
+  "開発資料"
+ ],
+ "설정값과 실제값": [
+  "設定値と実際の値"
+ ],
+ "AI 학습 가이드": [
+  "AI学習ガイド"
+ ],
+ "Get in touch": [
+  "お問い合わせ"
+ ],
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Copy email address": [
+  "メールアドレスをコピー"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "CV (PDF)": [
+  "CV (PDF)"
+ ],
+ "Owner tools": [
+  "管理者ツール"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Privacy & statistics": [
+  "プライバシーと統計"
+ ],
+ "Visit statistics": [
+  "アクセス統計"
+ ],
+ "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
+  "有効な場合、このサイトは公開ページの閲覧数、GoogleやLinkedInなどの大まかな参照元、ページ間の遷移数の合計を集計します。不明なサイトは「その他の外部サイト」としてまとめてカウントされます。統計データにはIPアドレス、URLクエリ文字列、個人の閲覧履歴は保存されません。"
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "オプションのCookieでは、ランダムな識別子を使って日次のリピートブラウザ数とセッション数を集計します。これらの数値は同意した訪問者のみが対象です。同意はいつでもここで取り消せます。"
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "これらの設定では、タブ間で選択内容を一貫させるために必須の制御用Cookieを使用します。同意の取り消しは設定用Cookieに記録されます。サーバーが利用できない場合でも、封印された取り消し専用トークンにより、アクセス集計を再開することなく再試行できます。"
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "このデプロイでは統計機能が無効になっています。"
+ ],
+ "Close": [
+  "閉じる"
+ ],
+ "Pause motion": [
+  "アニメーションを一時停止"
+ ],
+ "Desktop": [
+  "デスクトップ"
+ ],
+ "Business card": [
+  "名刺"
+ ],
+ "Next wallpaper": [
+  "次の壁紙"
+ ],
+ "Switch between Light and Retro": [
+  "ライトとレトロを切り替え"
+ ],
+ "Look": [
+  "外観"
+ ],
+ "Light": [
+  "ライト"
+ ],
+ "Retro": [
+  "レトロ"
+ ],
+ "Wallpaper": [
+  "壁紙"
+ ],
+ "Day": [
+  "昼"
+ ],
+ "Sunset": [
+  "夕暮れ"
+ ],
+ "Night": [
+  "夜"
+ ],
+ "Snow": [
+  "雪"
+ ],
+ "Sea": [
+  "海"
+ ],
+ "Space": [
+  "宇宙"
+ ],
+ "Wafer": [
+  "ウェハー"
+ ],
+ "Confetti": [
+  "紙吹雪"
+ ],
+ "Travel map": [
+  "旅行マップ"
+ ],
+ "Plain": [
+  "無地"
+ ],
+ "Cat": [
+  "猫"
+ ],
+ "At home": [
+  "自宅"
+ ],
+ "Out": [
+  "外出"
+ ]
+}

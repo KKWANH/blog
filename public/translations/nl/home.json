@@ -1,0 +1,196 @@
+{
+ "Home": [
+  "Home"
+ ],
+ "Notes": [
+  "Notities"
+ ],
+ "About": [
+  "Over"
+ ],
+ "Map": [
+  "Kaart"
+ ],
+ "CV": [
+  "CV"
+ ],
+ "Hello": [
+  "Hallo"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Software engineer at KLA in Leuven, Belgium.": [
+  "Software engineer bij KLA in Leuven, België."
+ ],
+ "I write C++ device software for semiconductor inspection equipment: machine interfaces, and what happens when a machine needs to recover from a fault.": [
+  "Ik schrijf C++-apparaatsoftware voor inspectieapparatuur voor halfgeleiders: machine-interfaces en wat er gebeurt als een machine moet herstellen van een storing."
+ ],
+ "Read the CV": [
+  "Lees het CV"
+ ],
+ "About me": [
+  "Over mij"
+ ],
+ "Leuven, Belgium": [
+  "Leuven, België"
+ ],
+ "Work": [
+  "Werk"
+ ],
+ "KLA‖C++ Engineer‖Aug 2026–Present": [
+  "KLA",
+  "C++ Engineer",
+  "Aug 2026–heden"
+ ],
+ "Pickit 3D‖Research & Software Engineer‖Aug 2025–Mar 2026": [
+  "Pickit 3D",
+  "Research & Software Engineer",
+  "Aug 2025–mrt 2026"
+ ],
+ "Bosch‖V2X Communication Intern‖Jun–Nov 2024": [
+  "Bosch",
+  "Stagiair V2X-communicatie",
+  "Jun–nov 2024"
+ ],
+ "3 jobs": [
+  "3 functies"
+ ],
+ "Projects": [
+  "Projecten"
+ ],
+ "Color Saves Life‖Eye tracking and simulation to help drivers see. First place, digital.auto & mobility challenge, BCX 2024.": [
+  "Color Saves Life",
+  "Eyetracking en simulatie om bestuurders beter te laten zien. Eerste plaats, digital.auto & mobility challenge, BCX 2024."
+ ],
+ "PiRacer instrument cluster‖A live speedometer on a Raspberry Pi, with CAN bus and Qt.": [
+  "PiRacer instrument cluster",
+  "Een live snelheidsmeter op een Raspberry Pi, met CAN-bus en Qt."
+ ],
+ "2 projects": [
+  "2 projecten"
+ ],
+ "Semiconductors": [
+  "Halfgeleiders"
+ ],
+ "Dev notes": [
+  "Dev-notities"
+ ],
+ "Business card": [
+  "Visitekaartje"
+ ],
+ "Email me": [
+  "Mail me"
+ ],
+ "Get in touch": [
+  "Neem contact op"
+ ],
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Copy email address": [
+  "E-mailadres kopiëren"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "CV (PDF)": [
+  "CV (PDF)"
+ ],
+ "Owner tools": [
+  "Beheerderstools"
+ ],
+ "Privacy & statistics": [
+  "Privacy & statistieken"
+ ],
+ "Visit statistics": [
+  "Bezoekstatistieken"
+ ],
+ "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
+  "Wanneer dit is ingeschakeld, telt deze site openbare paginaweergaven, globale verwijzingsbronnen zoals Google of LinkedIn, en totalen van pagina naar pagina. Onbekende sites vallen samen onder “Overig extern”. De statistieken slaan geen IP-adressen, URL-querystrings of individuele browsegeschiedenis op."
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "Optionele cookies gebruiken een willekeurige identifier om dagelijks terugkerende browsers en sessies te tellen. Die cijfers gelden alleen voor bezoekers die hiermee instemmen. Je kunt je toestemming hier op elk moment intrekken."
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "Deze instellingen gebruiken een noodzakelijke controlecookie om keuzes consistent te houden tussen tabbladen. Een voorkeurscookie onthoudt het intrekken van toestemming. Als de server niet beschikbaar is, maakt een verzegeld token dat alleen voor intrekking werkt een nieuwe poging mogelijk zonder het tellen van bezoekers te hervatten."
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "Statistieken zijn niet ingeschakeld op deze deployment."
+ ],
+ "Close": [
+  "Sluiten"
+ ],
+ "Pause motion": [
+  "Beweging pauzeren"
+ ],
+ "Desktop": [
+  "Bureaublad"
+ ],
+ "Next wallpaper": [
+  "Volgende achtergrond"
+ ],
+ "Switch between Light and Retro": [
+  "Schakel tussen Licht en Retro"
+ ],
+ "Tidy up the windows": [
+  "Vensters opruimen"
+ ],
+ "Look": [
+  "Uiterlijk"
+ ],
+ "Light": [
+  "Licht"
+ ],
+ "Retro": [
+  "Retro"
+ ],
+ "Wallpaper": [
+  "Achtergrond"
+ ],
+ "Day": [
+  "Dag"
+ ],
+ "Sunset": [
+  "Zonsondergang"
+ ],
+ "Night": [
+  "Nacht"
+ ],
+ "Snow": [
+  "Sneeuw"
+ ],
+ "Sea": [
+  "Zee"
+ ],
+ "Space": [
+  "Ruimte"
+ ],
+ "Wafer": [
+  "Wafer"
+ ],
+ "Confetti": [
+  "Confetti"
+ ],
+ "Travel map": [
+  "Reiskaart"
+ ],
+ "Plain": [
+  "Effen"
+ ],
+ "Cat": [
+  "Kat"
+ ],
+ "At home": [
+  "Thuis"
+ ],
+ "Out": [
+  "Buiten"
+ ]
+}

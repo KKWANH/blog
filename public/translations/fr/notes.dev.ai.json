@@ -1,0 +1,834 @@
+{
+ "Home": [
+  "Accueil"
+ ],
+ "Notes": [
+  "Notes"
+ ],
+ "About": [
+  "À propos"
+ ],
+ "Map": [
+  "Carte"
+ ],
+ "CV": [
+  "CV"
+ ],
+ "글 목록": [
+  "Liste des articles"
+ ],
+ "노트": [
+  "Notes"
+ ],
+ "반도체": [
+  "Semi-conducteurs"
+ ],
+ "기초 이론 가이드": [
+  "Guide des bases théoriques"
+ ],
+ "회사": [
+  "Entreprise"
+ ],
+ "개발 자료": [
+  "Ressources de développement"
+ ],
+ "설정값과 실제값": [
+  "Consigne et valeur réelle"
+ ],
+ "AI 학습 가이드": [
+  "Guide d'apprentissage de l'IA"
+ ],
+ "AI study guide": [
+  "Guide d'étude sur l'IA"
+ ],
+ "Neural networks, language models, retrieval and tool use. An illustrated study guide, in Korean.": [
+  "Réseaux de neurones, modèles de langage, recherche d'information (retrieval) et utilisation d'outils. Un guide d'étude illustré, en coréen."
+ ],
+ "2026년 6월에 AI의 도움을 받아 공개 자료로 정리한 글입니다.": [
+  "Article rédigé en juin 2026 à l'aide de l'IA, à partir de ressources publiques."
+ ],
+ "PART 1 · AI의 기초 발상": [
+  "PARTIE 1 · Les idées fondamentales de l'IA"
+ ],
+ "AI란 무엇인가": [
+  "Qu'est-ce que l'IA ?"
+ ],
+ "\"규칙을 짜는 것\"에서 \"스스로 배우는 것\"으로": [
+  "Passer de « écrire des règles » à « apprendre par soi-même »"
+ ],
+ "AI를 이해하는 출발점은 딱 하나의 전환이다. ‖사람이 규칙을 일일이 짜주는 대신, 기계가 예시(데이터)를 보고 규칙을 스스로 찾게 한다.‖ 이 발상의 차이가 전부다.": [
+  "Le point de départ pour comprendre l'IA tient en un seul changement de perspective : ",
+  "au lieu que l'humain code les règles une par une, la machine découvre les règles elle-même à partir d'exemples (données).",
+  " Toute la différence est là."
+ ],
+ "두 가지 접근": [
+  "Deux approches"
+ ],
+ "📜 규칙 기반 (옛 방식)": [
+  "📜 Approche à base de règles (ancienne méthode)"
+ ],
+ "사람이 \"이러면 이렇게 하라\"를 전부 코딩. 예: \"이메일에 '당첨'이 있으면 스팸.\" 예외가 많아지면 규칙이 폭발해 감당 불가.": [
+  "Un humain code toutes les instructions du type « si ceci, alors cela ». Ex. : « si un e-mail contient 'gagné', c'est du spam ». Dès que les exceptions se multiplient, le nombre de règles explose et devient ingérable."
+ ],
+ "🧠 학습 기반 (머신러닝)": [
+  "🧠 Approche par apprentissage (machine learning)"
+ ],
+ "스팸 메일 수만 통을 보여주고 \"이게 스팸이다\"라고 알려주면, 기계가 ‖공통 패턴을 스스로‖ 찾아낸다. 규칙을 직접 안 짠다.": [
+  "Si on lui montre des dizaines de milliers de spams en lui indiquant « ceci est du spam », la machine ",
+  "repère d'elle-même les motifs communs",
+  ". On n'écrit aucune règle directement."
+ ],
+ "AI ⊃ 머신러닝 ⊃ 딥러닝": [
+  "IA ⊃ Machine learning ⊃ Deep learning"
+ ],
+ "세 단어가 자주 섞여 쓰이는데, 사실 ‖포함 관계‖다.": [
+  "Ces trois termes sont souvent employés l'un pour l'autre, mais il s'agit en fait d'une ",
+  "relation d'inclusion",
+  "."
+ ],
+ "딥러닝은 머신러닝의 한 방법이고, 머신러닝은 AI의 한 갈래다. 요즘 화제의 대부분(ChatGPT 포함)은 가장 안쪽 딥러닝이다.": [
+  "Le deep learning est une méthode du machine learning, et le machine learning est une branche de l'IA. La plupart des sujets qui font l'actualité aujourd'hui (y compris ChatGPT) relèvent du cercle le plus interne : le deep learning."
+ ],
+ "요리 비유.‖ 규칙 기반은 레시피를 글자 하나까지 받아 적는 것. 머신러닝은 완성된 요리 수천 접시를 맛보며 \"이 맛을 내려면 뭘 어떻게\"를 스스로 감 잡는 것. 후자는 레시피에 없던 새 재료에도 대응할 수 있다.": [
+  "L'analogie de la cuisine.",
+  " L'approche à base de règles consiste à recopier une recette à la lettre. Le machine learning consiste à goûter des milliers de plats préparés pour deviner par soi-même « quoi faire pour obtenir ce goût ». La seconde approche sait aussi s'adapter à un nouvel ingrédient absent de la recette."
+ ],
+ "머신러닝이 규칙 기반과 결정적으로 다른 점은?": [
+  "Quelle est la différence décisive entre le machine learning et l'approche à base de règles ?"
+ ],
+ "사람이 규칙을 직접 코딩하지 않고, ‖데이터(예시)에서 기계가 규칙·패턴을 스스로 찾아낸다‖는 것. 그래서 예외가 많고 복잡한 문제(이미지·언어)에 강하다.": [
+  "L'humain ne code pas les règles directement : ",
+  "la machine découvre elle-même les règles et les motifs à partir des données (exemples)",
+  ". C'est ce qui la rend efficace sur des problèmes complexes à nombreuses exceptions (images, langage)."
+ ],
+ "머신러닝의 핵심 아이디어": [
+  "L'idée clé du machine learning"
+ ],
+ "학습이란 결국 \"함수의 손잡이를 맞추는 것\"": [
+  "Apprendre revient finalement à « régler les molettes d'une fonction »"
+ ],
+ "머신러닝의 본질은 의외로 단순하다. ‖입력을 출력으로 바꾸는 함수를 찾되, 그 함수를 데이터에 맞게 조금씩 조정하는 것.‖ 수식 없이 감만 잡아도 충분하다.": [
+  "Le principe du machine learning est étonnamment simple : ",
+  "trouver une fonction qui transforme une entrée en sortie, puis l'ajuster petit à petit pour qu'elle colle aux données.",
+  " Pas besoin d'équations, l'intuition suffit."
+ ],
+ "모델 = 조절 손잡이가 달린 함수": [
+  "Modèle = une fonction équipée de molettes de réglage"
+ ],
+ "\"집 크기 → 집값\"을 예측한다고 하자. 가장 단순한 모델은 ‖집값 = a × 크기 + b‖. 여기서 ‖a와 b가 \"손잡이\"‖다. 이 손잡이를 잘 맞추면 예측이 정확해진다. 머신러닝에서 이 손잡이를 ‖파라미터(parameter, 가중치)‖라 부른다.": [
+  "Imaginons que l'on veuille prédire « surface → prix d'une maison ». Le modèle le plus simple est ",
+  "prix = a × surface + b",
+  ". Ici, ",
+  "a et b sont les « molettes »",
+  ". Bien réglées, elles donnent une prédiction précise. En machine learning, on appelle ces molettes des ",
+  "paramètres (ou poids)",
+  "."
+ ],
+ "실제 데이터를 보면서 예측이 실제와 가까워지도록 a와 b를 조금씩 돌린다. ‖이 \"조금씩 돌리는 과정\"이 곧 학습‖이다. GPT 같은 모델은 이 손잡이가 수천억 개일 뿐, 원리는 똑같다.": [
+  "En observant les données réelles, on tourne légèrement a et b pour que la prédiction se rapproche de la réalité. ",
+  "Ce « réglage progressif », c'est précisément l'apprentissage",
+  ". Un modèle comme GPT possède simplement des centaines de milliards de ces molettes, mais le principe est exactement le même."
+ ],
+ "파란 점은 실제 데이터, 보라 선은 모델. 점들에 가장 잘 맞는 선이 되도록 손잡이(a, b)를 조정하는 게 학습이다.": [
+  "Les points bleus représentent les données réelles, la droite violette le modèle. Apprendre consiste à ajuster les molettes (a, b) pour obtenir la droite qui épouse au mieux les points."
+ ],
+ "\"얼마나 틀렸나\"를 재는 손실(Loss)": [
+  "La perte (loss), pour mesurer « à quel point on se trompe »"
+ ],
+ "손잡이를 어느 쪽으로 돌릴지 알려면, 먼저 ‖지금 얼마나 틀렸는지‖를 숫자로 재야 한다. 이 \"틀린 정도\"가‖손실(loss)‖ 또는 오차다. 예측과 정답의 차이를 모아 하나의 숫자로 만든 것. 학습의 목표는 단 하나, ‖이 손실을 가장 작게 만드는 손잡이 값을 찾는 것‖이다.": [
+  "Pour savoir dans quel sens tourner les molettes, il faut d'abord mesurer par un nombre ",
+  "à quel point on se trompe actuellement",
+  ". Ce « degré d'erreur » s'appelle la ",
+  "perte (loss)",
+  ", ou erreur : c'est un nombre unique qui résume l'écart entre la prédiction et la vraie réponse. L'apprentissage n'a qu'un seul objectif : ",
+  "trouver les valeurs des molettes qui rendent cette perte minimale",
+  "."
+ ],
+ "한 걸음 더 · '특징'을 누가 고르나 (딥러닝의 진짜 도약)": [
+  "Aller plus loin · Qui choisit les « caractéristiques » ? (le vrai bond du deep learning)"
+ ],
+ "고전 머신러닝의 진짜 일은 모델이 아니라 ‖특징 공학(feature engineering)‖이었다. \"집값\"이라면 평수·층수·역까지 거리 같은 ‖입력 항목을 사람이 손으로 골라‖ 넣어야 했고, 이미지라면 \"모서리 개수\" 같은 특징을 사람이 설계했다. 모델 성능의 8할이 이 특징 선택에서 갈렸다. 딥러닝의 혁명은 바로 이 단계를 없앤 것이다 — 원시 데이터(픽셀·글자)를 그대로 넣으면 ‖어떤 특징이 중요한지까지 신경망이 스스로 학습‖한다(표현 학습, representation learning). 8장 CNN이 \"선→부품→사물\"을 스스로 찾는 게 정확히 이것이다. 그래서 데이터만 충분하면 사람의 도메인 지식 없이도 통한다.": [
+  "Dans le machine learning classique, le vrai travail ne portait pas sur le modèle mais sur l'",
+  "ingénierie des caractéristiques (feature engineering)",
+  ". Pour estimer le prix d'une maison, un humain devait ",
+  "sélectionner à la main les variables d'entrée",
+  " comme la surface, l'étage ou la distance à la gare ; pour une image, il concevait des caractéristiques comme le « nombre de coins ». Environ 80 % des performances du modèle se jouaient sur ce choix. La révolution du deep learning consiste précisément à supprimer cette étape : on lui donne les données brutes (pixels, caractères), et ",
+  "le réseau de neurones apprend lui-même quelles caractéristiques comptent",
+  " (apprentissage de représentations, representation learning). C'est exactement ce que fait le CNN du chapitre 8 en découvrant seul « lignes → parties → objets ». Avec assez de données, cela fonctionne donc même sans expertise humaine du domaine."
+ ],
+ "핵심 한 줄:": [
+  "En une phrase :"
+ ],
+ "머신러닝 = ① 손잡이 달린 함수(모델)를 두고 → ② 틀린 정도(손실)를 재서 → ③ 손실이 줄도록 손잡이를 조금씩 돌리기. 6장에서 이 \"돌리는 방법\"(경사하강·역전파)을 자세히 본다.": [
+  "Machine learning = ① prendre une fonction à molettes (modèle) → ② mesurer l'ampleur de l'erreur (perte) → ③ tourner légèrement les molettes pour réduire cette perte. Le chapitre 6 détaille cette « méthode pour tourner » (descente de gradient et rétropropagation)."
+ ],
+ "학습의 세 가지 종류": [
+  "Les trois types d'apprentissage"
+ ],
+ "정답을 주느냐, 안 주느냐, 보상을 주느냐": [
+  "Donner la réponse, ne pas la donner, ou donner une récompense"
+ ],
+ "머신러닝은 \"무엇을 보고 배우느냐\"에 따라 크게 셋으로 나뉜다. 뉴스에 나오는 거의 모든 AI는 이 셋 중 하나(또는 조합)다.": [
+  "Le machine learning se divise généralement en trois grandes familles selon « à partir de quoi » il apprend. Presque toutes les IA dont parlent les médias appartiennent à l'une d'elles (ou à une combinaison)."
+ ],
+ "종류": [
+  "Type"
+ ],
+ "배우는 방식": [
+  "Façon d'apprendre"
+ ],
+ "예시": [
+  "Exemples"
+ ],
+ "지도학습": [
+  "Apprentissage supervisé"
+ ],
+ "Supervised": [
+  "Supervised"
+ ],
+ "입력 + ‖정답‖을 함께 줌. \"이 사진은 고양이\"": [
+  "On fournit l'entrée + ",
+  "la bonne réponse",
+  ". « Cette photo est un chat. »"
+ ],
+ "이미지 분류, 스팸 필터, 가격 예측, 결함 검출": [
+  "Classification d'images, filtres anti-spam, prédiction de prix, détection de défauts"
+ ],
+ "비지도학습": [
+  "Apprentissage non supervisé"
+ ],
+ "Unsupervised": [
+  "Unsupervised"
+ ],
+ "정답 없이 ‖데이터만‖. 스스로 묶고 구조 발견": [
+  "Uniquement ",
+  "les données",
+  ", sans réponse. Le modèle regroupe et découvre la structure seul."
+ ],
+ "고객 군집화, 이상 탐지, 차원 축소": [
+  "Segmentation client, détection d'anomalies, réduction de dimension"
+ ],
+ "강화학습": [
+  "Apprentissage par renforcement"
+ ],
+ "Reinforcement": [
+  "Renforcement"
+ ],
+ "행동에 ‖보상/벌점‖을 줌. 시행착오로 전략 학습": [
+  "Donne une ",
+  "récompense/pénalité",
+  " pour chaque action. Apprend une stratégie par essais et erreurs"
+ ],
+ "알파고, 로봇 제어, 게임 AI": [
+  "AlphaGo, contrôle robotique, IA de jeu"
+ ],
+ "🏷️ 지도": [
+  "🏷️ Supervisé"
+ ],
+ "정답표를 보고 공부하는 학생. 가장 흔하고 강력. ‖결함 검출도 여기‖(\"정상/불량\" 라벨로 학습).": [
+  "Un élève qui étudie avec le corrigé. Le plus courant et le plus puissant. ",
+  "La détection de défauts en fait partie",
+  " (apprentissage avec des étiquettes « normal/défectueux »)."
+ ],
+ "🧩 비지도": [
+  "🧩 Non supervisé"
+ ],
+ "정답 없이 비슷한 것끼리 모으는 정리정돈. \"이상한 것 찾기\"에 강함.": [
+  "Du rangement sans corrigé, en regroupant ce qui se ressemble. Très efficace pour « trouver ce qui sort de l'ordinaire »."
+ ],
+ "🎮 강화": [
+  "🎮 Renforcement"
+ ],
+ "게임하며 점수로 배우는 방식. 잘하면 보상, 못하면 벌점.": [
+  "Apprendre en jouant grâce au score. Récompense si c'est bien, pénalité si c'est mal."
+ ],
+ "자전거로 비유.‖ 지도학습 = 교본과 정답을 보며 배움. 비지도학습 = 그냥 여러 자전거를 관찰해 종류를 나눔. 강화학습 = 일단 타보고 넘어지면(벌점) 안 넘어지면(보상) 몸으로 익힘. ChatGPT는 지도학습 + 강화학습(사람 피드백)을 함께 쓴다(11장).": [
+  "Analogie du vélo.",
+  " Apprentissage supervisé = apprendre avec un manuel et le corrigé. Non supervisé = observer plusieurs vélos et les classer par types. Renforcement = monter dessus et apprendre par la pratique : tomber (pénalité), rester en équilibre (récompense). ChatGPT combine apprentissage supervisé et par renforcement (retour humain) (chapitre 11)."
+ ],
+ "\"불량 검출\" AI는 보통 어떤 학습일까?": [
+  "Quel type d'apprentissage utilise généralement une IA de « détection de défauts » ?"
+ ],
+ "지도학습‖. \"정상/불량\"이 라벨링된 이미지 수천~수만 장을 보여주고 패턴을 학습시킨다. 라벨이 부족하면 비지도(이상 탐지)를 섞기도 한다. 반도체 검사가 정확히 이 영역이다.": [
+  "L'apprentissage supervisé",
+  ". On lui montre des milliers, voire des dizaines de milliers d'images étiquetées « normal/défectueux » pour lui faire apprendre les motifs. Quand les étiquettes manquent, on y mêle parfois du non supervisé (détection d'anomalies). L'inspection de semi-conducteurs relève exactement de ce domaine."
+ ],
+ "PART 2 · 신경망의 원리": [
+  "PARTIE 2 · Principes des réseaux de neurones"
+ ],
+ "뉴런과 퍼셉트론": [
+  "Neurone et perceptron"
+ ],
+ "뇌를 흉내 낸 가장 작은 계산 단위": [
+  "La plus petite unité de calcul inspirée du cerveau"
+ ],
+ "딥러닝의 \"신경망\"은 뇌의 신경세포(뉴런)에서 영감을 받았다. 인공 뉴런 하나가 하는 일은 단순하다. ‖여러 입력을 가중치로 섞어 더한 뒤, 일정 기준을 넘으면 신호를 내보낸다.": [
+  "Les « réseaux de neurones » du deep learning s'inspirent des cellules nerveuses du cerveau (neurones). Ce que fait un neurone artificiel est simple : ",
+  "il combine plusieurs entrées pondérées, puis émet un signal si le total dépasse un certain seuil."
+ ],
+ "인공 뉴런의 3단계": [
+  "Les 3 étapes d'un neurone artificiel"
+ ],
+ "① 입력 × 가중치‖: 각 입력에 중요도(가중치)를 곱한다. 중요한 입력엔 큰 가중치.": [
+  "① Entrée × poids",
+  " : on multiplie chaque entrée par son importance (poids). Une entrée importante a un grand poids."
+ ],
+ "② 모두 더하기 (+ 편향)‖: 곱한 값들을 합산하고, 기준점을 조절하는 편향(bias)을 더한다.": [
+  "② Somme (+ biais)",
+  " : on additionne ces valeurs pondérées et on ajoute un biais (bias) qui ajuste le seuil."
+ ],
+ "③ 활성화 함수‖: 그 합이 기준을 넘으면 \"켜고(신호 전달)\", 아니면 약하게 내보낸다.": [
+  "③ Fonction d'activation",
+  " : si la somme dépasse le seuil, elle « s'active » (transmet le signal), sinon elle envoie un signal faible."
+ ],
+ "입력에 가중치를 곱해 더하고(Σ), 활성화 함수를 통과시켜 출력을 낸다. 이게 뉴런 하나의 전부다.": [
+  "On multiplie les entrées par leurs poids, on les additionne (Σ), puis on passe le résultat dans une fonction d'activation pour produire la sortie. C'est tout ce que fait un neurone."
+ ],
+ "활성화 함수가 필요한 이유": [
+  "Pourquoi faut-il une fonction d'activation ?"
+ ],
+ "활성화 함수가 없으면 아무리 뉴런을 많이 쌓아도 결국 ‖직선(단순 비례)‖밖에 못 만든다. 활성화 함수(예: ReLU, \"음수면 0, 양수면 그대로\")가 ‖비선형성(꺾임)‖을 넣어줘야 곡선·복잡한 패턴을 표현할 수 있다. 세상의 문제는 직선이 아니니까.": [
+  "Sans fonction d'activation, même en empilant énormément de neurones, on ne peut produire qu'une ",
+  "droite (simple proportionnalité)",
+  ". Il faut qu'une fonction d'activation (ex. : ReLU, « 0 si négatif, inchangé si positif ») introduise de la ",
+  "non-linéarité (une cassure)",
+  " pour pouvoir représenter des courbes et des motifs complexes. Car les problèmes du monde réel ne sont pas linéaires."
+ ],
+ "회의 결정 비유.‖ 뉴런은 여러 의견(입력)을 중요도(가중치)대로 반영해 합산하고, 일정 찬성선을 넘으면 \"통과(발화)\"시키는 의장 같다. 가중치를 어떻게 두느냐가 곧 그 뉴런의 \"판단 기준\"이다.": [
+  "Analogie de la réunion.",
+  " Un neurone ressemble à un président de séance qui pondère plusieurs avis (entrées) selon leur importance (poids), les additionne et déclare la proposition « adoptée » (activation) si un seuil est atteint. La façon de fixer les poids constitue le « critère de jugement » du neurone."
+ ],
+ "활성화 함수가 없으면 왜 안 되나?": [
+  "Pourquoi ne peut-on pas se passer de fonction d'activation ?"
+ ],
+ "비선형성이 사라져 신경망 전체가 결국 하나의 직선(선형 함수)으로 붕괴한다. 곡선·복잡한 경계를 못 그려 어려운 문제를 못 푼다. 그래서 ReLU 같은 \"꺾임\"을 넣는다.": [
+  "La non-linéarité disparaît et tout le réseau s'effondre en une simple droite (fonction linéaire). Impossible de tracer des courbes ou des frontières complexes, donc de résoudre des problèmes difficiles. C'est pourquoi on ajoute une « cassure » comme ReLU."
+ ],
+ "신경망의 구조": [
+  "Structure d'un réseau de neurones"
+ ],
+ "뉴런을 층층이 쌓으면 \"깊은\" 신경망": [
+  "Empiler des neurones couche par couche : un réseau « profond »"
+ ],
+ "뉴런 하나는 단순하지만, 여러 개를 한 줄(층)로 세우고 그 층을 여러 겹 쌓으면 놀라운 일이 일어난다. 이 \"여러 겹\"이 바로 ‖딥(deep) 러닝‖의 \"deep\"이다.": [
+  "Un neurone seul est simple, mais si l'on en aligne plusieurs en couche et qu'on empile ces couches, le résultat devient étonnant. C'est précisément cet empilement qui explique le « deep » de ",
+  "deep learning",
+  " (apprentissage profond)."
+ ],
+ "입력층 → 은닉층 → 출력층": [
+  "Couche d'entrée → couches cachées → couche de sortie"
+ ],
+ "각 층의 뉴런이 다음 층 뉴런과 연결된다. 정보가 왼쪽(입력)에서 오른쪽(출력)으로 흐른다.": [
+  "Les neurones de chaque couche sont connectés à ceux de la couche suivante. L'information circule de gauche (entrée) vers la droite (sortie)."
+ ],
+ "층이 깊을수록 \"추상화\"가 올라간다": [
+  "Plus il y a de couches, plus le niveau d'« abstraction » monte"
+ ],
+ "이미지 인식을 예로 들면, 앞쪽 층은 ‖선·모서리‖ 같은 단순한 특징을 잡고, 중간 층은 ‖눈·코·바퀴‖같은 부품을, 뒤쪽 층은 ‖얼굴·자동차‖ 같은 전체 개념을 잡는다. 단순한 특징을 조합해 점점 복잡한 개념으로 올라가는 것. 사람이 특징을 일일이 알려주지 않아도 ‖스스로 특징을 발견(feature learning)‖하는 게 딥러닝의 위력이다.": [
+  "Prenons la reconnaissance d'images : les premières couches captent des caractéristiques simples comme les ",
+  "lignes et bords",
+  ", les couches intermédiaires des éléments comme les ",
+  "yeux, nez ou roues",
+  ", et les dernières couches des concepts globaux comme les ",
+  "visages ou voitures",
+  ". Des caractéristiques simples sont combinées pour former des concepts de plus en plus complexes. La force du deep learning, c'est qu'il ",
+  "découvre lui-même ces caractéristiques (feature learning)",
+  " sans qu'un humain ait à les définir une par une."
+ ],
+ "레고 계층.‖ 반도체에서 \"트랜지스터→게이트→CPU\"로 추상화가 올라갔듯, 신경망도 \"선→부품→사물\"로 올라간다. 아래 단순한 것을 조합해 위로 갈수록 의미가 풍부해지는 동일한 원리다.": [
+  "Analogie des Lego.",
+  " Tout comme l'abstraction monte en semi-conducteurs de « transistor → porte logique → CPU », un réseau de neurones passe de « ligne → élément → objet ». C'est le même principe : combiner des éléments simples en bas pour obtenir un sens de plus en plus riche en haut."
+ ],
+ "왜 '깊게' 쌓나 — 보편 근사 정리:": [
+  "Pourquoi empiler « en profondeur » — théorème d'approximation universelle :"
+ ],
+ "수학적으로는 ‖은닉층 하나만 있어도‖ 뉴런을 충분히 넓게 두면 어떤 연속 함수든 원하는 정밀도로 흉내 낼 수 있다 (보편 근사 정리). 그런데 왜 굳이 깊게 쌓을까? ‖효율‖ 때문이다. 얕고 넓은 망은 같은 문제를 풀려면 뉴런이 기하급수적으로 많이 필요하지만, 깊은 망은 \"단순한 특징을 조합해 복잡한 특징을 만드는\" 계층 구조를 쓰므로 훨씬 적은 파라미터로 같은 일을 해낸다. 세상의 데이터(이미지·언어)가 원래 계층적이라, 그 구조를 닮은 깊은 망이 잘 맞는 것이다.": [
+  "Mathématiquement, ",
+  "une seule couche cachée suffit",
+  " à approcher n'importe quelle fonction continue avec la précision voulue, à condition d'y mettre assez de neurones (théorème d'approximation universelle). Alors pourquoi empiler des couches ? Par souci d'",
+  "efficacité",
+  ". Un réseau peu profond et très large aurait besoin d'un nombre exponentiel de neurones pour résoudre le même problème, tandis qu'un réseau profond exploite une hiérarchie qui « combine des caractéristiques simples en caractéristiques complexes » et obtient le même résultat avec bien moins de paramètres. Les données du monde réel (images, langage) étant naturellement hiérarchiques, un réseau profond qui reflète cette structure s'y adapte particulièrement bien."
+ ],
+ "석사 수준 · 깊은 망을 실제로 학습시키는 법": [
+  "Niveau master · Comment entraîner concrètement un réseau profond"
+ ],
+ "단순히 층을 쌓으면 기울기가 뒤로 갈수록 0이 되거나 폭발한다(‖기울기 소실/폭발‖). 이를 푸는 네 가지가 현대 딥러닝의 토대다. ① ‖가중치 초기화‖ — 분산을 층 크기에 맞춰 잡는 Xavier/He 초기화. ② ‖활성화‖ — sigmoid 대신 ReLU 계열로 기울기 흐름 유지. ③ ‖정규화‖ — 배치 정규화(BatchNorm)·층 정규화(LayerNorm)로 각 층 입력 분포를 안정화. ④ ‖잔차 연결(residual)‖ — 입력을 출력에 그대로 더해(skip) 기울기가 지름길로 흐르게(ResNet의 핵심). 이 넷이 없으면 수십 층 이상은 사실상 학습이 안 된다. 트랜스포머도 ‖LayerNorm + 잔차‖로 깊이를 버틴다.": [
+  "Si l'on se contente d'empiler des couches, le gradient tend vers 0 ou explose en remontant (",
+  "disparition/explosion du gradient",
+  "). Quatre techniques fondent le deep learning moderne pour résoudre ce problème. ① ",
+  "Initialisation des poids",
+  " — initialisation de Xavier/He qui adapte la variance à la taille de la couche. ② ",
+  "Activation",
+  " — famille ReLU plutôt que sigmoïde pour maintenir le flux du gradient. ③ ",
+  "Normalisation",
+  " — normalisation par lots (BatchNorm) et par couche (LayerNorm) pour stabiliser la distribution des entrées de chaque couche. ④ ",
+  "Connexions résiduelles (skip connections)",
+  " — on additionne directement l'entrée à la sortie pour offrir un raccourci au gradient (le cœur de ResNet). Sans ces quatre piliers, un réseau de plusieurs dizaines de couches ne s'entraîne pratiquement pas. Les Transformers s'appuient eux aussi sur ",
+  "LayerNorm + résiduel",
+  " pour supporter la profondeur."
+ ],
+ "한 걸음 더 · 파라미터 수": [
+  "Pour aller plus loin · Nombre de paramètres"
+ ],
+ "연결선 하나하나가 가중치(파라미터)다. 작은 신경망도 수천 개, 이미지 모델은 수백만~수억 개, GPT-4급은‖수천억~조 단위‖의 파라미터를 가진다. 학습이란 이 모든 손잡이를 데이터에 맞게 동시에 조정하는 일이고, 그래서 막대한 계산(=GPU, 18장)이 필요하다.": [
+  "Chaque connexion correspond à un poids (paramètre). Un petit réseau en compte déjà des milliers, un modèle d'image de quelques millions à plusieurs centaines de millions, et un modèle de la taille de GPT-4 en a ",
+  "des centaines de milliards à plus de mille milliards",
+  ". Entraîner un modèle consiste à régler simultanément tous ces boutons d'après les données, d'où l'immense puissance de calcul requise (= GPU, chapitre 18)."
+ ],
+ "학습의 원리": [
+  "Principes de l'apprentissage"
+ ],
+ "경사하강과 역전파: 손잡이를 맞추는 법": [
+  "Descente de gradient et rétropropagation : comment régler les boutons"
+ ],
+ "2장에서 \"손실이 줄도록 손잡이를 돌린다\"고 했다. 그런데 손잡이가 수억 개라면 어느 쪽으로 돌려야 할까? 그 답이‖경사하강법‖과 ‖역전파‖다. AI에서 가장 중요한 메커니즘이니 천천히 보자.": [
+  "Au chapitre 2, nous avons dit qu'on « tourne les boutons pour réduire la perte ». Mais s'il y a des centaines de millions de boutons, dans quel sens les tourner ? La réponse tient à la ",
+  "descente de gradient",
+  " et à la ",
+  "rétropropagation",
+  ". C'est le mécanisme le plus important de l'IA, alors prenons le temps de bien le voir."
+ ],
+ "경사하강법 (Gradient Descent)": [
+  "Descente de gradient (Gradient Descent)"
+ ],
+ "손실을 \"골짜기가 있는 지형\"이라고 상상하자. 우리는 가장 낮은 곳(손실 최소)을 찾고 싶다. 방법은 단순하다.‖지금 서 있는 자리에서 가장 가파르게 내려가는 방향으로 한 걸음 내딛기‖. 이걸 반복하면 골짜기 바닥에 도달한다. 이 \"내려가는 방향\"을 알려주는 게 ‖기울기(gradient)‖다.": [
+  "Imaginons la perte comme un « paysage vallonné ». On cherche le point le plus bas (la perte minimale). La méthode est simple : ",
+  "faire un pas dans la direction de la pente la plus raide vers le bas depuis l'endroit où l'on se trouve",
+  ". En répétant ce geste, on atteint le fond de la vallée. Ce qui indique cette « direction descendante », c'est le ",
+  "gradient",
+  "."
+ ],
+ "시작 · 오차 큼": [
+  "Départ · erreur élevée"
+ ],
+ "최소 (목표)": [
+  "Minimum (objectif)"
+ ],
+ "경사하강법 — 손실 골짜기에서 가장 가파른 내리막을 따라 한 걸음씩 내려가, 출렁이다 최솟값에 안착한다. (마우스를 올리면 더 빨리 수렴한다)": [
+  "Descente de gradient — on descend pas à pas la pente la plus raide dans la vallée de la perte, en oscillant avant de se stabiliser au minimum. (Survolez pour converger plus vite)"
+ ],
+ "한 가지 중요한 함정 — 이 골짜기는 매끈한 그릇 하나가 아니다. 실제 손실 지형은 수억 차원에 울퉁불퉁한 산맥이라, 공이 진짜 최저점이 아닌 ‖국소 최저점(local minimum)‖이나 평평한 안장점에 갇힐 수 있다. 그래서 실무에선 한 번에 전체 데이터가 아니라 작은 묶음(‖미니배치‖)으로 기울기를 추정해 일부러 약간의 무작위성을 주거나(SGD), 관성을 더해(‖모멘텀‖) 얕은 웅덩이를 굴러 넘게 하고, 걸음 크기를 자동 조절하는 ‖Adam‖ 같은 최적화기를 쓴다. 다행히 거대 신경망에서는 나쁜 국소 최저점이 생각보다 드물다는 게 경험적으로 알려져 있다.": [
+  "Un piège important : cette vallée n'est pas un bol bien lisse. Le vrai paysage de la perte est une chaîne de montagnes accidentée à des centaines de millions de dimensions, et la bille peut rester coincée dans un ",
+  "minimum local",
+  " ou sur un point-selle plat, loin du vrai minimum. En pratique, on estime donc le gradient sur de petits lots (",
+  "mini-batchs",
+  ") plutôt que sur toutes les données d'un coup pour introduire un peu d'aléatoire (SGD), on ajoute de l'inertie (",
+  "momentum",
+  ") pour franchir les petits creux, et on utilise des optimiseurs comme ",
+  "Adam",
+  " qui ajustent automatiquement la taille des pas. Heureusement, l'expérience montre que dans les très grands réseaux, les mauvais minimums locaux sont plus rares qu'on ne le pense."
+ ],
+ "걸음이 너무 크면 골짜기를 건너뛰어 출렁대고, 너무 작으면 한없이 느리다. 이 걸음 크기 ‖학습률(learning rate)‖조절이 학습의 핵심 기술 중 하나다.": [
+  "Si les pas sont trop grands, on saute d'un versant à l'autre en oscillant ; s'ils sont trop petits, c'est interminable. Régler cette taille de pas — le ",
+  "taux d'apprentissage (learning rate)",
+  " — est l'un des savoir-faire clés de l'entraînement."
+ ],
+ "역전파 (Backpropagation)": [
+  "Rétropropagation (Backpropagation)"
+ ],
+ "수억 개 손잡이 각각이 \"오차에 얼마나 기여했는지\"를 어떻게 알까? ‖역전파‖는 출력에서 생긴 오차를‖뒤에서 앞으로 거꾸로 전파‖하며, 각 가중치가 책임져야 할 몫을 계산한다. 그 몫만큼 각 손잡이를 경사하강으로 조정한다. 이 한 바퀴를 데이터로 수백만 번 반복하면 모델이 똑똑해진다.": [
+  "Comment savoir dans quelle mesure chacun des centaines de millions de boutons a contribué à l'erreur ? La ",
+  "rétropropagation",
+  " propage l'erreur produite en sortie ",
+  "en sens inverse, de la fin vers le début",
+  ", pour calculer la part de responsabilité de chaque poids. Chaque bouton est ensuite ajusté par descente de gradient selon cette part. En répétant ce cycle des millions de fois sur les données, le modèle devient intelligent."
+ ],
+ "순전파": [
+  "Propagation avant"
+ ],
+ "입력→예측 계산": [
+  "Entrée → calcul de la prédiction"
+ ],
+ "손실 측정": [
+  "Mesure de la perte"
+ ],
+ "예측 vs 정답 차이": [
+  "Écart prédiction vs réponse attendue"
+ ],
+ "역전파": [
+  "Rétropropagation"
+ ],
+ "오차를 거꾸로 분배": [
+  "Répartition de l'erreur en sens inverse"
+ ],
+ "가중치 갱신": [
+  "Mise à jour des poids"
+ ],
+ "경사하강으로 조정": [
+  "Ajustement par descente de gradient"
+ ],
+ "반복": [
+  "Répéter"
+ ],
+ "수백만 번": [
+  "Des millions de fois"
+ ],
+ "이 사이클을 반복": [
+  "Répéter ce cycle"
+ ],
+ "양궁 비유.‖ 화살을 쏘고(순전파), 과녁에서 얼마나 빗나갔는지 보고(손실), \"팔 각도·힘 중 무엇 때문에 빗나갔나\"를 거슬러 따져(역전파), 다음엔 그만큼 자세를 고친다(갱신). 이걸 반복하면 명중률이 오른다.": [
+  "Analogie du tir à l'arc.",
+  " On tire une flèche (propagation avant), on regarde à quelle distance elle rate la cible (perte), on remonte pour voir si c'est l'angle du bras ou la force qui a causé l'écart (rétropropagation), puis on corrige la posture en conséquence (mise à jour). En répétant cela, la précision augmente."
+ ],
+ "석사 수준 · 역전파와 옵티마이저를 수식으로": [
+  "Niveau master · Rétropropagation et optimiseurs en équations"
+ ],
+ "역전파는 ‖연쇄법칙(chain rule)‖으로 손실 L의 각 가중치 기울기 ‖∂L/∂w‖를 출력층→입력층으로 거꾸로 곱해 내려가며 계산한다(계산 그래프의 자동 미분). 분류 손실은 보통 ‖교차 엔트로피‖L = −Σ y·log(ŷ)‖. 기울기를 구한 뒤 갱신 방식이 옵티마이저다: ① ‖SGD‖w ← w − η·g‖모멘텀‖: 과거 기울기의 관성을 더해 진동을 줄이고 골을 빨리 내려감. ③ ‖Adam‖: 기울기의 1차(평균)·2차(분산) 모멘트를 추정해‖파라미터마다 학습률을 자동 조절‖ — 사실상 표준. 학습률 η는 보통 워밍업 후 코사인 감쇠 스케줄을 쓴다.": [
+  "La rétropropagation utilise la ",
+  "règle de la chaîne",
+  " pour calculer le gradient de la perte L par rapport à chaque poids ",
+  "∂L/∂w",
+  " en multipliant à rebours de la couche de sortie vers la couche d'entrée (différenciation automatique sur le graphe de calcul). La perte de classification est généralement l'",
+  "entropie croisée ",
+  "L = −Σ y·log(ŷ)",
+  ". Une fois le gradient obtenu, l'optimiseur définit la règle de mise à jour : ① ",
+  "SGD ",
+  "w ← w − η·g",
+  " Momentum",
+  " : ajoute l'inertie des gradients passés pour réduire les oscillations et descendre plus vite dans la vallée. ③ ",
+  "Adam",
+  " : estime les moments du 1er ordre (moyenne) et du 2e ordre (variance) du gradient pour ",
+  "ajuster automatiquement le taux d'apprentissage par paramètre",
+  " — devenu la norme de fait. Le taux d'apprentissage η suit généralement un échauffement (warmup) puis une décroissance en cosinus."
+ ],
+ "역전파와 경사하강의 관계는?": [
+  "Quelle est la relation entre rétropropagation et descente de gradient ?"
+ ],
+ "역전파‖는 \"각 손잡이가 오차에 얼마나 기여했나(기울기)\"를 계산하는 방법이고, ‖경사하강‖은 그 기울기를 보고 \"손잡이를 어느 쪽으로 얼마나 돌릴지\" 정하는 방법이다. 둘이 짝을 이뤄 학습을 굴린다.": [
+  "La rétropropagation",
+  " est la méthode qui calcule la contribution de chaque bouton à l'erreur (le gradient), et la ",
+  "descente de gradient",
+  " est la méthode qui décide, à partir de ce gradient, dans quel sens et de combien tourner chaque bouton. Ensemble, elles font avancer l'apprentissage."
+ ],
+ "과적합과 일반화": [
+  "Surapprentissage et généralisation"
+ ],
+ "\"외운 학생\"과 \"이해한 학생\"의 차이": [
+  "La différence entre l'« élève qui apprend par cœur » et l'« élève qui comprend »"
+ ],
+ "학습이 잘됐는지 판단하는 진짜 기준은 ‖\"본 적 없는 새 데이터를 맞히느냐\"‖다. 이것을 ‖일반화‖라 하고, 그 반대 함정이 ‖과적합(overfitting)‖이다. AI 실무에서 가장 자주 부딪히는 문제다.": [
+  "Le vrai critère pour savoir si l'apprentissage a réussi est de savoir si le modèle ",
+  "« réussit sur de nouvelles données jamais vues »",
+  ". C'est ce qu'on appelle la ",
+  "généralisation",
+  ", et le piège inverse est le ",
+  "surapprentissage (overfitting)",
+  ". C'est le problème qu'on rencontre le plus souvent en pratique en IA."
+ ],
+ "과적합: 답을 외워버린 모델": [
+  "Surapprentissage : le modèle qui a appris les réponses par cœur"
+ ],
+ "모델이 학습 데이터를 너무 깊이 파고들면, 일반적 패턴 대신 ‖그 데이터의 우연한 잡음까지 통째로 외운다‖. 그러면 학습 데이터는 100% 맞히지만 새 데이터에선 엉망이 된다. 시험 족보만 달달 외워 응용 문제에 무너지는 학생과 같다.": [
+  "Si le modèle creuse trop profondément dans les données d'entraînement, au lieu d'apprendre des motifs généraux, il ",
+  "mémorise jusqu'au bruit aléatoire de ces données",
+  ". Il obtient alors 100 % sur les données d'entraînement mais échoue lamentablement sur de nouvelles données. C'est comme un élève qui apprend les annales par cœur et s'effondre devant un problème inédit."
+ ],
+ "왼쪽은 너무 단순(과소적합), 오른쪽은 잡음까지 외운 과적합. 가운데처럼 '핵심 패턴만' 잡는 게 목표.": [
+  "À gauche, un modèle trop simple (sous-apprentissage) ; à droite, un surapprentissage qui mémorise même le bruit. L'objectif est de capter uniquement le « motif essentiel », comme au centre."
+ ],
+ "그래서 데이터를 나눈다": [
+  "C'est pourquoi on divise les données"
+ ],
+ "구분": [
+  "Catégorie"
+ ],
+ "역할": [
+  "Rôle"
+ ],
+ "학습셋 (Train)": [
+  "Jeu d'entraînement (Train)"
+ ],
+ "모델이 보고 배우는 데이터": [
+  "Données que le modèle observe pour apprendre"
+ ],
+ "검증셋 (Validation)": [
+  "Jeu de validation (Validation)"
+ ],
+ "학습 중 성능을 점검하고 설정을 튜닝": [
+  "Sert à vérifier les performances en cours d'entraînement et à ajuster les réglages"
+ ],
+ "시험셋 (Test)": [
+  "Jeu de test (Test)"
+ ],
+ "마지막에 딱 한 번, 진짜 실력 측정 (커닝 금지)": [
+  "Une seule fois à la fin, pour mesurer le vrai niveau (interdit de tricher)"
+ ],
+ "과적합을 막는 법": [
+  "Comment éviter le surapprentissage"
+ ],
+ "데이터를 더 많이‖: 가장 확실. 다양한 예시를 보면 잡음에 덜 휘둘린다.": [
+  "Plus de données",
+  " : la méthode la plus sûre. Avec des exemples variés, le modèle est moins sensible au bruit."
+ ],
+ "정규화(Regularization)‖: 손잡이가 과하게 커지지 않도록 벌점을 줘 모델을 단순하게 유지.": [
+  "Régularisation (Regularization)",
+  " : pénalise les boutons qui deviennent trop grands pour garder le modèle simple."
+ ],
+ "드롭아웃(Dropout)‖: 학습 중 뉴런 일부를 무작위로 꺼서 특정 경로에 의존하지 못하게.": [
+  "Dropout",
+  " : désactive aléatoirement certains neurones pendant l'entraînement pour éviter de dépendre d'un chemin précis."
+ ],
+ "조기 종료‖: 검증 성능이 나빠지기 시작하면 학습을 멈춤.": [
+  "Arrêt précoce (early stopping)",
+  " : arrête l'entraînement dès que les performances en validation commencent à se dégrader."
+ ],
+ "한 걸음 더 · 편향–분산 트레이드오프": [
+  "Pour aller plus loin · Compromis biais–variance"
+ ],
+ "과소적합과 과적합은 사실 한 저울의 양 끝이다. ‖편향(bias)‖이 높다 = 모델이 너무 단순해 패턴 자체를 못 잡음 (과소적합). ‖분산(variance)‖이 높다 = 모델이 데이터마다 너무 출렁여 잡음까지 외움(과적합). 모델을 키우면 편향은 줄지만 분산이 늘고, 줄이면 그 반대 — 그 사이 ‖달콤한 지점‖을 찾는 게 전통적 관점이다. (흥미롭게도 아주 거대한 신경망에서는 이 곡선이 한 번 더 꺾여 더 키울수록 다시 좋아지는 \"이중 강하\" 현상이 관찰되는데, 그래서 현대 LLM은 \"그냥 더 크게\"가 통하는 면이 있다.)": [
+  "Le sous-apprentissage et le surapprentissage sont en fait les deux extrémités d'une même balance. Un ",
+  "biais (bias)",
+  " élevé = modèle trop simple incapable de capter le motif (sous-apprentissage). Une ",
+  "variance",
+  " élevée = modèle trop sensible aux données, qui finit par mémoriser le bruit (surapprentissage). Agrandir le modèle réduit le biais mais augmente la variance, et inversement — l'approche classique consiste à trouver le ",
+  "point idéal",
+  ". (Fait intéressant : dans les très grands réseaux de neurones, cette courbe se replie une seconde fois et les performances s'améliorent de nouveau à mesure qu'on agrandit le modèle — c'est la « double descente », qui explique en partie pourquoi le « toujours plus grand » fonctionne pour les LLM modernes.)"
+ ],
+ "석사 수준 · 정규화를 수식으로": [
+  "Niveau master · La régularisation en équations"
+ ],
+ "과적합을 누르는 정공법들: ① ‖L2 정규화(가중치 감쇠)‖ — 손실에 ‖λ·Σw²‖를 더해 가중치가 커지지 않게 한다(베이즈적으로는 가중치에 가우시안 사전분포를 두는 것과 동치). ② ‖드롭아웃‖ — 매 스텝 뉴런을 확률 p로 끄면, 사실상 지수적으로 많은 부분 망의 ‖앙상블‖을 학습하는 효과. ③ ‖조기 종료·데이터 증강·라벨 스무딩‖. 일반화 이론에선 모델의 '유효 복잡도'를 줄이는 것으로 본다. 흥미롭게도 현대 거대 모델은 데이터가 워낙 많아 명시적 정규화보다‖데이터 규모·다양성 자체‖가 가장 강력한 정규화로 작동하기도 한다.": [
+  "Les méthodes classiques contre le surapprentissage : ① ",
+  "Régularisation L2 (weight decay)",
+  " — on ajoute ",
+  "λ·Σw²",
+  " à la perte pour empêcher les poids de trop grossir (équivalent bayésien d'un a priori gaussien sur les poids). ② ",
+  "Dropout",
+  " — désactiver chaque neurone avec une probabilité p à chaque étape revient en pratique à entraîner un ",
+  "ensemble",
+  " d'un nombre exponentiel de sous-réseaux. ③ ",
+  "Arrêt précoce · augmentation de données · lissage d'étiquettes",
+  ". En théorie de la généralisation, cela réduit la « complexité effective » du modèle. Fait intéressant : pour les grands modèles modernes, les données sont si massives que ",
+  "la taille et la diversité des données elles-mêmes",
+  " jouent parfois le rôle de régularisation plus efficacement que toute régularisation explicite."
+ ],
+ "2부 요약:": [
+  "Résumé de la partie 2 :"
+ ],
+ "뉴런(가중합+활성화, 4장) → 층층이 쌓아 신경망(5장) → 경사하강·역전파로 학습(6장) → 외우지 말고 일반화하도록 관리(7장). 이제 이 신경망을 \"용도별로 특화한\" 딥러닝 구조들로 넘어간다.": [
+  "Neurone (somme pondérée + activation, chap. 4) → empilés en réseau de neurones (chap. 5) → entraînement par descente de gradient et rétropropagation (chap. 6) → contrôle de la généralisation sans mémorisation (chap. 7). Passons maintenant aux architectures de deep learning spécialisées par usage."
+ ],
+ "PART 3 · 딥러닝 아키텍처": [
+  "PARTIE 3 · Architectures de deep learning"
+ ],
+ "CNN · 이미지를 보는 신경망": [
+  "CNN · Les réseaux de neurones qui voient les images"
+ ],
+ "컴퓨터가 사진을 \"이해하는\" 방식": [
+  "Comment un ordinateur « comprend » une photo"
+ ],
+ "이미지·영상 분야의 혁명을 일으킨 구조가 ‖CNN‖(합성곱 신경망)이다. 컴퓨터 비전·결함 검출과 가장 직접 맞닿는 구조라 자세히 본다.": [
+  "L'architecture qui a révolutionné le traitement d'images et de vidéos est le ",
+  "CNN",
+  " (réseau de neurones convolutif). Comme c'est la plus directement liée à la vision par ordinateur et à la détection de défauts, nous allons l'examiner en détail."
+ ],
+ "이미지는 숫자 격자다": [
+  "Une image est une grille de nombres"
+ ],
+ "컴퓨터에게 사진은 ‖픽셀 밝기 숫자의 격자‖일 뿐이다(컬러는 R·G·B 세 장). 흔한 신경망에 이 숫자를 통째로 넣으면 픽셀이 너무 많아 비효율적이고, 위치가 조금만 바뀌어도 못 알아본다. CNN은 이 문제를 영리하게 푼다.": [
+  "Pour un ordinateur, une photo n'est qu'une ",
+  "grille de valeurs de luminosité de pixels",
+  " (trois grilles R, V, B en couleur). Envoyer tous ces nombres en bloc dans un réseau classique est inefficace vu le nombre de pixels, et le moindre décalage empêche la reconnaissance. Le CNN résout ce problème intelligemment."
+ ],
+ "합성곱: 작은 \"특징 탐지기\"로 훑기": [
+  "Convolution : balayer avec de petits « détecteurs de caractéristiques »"
+ ],
+ "CNN은 작은 창(필터)을 이미지 위에서 ‖미끄러뜨리며(슬라이딩)‖ 훑는다. 각 필터는 특정 특징, 예컨대 \"세로 모서리\", \"둥근 곡선\"에 반응한다. 같은 필터를 이미지 전체에 쓰기 때문에, ‖물체가 어디에 있든‖ 같은 특징을 찾아낸다(위치 불변성).": [
+  "Un CNN balaye l'image avec une petite fenêtre (un filtre) en la faisant ",
+  "glisser",
+  ". Chaque filtre réagit à une caractéristique précise, comme un « bord vertical » ou une « courbe arrondie ». Comme on utilise le même filtre sur toute l'image, il repère la même caractéristique ",
+  "où que se trouve l'objet",
+  " (invariance par translation)."
+ ],
+ "입력 이미지(픽셀)": [
+  "Image d'entrée (pixels)"
+ ],
+ "특징 지도": [
+  "Carte de caractéristiques"
+ ],
+ "\"고양이\"": [
+  "« Chat »"
+ ],
+ "합성곱 — 작은 필터(보라 창)가 이미지를 한 칸씩 훑으며 특징을 뽑아 특징 지도를 만들고, 층이 깊어질수록 추상적 개념으로. (마우스를 올리면 더 빨리 훑는다)": [
+  "Convolution — un petit filtre (fenêtre violette) balaie l'image pas à pas pour extraire des caractéristiques et former une carte de caractéristiques, devenant de plus en plus abstraites à mesure que les couches s'approfondissent. (Survolez pour accélérer)"
+ ],
+ "여기서 핵심은 ‖같은 필터를 이미지 전체에 재사용‖한다는 점이다. 그래서 고양이가 사진의 왼쪽 위에 있든 오른쪽 아래에 있든 같은 \"귀 탐지기\"가 반응한다(위치 불변성). 또 흔한 신경망이라면 픽셀 하나마다 가중치를 따로 둬야 하지만, CNN은 작은 필터(예: 3×3) 한 장의 가중치 9개를 전체에 공유하므로 ‖파라미터가 극적으로 적다‖. 한 층에 필터가 수십~수백 장 있고(각자 다른 특징 담당), 이 필터들의 가중치가 곧 학습 대상이다 — 즉 CNN은 \"어떤 특징을 봐야 하는지\" 까지 데이터에서 스스로 배운다.": [
+  "L'idée clé ici est de ",
+  "réutiliser le même filtre sur toute l'image",
+  ". Ainsi, que le chat soit en haut à gauche ou en bas à droite de la photo, le même « détecteur d'oreille » réagit (invariance par translation). De plus, là où un réseau classique devrait attribuer un poids distinct à chaque pixel, un CNN partage les 9 poids d'un petit filtre (par ex. 3×3) sur toute l'image, ce qui ",
+  "réduit considérablement le nombre de paramètres",
+  ". Une couche contient des dizaines à des centaines de filtres (chacun dédié à une caractéristique différente), et leurs poids sont précisément ce qui est appris — le CNN apprend donc même « quelles caractéristiques observer » directement à partir des données."
+ ],
+ "풀링과 계층적 특징": [
+  "Pooling et caractéristiques hiérarchiques"
+ ],
+ "합성곱 뒤엔 보통 ‖풀링(pooling)‖으로 정보를 압축한다(예: 2×2 영역에서 가장 강한 값만 남기기). 이를 반복하면 5장에서 본 것처럼 ‖모서리 → 부품 → 사물‖로 추상화가 올라간다. 사람이 \"고양이 귀는 뾰족하다\" 같은 규칙을 알려주지 않아도, CNN이 데이터에서 스스로 특징을 발견한다.": [
+  "Après la convolution, on compresse généralement l'information par ",
+  "pooling",
+  " (par ex. en ne gardant que la valeur la plus forte dans une zone 2×2). En répétant cela, comme vu au chapitre 5, l'abstraction monte de ",
+  "bords → parties → objets",
+  ". Sans qu'un humain n'ait à dicter des règles comme « les oreilles d'un chat sont pointues », le CNN découvre ses propres caractéristiques à partir des données."
+ ],
+ "산업 응용:": [
+  "Application industrielle :"
+ ],
+ "제조 검사, 특히 반도체 ‖결함 검출‖이 전형적인 CNN 문제다. \"정상 패턴 이미지\"를 학습한 모델이 미세한 이상(긁힘·이물질)을 찾아낸다. 최근엔 이상 탐지·세그멘테이션·트랜스포머 기반 비전(ViT)도 함께 쓰인다.": [
+  "L'inspection industrielle, en particulier la ",
+  "détection de défauts",
+  " dans les semi-conducteurs, est un cas d'école pour les CNN. Un modèle entraîné sur des images de motifs normaux repère les anomalies infimes (rayures, particules étrangères). Aujourd'hui, on combine aussi la détection d'anomalies, la segmentation et la vision basée sur les transformeurs (ViT)."
+ ],
+ "CNN이 일반 신경망보다 이미지에 강한 이유는?": [
+  "Pourquoi les CNN sont-ils meilleurs que les réseaux classiques sur les images ?"
+ ],
+ "작은 필터를 이미지 전체에 공유해 훑기 때문에 ① 파라미터가 적어 효율적이고 ② 물체 위치가 바뀌어도 같은 특징을 잡는‖위치 불변성‖을 갖는다. 또 층이 깊어지며 단순→복잡 특징을 계층적으로 학습한다.": [
+  "Parce qu'ils balayent toute l'image en partageant de petits filtres : ① ils ont moins de paramètres et sont donc plus efficaces, et ② ils offrent une ",
+  "invariance par translation",
+  ", captant les mêmes caractéristiques même si l'objet change de position. De plus, au fil des couches, ils apprennent hiérarchiquement des caractéristiques simples vers des caractéristiques complexes."
+ ],
+ "순차 데이터와 어텐션": [
+  "Données séquentielles et attention"
+ ],
+ "문장처럼 \"순서가 있는\" 데이터 다루기": [
+  "Traiter des données « ordonnées » comme des phrases"
+ ],
+ "이미지는 한눈에 보지만, 문장·음성·시계열은 ‖순서‖가 의미를 만든다(\"개가 사람을 물다\" ≠ \"사람이 개를 물다\"). 이런 데이터를 다루려는 시도가 결국 오늘날 LLM의 직전 단계인 ‖어텐션‖으로 이어진다.": [
+  "Une image s'appréhende d'un coup d'œil, mais dans une phrase, un signal vocal ou une série temporelle, c'est l'",
+  "ordre",
+  " qui crée le sens (« le chien mord l'homme » ≠ « l'homme mord le chien »). Les tentatives pour traiter ces données ont fini par mener à l'",
+  "attention",
+  ", l'étape juste avant les LLM actuels."
+ ],
+ "RNN: 기억을 들고 한 단어씩": [
+  "RNN : mot par mot avec une mémoire"
+ ],
+ "초기 방식인 ‖RNN‖(순환 신경망)은 단어를 하나씩 읽으며 \"지금까지의 요약(기억)\"을 다음 단계로 넘긴다. 사람이 문장을 왼쪽부터 읽어가는 것과 비슷하다. 하지만 두 가지 한계가 있었다.": [
+  "L'approche initiale, le ",
+  "RNN",
+  " (réseau de neurones récurrent), lit les mots un par un en transmettant un « résumé de ce qui précède (mémoire) » à l'étape suivante. Cela ressemble à la manière dont un humain lit une phrase de gauche à droite. Mais elle avait deux limites."
+ ],
+ "긴 의존성에 약함‖: 문장이 길어지면 앞부분 기억이 희미해진다(장기 의존성 문제).": [
+  "Faiblesse sur les longues dépendances",
+  " : quand la phrase s'allonge, le souvenir du début s'estompe (problème des dépendances à long terme)."
+ ],
+ "순차 처리라 느림‖: 한 단어씩 차례로만 처리 가능 → 병렬화가 어려워 대규모 학습에 불리.": [
+  "Lenteur due au traitement séquentiel",
+  " : les mots ne peuvent être traités que l'un après l'autre → difficile à paralléliser, donc peu adapté à l'entraînement à grande échelle."
+ ],
+ "Get in touch": [
+  "Me contacter"
+ ],
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Copy email address": [
+  "Copier l'adresse e-mail"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "CV (PDF)": [
+  "CV (PDF)"
+ ],
+ "Owner tools": [
+  "Outils propriétaire"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Last updated: ‖⟦⟧": [
+  "Dernière mise à jour : "
+ ],
+ "Privacy & statistics": [
+  "Confidentialité et statistiques"
+ ],
+ "Visit statistics": [
+  "Statistiques de visite"
+ ],
+ "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
+  "Lorsqu'elles sont activées, ce site comptabilise les vues de pages publiques, les sources de provenance générales telles que Google ou LinkedIn et les totaux de navigation d'une page à l'autre. Les sites inconnus partagent une catégorie « Autre site externe ». Les statistiques ne conservent ni adresse IP, ni chaîne de requête d'URL, ni historique de navigation individuel."
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "Des cookies optionnels utilisent un identifiant aléatoire pour compter chaque jour les navigateurs récurrents et les sessions. Ces chiffres ne concernent que les visiteurs qui y consentent. Vous pouvez retirer votre consentement ici à tout moment."
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "Ces paramètres utilisent un cookie de contrôle nécessaire pour garder vos choix cohérents d'un onglet à l'autre. Un cookie de préférence mémorise le retrait. Si le serveur est indisponible, un jeton scellé réservé à la révocation permet de réessayer sans reprendre le comptage des visites."
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "Les statistiques ne sont pas activées sur ce déploiement."
+ ],
+ "Close": [
+  "Fermer"
+ ],
+ "Pause motion": [
+  "Suspendre les animations"
+ ],
+ "Desktop": [
+  "Bureau"
+ ],
+ "Business card": [
+  "Carte de visite"
+ ],
+ "Next wallpaper": [
+  "Fond d'écran suivant"
+ ],
+ "Switch between Light and Retro": [
+  "Basculer entre Clair et Rétro"
+ ],
+ "Look": [
+  "Apparence"
+ ],
+ "Light": [
+  "Clair"
+ ],
+ "Retro": [
+  "Rétro"
+ ],
+ "Wallpaper": [
+  "Fond d'écran"
+ ],
+ "Day": [
+  "Jour"
+ ],
+ "Sunset": [
+  "Coucher de soleil"
+ ],
+ "Night": [
+  "Nuit"
+ ],
+ "Snow": [
+  "Neige"
+ ],
+ "Sea": [
+  "Mer"
+ ],
+ "Space": [
+  "Espace"
+ ],
+ "Wafer": [
+  "Wafer"
+ ],
+ "Confetti": [
+  "Confettis"
+ ],
+ "Travel map": [
+  "Carte de voyages"
+ ],
+ "Plain": [
+  "Uni"
+ ],
+ "Cat": [
+  "Chat"
+ ],
+ "At home": [
+  "À la maison"
+ ],
+ "Out": [
+  "Dehors"
+ ]
+}
