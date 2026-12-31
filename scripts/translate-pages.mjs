@@ -70,6 +70,8 @@ async function readPages() {
   return texts
 }
 
+/** Models like to turn arrows and symbols into LaTeX, which the pages do not draw. */
+const formula = /[\x00-\x08\t\v\f\r]|\\[a-z]|\$[^\d]/i
 const variable = (key) => key.split(JOIN).filter((part) => !/^\u27e6.*\u27e7$/s.test(part))
 const brief = (language) => `Translate texts of a software engineer's personal website into ${names[language]}. Sources are Korean or English.
 You get a JSON object: number -> list of text parts. Reply with ONLY a JSON object with the same numbers, each a list with exactly the same number of parts.
@@ -94,7 +96,7 @@ async function translate(keys, language) {
   keys.forEach((key, index) => {
     let parts = answer[index + 1]
     if (typeof parts === 'string') parts = [parts]
-    if (Array.isArray(parts) && parts.length === variable(key).length && parts.every((part) => typeof part === 'string') && parts.some((part) => part.trim()) && !/[\u27e6\u27e7\u2016]/.test(parts.join(''))) good[key] = parts
+    if (Array.isArray(parts) && parts.length === variable(key).length && parts.every((part) => typeof part === 'string') && parts.some((part) => part.trim()) && !/[\u27e6\u27e7\u2016]/.test(parts.join('')) && !(formula.test(parts.join('')) && !formula.test(key))) good[key] = parts
   })
   return good
 }

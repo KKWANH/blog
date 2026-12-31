@@ -81,6 +81,15 @@
  "\"전기가 흐른다\"의 진짜 의미": [
   "The true meaning of \"electricity flows\""
  ],
+ "금속선에 전압을 걸면 전구에 불이 들어온다. 이때 일어나는 일은, 금속 안의 ‖자유전자‖들이 한 방향으로 우르르 떠밀려 이동하는 것이다. 이 전자의 흐름이 곧 ‖전류‖다. 그래서 어떤 물질이 전기를 통하느냐는 결국‖\"움직일 수 있는 자유전자가 얼마나 있느냐\"‖로 갈린다. 금속은 자유전자가 넘쳐서 잘 통하고, 고무는 전자가 꽉 묶여 있어 안 통한다.": [
+  "When voltage is applied to a metal wire, a light bulb turns on. What happens is that ",
+  "\"free electrons\" ",
+  "inside the metal rush in one direction. This flow of electrons is ",
+  "\"current\" ",
+  "itself. Therefore, whether a material conducts electricity ultimately comes down to ",
+  "\"how many movable free electrons it has.\" ",
+  "Metals conduct well because they are full of free electrons, while rubber does not because its electrons are tightly bound."
+ ],
  "주차장 비유.‖ 전자를 \"차\", 움직일 공간을 \"빈 자리\"라 하자. 차가 움직이려면 옆에 빈 자리가 있어야 한다. 꽉 찬 주차장(전자가 자리를 다 채운 상태)에서는 아무도 못 움직인다. 이 \"빈 자리\" 개념이 다음 장(에너지 밴드)의 핵심이 된다.": [
   "Parking lot analogy.",
   "Let's call electrons \"cars\" and the space to move \"empty spots.\" For a car to move, there must be an empty spot next to it. In a full parking lot (where electrons occupy all spots), no one can move. This concept of \"empty spots\" becomes the core of the next chapter (energy bands)."
@@ -122,6 +131,14 @@
  ],
  "전자가 자유롭게 돌아다닐 수 있는 \"윗층\". 여기로 올라온 전자라야 전류를 만든다.": [
   "The \"upper floor\" where electrons can roam freely. Only electrons that move up here can create a current."
+ ],
+ "이 두 층 사이의 빈 간격을 ‖밴드갭(band gap)‖이라 한다. 전자가 아랫층(가전자대)에서 윗층(전도대)으로‖점프‖하려면 이 밴드갭만큼의 에너지를 받아야 한다. ‖밴드갭의 크기가 물질의 운명을 결정한다.": [
+  "The empty space between these two layers is called the ",
+  "\"band gap\" ",
+  "itself. For an electron to ",
+  "\"jump\" ",
+  "from the lower layer (valence band) to the upper layer (conduction band), it must receive an amount of energy equal to this band gap. ",
+  "The size of the band gap determines the fate of the material."
  ],
  "아래(파랑)=가전자대, 위(초록)=전도대. 둘 사이 간격(밴드갭)이 모든 것을 가른다.": [
   "Bottom (blue)=Valence Band, Top (green)=Conduction Band. The gap between them (band gap) determines everything."
@@ -222,6 +239,13 @@
   "\"intrinsic semiconductor\" ",
   "da."
  ],
+ "문제는, 이 상태에서는 전자가 전부 결합에 묶여 있어 ‖전기가 거의 안 통한다‖는 것. 마치 모두가 손을 꽉 잡고 있어 아무도 움직일 수 없는 상태다. 그래서 순수 실리콘은 그 자체로는 쓸모가 적다. ‖여기에 \"장난\"을 쳐야‖비로소 쓸모가 생긴다. 그 장난이 다음 장의 도핑이다.": [
+  "The problem is that in this state, all electrons are bound in bonds, so ",
+  "\"electricity hardly flows\" ",
+  "at all. It is like a state where everyone is holding hands so tightly that no one can move. Therefore, pure silicon has little use on its own. ",
+  "\"We need to mess with it\" ",
+  "to make it useful. That \"messing\" is what leads to doping in the next chapter."
+ ],
  "진성(순수) 실리콘 격자. 안정적이지만 전기는 거의 안 통한다.": [
   "Intrinsic (pure) silicon lattice. It's stable, but it hardly conducts electricity."
  ],
@@ -297,6 +321,12 @@
  "도핑으로 '전자가 남는 N형'과 '자리가 비는 P형'을 만든다. 둘 다 전기를 나르지만 부호가 반대.": [
   "By doping, we create \"N-type with extra electrons\" and \"P-type with vacancies.\" Both carry electricity, but with opposite charges."
  ],
+ "극장 좌석 비유.‖ 정공(hole)은 \"빈 좌석\"이다. 사람들이 빈 좌석으로 한 칸씩 옮겨 앉으면, 사람은 왼쪽으로 가지만 ‖빈 좌석은 오른쪽으로 이동‖한다. 전자가 움직이는 것을, 빈 자리가 반대로 움직이는 것으로 보는 게 정공 개념이다.": [
+  "Theater seat analogy. ",
+  "A \"hole\" is a \"vacant seat.\" If people move over one seat at a time into the empty seat, the people move to the left, but ",
+  "\"the empty seat moves to the right\" ",
+  "is how the concept of a hole works. It views the movement of electrons as the opposite movement of an empty space."
+ ],
  "왜 중요한가?": [
   "Why does this matter?"
  ],
@@ -304,6 +334,42 @@
   "How we ",
   "combine and arrange",
   " these two materials, N-type and P-type, is the design of diodes, transistors, and ultimately all chips. It's like having two types of Lego blocks. In the next chapter, we'll try joining them together."
+ ],
+ "한 걸음 더 · 다수·소수 캐리어와 도핑의 위력": [
+  "One step further: Majority/minority carriers and the power of doping"
+ ],
+ "도핑은 양이 핵심이다. 실리콘 원자는 1cm³에 약 ‖5×10²²개‖인데, 도핑은 보통 그중 ‖10¹⁵~10¹⁹개‖(즉 백만~천만 분의 일)만 불순물로 바꾼다. 이 극소량이 전도도를 ‖수백만 배‖ 끌어올린다. N형에서는 전자가 압도적으로 많아‖다수 캐리어‖, 정공은 ‖소수 캐리어‖가 되고, P형은 그 반대다. 이 \"다수가 무엇이냐\"가 5장에서 두 조각을 붙일 때 어떤 일이 벌어지는지를 결정한다. 같은 자리에 인(N)을 진하게 박았다가 붕소(P)를 더 진하게 덮으면 성질을 뒤집을 수도 있어, 이 농도 조절이 곧 회로 설계의 물리적 실체다.": [
+  "The key to doping is the amount. There are about ",
+  "\"5×10²²\" ",
+  "silicon atoms per 1cm³, but doping usually replaces only ",
+  "\"10¹⁵~10¹⁹\" ",
+  "(i.e., one in a million to one in a billion) of them with impurities. This tiny amount increases conductivity by ",
+  "\"millions of times\" ",
+  "in N-type, electrons are overwhelmingly more numerous, becoming ",
+  "\"majority carriers\" ",
+  "and holes become ",
+  "\"minority carriers\" ",
+  "while the opposite is true for P-type. What this \"majority\" is determines what happens when we join two pieces in Chapter 5. By heavily doping with Phosphorus (N) and then covering it with even more Boron (P), we can flip the properties; this concentration control is the physical reality of circuit design."
+ ],
+ "학부 수준 · 전류의 두 메커니즘: 드리프트와 확산": [
+  "Undergraduate level: Two mechanisms of current: Drift and Diffusion"
+ ],
+ "캐리어가 전류를 만드는 길은 둘이다. ① ‖드리프트(drift)‖ — 전기장 E가 있으면 캐리어가 휩쓸려 흐른다. 전류밀도‖J = q·n·μ·E‖(n=캐리어 농도, μ=이동도). ② ‖확산(diffusion)‖ — 농도가 불균일하면 많은 쪽에서 적은 쪽으로 퍼진다(Fick 법칙, J ∝ −dn/dx). 둘을 잇는 다리가 ‖아인슈타인 관계‖D/μ = kT/q‖다. 이동도 μ는 전자가 정공보다 약 2~3배 커서 ‖NMOS가 PMOS보다 빠르다‖ — CMOS에서 PMOS를 더 넓게 그려 균형을 맞추는 이유다. 또 도핑을 높이면 캐리어 수 n은 늘지만 불순물 산란이 심해져 μ는 떨어지는 트레이드오프가 있다.": [
+  "There are two ways carriers generate current. ① ",
+  "Drift",
+  " — when an electric field E exists, carriers are swept along. Current density",
+  "J = q·n·μ·E",
+  "(n=carrier concentration, μ=mobility). ② ",
+  "Diffusion",
+  " — when concentration is uneven, carriers spread from high to low concentration (Fick's law, J ∝ −dn/dx). The bridge connecting the two is the ",
+  "Einstein relation",
+  "D/μ = kT/q",
+  ". Since mobility μ is about 2–3 times higher for electrons than for holes, ",
+  "NMOS is faster than PMOS",
+  " — this is why PMOS is drawn wider in CMOS to balance the current. Also, there is a tradeoff where increasing doping increases the carrier concentration n, but mobility μ drops due to increased impurity scattering."
+ ],
+ "N형과 P형의 캐리어(전기 나르는 주체)는 각각?": [
+  "What are the carriers (charge carriers) for N-type and P-type?"
  ],
  "N형 = 남는 ‖전자‖(−), P형 = 빈 자리인 ‖정공‖(+). 도핑 양은 백만분의 일 수준의 극소량이지만 효과는 극적이다.": [
   "N-type = remaining ",
@@ -437,6 +503,21 @@
  "소스↔드레인 사이, 전류가 지나가는 길. 게이트가 이 길을 열고 닫는다.": [
   "The path between Source ↔ Drain where current flows. The gate opens and closes this path."
  ],
+ "어떻게 켜지나 (Field Effect)": [
+  "How does it turn on (Field Effect)"
+ ],
+ "P형 기판 (몸체)": [
+  "P-type substrate (body)"
+ ],
+ "소스 N+": [
+  "Source N+"
+ ],
+ "드레인 N+": [
+  "Drain N+"
+ ],
+ "게이트 +V": [
+  "Gate +V"
+ ],
  "MOSFET — 게이트에 +전압을 주면 소스↔드레인 사이에 채널이 열려 전자(파란 점)가 흐른다. 전압을 떼면 흐름이 끊긴다. (마우스를 올리면 전류가 빨라진다)": [
   "MOSFET — Applying a positive voltage to the gate opens a channel between the source and drain, allowing electrons (blue dots) to flow. Removing the voltage cuts off the flow. (Hover to increase current flow)"
  ],
@@ -449,27 +530,17 @@
  "한 걸음 더 · BJT와 N/P채널": [
   "One step further · BJT and N/P channels"
  ],
+ "트랜지스터엔 옛날부터 쓰던 ‖BJT‖(바이폴라)도 있지만, 디지털 칩은 전력을 적게 먹는 MOSFET이 표준이다. MOSFET도 채널 종류에 따라 ‖NMOS‖(전자로 동작, +전압에 켜짐)와 ‖PMOS‖(정공으로 동작, −전압에 켜짐)로 나뉜다. 이 둘을 짝지은 게 다음 장의 CMOS다.": [
+  "There are also",
+  " BJTs",
+  " (bipolar) that have been used in transistors for a long time, but MOSFETs are the standard for digital chips because they consume less power. MOSFETs are divided into",
+  " NMOS",
+  " (operates with electrons, turns on with +voltage) and",
+  " PMOS",
+  " (operates with holes, turns on with −voltage) depending on the channel type. Pairing these two gives us the CMOS in the next chapter."
+ ],
  "학부 수준 · MOSFET I–V 특성": [
   "Undergraduate level · MOSFET I–V Characteristics"
- ],
- "게이트 전압이 문턱 V_th를 넘으면(V_GS > V_th) 채널이 열린다. ① ‖선형(트라이오드) 영역‖(V_DS 작을 때):‖I_D ≈ μ·C_ox·(W/L)·(V_GS − V_th)·V_DS‖ — 저항처럼 동작. ② ‖포화 영역‖(V_DS ≥ V_GS − V_th):‖I_D ≈ ½·μ·C_ox·(W/L)·(V_GS − V_th)²‖ — 전류가 ‖(V_GS−V_th)의 제곱‖에 비례하고 V_DS엔 거의 무관(정전류원처럼). 여기서 ‖C_ox‖는 게이트 산화막의 단위면적 정전용량, ‖W/L‖은 채널 폭/길이 비다. 산화막을 얇게(C_ox↑) 하거나 채널을 넓게(W↑) 하면 같은 전압에 더 센 전류가 흐른다. 디지털 스위치는 차단(OFF)↔포화(ON)를 오가고, ‖트랜스컨덕턴스 gm = ∂I_D/∂V_GS‖가 \"게이트가 전류를 얼마나 세게 조이나\"를 나타낸다.": [
-  "When the gate voltage exceeds the threshold $V_{th}$ ($V_{GS} > V_{th}$), the channel opens. ① ",
-  "\"Linear (Triode) region\"",
-  "(when $V_{DS}$ is small):",
-  "$I_D \fallingdotseq \text{μ} \times C_{ox} \times (W/L) \times (V_{GS} - V_{th}) \times V_{DS}$",
-  " — behaves like a resistor. ② ",
-  "\"Saturation region\"",
-  "($V_{DS} \text{ ≥ } V_{GS} - V_{th}$):",
-  "$I_D \fallingdotseq \frac{1}{2} \times \text{μ} \times C_{ox} \times (W/L) \times (V_{GS} - V_{th})^2$",
-  " — current is proportional to ",
-  "\"$(V_{GS} - V_{th})^2$\"",
-  "and is almost independent of $V_{DS}$ (like a constant current source). Here, ",
-  "\"$C_{ox}$\"",
-  "is the capacitance per unit area of the gate oxide, and ",
-  "\"$W/L$\"",
-  "is the channel width/length ratio. Making the oxide thinner ($C_{ox} \text{↑}$) or the channel wider ($W \text{↑}$) allows more current to flow at the same voltage. Digital switches toggle between OFF and Saturation (ON), and ",
-  "\"transconductance $g_m = \frac{\text{∂}I_D}{\text{∂}V_{GS}}$\"",
-  "represents \"how strongly the gate controls the current\"."
  ],
  "게이트는 전류 통로에 직접 닿아 있을까?": [
   "Does the gate touch the current path directly?"
@@ -516,9 +587,6 @@
  "의미": [
   "Meaning"
  ],
- "예 (입력→출력)": [
-  "Yes (input $\rightarrow$ output)"
- ],
  "반대로 뒤집기": [
   "Invert"
  ],
@@ -531,22 +599,10 @@
  "AND의 반대 (만능 게이트)": [
   "The opposite of AND (Universal Gate)"
  ],
- "1,1 → 0 / 그 외 → 1": [
-  "1,1 $\rightarrow$ 0 / Otherwise $\rightarrow$ 1"
- ],
  "놀랍게도 ‖NAND 게이트 하나만으로‖ 다른 모든 게이트를 만들 수 있다. 그래서 NAND는 디지털 회로의 \"만능 벽돌\"로 불린다.": [
   "Surprisingly, ",
   "with just a single NAND gate",
   " you can build all other gates. That's why NAND is called the \"universal brick\" of digital circuits."
- ],
- "레고의 계층.‖ 트랜지스터(스위치) → 논리 게이트(AND/OR/NOT) → 덧셈기·기억소자 → CPU·메모리. 아래 단순한 부품을 쌓아 위로 갈수록 복잡한 기능이 창발한다. \"생각하는 기계\"는 결국 ‖0과 1을 다루는 스위치의 거대한 탑‖이다.": [
-  "The hierarchy of Lego. ",
-  "Transistors (switches) $\rightarrow$ Logic gates (AND/OR/NOT) $\rightarrow$ Adders/Memory $\rightarrow$ CPU/Memory. Complex functions emerge as you stack simple components from the bottom up. A \"thinking machine\" is ultimately ",
-  "a massive tower of switches handling 0s and 1s",
-  "."
- ],
- "한 걸음 더 · NOT 게이트 하나로 보는 CMOS의 마법": [
-  "One step further $\bullet$ The magic of CMOS viewed through a single NOT gate"
  ],
  "학부 수준 · CMOS의 전력·지연·잡음 여유": [
   "Undergraduate level · CMOS power, delay, and noise margins"
@@ -587,6 +643,15 @@
  ],
  "계산: 게이트 → 가산기 → CPU": [
   "Computation: Gates → Adders → CPU"
+ ],
+ "AND·OR·NOT 몇 개를 조합하면 ‖1비트 덧셈기‖가 된다. 이걸 여러 개 이으면 큰 수 덧셈, 곱셈, 비교가 가능해진다. 여기에 \"명령을 순서대로 실행하는 제어 회로\"를 붙이면 ‖CPU/GPU‖가 된다. 결국 컴퓨터의 모든 연산은‖0과 1의 논리 연산‖으로 환원된다.": [
+  "Combining a few AND, OR, and NOT gates creates a ",
+  "1-bit adder",
+  ". Connecting several of these enables large-number addition, multiplication, and comparison. Adding a \"control circuit that executes instructions in order\" to this creates a ",
+  "CPU/GPU",
+  ". Ultimately, all computer operations are reduced to",
+  "logical operations on 0 and 1",
+  "."
  ],
  "기억: 두 종류의 메모리": [
   "Memory: Two types of memory"
@@ -799,6 +864,17 @@
  "한 걸음 더 · 무어의 법칙과 데나드 스케일링은 다르다": [
   "One Step Further · Moore's Law and Dennard Scaling are different"
  ],
+ "흔히 뭉뚱그리지만 두 가지다. ‖무어의 법칙‖은 \"트랜지스터 ‖수‖가 2년마다 2배\"라는 경제적 관찰이고, 그 공짜 보너스를 준 게 ‖데나드 스케일링‖(1974)이다 — 트랜지스터를 작게 만들면 전압도 같이 낮출 수 있어 ‖전력 밀도가 일정‖하게 유지된다는 물리 법칙. 덕분에 2000년대 중반까지는 미세화 = 자동으로 더 빠르고 시원한 칩이었다. 그런데 ~2005년경 전압을 더는 못 낮추게 되면서(누설 때문에) 데나드 스케일링이 깨졌다. 그때부터 \"작아져도 더 빨라지진 않는\" 시대가 됐고, 그 출구가 바로 병렬화(17장)다. 또 오늘날 \"3nm\"는 실제 트랜지스터 치수가 아니라 세대를 가리키는 마케팅 이름에 가깝다 — 실제 게이트 길이는 그보다 훨씬 크다.": [
+  "People often lump them together, but there are two distinct concepts. ",
+  "Moore's Law",
+  "is an economic observation that \"the number of ",
+  "transistors",
+  "doubles every 2 years,\" while the free bonus",
+  "Denard Scaling",
+  "(1974) is a physical law stating that as transistors get smaller, voltage can also be lowered, ",
+  "keeping power density ",
+  "constant. Thanks to this, until the mid-2000s, miniaturization automatically meant faster and cooler chips. However, around 2005, Denard Scaling broke because voltage could no longer be lowered (due to leakage). From then on, we entered an era where \"smaller doesn't mean faster,\" and the solution was parallelization (Chapter 17). Also, \"3nm\" today is closer to a marketing name for a generation rather than the actual transistor dimensions—the actual gate length is much larger than that."
+ ],
  "학부 수준 · 미세화의 숨은 적, 배선 RC 지연": [
   "Undergraduate Level · The Hidden Enemy of Miniaturization, Wiring RC Delay"
  ],
@@ -911,8 +987,28 @@
  "학부 수준 · 노광 해상도의 공식": [
   "Undergraduate level · Lithography resolution formula"
  ],
+ "얼마나 작게 그릴 수 있나는 한 식으로 요약된다 — ‖해상도 = k₁·λ / NA‖. λ=빛의 파장, NA=렌즈 개구수(빛을 모으는 능력), k₁=공정 상수(이론 하한 ≈ 0.25). 더 작게 그리려면 ① ‖λ↓‖(193nm → EUV 13.5nm) ② ‖NA↑‖(렌즈를 키움 — High-NA EUV) ③ ‖k₁↓‖(공정 기교). 그런데 동시에 ‖초점 심도 DOF ∝ λ/NA²‖는 줄어들어 웨이퍼 평탄도·정렬이 가혹해진다. EUV 이전엔 193nm로 한계를 넘으려 같은 층을 여러 번 찍는 ‖멀티 패터닝‖(LELE 등)을 썼는데 공정 수·비용·오버레이 부담이 컸다 — EUV가 이를 단번에 덜어준 이유다.": [
+  "How small we can draw is summarized by one formula — ",
+  "Resolution = k₁·λ / NA",
+  ". λ=wavelength of light, NA=numerical aperture (ability to gather light), k₁=process constant (theoretical lower limit ≈ 0.25). To draw smaller, you need ① ",
+  "λ↓",
+  "(193nm → EUV 13.5nm) ② ",
+  "NA↑",
+  "(larger lenses — High-NA EUV) ③ ",
+  "k₁↓",
+  "(process ingenuity). However, at the same time,",
+  "depth of focus (DOF ∝ λ/NA²)",
+  "decreases, making wafer flatness and alignment much more demanding. Before EUV, to push past the limits of 193nm, we used ",
+  "multi-patterning",
+  "(LELE, etc.) to print the same layer multiple times, but this came with high process counts, costs, and overlay burdens — which is why EUV was able to alleviate this in one go."
+ ],
  "핵심 비유 정리:": [
   "Key Analogies:"
+ ],
+ "그리기(포토) → 깎기(식각) → 쌓기(증착) → 연결(배선), 그리고 매 순간 ‖검사‖. 이 사이클을 1,000번 반복하면 칩이 된다. 전공정(웨이퍼에 회로 새기기)이 여기까지고, 8번부터가 후공정(자르고 포장)이다.": [
+  "Printing (photolithography) → Etching → Deposition → Interconnect, and ",
+  "inspection",
+  " at every step. Repeating this cycle 1,000 times creates a chip. The front-end (etching circuits onto the wafer) goes up to here, and from number 8 onwards is the back-end (cutting and packaging)."
  ],
  "검사·계측": [
   "Inspection & Metrology"
@@ -973,19 +1069,828 @@
  "원인 찾아 장비 조정 → 수율↑": [
   "Identify cause and adjust equipment → Yield ↑"
  ],
+ "핵심:": [
+  "Key:"
+ ],
+ "이 흐름 전체가 ‖컴퓨터 비전 + 3D 비전 + 소프트웨어 + 시스템 통합‖이다. 광학·물리가 이미지를 \"만든다\"면, 그 이미지를 신뢰 가능한 검출로 바꾸는 일은 소프트웨어의 몫이다. 반도체 물리는 이 강의 수준만 알아도 \"대화가 통하고\", 실제 검사 시스템의 부가가치는 비전·SW에서 나온다.": [
+  "This entire flow is ",
+  "computer vision + 3D vision + software + system integration",
+  "combined. If optics and physics \"create\" the image, turning that image into reliable detection is the job of software. Knowing just enough semiconductor physics to \"speak the language\" is enough; the real value-add of inspection systems comes from vision and software."
+ ],
+ "모든 결함이 똑같지 않다:": [
+  "Not all defects are the same:"
+ ],
+ "검사의 진짜 어려움은 \"결함을 찾는 것\"이 아니라 ‖\"신경 쓸 결함만 골라내는 것\"‖이다. 회로를 실제로 죽이는‖킬러 결함(killer defect)‖이 있고, 있어도 동작에 지장 없는 ‖무해 결함(nuisance)‖이 있다. 무해 결함까지 다 잡아 멈추면 멀쩡한 웨이퍼를 버리게 되고, 너무 느슨하면 불량을 흘려보낸다. 게다가 웨이퍼 한 장을 1픽셀까지 다 보면 너무 느려서, 보통은 ‖대표 지점만 샘플링‖해 통계로 공정을 감시한다. 그래서 검사는 광학·물리만의 문제가 아니라 \"무엇을, 얼마나, 어떻게 판정할 것인가\"라는 ‖데이터·소프트웨어·의사결정‖ 문제다.": [
+  "The real difficulty of inspection is not \"finding defects\" but ",
+  "\"filtering out only the defects that matter,\"",
+  "There are ",
+  "killer defects",
+  "that actually kill the circuit, and ",
+  "nuisance defects",
+  "that don't affect operation. If you stop for every nuisance defect, you end up discarding perfectly good wafers; if you're too lenient, you let defects through. Furthermore, inspecting every single pixel on a wafer is too slow, so we usually ",
+  "sample representative points",
+  "to monitor the process statistically. Therefore, inspection is not just an optics or physics problem, but a ",
+  "data, software, and decision-making",
+  " problem: \"what, how much, and how to judge.\""
+ ],
+ "한 걸음 더 · 검사 기술 키워드": [
+  "One step further · Inspection technology keywords"
+ ],
+ "광학 검사(optical)‖는 빛으로 빠르게 넓은 면을 보고, ‖전자빔 검사(e-beam)‖는 느리지만 더 미세한 결함까지 본다. ‖오버레이(overlay)‖는 여러 층이 정확히 겹쳐졌는지 보는 계측이다. 공통 과제는‖속도(throughput) vs 정확도(sensitivity)‖의 균형 — 빠르게 다 보려면 놓치고, 다 잡으려면 느려진다.": [
+  "Optical inspection",
+  "looks at large areas quickly using light, while ",
+  "e-beam inspection",
+  "looks at finer defects, albeit more slowly. ",
+  "Overlay",
+  "is a measurement to see if multiple layers are perfectly aligned. The common challenge is the balance between",
+  "throughput vs. sensitivity",
+  "—if you try to see everything quickly, you miss things; if you try to catch everything, it becomes too slow."
+ ],
+ "PART 4 · 산업과 마무리": [
+  "PART 4 · Industry and Conclusion"
+ ],
+ "후공정과 첨단 패키징": [
+  "Back-end processing and advanced packaging"
+ ],
+ "이제는 \"어떻게 붙이느냐\"가 성능을 가른다": [
+  "Now, \"how you attach it\" determines the performance."
+ ],
+ "미세화가 한계에 다다르자, 새 돌파구로 떠오른 게 ‖패키징‖이다. 칩을 더 작게 만드는 대신, ‖여러 칩을 똑똑하게 붙여‖ 성능을 끌어올린다. AI 시대의 숨은 주역이다.": [
+  "As miniaturization reaches its limits, ",
+  "packaging",
+  "has emerged as a new breakthrough. Instead of making chips smaller, we boost performance by",
+  "smartly bonding multiple chips.",
+  "It is the hidden protagonist of the AI era."
+ ],
+ "패키징이란": [
+  "What is packaging?"
+ ],
+ "완성된 칩(다이)을 외부 충격·습기에서 보호하고, 바깥 회로기판과 전기적으로 연결하는 과정이다. 옛날엔 그냥 \"포장\"이었지만, 지금은 성능을 좌우하는 핵심 기술이 됐다. 이 분야를 ‖후공정(back-end)‖이라 한다.": [
+  "This is the process of protecting the finished chip (die) from external shocks and moisture, and electrically connecting it to the external circuit board. In the past, it was just \"packaging,\" but now it has become a core technology that determines performance. This field is called ",
+  "back-end",
+  "processing."
+ ],
+ "칩렛 (Chiplet)": [
+  "Chiplet"
+ ],
+ "거대한 칩 하나를 한 번에 완벽히 만들긴 점점 어렵다(불량 확률↑, 비용↑). 그래서 ‖기능별로 작은 칩(칩렛)을 따로 만들어 레고처럼 붙이는‖ 방식이 떠올랐다. 좋은 부품만 골라 조립하니 수율도 좋고 유연하다. AMD, 인텔, 애플 등이 적극 채택 중이다.": [
+  "It is becoming increasingly difficult to perfectly manufacture one massive chip at once (higher defect probability, higher cost). Therefore, a method emerged where we",
+  "make small chips (chiplets) by function and assemble them like Lego blocks.",
+  "Since we only assemble the best parts, the yield is better and it's more flexible. AMD, Intel, and Apple are actively adopting this."
+ ],
+ "HBM (고대역폭 메모리)": [
+  "HBM (High Bandwidth Memory)"
+ ],
+ "AI는 막대한 데이터를 GPU에 빠르게 공급해야 한다. 그래서 메모리(DRAM)를 ‖수직으로 층층이 쌓고‖(3D 적층) GPU 바로 옆에 붙인 게 ‖HBM‖이다. 데이터가 오가는 \"고속도로 폭(대역폭)\"이 압도적이라, 엔비디아 AI 가속기의 필수 부품이 됐다. SK하이닉스·삼성이 이 시장을 주도한다.": [
+  "AI requires massive amounts of data to be supplied to the GPU quickly. Therefore, ",
+  "stacking memory (DRAM) vertically",
+  "(3D stacking) and placing it right next to the GPU is ",
+  "HBM",
+  "High Bandwidth Memory. Because the \"highway width\" (bandwidth) for data transfer is so overwhelming, it has become an essential component of NVIDIA AI accelerators. SK hynix and Samsung lead this market."
+ ],
+ "평면 나열에서 수직 적층으로. 칩을 쌓고 붙이는 기술이 곧 성능이 되는 시대.": [
+  "From flat layout to vertical stacking. We are in an era where the technology to stack and bond chips becomes the performance itself."
+ ],
+ "한 걸음 더 · 2.5D, 인터포저, TSV (AI 칩의 실제 구조)": [
+  "One step further · 2.5D, Interposer, TSV (The actual structure of AI chips)"
+ ],
+ "엔비디아 AI 가속기 같은 첨단 칩은 사실 ‖2.5D 패키징‖이다. GPU 다이와 HBM 메모리 더미를 ‖인터포저‖라는 작은 실리콘 받침판 위에 나란히 올리고, 그 안에 머리카락보다 가는 수천~수만 가닥의 배선을 깔아 초고속으로 잇는다(TSMC의‖CoWoS‖가 대표). HBM 자체는 진짜 3D로, DRAM 칩들을 위로 쌓고 ‖TSV(실리콘 관통 전극)‖—칩을 수직으로 뚫는 전선—로 층층이 연결한다. 즉 \"옆으로 빨리(2.5D 인터포저) + 위로 빽빽이(3D TSV)\"를 합친 게 오늘날 AI 하드웨어의 물리적 실체다. 연결 지점이 수만 개라 하나만 틀어져도 불량이고, 그래서 후공정 검사가 결정적이다.": [
+  "Advanced chips like NVIDIA AI accelerators are actually ",
+  "2.5D packaging.",
+  "They place the GPU die and a stack of HBM memory side-by-side on a small silicon substrate called an ",
+  "interposer",
+  " and connect them at ultra-high speeds with thousands to tens of thousands of wires thinner than a human hair (TSMC's ",
+  "CoWoS",
+  " is a prime example). HBM itself is truly 3D, where DRAM chips are stacked vertically and connected layer by layer using ",
+  "TSV (Through-Silicon Via)",
+  "—wires that pierce through the chip vertically—. In other words, the physical reality of today's AI hardware is a combination of \"fast sideways (2.5D interposer) + dense upwards (3D TSV)\". Because there are tens of thousands of connection points, a single error leads to a defect, making back-end inspection critical."
+ ],
+ "왜 검사가 더 중요해지나:": [
+  "Why is inspection becoming more important:"
+ ],
+ "칩을 쌓고 붙일수록 ‖연결 지점(범프·본딩)‖이 폭증하고, 하나만 어긋나도 비싼 묶음 전체가 불량이 된다. 그래서 후공정 검사(2D/3D 비전)의 수요가 빠르게 커지고 있다.": [
+  "As we stack and bond more chips, ",
+  "connection points (bumps, bonding)",
+  " explode in number, and a single misalignment ruins the entire expensive bundle. This is why demand for back-end inspection (2D/3D vision) is growing rapidly."
+ ],
+ "산업 생태계": [
+  "Industry Ecosystem"
+ ],
+ "누가 무엇을 하고, 누가 돈을 버는가": [
+  "Who does what, and who makes the money"
+ ],
+ "반도체는 한 회사가 다 못 한다. 극도로 분업화된 글로벌 사슬이다. 큰 그림을 잡아두면 뉴스도 이해된다.": [
+  "No single company can do everything in semiconductors. It is a highly divided global supply chain. Understanding the big picture helps make sense of the news."
+ ],
  "역할": [
   "Role"
+ ],
+ "하는 일": [
+  "Role"
+ ],
+ "대표 기업": [
+  "Representative Companies"
+ ],
+ "팹리스 (설계)": [
+  "Fabless (Design)"
+ ],
+ "공장 없이 칩을 설계만 함": [
+  "Design chips without owning a factory"
+ ],
+ "엔비디아, 퀄컴, 애플, AMD": [
+  "NVIDIA, Qualcomm, Apple, AMD"
+ ],
+ "파운드리 (제조)": [
+  "Foundry (Manufacturing)"
+ ],
+ "남의 설계를 위탁 생산": [
+  "Contract manufacturing for others' designs"
+ ],
+ "TSMC, 삼성, 인텔": [
+  "TSMC, Samsung, Intel"
+ ],
+ "IDM (설계+제조)": [
+  "IDM (Integrated Device Manufacturing)"
+ ],
+ "설계부터 제조까지 직접": [
+  "Handle everything from design to manufacturing"
+ ],
+ "인텔, 삼성, SK하이닉스": [
+  "Intel, Samsung, SK Hynix"
  ],
  "메모리": [
   "Memory"
  ],
+ "DRAM·NAND 대량 생산": [
+  "Mass production of DRAM and NAND"
+ ],
+ "삼성, SK하이닉스, 마이크론": [
+  "Samsung, SK Hynix, Micron"
+ ],
+ "장비": [
+  "Equipment"
+ ],
+ "제조·검사 기계 제작": [
+  "Manufacturing and inspection machinery"
+ ],
+ "ASML(노광), AMAT·Lam(증착·식각), ‖KLA(검사)": [
+  "ASML (Lithography), AMAT/Lam (Deposition/Etching), ",
+  "KLA (Inspection)"
+ ],
+ "소재·EDA": [
+  "Materials and EDA"
+ ],
+ "웨이퍼·소재·화학·설계 SW": [
+  "Wafer, materials, chemicals, and design software"
+ ],
+ "신에쓰, 시높시스/케이던스": [
+  "Synopsys, Cadence"
+ ],
+ "장비 4강과 검사의 자리": [
+  "The Big 4 equipment makers and the inspection spot"
+ ],
+ "제조 장비는 사실상 ‖ASML(노광) · Applied Materials(증착·식각) · Lam Research(식각) · KLA(검사·계측)‖ 4강이 나눠 가진다. 그중 검사·계측은 거의 독점적이다(광학 웨이퍼 검사 점유율 85% 이상, 공정 제어 전체 56% 이상). 화려하진 않지만 없으면 공장이 멈추는 위치다.‖KLA 노트에서 자세히 →": [
+  "Manufacturing equipment is essentially ",
+  "shared by four giants: ASML (lithography), Applied Materials (deposition/etching), Lam Research (etching), and KLA (inspection/metrology).",
+  "Among them, inspection and metrology are nearly monopolized (over 85% of optical wafer inspection, over 56% of total process control). It may not be glamorous, but it's the backbone that keeps the factory running.",
+  "See KLA notes for details →"
+ ],
+ "한 걸음 더 · 왜 이렇게 잘게 쪼개졌나 (분업의 경제학)": [
+  "A step further: Why is it so fragmented? (The Economics of Specialization)"
+ ],
+ "최신 팹 하나를 짓는 데 ‖200억 달러‖가 넘고, EUV 노광기 한 대가 ‖2~3억 달러‖다. 어느 회사도 설계·제조·장비· 소재를 다 잘할 수 없으니 극단적으로 분업했다. 설계만 하는 ‖팹리스‖(엔비디아)는 공장 없이도 최고 칩을 만들고,‖파운드리‖(TSMC)는 남의 설계를 받아 천문학적 설비로 찍어낸다. 이 구조의 급소가 두 곳 있다 — 노광은 사실상‖ASML 독점‖, 최첨단 제조는 사실상 ‖TSMC‖에 쏠려 있어, 한 곳만 멈춰도 전 세계가 흔들린다. 그래서 반도체가 경제 안보·지정학의 한복판에 서 있는 것이다.": [
+  "Building a single modern fab costs ",
+  "over $20 billion",
+  "and a single EUV lithography machine costs ",
+  "$200–300 million",
+  ". Since no single company can excel at design, manufacturing, equipment, and materials all at once, the industry is extremely specialized. ",
+  "Fabless",
+  "(NVIDIA) companies create top-tier chips without their own factories, while ",
+  "Foundries",
+  "(TSMC) take others' designs and produce them using astronomical facilities. There are two critical points in this structure: ",
+  "ASML's monopoly",
+  "on lithography and ",
+  "TSMC's",
+  "dominance in cutting-edge manufacturing. If either stops, the whole world shakes. This is why semiconductors sit at the heart of economic security and geopolitics."
+ ],
+ "지정학과 사이클.": [
+  "Geopolitics and Cycles"
+ ],
+ "반도체는 ① 경기 사이클(투자 늘면 호황, 줄면 불황)과 ② 지정학(미·중 갈등, 수출 규제)에 크게 흔들린다. 장비 회사는 공장 증설에 민감하다. 다만 AI 수요가 당분간 구조적 성장을 떠받치고 있고, 검사는 미세화·적층이 어려워질수록 더 필요해진다.": [
+  "Semiconductors are heavily influenced by ① economic cycles (booms with increased investment, busts with reduced investment) and ② geopolitics (US-China tensions, export controls). Equipment companies are sensitive to factory expansions. However, AI demand is currently supporting structural growth, and inspection becomes even more necessary as miniaturization and stacking become more difficult."
+ ],
+ "PART 5 · 핵심 심화": [
+  "PART 5: Core Deep Dive"
+ ],
+ "트랜지스터 심화": [
+  "Transistor Deep Dive"
+ ],
+ "스위치는 사실 \"깔끔하게\" 켜지지 않는다": [
+  "Switches don't turn on \"cleanly\""
+ ],
+ "6장에서 트랜지스터를 \"켜고 끄는 스위치\"라 했다. 맞다. 하지만 실제 동작엔 미묘한 디테일이 있고, ‖그 디테일이 미세화가 왜 그렇게 어려운지‖를 설명한다. 여기를 이해하면 FinFET·GAA가 왜 등장했는지 진짜로 알게 된다.": [
+  "In Chapter 6, I described transistors as \"on/off switches.\" That's correct. However, actual operation involves subtle details, ",
+  "and those details explain why miniaturization is so difficult.",
+  "Understanding this will give you a real sense of why FinFET and GAA emerged."
+ ],
+ "게이트 전압을 조금씩 올린다고 채널이 바로 열리지 않는다. 어느 ‖문턱값(Vth)‖을 넘어야 비로소 채널이 형성되고 전류가 흐른다. 수도꼭지로 치면 \"손잡이를 일정 각도 이상 돌려야 물이 나오기 시작\"하는 것. 이 Vth가 트랜지스터 설계의 핵심 숫자다.": [
+  "Increasing the gate voltage slightly doesn't open the channel immediately. The channel only forms and current only flows once a certain ",
+  "threshold voltage (Vth)",
+  "is exceeded. Think of it like a faucet where \"you have to turn the handle past a certain angle before water starts to flow.\" This Vth is the core number in transistor design."
+ ],
+ "· Vth가 ‖너무 높으면‖: 켜는 데 큰 전압 필요 → 느리고 전력 낭비.": [
+  "· If Vth is",
+  "too high:",
+  "high voltage required to turn on → slow and power-hungry."
+ ],
+ "· Vth가 ‖너무 낮으면‖: 꺼야 할 때도 살짝 새어 흐름 → 누설(leakage).": [
+  "· If Vth is",
+  "too low:",
+  "current leaks even when off → leakage."
+ ],
+ "세 가지 동작 영역": [
+  "Three operating regions"
+ ],
+ "영역": [
+  "Region"
+ ],
+ "조건": [
+  "Condition"
+ ],
+ "상태": [
+  "State"
+ ],
+ "차단 (Cut-off)": [
+  "Cut-off"
+ ],
+ "게이트 전압 < Vth": [
+  "Gate voltage < Vth"
+ ],
+ "채널 없음 → OFF (이상적으론 전류 0)": [
+  "No channel → OFF (ideally 0 current)"
+ ],
+ "선형 (Linear)": [
+  "Linear"
+ ],
+ "Vth 막 넘김": [
+  "Just above Vth"
+ ],
+ "채널 열림, 드레인 전압에 비례해 전류 증가": [
+  "Channel opens, current increases proportionally to drain voltage"
+ ],
+ "충분히 켜짐": [
+  "Fully ON"
+ ],
+ "전류가 거의 일정. 디지털 스위치의 \"확실한 ON\"": [
+  "Current is nearly constant. The \"solid ON\" of a digital switch."
+ ],
+ "디지털 회로는 차단(0)과 포화(1) 두 끝만 빠르게 오간다. 그 사이를 얼마나 빨리 건너뛰느냐가 칩 속도를 좌우한다.": [
+  "Digital circuits toggle quickly between cut-off (0) and saturation (1). How fast they can jump between these states determines the chip's speed."
+ ],
+ "누설과 단채널 효과: 미세화의 진짜 적": [
+  "Leakage and short-channel effects: the real enemies of scaling"
+ ],
+ "트랜지스터를 작게 만들면 소스와 드레인이 너무 가까워진다. 그러면 게이트가 \"끄라\"고 명령해도 전자가 슬금슬금 새어 흐른다. 이것이 ‖단채널 효과(short-channel effect)‖와 ‖누설전류(leakage)‖다. OFF인데도 전류가 흐르니, 칩 전체로는 가만히 있어도 전기를 먹고 열이 난다.": [
+  "As transistors get smaller, the source and drain become too close. Even when the gate commands \"off,\" electrons still leak through. This is",
+  "short-channel effect",
+  "and",
+  "leakage current",
+  "."
+ ],
+ "채널이 짧아질수록 게이트의 통제력이 약해진다. 그래서 게이트가 채널을 더 감싸는 구조(FinFET→GAA)가 필요해졌다.": [
+  "As the channel shortens, the gate's control weakens. This is why structures that wrap the gate around the channel more (FinFET → GAA) became necessary."
+ ],
+ "9장과 연결:": [
+  "Connected to Chapter 9:"
+ ],
+ "FinFET(3면)·GAA(4면)는 결국 ‖\"누설을 막으려고 게이트가 채널을 더 많이 감싸는\"‖ 진화다. 이제 그 구조 변화가 왜 필연이었는지 보일 것이다.": [
+  "FinFET (3-sided) and GAA (4-sided) are ultimately ",
+  "an evolution where \"the gate wraps around the channel more\"",
+  "to prevent leakage. Now, you'll see why that structural change was inevitable."
+ ],
+ "한 걸음 더 · 동적 전력 vs 정적 전력": [
+  "One step further: Dynamic Power vs. Static Power"
+ ],
+ "칩이 쓰는 전력은 둘로 나뉜다. ‖동적 전력‖(스위칭할 때 쓰는 것, 클럭·활동량에 비례)과 ‖정적 전력‖(가만히 있어도 누설로 새는 것). 미세화로 정적 전력(누설)이 커진 것이 \"클럭을 더 못 올리는\" 이유 중 하나다(17장).": [
+  "Power consumption in chips is divided into two: ",
+  "Dynamic Power",
+  "(used during switching, proportional to clock/activity) and ",
+  "Static Power",
+  "(leaking even when idle). One reason why we can't \"push the clock higher\" is that static power (leakage) has increased due to miniaturization (Chapter 17)."
+ ],
+ "끄는 게 켜는 것보다 어렵다:": [
+  "Turning off is harder than turning on:"
+ ],
+ "물리에는 깨기 힘든 벽이 하나 있다. 상온에서 트랜지스터를 \"10배 더 확실히 끄려면\" 게이트 전압을 최소‖약 60mV‖ 더 내려야 한다(서브문턱 스윙, 60mV/decade). 이 한계 때문에 동작 전압을 무한정 낮출 수 없고, 그래서 데나드 스케일링(9장)이 멈춘 것이다. FinFET·GAA가 게이트로 채널을 더 꽉 감싸는 이유도 결국 이 \"끄는 능력\"을 60mV 한계에 최대한 가깝게 끌어올리려는 싸움이다. 이걸 넘으려는 차세대 소자(터널 FET 등)도 연구 중이다.": [
+  "There is a hard wall in physics. To \"turn off a transistor 10 times more reliably\" at room temperature, the gate voltage must be lowered by at least ",
+  "about 60mV",
+  "(subthreshold swing, 60mV/decade). Because of this limit, operating voltage cannot be lowered indefinitely, which is why Dennard scaling (Chapter 9) has stalled. The reason FinFET and GAA wrap the channel more tightly with the gate is ultimately a battle to push this \"off-ability\" as close to the 60mV limit as possible. Next-generation devices (like Tunnel FETs) are also being researched to overcome this."
+ ],
+ "학부 수준 · 누설을 수식으로 (60mV/decade·DIBL·터널링)": [
+  "Undergraduate level: Leakage in formulas (60mV/decade, DIBL, Tunneling)"
+ ],
+ "OFF 상태에서도 전류는 0이 아니라 게이트 전압에 ‖지수적으로‖ 변한다(서브문턱 영역). 이 전류를 10배 줄이는 데 필요한 전압이 ‖서브문턱 스윙‖S = (kT/q)·ln10 ≈ 60mV/decade‖(상온 이론 하한)다. 이 벽 때문에 동작 전압을 무한정 못 낮춘다. 채널이 짧아지면 드레인 전압이 채널의 장벽을 끌어내리는 ‖DIBL‖(Drain-Induced Barrier Lowering)로 V_th가 떨어져 누설이 더 샌다. 게다가 산화막이 원자 몇 층까지 얇아지면 전자가 막을‖양자 터널링‖으로 통과해 게이트 누설까지 생긴다 — 그래서 SiO₂ 대신 유전율 높은 ‖high-k(HfO₂)+메탈 게이트‖로 바꿔, 물리적으로는 두껍게(터널링↓) 두면서 전기적으로는 얇게(C_ox↑) 만드는 묘수를 썼다(45nm 이후).": [
+  "Even in the OFF state, current is not zero but changes ",
+  "exponentially",
+  " with gate voltage (subthreshold region). The voltage required to reduce this current by 10 times is the ",
+  "Subthreshold Swing",
+  "S = (kT/q)·ln10 ≈ 60mV/decade",
+  "(theoretical lower limit at room temperature). This wall prevents us from lowering the operating voltage indefinitely. As the channel shortens, the drain voltage pulls down the channel's barrier, causing ",
+  "DIBL",
+  "(Drain-Induced Barrier Lowering), which lowers V_th and increases leakage. Furthermore, when the oxide layer becomes only a few atoms thick, electrons can pass through the barrier via ",
+  "Quantum Tunneling",
+  "causing gate leakage — so, after 45nm, the clever solution was to switch from SiO₂ to ",
+  "high-k (HfO₂) + metal gate",
+  "to make it physically thick (lower tunneling) while remaining electrically thin (higher C_ox)."
+ ],
+ "왜 트랜지스터를 무작정 작게 못 만드나?": [
+  "Why can't we just make transistors smaller and smaller?"
+ ],
+ "너무 작아지면 소스-드레인이 가까워져 게이트가 OFF를 명령해도 전류가 새는 ‖누설·단채널 효과‖가 심해진다. 이를 막으려 게이트가 채널을 더 감싸는 FinFET·GAA로 구조를 바꿔왔다.": [
+  "If they get too small, the source and drain become so close that ",
+  "leakage and short-channel effects",
+  " become severe, even when the gate commands an OFF state. To prevent this, the structure has evolved to FinFET and GAA, where the gate wraps around the channel more."
+ ],
+ "메모리 심화": [
+  "Memory Deep Dive"
+ ],
+ "DRAM은 왜 \"새고\", NAND는 왜 \"쌓는가\"": [
+  "Why does DRAM \"leak\" and why does NAND \"stack\"?"
+ ],
+ "8장에서 DRAM과 NAND를 책상·책장에 비유했다. 이제 셀 하나가 실제로 어떻게 0과 1을 저장하는지, 그리고 한국 반도체의 주력 기술이 왜 여기에 집중되는지 들여다본다.": [
+  "Chapter 8 compared DRAM and NAND to desks and bookshelves. Now, let's look at how a single cell actually stores 0s and 1s, and why Korea's semiconductor core technology is so focused here."
+ ],
+ "DRAM: 트랜지스터 1개 + 축전기 1개": [
+  "DRAM: 1 transistor + 1 capacitor"
+ ],
+ "DRAM 셀은 ‖1T1C‖, 즉 트랜지스터 1개와 ‖축전기(capacitor, 전하를 담는 작은 양동이)‖ 1개로 된다. 축전기에 전하가 차 있으면 ‖, 비어 있으면 ‖. 트랜지스터는 그 양동이를 여닫는 문 역할이다.": [
+  "A DRAM cell consists of ",
+  "1T1C",
+  ", which means one transistor and ",
+  "one capacitor (a small bucket for holding charge)",
+  " A charge is present if it's ",
+  "full, and absent if it's ",
+  "empty. The transistor acts as the gate that opens and closes that bucket."
+ ],
+ "문제는 이 양동이가 ‖조금씩 샌다‖는 것. 그냥 두면 전하가 빠져 데이터가 사라진다. 그래서 DRAM은‖수시로(보통 수십 ms마다) 다시 채워준다‖. 이걸 ‖리프레시(refresh)‖라 한다. \"Dynamic\"이라는 이름이 여기서 왔다. 전원을 끄면 당연히 다 사라진다(휘발성).": [
+  "The problem is that this bucket ",
+  "leaks slightly",
+  "over time. If left alone, the charge escapes and the data is lost. Therefore, DRAM ",
+  "is constantly refilled (usually every few tens of ms). ",
+  "This is called ",
+  "refreshing",
+  " This is where the name \"Dynamic\" comes from. Of course, everything disappears when the power is off (volatile)."
+ ],
+ "구멍 난 양동이.‖ DRAM 1비트는 바닥에 미세한 구멍이 난 양동이다. 물(전하)이 있으면 1. 새기 때문에 누군가 계속 물을 다시 부어줘야(리프레시) 1을 유지한다. 그래서 빠르지만 전원이 필요하다.": [
+  "A leaky bucket.",
+  "A DRAM bit is a bucket with a tiny hole in the bottom. If there is water (charge), it leaks, so someone must constantly refill it (refresh) to maintain a 1. It's fast, but it requires power."
+ ],
+ "NAND 플래시: 전하를 \"가둔다\"": [
+  "NAND Flash: \"Trapping\" the charge"
+ ],
+ "NAND는 특수한 트랜지스터를 쓴다. 게이트 안에 ‖전하를 가두는 층(플로팅 게이트 등)‖이 있어서, 한 번 가둔 전하는 전원을 꺼도 빠져나가지 못한다. 그래서 ‖비휘발성‖(전원 없어도 유지)이다. 대신 쓰고 지우는 데 높은 전압과 시간이 들어 DRAM보다 느리다.": [
+  "NAND uses special transistors. There is a layer inside the gate",
+  "to \"trap\" the charge (floating gate, etc.)",
+  "so that once trapped, the charge does not escape even when the power is off. Therefore, it is",
+  "\"non-volatile\"",
+  "(retains data without power). Instead, it requires high voltage and more time to write and erase, making it slower than DRAM."
+ ],
  "방식": [
   "How it works"
+ ],
+ "셀 하나에 저장하는 비트": [
+  "Bits stored per cell"
+ ],
+ "1비트": [
+  "1 bit"
+ ],
+ "빠르고 오래감, 비쌈": [
+  "Fast and durable, but expensive"
+ ],
+ "2 / 3 / 4비트": [
+  "2 / 3 / 4 bits"
+ ],
+ "한 셀에 더 많이 저장 → 싸지만 느리고 수명↓": [
+  "More bits per cell → Cheaper, but slower and shorter lifespan"
+ ],
+ "3D 적층: 평면의 한계를 위로 뚫다": [
+  "3D Stacking: Breaking the limits of the plane by going up"
+ ],
+ "NAND도 더는 평면에서 좁히기 어려워지자, ‖셀을 수직으로 쌓기‖ 시작했다. 요즘은 200층이 넘는 ‖3D NAND‖가 나온다. 마치 단층 주택을 고층 아파트로 바꾼 것. 같은 바닥 면적에 훨씬 많은 저장 공간을 넣는다.": [
+  "When it became difficult to shrink NAND further on a 2D plane,",
+  "cells began to be stacked vertically",
+  "started. Nowadays, over 200-layer",
+  "\"3D NAND\"",
+  "is available. It's like turning a single-story house into a high-rise apartment. It puts much more storage space on the same footprint."
+ ],
+ "저장 밀도를 높이려 NAND는 위로 쌓는 길을 택했다. 이 '적층' 사고가 HBM(12장)으로도 이어진다.": [
+  "To increase storage density, NAND chose the path of stacking upwards. This \"stacking\" logic also extends to HBM (12 layers)."
+ ],
+ "한 걸음 더 · DRAM의 진짜 어려움은 '축전기'": [
+  "One step further · The real difficulty of DRAM is the \"capacitor\""
+ ],
+ "DRAM 미세화의 병목은 트랜지스터가 아니라 ‖축전기‖다. 셀이 작아져도 전하를 충분히 담으려면 일정 용량이 필요해서, 좁은 바닥에 깊은 우물을 파듯 ‖세로로 긴 축전기‖를 세운다(가로가 안 되니 세로로). 그래서 DRAM은 NAND처럼 수백 층으로 막 쌓기가 어렵고, 미세화·재료(high-k 유전체) 싸움이 치열하다. 반면 ‖HBM‖은 완성된 DRAM 칩 자체를 TSV로 8~12단 수직 적층해 대역폭을 폭발적으로 늘린 것 — 셀을 줄이는 대신 ‖칩을 쌓는‖ 다른 축의 해법이고, 그만큼 적층·본딩 검사가 수율을 좌우한다.": [
+  "The bottleneck in DRAM scaling is not the transistors, but the ",
+  "capacitors",
+  " themselves. Even as cells get smaller, they need a certain capacity to hold enough charge, so we build ",
+  "vertically long capacitors",
+  " (going vertical because horizontal isn't an option) like digging a deep well in a narrow space. This makes it difficult to stack DRAM in hundreds of layers like NAND, and the battle over scaling and materials (high-k dielectrics) is intense. On the other hand, ",
+  "HBM",
+  " is a different axis of solution—stacking finished DRAM chips vertically in 8–12 layers using TSV to explode the bandwidth. Instead of shrinking the cells, it focuses on ",
+  "stacking chips",
+  ", which is why stacking and bonding inspection are so critical for yield."
+ ],
+ "한국 반도체와 검사:": [
+  "Korean Semiconductors and Inspection:"
+ ],
+ "삼성·SK하이닉스가 세계를 주도하는 분야가 바로 이 메모리(DRAM·NAND·HBM)다. 층을 쌓고 미세화할수록 결함 가능성이 커져, ‖검사·계측‖의 수요도 함께 커진다. 특히 HBM처럼 쌓아 붙이는 구조는 후공정 검사가 결정적이다.": [
+  "The field where Samsung and SK Hynix lead the world is exactly this memory (DRAM, NAND, HBM). As layers are stacked and miniaturized, the possibility of defects increases, and",
+  "\"inspection and measurement\"",
+  "demand grows along with it. Especially for stacked structures like HBM, back-end process inspection is critical."
+ ],
+ "칩 설계와 EDA": [
+  "Chip Design and EDA"
+ ],
+ "수백억 개 트랜지스터를 사람이 어떻게 그리나": [
+  "How can humans design billions of transistors?"
+ ],
+ "트랜지스터가 수백억 개인데, 설마 하나하나 손으로 배치할까? 아니다. 거의 전부 ‖소프트웨어‖가 한다. \"반도체 안의 소프트웨어\" 이야기다.": [
+  "With tens of billions of transistors, do you think they're placed by hand? No. Almost everything is done by ",
+  "software",
+  " . This is the story of \"software inside semiconductors.\" "
+ ],
+ "칩 설계는 코딩에서 시작한다": [
+  "Chip design starts with coding."
+ ],
+ "엔지니어는 트랜지스터를 그리는 게 아니라, ‖하드웨어 기술 언어(HDL: Verilog, VHDL)‖로 회로의 \"동작\"을 코드처럼 기술한다. 이 추상 단계를 ‖RTL‖(Register-Transfer Level)이라 한다. \"이 신호가 들어오면 이렇게 처리하라\"를 프로그래밍하듯 적는다.": [
+  "Engineers don't draw transistors; they describe the \"behavior\" of a circuit like code using ",
+  "Hardware Description Language (HDL: Verilog, VHDL)",
+  " . This abstraction level is called ",
+  "RTL",
+  " (Register-Transfer Level). You write it as if you're programming: \"When this signal comes in, process it like this.\""
+ ],
+ "EDA: 코드를 실제 배치도로 바꾸는 자동화": [
+  "EDA: Automation that turns code into actual layouts"
+ ],
+ "그 코드를 실제 트랜지스터 배치와 배선으로 변환하는 거대한 소프트웨어가 ‖EDA‖(Electronic Design Automation)다. 시높시스·케이던스가 이 시장을 지배한다. 전체 흐름은 이렇다.": [
+  "The massive software that converts that code into actual transistor placements and wiring is ",
+  "EDA",
+  " (Electronic Design Automation). Synopsys and Cadence dominate this market. The overall flow is as follows:"
+ ],
+ "RTL 설계": [
+  "RTL Design"
+ ],
+ "Verilog로 동작 기술": [
+  "Behavioral description in Verilog"
+ ],
+ "합성": [
+  "Synthesis"
+ ],
+ "검증": [
+  "Verification"
+ ],
+ "시뮬레이션으로 오류 검사": [
+  "Error checking via simulation"
+ ],
+ "배치·배선": [
+  "Place and Route"
+ ],
+ "칩 위 위치·전선 자동 결정": [
+  "Automatic determination of chip positions and wiring"
+ ],
+ "테이프아웃": [
+  "Tape-out"
+ ],
+ "최종 설계도→공장 전달": [
+  "Final design → Factory delivery"
+ ],
+ "검증(Verification)이 절반이다": [
+  "Verification is half the battle"
+ ],
+ "칩은 한 번 만들면 고칠 수 없다(마스크·공정 비용이 수백억). 그래서 만들기 ‖전에‖ 소프트웨어로 철저히 시뮬레이션해 버그를 잡는다. 실제로 칩 프로젝트 인력의 절반 이상이 ‖검증 엔지니어‖인 경우가 많다. 이건 본질적으로 ‖소프트웨어 테스트·디버깅‖ 문제다.": [
+  "Chips cannot be fixed once they are manufactured (mask and process costs run into tens of billions). That's why we use software to thoroughly simulate and catch bugs ",
+  "before",
+  " manufacturing. In fact, more than half of the personnel on a chip project are often ",
+  "verification engineers",
+  " themselves. This is essentially a ",
+  "software testing and debugging",
+  " problem."
+ ],
+ "반도체 안의 소프트웨어:": [
+  "Software inside semiconductors:"
+ ],
+ "이 장 전체가 소프트웨어다. 칩을 만드는 일조차 RTL 코딩, 검증 자동화, EDA 툴링, 디버깅, 시스템 통합으로 이루어진다. \"반도체 = 하드웨어\"라는 통념과 달리, 산업의 상당 부분이 사실은 거대한 소프트웨어 엔지니어링이다.": [
+  "This entire chapter is software. Even chip manufacturing consists of RTL coding, verification automation, EDA tooling, debugging, and system integration. Contrary to the common belief that \"semiconductors = hardware,\" a significant portion of the industry is actually massive software engineering."
+ ],
+ "설계도 검증이 곧 소프트웨어 테스트:": [
+  "Design verification is software testing:"
+ ],
+ "사람이 모든 트랜지스터를 그리지 않는 또 다른 비결은 ‖표준 셀(standard cell)‖이다 — 미리 검증된 게이트·플립플롭 블록의 라이브러리를 가져다 EDA가 자동으로 배치·배선한다. 그리고 테이프아웃 전에 통과해야 하는 두 관문이 있다:‖DRC‖(제조 규칙 위반이 없나, 선 간격 등)와 ‖LVS‖(그려진 레이아웃이 원래 회로도와 정확히 같나). 둘 다 본질적으로 거대한 ‖정적 분석·테스트‖다. \"칩 설계의 절반이 검증\"이라는 말이 과장이 아닌 이유이고, 이 영역이 소프트웨어 엔지니어링과 가장 많이 겹친다.": [
+  "Another secret to why humans don't draw every single transistor is ",
+  "standard cells",
+  "—libraries of pre-verified gate and flip-flop blocks that EDA tools automatically place and route. There are two gates that must be passed before tape-out: ",
+  "DRC",
+  "(checking for manufacturing rule violations, such as spacing) and ",
+  "LVS",
+  "(verifying that the drawn layout exactly matches the original schematic). Both are essentially massive ",
+  "static analysis and testing",
+  " tasks. This is why the saying \"half of chip design is verification\" isn't an exaggeration, and why this area overlaps so much with software engineering."
+ ],
+ "한 걸음 더 · 추상화 계층": [
+  "One step further: Abstraction layers"
+ ],
+ "전력·발열·클럭, 그리고 병렬화": [
+  "Power, heat, clock, and parallelism"
+ ],
+ "왜 CPU는 더 안 빨라지고, GPU·AI로 갔나": [
+  "Why did CPUs stop getting faster, and why did we move to GPUs and AI?"
+ ],
+ "2000년대 중반, 칩 발전의 방향이 크게 꺾였다. 이 장은 그 전환을 설명하고, 자연스럽게 ‖AI 시대‖로 다리를 놓는다 (‖AI 완전정복‖의 출발점이기도 하다).": [
+  "In the mid-2000s, the direction of chip development took a major turn. This chapter explains that transition and naturally builds a bridge to the ",
+  "AI era",
+  " (which is also the starting point for ",
+  "Mastering AI",
+  ")."
+ ],
+ "클럭의 벽 (Power Wall)": [
+  "The Clock Wall (Power Wall)"
+ ],
+ "해법: 빠르게 대신 \"여러 개로\"": [
+  "The solution: \"Many\" instead of \"Fast\""
+ ],
+ "하나를 더 빠르게 못 하니, ‖여러 개를 동시에‖ 돌리는 쪽으로 방향을 틀었다. 코어를 여럿 넣은‖멀티코어 CPU‖, 그리고 작고 단순한 코어를 ‖수천 개‖ 넣어 같은 연산을 한꺼번에 처리하는 ‖GPU‖가 부상했다.": [
+  "Since we couldn't make a single core faster, the direction shifted toward ",
+  "running multiple cores",
+  " simultaneously. This led to ",
+  "multi-core CPUs",
+  " with multiple cores, and the rise of ",
+  "GPUs",
+  " which pack ",
+  "thousands",
+  " of small, simple cores to handle the same calculations in parallel."
+ ],
+ "코어": [
+  "Cores"
+ ],
+ "강력한 코어 소수 (수~수십 개)": [
+  "A few powerful cores (dozens)"
+ ],
+ "단순한 코어 다수 (수천 개)": [
+  "Many simple cores (thousands)"
+ ],
+ "잘하는 일": [
+  "What they do best"
+ ],
+ "복잡하고 순차적인 작업": [
+  "Complex, sequential tasks"
+ ],
+ "똑같은 계산을 대량 병렬로": [
+  "Massively parallel identical calculations"
+ ],
+ "비유": [
+  "Analogy"
+ ],
+ "박사 몇 명": [
+  "A few PhDs"
+ ],
+ "산수 잘하는 학생 수천 명": [
+  "Thousands of students good at arithmetic"
+ ],
+ "그래서 AI다": [
+  "That's why it's AI"
+ ],
+ "딥러닝의 핵심 연산은 거대한 ‖행렬 곱셈‖인데, 이건 \"같은 계산을 엄청나게 많이 동시에\" 하는 일이다. GPU가 가장 잘하는 바로 그것. 그래서 GPU가 AI 혁명의 엔진이 됐고, 엔비디아가 시대의 중심에 섰다. 여기에 데이터를 빠르게 공급할‖HBM‖(12장)이 짝을 이룬다.": [
+  "The core operation of deep learning is massive ",
+  "matrix multiplication",
+  "— which is essentially \"doing the same calculation a massive number of times simultaneously.\" That is exactly what GPUs are best at. That's why GPUs became the engine of the AI revolution, and NVIDIA stood at the center of the era. Paired with ",
+  "HBM",
+  "(12 layers) to supply data quickly."
+ ],
+ "메모리 월 (Memory Wall)": [
+  "Memory Wall"
+ ],
+ "또 하나의 벽. 연산은 빨라졌는데 ‖메모리에서 데이터를 가져오는 속도‖가 못 따라간다. 아무리 계산이 빨라도 데이터가 늦게 오면 코어가 논다. 이것이 ‖메모리 월‖이고, HBM·고대역폭 메모리·칩렛이 이걸 푸는 시도다.": [
+  "Another wall. While computation has gotten faster, ",
+  "the speed of fetching data from memory",
+  "cannot keep up. No matter how fast the calculation is, if the data arrives late, the cores sit idle. This is the ",
+  "Memory Wall",
+  "— and HBM, high-bandwidth memory, and chiplets are attempts to solve this."
+ ],
+ "학부 수준 · 전력 밀도와 DVFS": [
+  "Undergraduate level · Power Density and DVFS"
+ ],
+ "파워 월의 본질은 ‖전력 밀도(W/cm²)‖다. 동적 전력 ‖P = C·V²·f‖에서, 데나드 스케일링이 살아있을 땐 미세화로 C와 V를 같이 낮춰 f를 올려도 단위면적 전력이 일정했다. 전압을 더 못 낮추게 되자(누설 때문에) 같은 면적에서 전력이 치솟아 핫플레이트 수준이 됐고, 그래서 클럭이 ~4GHz에서 멈췄다. 해법은 영리한 전력 관리다 — ‖DVFS‖(동적 전압·주파수 조절)로 부하에 따라 V·f를 실시간 조절하고, 안 쓰는 블록은 전원을 끊는다(‖파워 게이팅‖). 설계 목표가 \"최대 클럭\"에서 ‖\"와트당 성능(perf/watt)\"‖으로 바뀐 게 이 시대의 핵심이다.": [
+  "The essence of the Power Wall is ",
+  "power density (W/cm²)",
+  ". In dynamic power ",
+  "P = C·V²·f",
+  "equations, when Dennard scaling held, we could lower C and V through scaling while increasing f, keeping power per unit area constant. Once we hit the limit of lowering voltage (due to leakage), power skyrocketed for the same area, reaching hotplate levels, and clocks stalled at around 4GHz. The solution is smart power management — ",
+  "DVFS",
+  "(Dynamic Voltage and Frequency Scaling) to adjust V and f in real-time based on load, and turning off unused blocks (",
+  "Power Gating",
+  "). The shift in design goals from \"maximum clock\" to ",
+  "\"performance per watt\"",
+  "is the core of this era."
+ ],
+ "두 강의를 잇는 다리:": [
+  "The bridge between the two lectures:"
+ ],
+ "반도체의 물리적 한계(파워 월·메모리 월)가 컴퓨팅을 ‖병렬화(GPU)‖로 밀었고, 그 병렬 하드웨어가 마침 딥러닝의 행렬 연산과 완벽히 맞아떨어지며 ‖AI 시대‖가 열렸다. 즉 ‖\"반도체가 AI를 가능하게 했고, AI가 다시 반도체 수요를 폭발시키는\"‖ 순환이다.": [
+  "The physical limits of semiconductors (Power Wall, Memory Wall) pushed computing ",
+  "toward parallelization (GPU),",
+  "and because that parallel hardware perfectly aligned with the matrix operations of deep learning, ",
+  "the AI era",
+  "began. In other words, ",
+  "\"Semiconductors enabled AI, and AI in turn exploded the demand for semiconductors\"",
+  "is a virtuous cycle."
+ ],
+ "한 걸음 더 · 병렬화의 한계와 다크 실리콘": [
+  "One step further · Limits of Parallelization and Dark Silicon"
+ ],
+ "\"코어를 많이\"가 만능은 아니다. ‖암달의 법칙‖: 프로그램에 순차적으로만 돌아가는 부분이 단 10%만 있어도, 코어를 무한히 늘려도 최대 10배밖에 못 빨라진다. 그래서 병렬화가 잘 먹히는 작업(그래픽·딥러닝의 행렬곱)과 아닌 작업이 갈린다. 또 하나, ‖다크 실리콘(dark silicon)‖ — 트랜지스터는 많이 넣었지만 전부 동시에 켜면 너무 뜨거워서, 칩의 상당 부분을 ‖꺼둔 채‖ 써야 한다. 그래서 요즘 칩은 범용 코어를 무작정 늘리기보다, 특정 작업에 특화된 가속기 (GPU·NPU·코덱 등)를 잔뜩 박아 그때그때 필요한 블록만 켜는 방향으로 간다.": [
+  "\"More cores\" isn't a silver bullet. ",
+  "Amdahl's Law",
+  ": Even if only 10% of a program runs sequentially, adding infinite cores only speeds it up by a maximum of 10x. That's why some tasks (graphics, matrix multiplication in deep learning) benefit from parallelization while others don't. Another factor is ",
+  "dark silicon",
+  "— we've packed in so many transistors that we can't turn them all on at once without overheating, so we have to use a significant portion of the chip ",
+  "turned off",
+  ". That's why modern chips, rather than blindly increasing general-purpose cores, move toward packing many accelerators (GPU, NPU, codecs, etc.) specialized for specific tasks and turning on only the blocks needed at that moment."
+ ],
+ "왜 칩이 \"더 빠르게(클럭)\" 대신 \"여러 개(병렬)\"로 갔나?": [
+  "Why did chips go for \"more (parallel)\" instead of \"faster (clock)\"?"
+ ],
+ "클럭을 올리면 전력·발열이 감당 못 할 수준으로 커지는 ‖파워 월‖에 부딪혔기 때문. 그래서 멀티코어·GPU로 병렬화했고, 이 병렬 하드웨어가 딥러닝(대량 행렬곱)과 맞아떨어져 AI 시대를 열었다.": [
+  "Because we hit the ",
+  "Power Wall",
+  " where increasing the clock would cause power and heat to rise to unmanageable levels. So, we moved to multi-core and GPU parallelization, and this parallel hardware aligned with deep learning (massive matrix multiplication) to open the AI era."
  ],
  "핵심 용어 사전": [
   "Core glossary"
  ],
+ "이것만 알면 대화가 끊기지 않는다": [
+  "Know this, and the conversation won't stall"
+ ],
+ "자주 나오는 용어를 한 번에 정리. 모르는 게 나오면 여기로 돌아오자.": [
+  "A quick summary of frequently used terms. If you see something you don't know, come back here."
+ ],
+ "조건에 따라 전기가 통하기도/안 통하기도 하는 물질. 실리콘이 대표.": [
+  "A material that conducts electricity depending on certain conditions. Silicon is a prime example."
+ ],
+ "밴드갭‖Band gap": [
+  "Band gap",
+  "Band gap"
+ ],
+ "전자가 \"통하는 층\"으로 점프하는 데 필요한 에너지 간격. 크기가 도체/반도체/부도체를 가름.": [
+  "The energy gap required for electrons to jump into the \"conduction band.\" Its size determines whether a material is a conductor, semiconductor, or insulator."
+ ],
+ "도핑‖Doping": [
+  "Doping",
+  "Doping"
+ ],
+ "순수 실리콘에 미량의 불순물을 섞어 전기 성질을 만드는 것. N형·P형의 출발.": [
+  "Adding trace amounts of impurities to pure silicon to create electrical properties. The starting point for N-type and P-type."
+ ],
+ "정공‖Hole": [
+  "Hole",
+  "Hole"
+ ],
+ "전자가 빠진 \"빈 자리\". 양전하를 띤 입자처럼 이동한다. P형의 캐리어.": [
+  "A \"vacancy\" left by a missing electron. It moves like a positively charged particle. The carrier in P-type."
+ ],
+ "트랜지스터‖Transistor": [
+  "Transistor",
+  "Transistor"
+ ],
+ "전기로 켜고 끄는 스위치. 칩의 최소 기능 부품. 현대는 MOSFET이 표준.": [
+  "A switch turned on and off with electricity. The fundamental building block of a chip. MOSFET is the modern standard."
+ ],
+ "게이트‖Gate": [
+  "Gate",
+  "Gate"
+ ],
+ "트랜지스터의 \"수도꼭지 손잡이\". 전압을 주면 전류 통로(채널)가 열린다.": [
+  "The \"faucet handle\" of a transistor. Applying voltage opens the current path (channel)."
+ ],
+ "NMOS·PMOS를 짝지은 저전력 회로 방식. 현대 칩의 표준.": [
+  "A low-power circuit architecture pairing NMOS and PMOS. The standard for modern chips."
+ ],
+ "웨이퍼‖Wafer": [
+  "Wafer",
+  "Wafer"
+ ],
+ "칩을 만드는 둥근 실리콘 원판(보통 300mm). 칩의 도화지.": [
+  "A round silicon disk (usually 300mm) used to manufacture chips. The canvas for the chip."
+ ],
+ "다이 / 칩‖Die / Chip": [
+  "Die / Chip",
+  "Die / Chip"
+ ],
+ "웨이퍼를 잘라낸 개별 칩 한 조각.": [
+  "An individual piece of chip cut from a wafer."
+ ],
+ "수율‖Yield": [
+  "Yield",
+  "Yield"
+ ],
+ "만든 칩 중 정상 작동하는 비율. 반도체 수익의 핵심 지표.": [
+  "The percentage of functioning chips produced. A key metric for semiconductor profitability."
+ ],
+ "빛으로 회로 패턴을 새기는 핵심 공정. 최신은 EUV(파장 13.5nm), ASML이 지배.": [
+  "The core process of etching circuit patterns with light. The latest is EUV (13.5nm wavelength), dominated by ASML."
+ ],
+ "필요 없는 부분을 깎기 / 새 박막을 쌓기. 공정의 반복 단위.": [
+  "Carving out unnecessary parts / depositing new thin films. The basic unit of the process."
+ ],
+ "결함이 있나 찾기 / 치수가 맞나 재기. 공정 제어의 핵심.": [
+  "Detecting defects / verifying dimensions. The core of process control."
+ ],
+ "노드‖Node (예: 3nm)": [
+  "Node",
+  "Node (e.g., 3nm)"
+ ],
+ "공정 세대를 나타내는 명칭. 숫자가 작을수록 미세하고 어렵다.": [
+  "The name representing the process generation. Smaller numbers mean finer and more difficult."
+ ],
+ "미세화에 맞춰 게이트가 채널을 더 많이 감싸도록 진화한 트랜지스터 구조.": [
+  "A transistor structure evolved to have gates wrap around the channel more as scaling progresses."
+ ],
+ "웨이퍼에 회로 새기기 / 잘라서 패키징·검사.": [
+  "Etching circuits onto wafers / cutting and packaging/inspection."
+ ],
+ "패키징 / 칩렛 / HBM": [
+  "Packaging / Chiplets / HBM"
+ ],
+ "칩을 보호·연결하는 후공정 / 작은 칩을 붙여 조립 / 메모리를 쌓아 AI에 고속 공급.": [
+  "Back-end process protecting and connecting chips / assembling small chips / stacking memory to provide high-speed data for AI."
+ ],
+ "팹리스 / 파운드리": [
+  "Fabless / Foundry"
+ ],
+ "설계만 하는 회사(엔비디아) / 위탁 제조하는 회사(TSMC).": [
+  "Companies that only design (NVIDIA) / companies that manufacture on contract (TSMC)."
+ ],
  "한 호흡에 외우는 전체 흐름:": [
   "The whole flow in one breath:"
+ ],
+ "전기는 전자의 이동 → 실리콘은 밴드갭이 적당한 반도체 → 도핑으로 N형·P형 → 붙여서 트랜지스터(스위치) → CMOS 논리 → CPU·메모리 → 미세화 → 웨이퍼에 그리고·깎고·쌓는 8대 공정 → 매 단계 ‖검사·계측‖ → 잘라서 패키징. 그리고 그 물리적 한계가 병렬화(GPU)를 거쳐 ‖AI 시대‖로 이어진다.": [
+  "Electricity is the movement of electrons → Silicon is a semiconductor with an appropriate bandgap → Doping creates N-type and P-type → Combining them creates transistors (switches) → CMOS logic → CPU/Memory → Miniaturization → The 8 major processes of drawing, etching, and depositing on wafers → ",
+  "Inspection and measurement",
+  "at every stage → Cutting and packaging. And those physical limits lead to parallelization (GPU),",
+  "which leads to the",
+  "AI era."
+ ],
+ "1. 전기와 원자": [
+  "1. Electricity and Atoms"
+ ],
+ "2. 에너지 밴드": [
+  "2. Energy Bands"
+ ],
+ "3. 실리콘 결정": [
+  "3. Silicon Crystals"
+ ],
+ "4. 도핑·캐리어": [
+  "4. Doping and Carriers"
+ ],
+ "5. PN 접합·다이오드": [
+  "5. PN Junctions and Diodes"
+ ],
+ "6. 트랜지스터(MOSFET)": [
+  "6. Transistors (MOSFET)"
+ ],
+ "7. CMOS·논리 게이트": [
+  "7. CMOS & Logic Gates"
+ ],
+ "8. 컴퓨터·메모리": [
+  "8. Computers & Memory"
+ ],
+ "9. 미세화·무어의 법칙": [
+  "9. Scaling & Moore's Law"
+ ],
+ "10. 8대 공정": [
+  "10. 8 Basic Processes"
+ ],
+ "11. 검사·계측": [
+  "11. Inspection & Metrology"
+ ],
+ "12. 후공정·패키징": [
+  "12. Back-end & Packaging"
+ ],
+ "13. 산업 생태계": [
+  "13. Industry Ecosystem"
+ ],
+ "14. 트랜지스터 심화": [
+  "14. Advanced Transistors"
+ ],
+ "15. 메모리 심화": [
+  "15. Advanced Memory"
+ ],
+ "16. 칩 설계·EDA": [
+  "16. Chip Design & EDA"
+ ],
+ "17. 전력·병렬화": [
+  "17. Power & Parallelism"
+ ],
+ "18. 용어 사전": [
+  "18. Glossary"
  ]
 }
