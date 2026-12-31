@@ -1,4 +1,4 @@
-import { browserPrivacySignal, consentedVisitor, pendingVisitorRevocation, visitorCookie, visitPreference } from '@/lib/visit-analytics'
+import { browserPrivacySignal, consentedVisitor, pendingVisitorRevocation, visitorCookie, visitorOptedOut, visitPreference } from '@/lib/visit-analytics'
 import { adminConfiguration, adminStore } from '@/lib/admin-config'
 import { privateCookieName, requestCookie } from '@/lib/private-cookies'
 
@@ -19,6 +19,7 @@ export async function GET(request: Request) {
       consented: Boolean(config && store && !blocked && await consentedVisitor(request, config, store)),
       privacySignal: blocked,
       hasChoice,
+      declined: visitorOptedOut(request),
       revocationPending: Boolean(config ? pendingVisitorRevocation(request, config) || blocked && (visitorCookie(request, config) || control?.state.allowed) : pending),
     }, { headers })
   } catch { return Response.json({ enabled: false, consented: false, privacySignal: blocked, hasChoice: true, revocationPending: pending }, { headers }) }

@@ -4,11 +4,14 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { usePathname } from 'next/navigation'
 import routes from '@/contents/public-routes.generated.json'
 import { coarseReferral } from '@/lib/analytics-model'
+import { VisitLog } from '@/components/visit-log'
 
-type StatisticsStatus = { enabled: boolean; prepared: boolean; consented: boolean; privacySignal: boolean; hasChoice: boolean; revocationPending: boolean }
-const initial: StatisticsStatus = { enabled: false, prepared: false, consented: false, privacySignal: false, hasChoice: true, revocationPending: false }
+type StatisticsStatus = { enabled: boolean; prepared: boolean; consented: boolean; privacySignal: boolean; hasChoice: boolean; declined: boolean; revocationPending: boolean }
+const initial: StatisticsStatus = { enabled: false, prepared: false, consented: false, privacySignal: false, hasChoice: true, declined: false, revocationPending: false }
 const StatisticsContext = createContext({ status: initial, refresh: async () => {}, prepare: async () => {}, show: () => {}, save: async (_enabled: boolean) => {}, saving: false, error: '' })
 const publicPaths = new Set(routes.paths)
+
+const ownerDevice = () => { try { return typeof window !== 'undefined' && (localStorage.getItem('kwanho-admin-device') === '1' || document.cookie.includes('kwanho-admin-device=1')) } catch { return false } }
 
 export function VisitStatisticsProvider({ children, possible = true }: { children: ReactNode; possible?: boolean }) {
   const pathname = usePathname()
@@ -25,7 +28,7 @@ export function VisitStatisticsProvider({ children, possible = true }: { childre
       const data = await response.json()
       if (response.ok && sequence === requestSequence.current) {
         preferenceProof.current = data.preferenceToken ?? ''
-        setStatus({ enabled: data.enabled === true, prepared: data.prepared === true, consented: data.consented === true, privacySignal: data.privacySignal === true, hasChoice: data.hasChoice === true, revocationPending: data.revocationPending === true })
+        setStatus({ enabled: data.enabled === true, prepared: data.prepared === true, consented: data.consented === true, privacySignal: data.privacySignal === true, hasChoice: data.hasChoice === true, declined: data.declined === true, revocationPending: data.revocationPending === true })
       }
     } catch { /* No collector runs unless configuration was positively read. */ }
   }, [])
@@ -75,7 +78,7 @@ export function VisitStatisticsProvider({ children, possible = true }: { childre
       const response = await fetch('/api/analytics/preference', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', credentials: 'same-origin' }), data = await response.json()
       if (!response.ok) throw new Error(data.error ?? 'Preferences could not be opened.')
       preferenceProof.current = data.preferenceToken ?? ''
-      setStatus({ enabled: data.enabled === true, prepared: data.prepared === true, consented: data.consented === true, privacySignal: data.privacySignal === true, hasChoice: data.hasChoice === true, revocationPending: data.revocationPending === true })
+      setStatus({ enabled: data.enabled === true, prepared: data.prepared === true, consented: data.consented === true, privacySignal: data.privacySignal === true, hasChoice: data.hasChoice === true, declined: data.declined === true, revocationPending: data.revocationPending === true })
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Preferences could not be opened.') }
     finally { inFlight.current = false; setSaving(false) }
   }, [])
@@ -89,6 +92,7 @@ export function VisitStatisticsProvider({ children, possible = true }: { childre
   return (
     <StatisticsContext.Provider value={{ status, refresh, prepare, show, save, saving, error }}>
       {children}
+      <VisitLog active={status.enabled && !status.privacySignal && !status.declined && !ownerDevice()} paths={publicPaths} />
       <CookieConsentBanner />
       <StatisticsDialog dialog={dialog} />
     </StatisticsContext.Provider>
@@ -116,13 +120,13 @@ export function trackAction(actionName: string) {
 
 export function CookieConsentBanner() {
   const { status, prepare, save, saving } = useContext(StatisticsContext)
-  const [dismissed, setDismissed] = useState(false)
-  if (!status.enabled || status.privacySignal || status.hasChoice || dismissed) return null
+  const [dismissed, setDismissed] = useState(false), pathname = usePathname()
+  if (pathname.startsWith('/admin') || !status.enabled || status.privacySignal || status.hasChoice || dismissed) return null
   return (
     <aside className="cookie-consent-banner" role="region" aria-label="Privacy and cookies">
       <div className="cookie-consent-inner site-width">
         <p>
-          <strong>Visit statistics</strong> · This site counts visits and country stats anonymously. Allow optional returning visitor cookies?
+          <strong>Visit statistics</strong> For each visit this site notes the pages you open and for how long, the town you are roughly in, your kind of device and the link you came by. No name, no IP address. May a cookie also count you when you come back? Decline and nothing more is noted.
         </p>
         <div className="cookie-consent-actions">
           <button
@@ -165,11 +169,13 @@ function StatisticsDialog({ dialog }: { dialog: RefObject<HTMLDialogElement | nu
   return (
     <dialog ref={dialog} className="privacy-dialog" aria-labelledby="statistics-privacy-title" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close() }}>
       <div><h2 id="statistics-privacy-title">Visit statistics</h2>
-        <p>When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.</p>
+        <p>For each visit this site notes the pages opened, the time on them and how far they were read, links and buttons pressed, the approximate town and country, the kind of device, browser and language, and the site or link you came by. Only Kwanho sees this, to understand what visitors look for. It is deleted after 90 days.</p>
+        <p>It does not store your name, your IP address or anything you type, and it does not follow you to other sites. A visit has a random number that is forgotten when you close the page.</p>
         <p>Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.</p>
         <p>These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.</p>
         {status.privacySignal ? <p className="privacy-status">Your browser&apos;s privacy signal disables collection.</p> : !status.enabled ? <p className="privacy-status">Statistics are not enabled on this deployment.</p> : <label className="privacy-choice"><input type="checkbox" checked={status.consented} disabled={saving || !status.prepared || status.revocationPending} onChange={(event) => void save(event.target.checked)} /><span>Allow optional visitor/session cookies</span></label>}
         {status.revocationPending ? <p className="privacy-status">Visitor counting is off. Server withdrawal is waiting to finish. <button type="button" className="text-link" disabled={saving} onClick={() => void save(false)}>Retry withdrawal</button></p> : !status.enabled && status.consented ? <button type="button" className="text-link" disabled={saving} onClick={() => void save(false)}>Remove visitor cookies</button> : null}
+        {status.enabled && !status.privacySignal && !status.revocationPending ? status.declined ? <p className="privacy-status">Your visits are not noted on this browser.</p> : <button type="button" className="text-link" disabled={saving} onClick={() => void save(false)}>Do not note my visits</button> : null}
         {error ? <p role="alert">{error}</p> : null}
         <button type="button" className="action-button" onClick={() => dialog.current?.close()}>Close</button>
       </div>

@@ -5,5 +5,5 @@ import { AdminDashboard } from '@/components/admin-dashboard'
 export const metadata: Metadata = { title: 'Owner workspace', robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 export default function AdminPage() {
-  return <AdminShell><header className="management-heading"><h1>Owner workspace.</h1><p>Private statistics and content tools.</p></header><AdminDashboard /></AdminShell>
+  return <AdminShell><h1 className="admin-title">Who came by</h1><AdminDashboard /></AdminShell>
 }

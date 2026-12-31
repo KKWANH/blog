@@ -18,6 +18,9 @@ export interface PrivateStore {
   cleanup(): Promise<void>
   record(event: AnalyticsEvent, consent?: { key: string; generation: number }): Promise<void>
   days(dates: string[]): Promise<AnalyticsDay[]>
+  /** Adds to the end of a list. A full list takes no more; the time to live starts when the list does. */
+  append(key: string, values: unknown[], seconds: number, most: number): Promise<void>
+  lists<T>(keys: string[]): Promise<T[][]>
 }
 type LocalDay = AnalyticsDay & { seenVisitors: string[]; seenSessions: string[] }
 type State = { version: 1; records: Record<string, { expires: number; value: unknown }>; days: Record<string, LocalDay> }
@@ -188,6 +191,16 @@ export function createLocalPrivateStore(filePath: string, clock = () => Date.now
       const state = read().state
       return dates.map((date) => state.days[date] ? publicDay(state.days[date]) : emptyDay(date))
     },
+    async append(key, values, seconds, most) {
+      await update((state) => {
+        const record = state.records[key], list = Array.isArray(record?.value) ? record.value : []
+        if (list.length + values.length <= most) state.records[key] = { value: [...list, ...values], expires: record?.expires ?? clock() + seconds * 1000 }
+      })
+    },
+    async lists<T>(keys: string[]) {
+      const { records } = read().state
+      return keys.map((key) => { const record = records[key]; return record && record.expires > clock() && Array.isArray(record.value) ? record.value as T[] : [] })
+    },
   }
 }
 
@@ -293,6 +306,16 @@ export function createRedisPrivateStore(url: string, token: string, request: typ
         }
         return day
       })
+    },
+    async append(key, values, seconds, most) {
+      await command(['EVAL', "if redis.call('LLEN',KEYS[1])+#ARGV-2>tonumber(ARGV[2]) then return 0 end;local n=redis.call('RPUSH',KEYS[1],unpack(ARGV,3));if n==#ARGV-2 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end;return n", 1, prefix + key, seconds, most, ...values.map((value) => JSON.stringify(value))])
+    },
+    async lists<T>(keys: string[]) {
+      const response = await request(target.origin + '/pipeline', { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(keys.map((key) => ['LRANGE', prefix + key, 0, -1])), cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(8000) })
+      if (!response.ok) throw new PrivateStoreError()
+      const results = await response.json()
+      if (!Array.isArray(results) || results.length !== keys.length || results.some((result) => result.error || !Array.isArray(result.result))) throw new PrivateStoreError()
+      return results.map((result) => (result.result as string[]).flatMap((value) => { try { return [JSON.parse(value) as T] } catch { return [] } }))
     },
   }
 }

@@ -29,7 +29,7 @@ function Limit({ one, now }: { one: LimitReading; now: number }) {
   return (
     <li>
       <p><span>{one.label}</span><strong>{known ? `${percent(one.left)} left` : 'Not known'}</strong></p>
-      <div className="ai-bar" role="img" aria-label={known ? `${percent(one.used)} used${one.elapsed === null ? '' : `, ${percent(one.elapsed)} of the time gone`}` : 'Not known'}>
+      <div className="usage-bar" role="img" aria-label={known ? `${percent(one.used)} used${one.elapsed === null ? '' : `, ${percent(one.elapsed)} of the time gone`}` : 'Not known'}>
         {known ? <i style={{ width: `${one.used}%` }} data-advice={one.advice} /> : null}
         {known && one.elapsed !== null ? <b style={{ left: `${one.elapsed}%` }} /> : null}
       </div>
@@ -68,14 +68,14 @@ export function AiUsageBoard({ csrf, signedOut }: { csrf?: string; signedOut: ()
   const date = (value: string) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(new Date(`${value}T12:00`))
 
   return (
-    <div className="ai-usage">
-      <div className="ai-now"><h2>{headline}</h2>{again}<p>Read {span(now - Date.parse(usage.at))} ago{local ? ' on this Mac' : ' on the Mac'}.</p></div>
+    <div className="usage">
+      <div className="usage-now"><h2>{headline}</h2>{again}<p>Read {span(now - Date.parse(usage.at))} ago{local ? ' on this Mac' : ' on the Mac'}.</p></div>
       {error ? <p role="alert" className="admin-error">{error}</p> : null}
-      <div className="ai-tools">
+      <div className="usage-tools">
         {([['Claude', claude, usage.claude.limits], ['Gemini', gemini, usage.gemini.limits]] as const).map(([name, tool, limits]) => (
           <section key={name} className="admin-card-panel" data-advice={tool.advice}>
             <h3>{name}</h3>
-            <p className="ai-word">{words[tool.advice]}</p>
+            <p className="usage-word">{words[tool.advice]}</p>
             <p>{sentence(tool.worst, now)}</p>
             <ul>{tool.windows.map((one) => <Limit key={one.label} one={one} now={now} />)}</ul>
             {limits && now - Date.parse(limits.at) > 1_800_000 ? <small>These limits were read {span(now - Date.parse(limits.at))} ago.</small> : null}
@@ -84,17 +84,17 @@ export function AiUsageBoard({ csrf, signedOut }: { csrf?: string; signedOut: ()
         ))}
         <section className="admin-card-panel" data-advice={usage.local.running ? 'go' : 'unknown'}>
           <h3>Local models</h3>
-          <p className="ai-word">{usage.local.running ? 'No limit' : 'Not running'}</p>
+          <p className="usage-word">{usage.local.running ? 'No limit' : 'Not running'}</p>
           <p>{usage.local.running ? `Free and private; only this Mac’s speed counts. ${today?.requests ? `${today.requests} requests today, ${span(today.seconds * 1000)} of work.` : 'Not used today.'}` : 'Open Ollama on the Mac to use them.'}</p>
-          <ul className="ai-models">{usage.local.models.map((one) => <li key={one.name}><p><span>{one.name}</span><strong>{(one.size / 1e9).toFixed(1)} GB</strong></p><small>{one.loaded ? 'In memory now' : one.size > usage.local.memory * .7 ? 'Too big for this Mac’s memory' : one.size > usage.local.memory * .5 ? 'Fits, with other apps closed' : 'Fits easily'}</small></li>)}</ul>
+          <ul className="usage-models">{usage.local.models.map((one) => <li key={one.name}><p><span>{one.name}</span><strong>{(one.size / 1e9).toFixed(1)} GB</strong></p><small>{one.loaded ? 'In memory now' : one.size > usage.local.memory * .7 ? 'Too big for this Mac’s memory' : one.size > usage.local.memory * .5 ? 'Fits, with other apps closed' : 'Fits easily'}</small></li>)}</ul>
         </section>
       </div>
       <p className="admin-muted">The bar is what has been used. The white line is how much of the time has gone: a bar that stops before it is a slower pace than the limit allows.</p>
 
       <section className="admin-card-panel">
         <h2>Claude, tokens a day</h2>
-        <p className="ai-legend"><span data-part="main">Main conversation</span><span data-part="agents">Subagents</span></p>
-        <ol className="ai-days">{usage.claude.days.map((day) => {
+        <p className="usage-legend"><span data-part="main">Main conversation</span><span data-part="agents">Subagents</span></p>
+        <ol className="usage-days">{usage.claude.days.map((day) => {
           const own = total(day.main), helped = total(day.agents)
           return <li key={day.date} title={`${date(day.date)}: ${short(own)} main, ${short(helped)} subagents`}><span className="sr-only">{date(day.date)}: {short(own)} main, {short(helped)} subagents</span><div aria-hidden="true"><i data-part="agents" style={{ height: `${helped / top * 100}%` }} /><i data-part="main" style={{ height: `${own / top * 100}%` }} /></div><small aria-hidden="true">{date(day.date)}</small></li>
         })}</ol>

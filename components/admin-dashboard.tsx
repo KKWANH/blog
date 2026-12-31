@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowUpRight, LockKeyhole, LogOut, RefreshCw, ShieldCheck } from 'lucide-react'
 import type { AnalyticsReport } from '@/lib/admin-types'
 import { AdminInsights } from '@/components/admin-insights'
+import { AdminVisits } from '@/components/admin-visits'
 import { AiUsageBoard } from '@/components/ai-usage'
 
 type SessionStatus = { configured: boolean; authenticated: boolean; setupAvailable: boolean; csrf?: string; expires?: number; analyticsEnabled?: boolean; error?: string }
@@ -13,6 +14,7 @@ export function AdminDashboard({ view = 'statistics' }: { view?: 'statistics' | 
   const [session, setSession] = useState<SessionStatus | null>(null), [password, setPassword] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('')
   const [days, setDays] = useState(7), [report, setReport] = useState<Report | null>(null)
   const [sessionRead, setSessionRead] = useState(0)
+  const [part, setPart] = useState<'visits' | 'totals'>('visits')
   const pendingMetrics = useRef<AbortController | null>(null)
   const status = useCallback(async () => {
     try {
@@ -37,7 +39,7 @@ export function AdminDashboard({ view = 'statistics' }: { view?: 'statistics' | 
     finally { if (pendingMetrics.current === controller) pendingMetrics.current = null }
   }, [days, status])
   useEffect(() => { void status() }, [status])
-  useEffect(() => { if (session?.authenticated && view === 'statistics') void metrics() }, [session?.authenticated, metrics, sessionRead, view])
+  useEffect(() => { if (session?.authenticated && view === 'statistics' && part === 'totals') void metrics() }, [session?.authenticated, metrics, sessionRead, view, part])
   useEffect(() => {
     const visible = () => {
       if (document.visibilityState === 'hidden') { pendingMetrics.current?.abort(); setReport(null) }
@@ -96,11 +98,12 @@ export function AdminDashboard({ view = 'statistics' }: { view?: 'statistics' | 
   </div>
 
   return <div className="admin-dashboard">
-    <div className="admin-toolbar"><span><ShieldCheck aria-hidden="true" />Private owner session</span><label><span className="sr-only">Statistics range</span><select value={days} onChange={(event) => setDays(Number(event.target.value))}><option value={7}>7 days</option><option value={30}>30 days</option><option value={90}>90 days</option></select></label><button type="button" className="action-button" onClick={() => void metrics()}><RefreshCw aria-hidden="true" />Refresh</button><button type="button" className="action-button" disabled={busy} onClick={() => void signOut()}><LogOut aria-hidden="true" />Sign out</button></div>
-    <nav className="admin-tools" aria-label="Owner tools"><a href="/admin/ai">AI usage <ArrowUpRight aria-hidden="true" /></a><a href="/about/manage">Skill familiarity &amp; visibility <ArrowUpRight aria-hidden="true" /></a><a href="/travel/manage">Travel records <ArrowUpRight aria-hidden="true" /></a></nav>
-    <p className="admin-muted">Content publishing uses the existing GitHub owner connection. Local editor saves stay on this computer until publication.</p>
+    <div className="admin-toolbar"><div className="admin-parts" role="group" aria-label="Kind of statistics"><button type="button" aria-pressed={part === 'visits'} onClick={() => setPart('visits')}>Visits</button><button type="button" aria-pressed={part === 'totals'} onClick={() => setPart('totals')}>Daily totals</button></div>
+      <nav className="admin-links" aria-label="Owner tools"><a href="/about/manage">Skills</a><a href="/travel/manage">Travel records</a></nav>
+      <button type="button" className="action-button" disabled={busy} onClick={() => void signOut()}><LogOut aria-hidden="true" />Sign out</button></div>
     {error ? <p role="alert" className="admin-error">{error}</p> : null}
-    {!report ? <p role="status">Loading statistics…</p> : <>
+    {part === 'visits' ? <AdminVisits signedOut={status} /> : !report ? <p role="status">Loading statistics…</p> : <>
+      <div className="admin-toolbar"><label><span className="sr-only">Statistics range</span><select value={days} onChange={(event) => setDays(Number(event.target.value))}><option value={7}>7 days</option><option value={30}>30 days</option><option value={90}>90 days</option></select></label><button type="button" className="action-button" onClick={() => void metrics()}><RefreshCw aria-hidden="true" />Refresh</button></div>
       {!report.analyticsEnabled ? <p className="admin-notice">Collection is disabled. Stored statistics remain available.</p> : null}
       <AdminInsights report={report} />
       <p className="admin-muted">Views, arrivals and paths are client-reported aggregate counts. Visitor/session figures cover optional cookies only; visitors are deduplicated per UTC day, not identified people. The sum across days is not a count of distinct people. Admin visits and browser privacy signals are excluded. Statistics retain up to 90 days.</p>

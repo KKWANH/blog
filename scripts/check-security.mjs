@@ -166,6 +166,34 @@ await round(2, 'password setup, encrypted sessions and replay', async () => {
   }
 })
 
+await round('2b', 'visit log: what is written, for whom, and who may read it', async () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'kwanho-visits-security-')), keys = ['NODE_ENV', 'VERCEL', 'TRAVEL_EDITOR_ENABLED', 'PORTFOLIO_ADMIN_CONFIG', 'PORTFOLIO_PRIVATE_STATE', 'ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET', 'ADMIN_ORIGIN', 'ANALYTICS_ENABLED']
+  const backup = Object.fromEntries(keys.map((key) => [key, process.env[key]]))
+  try {
+    keys.forEach((key) => { delete process.env[key] })
+    Object.assign(process.env, { NODE_ENV: 'development', TRAVEL_EDITOR_ENABLED: '1', PORTFOLIO_ADMIN_CONFIG: path.join(directory, 'admin.json'), PORTFOLIO_PRIVATE_STATE: path.join(directory, 'state.json') })
+    const { createLocalAdminConfiguration, adminConfiguration, adminStore } = load(path.join(root, 'lib/admin-config.ts'))
+    await createLocalAdminConfiguration('Fixture-only visits passphrase 72!', true)
+    const { POST } = load(path.join(root, 'app/api/analytics/visit/route.ts')), { GET } = load(path.join(root, 'app/api/admin/visits/route.ts')), { buildVisits, logKey } = load(path.join(root, 'lib/visit-log.ts'))
+    const id = 'A'.repeat(22), view = { v: id, events: [{ k: 'view', p: '/', n: 1, host: 'www.linkedin.com', via: 'post' }] }
+    const post = async (body, headers = {}) => (await POST(new Request('http://localhost:3100/api/analytics/visit', { method: 'POST', headers: { host: 'localhost:3100', origin: 'http://localhost:3100', 'content-type': 'application/json', 'user-agent': 'Mozilla/5.0 (iPhone) Safari/605', 'accept-language': 'nl-BE', ...headers }, body: JSON.stringify(body) }))).status
+    const store = adminStore(adminConfiguration()), read = async () => (await store.lists([logKey(new Date().toISOString().slice(0, 10))]))[0]
+    for (const headers of [{ dnt: '1' }, { 'sec-gpc': '1' }, { cookie: 'kwanho-visitor-choice=off' }, { cookie: 'kwanho-admin-device=1' }, { 'user-agent': 'Googlebot/2.1' }]) assert.equal(await post(view, headers), 204)
+    assert.equal(await post(view, { origin: 'https://attacker.example' }), 403)
+    for (const body of [{ ...view, name: 'x' }, { ...view, v: 'short' }, { v: id, events: [] }, { v: id, events: [{ k: 'view', p: '/about?token=private-value', n: 1 }] }, { v: id, events: [{ k: 'act', p: '/', n: 1, a: '<script>' }] }]) assert.equal(await post(body), 422)
+    assert.equal((await read()).length, 0, 'nothing is written for people who said no, the owner, robots or bad requests')
+    assert.equal(await post(view, { 'x-forwarded-for': '203.0.113.55', 'x-vercel-ip-country': 'JP', 'x-vercel-ip-city': 'Tokyo', 'cf-ray': 'x', 'cf-ipcountry': 'BE', 'cf-ipcity': 'Leuven', 'cf-iplatitude': '50.87959', 'cf-iplongitude': '4.70093' }), 204)
+    assert.equal(await post({ v: id, events: [{ k: 'end', p: '/', n: 1, s: 12, y: 80 }, { k: 'view', p: '/cv', n: 2 }] }), 204)
+    const [visit] = buildVisits(await read())
+    assert.equal(visit.city, 'Leuven', 'the place is the visitor, not the Cloudflare server'); assert.equal(visit.la, 50.9); assert.equal(visit.source, 'linkedin'); assert.equal(visit.via, 'post'); assert.equal(visit.language, 'nl')
+    assert.deepEqual(visit.steps.map(({ p, s, y }) => [p, s, y]), [['/', 12, 80], ['/cv', 0, 0]])
+    assert.ok(!fs.readFileSync(process.env.PORTFOLIO_PRIVATE_STATE, 'utf8').includes('203.0.113.55'), 'the address is not kept')
+    assert.equal((await GET(new Request('http://localhost:3100/api/admin/visits', { headers: { host: 'localhost:3100' } }))).status, 401)
+    await store.append('visit-log:full', [1, 2, 3], 60, 4); await store.append('visit-log:full', [4, 5], 60, 4)
+    assert.deepEqual((await store.lists(['visit-log:full']))[0], [1, 2, 3], 'a full day takes no more')
+  } finally { for (const key of keys) if (backup[key] === undefined) delete process.env[key]; else process.env[key] = backup[key]; fs.rmSync(directory, { recursive: true, force: true }) }
+})
+
 await round(3, 'analytics consent, poisoning and retention', async () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'kwanho-analytics-security-'))
   const keys = ['NODE_ENV', 'VERCEL', 'TRAVEL_EDITOR_ENABLED', 'PORTFOLIO_ADMIN_CONFIG', 'PORTFOLIO_PRIVATE_STATE', 'ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET', 'ANALYTICS_ENABLED', 'ANALYTICS_REDIS_REST_URL', 'ANALYTICS_REDIS_REST_TOKEN']

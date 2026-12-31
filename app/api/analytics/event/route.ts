@@ -2,6 +2,7 @@ import { adminOrigin, adminWriteOrigin, clientRateKey, readAdminSession } from '
 import { analyticsConfiguration, analyticsEvent, browserPrivacySignal, publicAnalyticsPath, referralHost, consentedVisitor, withdrawVisitor, visitorConsentKey } from '@/lib/visit-analytics'
 import { HttpInputError, readJsonBody } from '@/lib/http-input'
 import { adminConfiguration, adminStore } from '@/lib/admin-config'
+import { visitorPlace } from '@/lib/visit-request'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -31,8 +32,7 @@ export async function POST(request: Request) {
     }
     if (await readAdminSession(request, process.env, config, store)) return new Response(null, { status: 204, headers })
     const visitor = await consentedVisitor(request, config, store, true)
-    const rawCountry = (request.headers.get('x-vercel-ip-country') || 'ZZ').toUpperCase()
-    const country = /^[A-Z]{2}$/.test(rawCountry) ? rawCountry : 'ZZ'
+    const { country } = visitorPlace(request.headers)
     const userAgent = request.headers.get('user-agent') || ''
     const secChUaMobile = request.headers.get('sec-ch-ua-mobile')
     const isMobile = secChUaMobile === '?1' || /mobile|iphone|android/i.test(userAgent)
