@@ -38,7 +38,7 @@ const drawings = {
   packaging: { cut: 'M22 34h76v40h10v20H12V74h10Z', art: <><path d="M12 72h96v12H12Z" fill="#23905f" /><g fill="#c3cad4"><circle cx="24" cy="90" r="6" /><circle cx="42" cy="90" r="6" /><circle cx="60" cy="90" r="6" /><circle cx="78" cy="90" r="6" /><circle cx="96" cy="90" r="6" /></g><path d="M22 34h76v38H22Z" fill="#2b3038" /><path d="M32 43h38v5H32ZM32 54h26v5H32Z" fill="#8b95a5" /><circle cx="86" cy="46" r="4" fill="#ffc92e" /></> },
   test: { cut: `${box(28, 50, 64, 54)}M20 18 48 54h24l28-36Z`, art: <><path d={box(28, 50, 64, 54)} fill="#2b3038" /><path d="m22 20 22 36M44 14l8 42M76 14l-8 42M98 20 76 56" stroke="#dfa200" strokeWidth="6" strokeLinecap="round" /><path d="m44 78 11 11 21-22" fill="none" stroke="#4cc48d" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" /></> },
   // A name badge, wider than the rest.
-  hello: { box: '0 0 164 112', cut: box(12, 12, 140, 84, 11), art: <><path d={box(12, 12, 140, 84, 11)} fill="#d9412a" /><text x="82" y="34" textAnchor="middle" fontSize="16" fontWeight="700" fill="#fff">Hello, my name is</text><path d="M12 42h140v42H12Z" fill="#fff" /><text x="82" y="75" textAnchor="middle" fontSize="33" fontWeight="800" fill={ink}>관호</text></> },
+  hello: { box: '0 0 164 112', cut: box(12, 12, 140, 84, 11), art: <><path d={box(12, 12, 140, 84, 11)} fill="#d9412a" /><text x="82" y="34" textAnchor="middle" fontSize="16" fontWeight="700" fill="#fff">Hello, my name is</text><path d="M12 42h140v42H12Z" fill="#fff" /><text x="82" y="75" textAnchor="middle" fontSize="32" fontWeight="800" fill={ink}>Kwanho</text></> },
 } satisfies Record<string, Drawing>
 
 export type StickerName = keyof typeof drawings
@@ -47,7 +47,7 @@ export const isSticker = (name: string): name is StickerName => name in drawings
 export function Sticker({ name, className = '' }: { name: StickerName; className?: string }) {
   const { box: view = '0 0 120 120', cut, art } = drawings[name] as Drawing
   return (
-    <svg className={`sticker ${className}`} data-sticker={name} viewBox={view} aria-hidden="true" lang="ko">
+    <svg className={`sticker ${className}`} data-sticker={name} viewBox={view} aria-hidden="true" lang="en">
       <path className="sticker-shadow" d={cut} transform="translate(3 5)" />
       <path className="sticker-edge" d={cut} />
       <path className="sticker-cut" d={cut} />
