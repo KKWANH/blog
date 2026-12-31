@@ -194,6 +194,32 @@ await round('2b', 'visit log: what is written, for whom, and who may read it', a
   } finally { for (const key of keys) if (backup[key] === undefined) delete process.env[key]; else process.env[key] = backup[key]; fs.rmSync(directory, { recursive: true, force: true }) }
 })
 
+await round('2c', 'writing on the site: who may, old copies, and what a text may contain', async () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'kwanho-writing-security-')), keys = ['NODE_ENV', 'VERCEL', 'TRAVEL_EDITOR_ENABLED', 'PORTFOLIO_ADMIN_CONFIG', 'PORTFOLIO_PRIVATE_STATE', 'ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET', 'ADMIN_ORIGIN']
+  const backup = Object.fromEntries(keys.map((key) => [key, process.env[key]]))
+  try {
+    keys.forEach((key) => { delete process.env[key] })
+    Object.assign(process.env, { NODE_ENV: 'development', TRAVEL_EDITOR_ENABLED: '1', PORTFOLIO_ADMIN_CONFIG: path.join(directory, 'admin.json'), PORTFOLIO_PRIVATE_STATE: path.join(directory, 'state.json') })
+    const { createLocalAdminConfiguration } = load(path.join(root, 'lib/admin-config.ts')), password = 'Fixture-only writing passphrase 73!'
+    await createLocalAdminConfiguration(password, true)
+    const session = load(path.join(root, 'app/api/admin/session/route.ts')), notes = load(path.join(root, 'app/api/admin/notes/route.ts')), image = load(path.join(root, 'app/api/admin/notes/image/route.ts'))
+    const ask = (route, method, body, headers = {}) => route[method](new Request('http://localhost:3100/api/admin/notes', { method, headers: { host: 'localhost:3100', origin: 'http://localhost:3100', 'content-type': 'application/json', ...headers }, body: body && JSON.stringify(body) }))
+    const text = { id: 'N'.repeat(22), rev: 0, title: 'Fixture', summary: '', folder: '/notes/thoughts', slug: 'fixture', body: 'Hello' }
+    for (const [route, method, body] of [[notes, 'GET'], [notes, 'PUT', text], [notes, 'POST', { id: text.id, rev: 0, action: 'publish' }], [image, 'POST', { data: 'aaaa' }]]) assert.equal((await ask(route, method, body)).status, 401)
+    const signed = await ask(session, 'POST', { password }), { csrf } = await signed.json(), owner = { cookie: signed.headers.get('set-cookie').split(';')[0], 'x-admin-csrf': csrf }
+    assert.equal((await ask(notes, 'PUT', text, { ...owner, 'x-admin-csrf': '' })).status, 403)
+    assert.equal((await ask(notes, 'PUT', text, { ...owner, origin: 'https://attacker.example' })).status, 403)
+    assert.equal((await ask(notes, 'PUT', text, owner)).status, 200)
+    assert.equal((await ask(notes, 'PUT', { ...text, body: 'Older window' }, owner)).status, 409, 'an old window does not write over a newer text')
+    for (const wrong of [{ folder: '/notes/../admin' }, { folder: '/elsewhere' }, { id: 'short' }, { extra: 1 }]) assert.equal((await ask(notes, 'PUT', { ...text, rev: 1, ...wrong }, owner)).status, 422)
+    assert.ok((await ask(image, 'POST', { data: Buffer.from('<svg onload="alert(1)"/>').toString('base64') }, owner)).status >= 400, 'only real pictures are kept')
+    const { liveMarkdownToHtml } = load(path.join(root, 'lib/live-markdown.ts')), { publishProblem } = load(path.join(root, 'lib/live-notes.ts'))
+    const html = liveMarkdownToHtml('<script>x</script>\n\n<img src=x onerror=x>\n\n[a](javascript:x) ![b](data:text/html,x) [c](https://example.com) H<sub>2</sub>O <sub onclick=x>')
+    assert.ok(!/<script|<img|javascript:|data:text|<sub on/i.test(html), html); assert.ok(html.includes('<sub>2</sub>') && html.includes('href="https://example.com"'))
+    assert.ok(publishProblem({ ...text, body: '[확인 필요: 날짜]' }) && publishProblem({ ...text, slug: '' }) && publishProblem({ ...text, folder: '/notes/semiconductor', body: 'No source' })); assert.ok(!publishProblem(text))
+  } finally { for (const key of keys) if (backup[key] === undefined) delete process.env[key]; else process.env[key] = backup[key]; fs.rmSync(directory, { recursive: true, force: true }) }
+})
+
 await round(3, 'analytics consent, poisoning and retention', async () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'kwanho-analytics-security-'))
   const keys = ['NODE_ENV', 'VERCEL', 'TRAVEL_EDITOR_ENABLED', 'PORTFOLIO_ADMIN_CONFIG', 'PORTFOLIO_PRIVATE_STATE', 'ADMIN_PASSWORD_HASH', 'ADMIN_SESSION_SECRET', 'ANALYTICS_ENABLED', 'ANALYTICS_REDIS_REST_URL', 'ANALYTICS_REDIS_REST_TOKEN']

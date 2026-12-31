@@ -1,9 +1,11 @@
 import type { MetadataRoute } from 'next'
 import { getAllContentPages } from '@/lib/content'
+import { noteHref, publishedNotes } from '@/lib/live-notes'
 import { absoluteUrl } from '@/lib/site'
 import { photographyPublished } from '@/lib/photographs'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const written = (await publishedNotes()).map((note) => ({ url: absoluteUrl(noteHref(note)), lastModified: new Date(note.date), changeFrequency: 'monthly' as const, priority: .7 }))
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: absoluteUrl('/'),
@@ -20,5 +22,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...staticRoutes, ...contentRoutes, ...(photographyPublished ? [{ url: absoluteUrl('/photography'), changeFrequency: 'monthly' as const, priority: .6 }] : [])]
+  return [...staticRoutes, ...contentRoutes, ...written, ...(photographyPublished ? [{ url: absoluteUrl('/photography'), changeFrequency: 'monthly' as const, priority: .6 }] : [])]
 }

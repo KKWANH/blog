@@ -105,3 +105,64 @@
   .glossary td:nth-child(3) { display: block; padding: 2px 0; }
   .glossary td:empty { display: none; }
 }
+
+/* Writing on the site: /notes/write (components/notes-app/writer.tsx), and texts made there */
+.owner-link { margin-left: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.notes-side .owner-link { display: inline-block; margin: 18px 4px 0 16px; padding: 8px 0; font-weight: 650; }
+.note-caption { display: block; margin-top: 8px; font-size: 14px; color: var(--muted-foreground); }
+.note-table { overflow-x: auto; margin-top: 20px; }
+.note-body li > :is(ul, ol) { margin-top: 4px; }
+.note-body li:has(> input[type="checkbox"]) { list-style: none; margin-left: -22px; }
+.note-body hr { margin: 36px 0; border: 0; border-top: 1px solid var(--border-strong); }
+.writer { max-width: 46rem; }
+.writer-top, .writer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.writer-top { justify-content: space-between; }
+.writer-bar { position: sticky; top: 0; z-index: 6; margin-bottom: 28px; padding: 10px 0; font-size: 14px; background: var(--background); border-bottom: 1px solid var(--border); }
+.writer-bar :is(a, button:not(.action-button)) { min-height: 36px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.writer-bar [aria-pressed="true"] { font-weight: 700; }
+.writer-bar > span { margin-right: auto; color: var(--muted-foreground); }
+.writer-message { margin: 0 0 16px; font-size: 15px; font-weight: 600; }
+.writer-title, .writer-summary { display: block; width: 100%; padding: 0; border: 0; resize: none; field-sizing: content; background: transparent; overflow: hidden; }
+.writer-title { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+.writer-title:focus-visible, .writer-summary:focus-visible { outline: 0; }
+.writer-source { width: 100%; min-height: 55vh; margin-top: 32px; padding: 16px; field-sizing: content; font: 15px/1.7 ui-monospace, Menlo, monospace; border: 1px solid var(--border-strong); border-radius: 8px; background: #fff; }
+.writer-publish { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; padding: 18px; border-radius: 10px; background: var(--muted); }
+.writer-publish label, .writer-sign label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.writer-publish :is(input, select), .writer-sign input { width: 100%; height: 42px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: #fff; font-size: 16px; font-weight: 400; }
+.writer-publish :is(p, div) { grid-column: 1 / -1; }
+.writer-publish p { font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.writer-publish div, .writer-sign div { display: flex; flex-wrap: wrap; gap: 8px; }
+.writer-sign { max-width: 26rem; margin-top: 24px; display: grid; gap: 6px; }
+.writer-sign input { flex: 1; min-width: 12rem; width: auto; }
+.writer-sign [role="alert"] { color: var(--note-red); }
+.writer-end { display: flex; gap: 20px; margin-top: 64px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 14px; }
+.writer-end button { min-height: 40px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.writer-list { margin-top: 28px; border-top: 1px solid var(--border); }
+.writer-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.writer-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-foreground); font-size: 15px; }
+.writer-list :is(small, time) { font-size: 14px; color: var(--muted-foreground); text-align: right; }
+.writer-list small { grid-column: 2; grid-row: 1; }
+.writer-list small[data-live="true"] { color: var(--foreground); font-weight: 600; }
+.live-editor .milkdown {
+  --crepe-color-background: #fff; --crepe-color-on-background: #17191c; --crepe-color-surface: #fff; --crepe-color-surface-low: #f3f4f6; --crepe-color-on-surface: #17191c; --crepe-color-on-surface-variant: #5d636b;
+  --crepe-color-outline: #9aa1ab; --crepe-color-primary: #17191c; --crepe-color-secondary: #e9ebef; --crepe-color-on-secondary: #17191c; --crepe-color-inverse: #17191c; --crepe-color-on-inverse: #fff;
+  --crepe-color-inline-code: #17191c; --crepe-color-error: #c8321b; --crepe-color-hover: #eef0f3; --crepe-color-selected: #dde1e7; --crepe-color-inline-area: #eef0f3;
+  --crepe-font-title: inherit; --crepe-font-default: inherit; --crepe-font-code: ui-monospace, Menlo, monospace; --crepe-shadow-1: 0 2px 10px #17191c24; --crepe-shadow-2: 0 6px 24px #17191c2e;
+}
+.live-editor .milkdown .ProseMirror { min-height: 45vh; padding: 0 0 6rem; }
+.live-editor .milkdown .ProseMirror :is(p, li) { font-size: inherit; line-height: inherit; }
+.live-editor .milkdown .ProseMirror p { padding: 0; margin-top: 14px; }
+.live-editor .milkdown .ProseMirror li p { margin-top: 0; }
+.live-editor .milkdown .ProseMirror h2 { margin: 52px 0 12px; padding: 0; font-size: 1.55rem; line-height: 1.35; font-weight: 700; }
+.live-editor .milkdown .ProseMirror h3 { margin: 32px 0 8px; padding: 0; font-size: 1.2rem; line-height: 1.4; font-weight: 650; }
+.live-editor .milkdown .ProseMirror > :first-child { margin-top: 0; }
+@media (max-width: 40rem) { .writer-publish { grid-template-columns: 1fr; } .writer-bar { gap: 0 14px; margin-bottom: 20px; } .writer-bar > span { flex: 1 1 60%; } .writer-bar .action-button { margin-left: auto; padding: 8px 14px; min-height: 40px; height: auto; } }
+.live-editor .milkdown-slash-menu { font-size: 15px; line-height: 1.4; }
+.live-editor .milkdown-slash-menu :is(ul, li, h6) { max-width: none; margin: 0; padding-left: 0; list-style: none; }
+.live-editor .milkdown .milkdown-slash-menu .menu-groups { max-height: 300px; padding: 4px 8px 8px; }
+.live-editor .milkdown .milkdown-slash-menu .menu-groups .menu-group h6 { padding: 8px 10px 4px; font-size: 13px; }
+.live-editor .milkdown .milkdown-slash-menu .menu-groups .menu-group li { min-width: 200px; padding: 8px 10px; gap: 10px; }
+.live-editor .milkdown .milkdown-slash-menu .tab-group { padding: 8px 8px 0; }
+.live-editor .milkdown .milkdown-slash-menu .tab-group ul li { padding: 5px 10px; font-size: 14px; }
+.live-editor .milkdown-table-block .table-wrapper { max-width: 100%; overflow-x: auto; }
+.writer > .note-notice { margin-bottom: 24px; }

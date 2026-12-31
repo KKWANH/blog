@@ -77,7 +77,7 @@ function renderInline(markdown: string) {
   return value
 }
 
-function safeMarkdownUrl(value: string) {
+export function safeMarkdownUrl(value: string) {
   if (/[\u0000-\u0020\u007f\\]/.test(value) || value.startsWith('//')) return false
   try {
     const url = new URL(value, 'https://www.kwanho.dev')

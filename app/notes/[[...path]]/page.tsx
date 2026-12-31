@@ -4,11 +4,14 @@ import { notFound } from 'next/navigation'
 import { FolderIcon, PageIcon } from '@/components/notes-app/icons'
 import { isSticker, Sticker, type StickerName } from '@/components/desktop/sticker'
 import { NoteBody } from '@/components/notes-app/note-body'
+import { liveMarkdownToHtml } from '@/lib/live-markdown'
+import { publishedNotes } from '@/lib/live-notes'
+import { OwnerLink } from '@/components/notes-app/owner-link'
 import { getContentPage, rewriteRelativeMediaInReactNode } from '@/lib/content'
 import { findNote, flattenNotes, getNoteTree, type NoteNode } from '@/lib/notes'
 import { shareImage } from '@/lib/share-image'
 import { absoluteUrl } from '@/lib/site'
-import { extractTocItemsFromMarkdown } from '@/lib/toc'
+import { extractTocItemsFromMarkdown, type TocItem } from '@/lib/toc'
 
 // A folder made while the dev server runs is not in the static list yet; unknown addresses still end in notFound().
 export const dynamicParams = true
@@ -17,28 +20,44 @@ type Props = { params: Promise<{ path?: string[] }> }
 const segmentsOf = (path: string[] = []) => ['notes', ...path.map((part) => { try { return decodeURIComponent(part) } catch { return part } })]
 const hrefOf = (segments: string[]) => `/${segments.map(encodeURIComponent).join('/')}`
 
-export function generateStaticParams() {
-  return [{ path: [] }, ...flattenNotes(getNoteTree()).map((node) => ({ path: node.href.split('/').slice(2).map(decodeURIComponent) }))]
+export async function generateStaticParams() {
+  return [{ path: [] }, ...flattenNotes(getNoteTree(await publishedNotes())).map((node) => ({ path: node.href.split('/').slice(2).map(decodeURIComponent) }))]
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const segments = segmentsOf((await params).path), href = hrefOf(segments), page = getContentPage(segments)
-  const title = page?.title ?? findNote(getNoteTree(), href)?.node.title
+  const node = findNote(getNoteTree(await publishedNotes()), href)?.node, title = page?.title ?? node?.title
   if (!title) return {}
-  const description = page?.description ?? page?.excerpt
+  const description = page?.description ?? page?.excerpt ?? node?.summary
   return {
     title, description, alternates: { canonical: href },
-    openGraph: { url: absoluteUrl(href), type: 'article', title, description, images: [shareImage(href, title)] },
+    openGraph: { url: absoluteUrl(href), type: 'article', title, description, images: [shareImage(node?.live ? '/notes' : href, title)] },
   }
 }
 
 export default async function NotePage({ params }: Props) {
-  const segments = segmentsOf((await params).path), tree = getNoteTree()
+  const segments = segmentsOf((await params).path), tree = getNoteTree(await publishedNotes())
   if (segments.length === 1) return <Folder title="노트" summary="반도체와 소프트웨어를 공부하며 적어 둔 글입니다." nodes={tree} />
   const found = findNote(tree, hrefOf(segments))
   if (!found) notFound()
   const { node, trail } = found
   if (node.kind === 'folder') return <><Trail trail={trail} /><Folder title={node.title} summary={node.summary} nodes={node.children} /></>
+
+  if (node.live) {
+    const { live } = node, contents = extractTocItemsFromMarkdown(live.body)
+    return (
+      <div key={node.href} className="note-page">
+        <article lang={/[가-힣]/.test(live.title + live.body) ? 'ko' : 'en'}>
+          <Trail trail={trail} />
+          <h1>{live.title}</h1>
+          {live.summary ? <p className="note-lead">{live.summary}</p> : null}
+          <p className="note-date" lang="ko">마지막 업데이트 <time dateTime={live.date} translate="no">{live.date}</time><OwnerLink id={live.id}>고치기</OwnerLink></p>
+          <div className="note-body" dangerouslySetInnerHTML={{ __html: liveMarkdownToHtml(live.body) }} />
+        </article>
+        <Contents items={contents} />
+      </div>
+    )
+  }
 
   const page = getContentPage(segments)
   if (!page) {
@@ -61,13 +80,17 @@ export default async function NotePage({ params }: Props) {
         {Component ? rewriteRelativeMediaInReactNode(<Component />, segments) : <NoteBody content={page.content ?? ''} slug={segments} />}
         {node.children.length ? <Folder title="하위 글" nodes={node.children} nested /> : null}
       </article>
-      {toc.length > 1 ? (
-        <nav className="note-toc" aria-label="이 글의 차례">
-          <ul>{toc.map((item) => <li key={item.id} data-level={item.level}><a href={`#${item.id}`}>{item.label}</a></li>)}</ul>
-        </nav>
-      ) : null}
+      <Contents items={toc} />
     </div>
   )
+}
+
+function Contents({ items }: { items: TocItem[] }) {
+  return items.length > 1 ? (
+    <nav className="note-toc" aria-label="이 글의 차례">
+      <ul>{items.map((item) => <li key={item.id} data-level={item.level}><a href={`#${item.id}`}>{item.label}</a></li>)}</ul>
+    </nav>
+  ) : null
 }
 
 function Trail({ trail }: { trail: NoteNode[] }) {

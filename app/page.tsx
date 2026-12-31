@@ -9,6 +9,7 @@ import { LooseStickers } from '@/components/desktop/loose-stickers'
 import { Sticker } from '@/components/desktop/sticker'
 import { DesktopIcon } from '@/components/desktop/icons'
 import { FolderIcon } from '@/components/notes-app/icons'
+import { publishedNotes } from '@/lib/live-notes'
 import { getNoteTree } from '@/lib/notes'
 import { photographyPublished } from '@/lib/photographs'
 import { experience, profile } from '@/lib/profile'
@@ -18,14 +19,14 @@ const projects = [
   { name: 'PiRacer instrument cluster', text: 'A live speedometer on a Raspberry Pi, with CAN bus and Qt.', image: '/project-media/piracer-dashboard.webp', href: '/about#project-piracer-instrument' },
 ]
 
-export default function HomePage() {
+export default async function HomePage() {
   return (
     <div className="desk-page">
       <SiteHeader />
       <Desk>
         <LooseStickers />
         <DeskWindow title="Profile" status={profile.location} className="desk-hello">
-          <img src="/portrait-pixel.png" alt="Pixel version of a photo: Kwanho in round glasses on a train, hand on chin, looking out of a blue window" width="1008" height="1674" fetchPriority="high" />
+          <img src="/portrait-pixel.png" alt="Pixel version of a photo: Kwanho in round glasses on a train, hand on chin, looking out of a blue window" width="1024" height="1696" fetchPriority="high" />
           <div>
             <h1>Kwanho Kim</h1>
             <p className="desk-role">Software engineer at KLA in Leuven, Belgium.</p>
@@ -68,7 +69,7 @@ export default function HomePage() {
 
         <nav className="desk-icons folder-view" aria-label="Desktop">
           <ul>
-            {getNoteTree().map((node) => <li key={node.href}><Link href={node.href} data-color={node.color}><FolderIcon papers={Math.min(node.children.length, 3)} /><span>{node.titleEn}</span></Link></li>)}
+            {getNoteTree(await publishedNotes()).map((node) => <li key={node.href}><Link href={node.href} data-color={node.color}><FolderIcon papers={Math.min(node.children.length, 3)} /><span>{node.titleEn}</span></Link></li>)}
             <li><Link href="/about"><DesktopIcon name="about" /><span>About me</span></Link></li>
             <li><Link href="/travel"><DesktopIcon name="map" /><span>Map</span></Link></li>
             <li><Link prefetch={false} href="/cv"><DesktopIcon name="cv" /><span>CV</span></Link></li>

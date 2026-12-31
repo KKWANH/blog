@@ -37,7 +37,7 @@ export function VisitLog({ active, paths }: { active: boolean; paths: Set<string
   const path = usePathname()
   useEffect(() => {
     if (!active) return
-    const known = paths.has(path), idle = Date.now() - visit.seen > 1_800_000, before = visit.id && !idle ? ending() : []
+    const known = paths.has(path) || /^\/notes(?:\/[a-z0-9-]+){1,6}$/.test(path) && path !== '/notes/write', idle = Date.now() - visit.seen > 1_800_000, before = visit.id && !idle ? ending() : []
     if (!known) { if (before.length) send(...before); visit.page = ''; return }
     if (visit.page === path && !idle) return
     const first = !visit.id || idle

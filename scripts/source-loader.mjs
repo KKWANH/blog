@@ -12,8 +12,8 @@ export function createSourceLoader(root, overrides = {}) {
     const { outputText } = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true }, fileName: file })
     function resolve(name) {
       if (Object.hasOwn(overrides, name)) return overrides[name]
-      if (!name.startsWith('@/')) return require(name)
-      const base = path.join(root, name.slice(2))
+      if (!name.startsWith('@/') && !name.startsWith('.')) return require(name)
+      const base = name.startsWith('.') ? path.resolve(path.dirname(file), name) : path.join(root, name.slice(2))
       if (base.endsWith('.json')) return JSON.parse(fs.readFileSync(base, 'utf8'))
       const target = ['.ts', '.tsx'].map((extension) => base + extension).find(fs.existsSync)
       if (!target) throw new Error(`Source module not found: ${name}`)

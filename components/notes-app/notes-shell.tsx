@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { OwnerLink } from '@/components/notes-app/owner-link'
 import type { NoteNode } from '@/lib/notes'
 
 const flatten = (nodes: NoteNode[]): NoteNode[] => nodes.flatMap((node) => [node, ...flatten(node.children)])
@@ -69,6 +70,7 @@ export function NotesShell({ tree, canCreate, children }: { tree: NoteNode[]; ca
             <Link className="tree-home" href="/notes" aria-current={path === '/notes' ? 'page' : undefined}>노트</Link>
             {branch(tree)}
           </nav>
+          <OwnerLink>글쓰기</OwnerLink>
           {canCreate ? <Create key={folder?.href ?? '/notes'} parent={folder?.href ?? '/notes'} parentTitle={folder?.title ?? '노트'} /> : null}
         </div>
       </div>

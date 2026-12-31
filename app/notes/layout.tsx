@@ -1,12 +1,16 @@
 import '../../styles/notes.css'
 import { PageWindow } from '@/components/desktop/page-window'
 import { NotesShell } from '@/components/notes-app/notes-shell'
-import { getNoteTree, showEmptyNotes } from '@/lib/notes'
+import { publishedNotes } from '@/lib/live-notes'
+import { getNoteTree, showEmptyNotes, type NoteNode } from '@/lib/notes'
 
-export default function NotesLayout({ children }: { children: React.ReactNode }) {
+/** The list needs names, not whole texts. */
+const names = (nodes: NoteNode[]): NoteNode[] => nodes.map(({ live, ...node }) => ({ ...node, children: names(node.children) }))
+
+export default async function NotesLayout({ children }: { children: React.ReactNode }) {
   return (
     <PageWindow title="Notes" icon="notes" className="notes-app">
-      <NotesShell tree={getNoteTree()} canCreate={showEmptyNotes}>{children}</NotesShell>
+      <NotesShell tree={names(getNoteTree(await publishedNotes()))} canCreate={showEmptyNotes}>{children}</NotesShell>
     </PageWindow>
   )
 }

@@ -3,6 +3,7 @@ import { adminOrigin, adminWriteOrigin, clientRateKey, readAdminSession } from '
 import { coarseReferral } from '@/lib/analytics-model'
 import { HttpInputError, readJsonBody } from '@/lib/http-input'
 import { analyticsConfiguration, browserPrivacySignal, publicAnalyticsPath, visitorOptedOut } from '@/lib/visit-analytics'
+import { noteHref, publishedNotes } from '@/lib/live-notes'
 import { LOG_DAYS, logKey, type VisitEvent } from '@/lib/visit-log'
 import { isRobot, visitorDevice, visitorPlace } from '@/lib/visit-request'
 
@@ -31,10 +32,14 @@ export async function POST(request: Request) {
     const { config, store } = service
     if (!await store.limit(`visit-source:${clientRateKey(request, config)}`, 600, 60) || !await store.limit('visit-global', 3000, 60)) return done(429)
     const read = bodySchema.safeParse(await readJsonBody(request, 4096))
-    if (!read.success || read.data.events.some((one) => !publicAnalyticsPath(one.p))) return done(422)
+    if (!read.success) return done(422)
+    // Texts written on the site are not in the list made at build time.
+    const written = read.data.events.every((one) => publicAnalyticsPath(one.p)) ? [] : (await publishedNotes()).map(noteHref)
+    const known = read.data.events.filter((one) => publicAnalyticsPath(one.p) || written.includes(one.p))
+    if (!known.length) return done(422)
     if (await readAdminSession(request, process.env, config, store)) return done()
     const now = Date.now(), place = visitorPlace(request.headers), device = visitorDevice(request.headers), own = new URL(adminOrigin(request)!).hostname
-    const events = read.data.events.map((one, index): VisitEvent => {
+    const events = known.map((one, index): VisitEvent => {
       const base = { ...one, t: now + index, v: read.data.v }
       if (one.k !== 'view') return base
       const source = coarseReferral(one.host ?? '', own)

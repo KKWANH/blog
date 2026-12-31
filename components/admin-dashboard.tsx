@@ -99,7 +99,7 @@ export function AdminDashboard({ view = 'statistics' }: { view?: 'statistics' | 
 
   return <div className="admin-dashboard">
     <div className="admin-toolbar"><div className="admin-parts" role="group" aria-label="Kind of statistics"><button type="button" aria-pressed={part === 'visits'} onClick={() => setPart('visits')}>Visits</button><button type="button" aria-pressed={part === 'totals'} onClick={() => setPart('totals')}>Daily totals</button></div>
-      <nav className="admin-links" aria-label="Owner tools"><a href="/about/manage">Skills</a><a href="/travel/manage">Travel records</a></nav>
+      <nav className="admin-links" aria-label="Owner tools"><a href="/notes/write">Write</a><a href="/about/manage">Skills</a><a href="/travel/manage">Travel records</a></nav>
       <button type="button" className="action-button" disabled={busy} onClick={() => void signOut()}><LogOut aria-hidden="true" />Sign out</button></div>
     {error ? <p role="alert" className="admin-error">{error}</p> : null}
     {part === 'visits' ? <AdminVisits signedOut={status} /> : !report ? <p role="status">Loading statistics…</p> : <>
