@@ -1,7 +1,7 @@
 # Portfolio & Career Platform Guide (`blog`)
 
 ## Overview
-This repository powers Kwanho Kim's personal engineering portfolio and career platform (`https://www.kwanho.dev`). Built with Next.js 16.4.3 (Turbopack, React 19, TypeScript, Tailwind CSS v4).
+This repository powers Kwanho Kim's personal engineering portfolio and career platform (`https://www.kwanho.dev`). Built with Next.js 16.4.6 (Turbopack, React 19, TypeScript, Tailwind CSS v4).
 
 ## Architecture & Workspaces
 - **Blog Repo:** `C:\Projects\blog` (Next.js app)
@@ -22,32 +22,34 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
   - Location: `Leuven, Belgium`
   - Recessed hairline separator
   - Bottom row: Left has `contact@kwanho.dev`; Right has `kwanho.dev ↗` and vector QR code (`public/kwanho-qr.svg`).
-- **Dark vs. Light Theme Inversion:**
-  - Dark Mode: Warm ivory unbleached cotton paper (`linear-gradient(112deg, #f7f3e6, #eae4d3)`) with paper fibres and grain overlay.
-  - Light Mode: Flips to Studio 02 Forest Edge deep emerald stock (`linear-gradient(135deg, #133c27, #0a2416)`) with light ivory debossed lettering.
-  - Geometry is 100% identical; only color and contrast flip.
-- **Standalone Card:** `/card` (`app/card/page.tsx`) renders the same `components/business-card.tsx` face as About, so the two cannot drift; it adds theme toggle and an 85×55 mm print layout. `/business-card.html` permanently redirects there.
+- **Stock:** warm ivory unbleached cotton paper (`linear-gradient(112deg, #f7f3e6, #eae4d3)`) with paper fibres and grain overlay. `public/signature/kwanho-card-emerald-v1.png` remains as a Gmail signature only.
+- **Standalone Card:** `/card` (`app/card/page.tsx`) renders the same `components/business-card.tsx` face as About, so the two cannot drift; it adds an 85×55 mm print layout. `/business-card.html` permanently redirects there.
 - **Dark-mode generators:** `<meta name="darkreader-lock">` in `app/layout.tsx`, and `.paper-business-card` declares `color-scheme: only light`, `forced-color-adjust: none` and `print-color-adjust: exact`, so extensions, browser force-dark and printing cannot repaint the card stock.
-- **Light theme:** consolidated in `styles/light.css` (loaded last). Rule: light mirrors dark's structure — no control gets a filled box that dark does not have.
+- **White only:** the site has one white theme (tokens in `app/globals.css`, frame and home desktop in `styles/site.css`). `/admin`, the CV sheet and the card keep their own colours.
 
-### 2. Light Mode & Atmosphere Harmony
-- Excluded nocturnal window photo and murky green background overlays in light mode.
-- Grounded in serene Kyoto linen (`#f7f6f0`), soothing sage paper panels (`#f2f5ec`), and deep pine ink (`#122c1b`, `#14281c`, contrast > 12:1).
-- Solved all axe-core contrast violations.
-- Snappy pointer spotlight tracking (90ms easing) with velocity-reactive bloom.
-- Transparent scrollbar tracks with thin custom rounded thumbs (`#2b5c3e` in dark, `#92ae95` in light).
+### 2. Palette, Type & Home
+- White ground, ink `#17191c`, one accent `#c8321b` (token `--warm-accent`); primary buttons are ink. Rules and exceptions are in DESIGN.md.
+- Pretendard for everything; page titles are bold with slight negative tracking (`--font-play` is only swapped by Retro for its pixel face). Figtree only on the card, the CV sheet and `/admin`.
+- **Every page is a window:** `components/desktop/page-window.tsx` holds the taskbar, the title bar with full size and close (back to Home), and the scrolling body. The page itself never scrolls (`.desk-page` is 100dvh): use `.window-body` instead of `window` for scroll positions, and `top: 0` for sticky parts. `use-kept-scroll.ts` restores the position after Back. There is no footer; contact links, Owner tools and the last update are in the start menu, motion and statistics consent in the display settings.
+- **Taskbar (`components/site-header.tsx`):** one bar at the bottom in every look: start menu, page buttons, language, display settings, the visitor's clock. Panels are `components/desktop/bar-menu.tsx`. Leave room for it with `--taskbar`.
+- **Display settings** (monitor button): look (Light, Retro), wallpaper, pet and full-size windows, kept in localStorage and applied by `lib/display.ts` before the first paint. The first wallpaper in that file is the default (Day). Retro lives in `styles/retro.css`; its first lines say how to remove it. None of this touches `/card`, `/cv` or `/admin`.
+- **Pet (Home only):** `desk-pet.tsx` loads `pet.tsx` unless the setting is None. It picks its own actions, stands on window tops and the taskbar, rides along with a dragged window, and can be petted, carried and thrown. The drawings are CC0 sprites by other artists in `assets/pets` (sources and licences in its README); `node scripts/build-pets.mjs` turns them into `public/pets/*.png` and `pets.json`. A new pet needs an entry there and in `lib/display.ts`, and a licence that allows it. It computes frames only while moving and just sits when motion is off.
+- **Pixel portrait:** Home and its link preview show the window photo as pixel art, made by `node scripts/build-pixel-portrait.mjs` from `public/window-portrait.webp`. About keeps the photographs.
+- **Photos page:** switched off with `"enabled": false` in `contents/photography/photos.json`; set it to `true` to bring back the page, its taskbar button and Home icon.
+- **Generated art:** `node scripts/build-desktop-art.mjs` draws the pixel wallpapers, `favicon.ico`, `apple-icon.png` and the link-preview backgrounds. The logo source is `app/icon.svg`.
+- **Link previews:** `app/og/[...path]/route.tsx` draws one picture per published page at build time; pages point to it with `shareImage()`.
+- **Home (`app/page.tsx`) is a light desktop:** windows (`components/desktop/desk-window.tsx`) roll up; every window, page windows included, moves by its bars from 701px up (`use-window-drag.ts`); icons are real links; folder icons come from `getNoteTree()` with `titleEn` from `folder.json`. The Travel map wallpaper (`app/wallpaper.svg/route.ts`) is drawn from `contents/travel` at build time.
+- Icons are original drawings. Do not copy Apple, Microsoft or ryOS artwork.
 
 ### 3. About Page Hierarchy & Content
-- Section Order: Business Card → Experience (`#work`) → Timeline → Education → Skills & Practice (`#skills`) → Selected Projects (`#selected-work`) → Exits.
-- Experience Header: Includes dual tenure badges:
-  - `Industry: 2+ yrs (KLA · Pickit · Bosch)`
-  - `Software practice: 6+ yrs (since 2020)`
-- Skills: Sorted strictly within each group by self-assessed familiarity:
+- Section Order: Business Card → Experience (`#work`) → Projects (`#selected-work`) → Education (`#education`) → Skills (`#skills`).
+- Tenure beside the Experience heading is calculated from `lib/profile.ts` (`components/tenure.tsx`).
+- Skills shows a short summary by self-assessed familiarity. The button below it loads `components/skill-workbench.tsx` (icon list, mind map, repositories); `?view=map` or `?view=repositories` opens it directly. Within each group the icon list is sorted
   `◆ Strong` → `▲ Comfortable` → `◈ Used before` → `○ Learning` → unrated.
 - Breadcrumbs: Removed redundant `Home / About` from top of About page.
 
 ### 4. Admin Telemetry & Multi-Device Deployment
-- **Edge-to-Edge Dark Cockpit:** Enforced via `.admin-viewport` with `background: #071b13 !important` so `/admin` stays in dark cockpit regardless of site theme.
+- **Edge-to-Edge Dark Cockpit:** Enforced via `.admin-viewport` with `background: #071b13 !important`; `/admin` keeps its own palette.
 - **Visual Analytics:**
   - Daily Traffic bar chart with interactive day inspection
   - Visual proportion bars with percentage fills on Referrals, Pages, Countries, Devices, and Browsers
@@ -72,7 +74,7 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 - Degrees clearly split into discrete rows.
 
 ### 6. Travel Globe (`/travel`) & Travel Photo Folders
-- **Public `/travel`:** full-bleed MapLibre globe (`components/travel/travel-atlas.tsx` + `travel-globe.tsx`, `styles/atlas.css`; light rules in `styles/light.css`). No hero, reading column or footer: `app/[...slug]/page.tsx` renders `bodyClassName: 'atlas-page'` full-bleed. Floating chrome: title/counts, keyboard place finder (combobox), Cities/Countries key, zoom/reset/owner-edit controls. Clicking a place opens a drawer (bottom sheet ≤760px) with its photos; `?place=<id>` deep-links. Slow auto-spin only when motion is enabled (`useMotion`), never under reduced motion.
+- **Public `/travel` ("Map" in the menu):** a MapLibre globe beside a list (`components/travel/travel-atlas.tsx` + `travel-globe.tsx`, `styles/atlas.css`). The list goes overview → country → place, with a search box and west/east steps; on phones the globe stays on top and the list scrolls below. `?place=<id>` deep-links. Colours: `globePalette` and the `colors` constant in `travel-globe.tsx`. Slow auto-spin only when motion is enabled (`useMotion`), never under reduced motion.
 - **Owner editing:** `/travel/manage` keeps the list-and-map `TravelExplorer`; unchanged.
 - **Folder convention (one folder per place/trip):**
   ```
@@ -82,7 +84,17 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
   ```
   `<place-id>` is the `id` in `contents/travel/places.json` (e.g. `leuven-belgium`); for a second trip to the same place use any slug folder and set `"place"` in `gallery.json`. See `contents/photography/travel/_example/gallery.json` for every field (`place`, `title`, `date` YYYY[-MM[-DD]], `summary`, `cover`, per-file `alt`/`title`). Folders starting with `_` or `.` are skipped.
 - **Publish:** run `npm run photos:travel` (also runs when the local dev launcher starts). It writes metadata-free WebP derivatives (2400px + 900px thumb) to `public/photography/travel/<folder>/` and the manifest `contents/photography/travel-galleries.json`; commit those plus `gallery.json`. A clone without the originals keeps already-published galleries. To remove a gallery, delete both its `contents/…` and `public/…` folders and rerun.
-- A place with no folder has no gallery. Any gallery publishes `/photography` (portraits from `photos.json` still optional).
+- A place with no folder has no gallery. Any gallery publishes `/photography` when `enabled` is true in `photos.json` (portraits from `photos.json` still optional).
+
+### 7. Notes workspace (`/notes`)
+- Folder-based workspace: `app/notes/`, `components/notes-app/`, `lib/notes.ts`, `styles/notes.css` (everything scoped to `.notes-app`).
+- **Folders are the menu and the addresses.** Each directory under `contents/notes` may hold `folder.json` (`title`, `titleEn` for English pages, `order`, `color`: yellow, blue, green, red or pink; `page: true` for a planned page). Names starting with `_` or `.` are skipped.
+- A page is `index.md` (Markdown, HTML blocks, and ` ```chart ` JSON bar charts) or a registered `index.tsx`. New pages start from `contents/notes/_template/index.md`.
+- **Semiconductor articles:** order, working steps and status are in `contents/notes/semiconductor/_writing-guide.md`. Unknown facts stay `[확인 필요: …]` and Kwanho's own explanations `[직접 쓰기: …]`; `scripts/check-notes.mjs` stops the build if a published note still has one, or has no linked source list.
+- **Drafts:** `draft: true` pages, planned pages and empty folders appear in development only, never on the public site.
+- **Translation:** the language button in the taskbar works on every page (`components/language-provider.tsx`; languages in `lib/languages.ts`). Translations are made once and saved in `public/translations/<language>/<page>.json`; text without one falls back to the translator built into desktop Chrome and Edge. After changing texts: `npm run build`, then `npm run translate` (only new or changed texts are sent, to Gemini through the signed-in `agy`; it stops when the weekly limit is reached and continues where it left off next time; `--with=ollama` uses the local model; `--check` only counts), then commit the JSON files. A line corrected by hand there is kept. Published pages only, so drafts are never sent. `lib/translate.ts` decides what one text is; the script and the site share it, so changing it means translating again. Only text nodes change, so images, code and charts stay. Mark text that must stay with `translate="no"`.
+- The "새로 만들기" form posts to `/api/notes`, which answers only on localhost in development.
+- Old addresses (`/notes/kla`, `/notes/ai`, `/notes/device-readback`) redirect in `next.config.mjs`.
 
 ## Verification Suites
 Run all tests before committing:

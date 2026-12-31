@@ -1,0 +1,134 @@
+{
+ "Home": [
+  "Home"
+ ],
+ "Notes": [
+  "Notities"
+ ],
+ "About": [
+  "Over"
+ ],
+ "Map": [
+  "Kaart"
+ ],
+ "CV": [
+  "CV"
+ ],
+ "Projects": [
+  "Projecten"
+ ],
+ "Get in touch": [
+  "Neem contact op"
+ ],
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Copy email address": [
+  "E-mailadres kopiëren"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "CV (PDF)": [
+  "CV (PDF)"
+ ],
+ "Owner tools": [
+  "Beheerderstools"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Privacy & statistics": [
+  "Privacy & statistieken"
+ ],
+ "Visit statistics": [
+  "Bezoekstatistieken"
+ ],
+ "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
+  "Wanneer dit is ingeschakeld, telt deze site openbare paginaweergaven, globale verwijzingsbronnen zoals Google of LinkedIn, en totalen van pagina naar pagina. Onbekende sites vallen samen onder “Overig extern”. De statistieken slaan geen IP-adressen, URL-querystrings of individuele browsegeschiedenis op."
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "Optionele cookies gebruiken een willekeurige identifier om dagelijks terugkerende browsers en sessies te tellen. Die cijfers gelden alleen voor bezoekers die hiermee instemmen. Je kunt je toestemming hier op elk moment intrekken."
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "Deze instellingen gebruiken een noodzakelijke controlecookie om keuzes consistent te houden tussen tabbladen. Een voorkeurscookie onthoudt het intrekken van toestemming. Als de server niet beschikbaar is, maakt een verzegeld token dat alleen voor intrekking werkt een nieuwe poging mogelijk zonder het tellen van bezoekers te hervatten."
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "Statistieken zijn niet ingeschakeld op deze deployment."
+ ],
+ "Close": [
+  "Sluiten"
+ ],
+ "Pause motion": [
+  "Beweging pauzeren"
+ ],
+ "Desktop": [
+  "Bureaublad"
+ ],
+ "Business card": [
+  "Visitekaartje"
+ ],
+ "Next wallpaper": [
+  "Volgende achtergrond"
+ ],
+ "Switch between Light and Retro": [
+  "Schakel tussen Licht en Retro"
+ ],
+ "Look": [
+  "Uiterlijk"
+ ],
+ "Light": [
+  "Licht"
+ ],
+ "Retro": [
+  "Retro"
+ ],
+ "Wallpaper": [
+  "Achtergrond"
+ ],
+ "Day": [
+  "Dag"
+ ],
+ "Sunset": [
+  "Zonsondergang"
+ ],
+ "Night": [
+  "Nacht"
+ ],
+ "Snow": [
+  "Sneeuw"
+ ],
+ "Sea": [
+  "Zee"
+ ],
+ "Space": [
+  "Ruimte"
+ ],
+ "Wafer": [
+  "Wafer"
+ ],
+ "Confetti": [
+  "Confetti"
+ ],
+ "Travel map": [
+  "Reiskaart"
+ ],
+ "Plain": [
+  "Effen"
+ ],
+ "Cat": [
+  "Kat"
+ ],
+ "At home": [
+  "Thuis"
+ ],
+ "Out": [
+  "Buiten"
+ ]
+}

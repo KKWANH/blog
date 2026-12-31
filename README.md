@@ -31,7 +31,7 @@ For production metadata, set `NEXT_PUBLIC_SITE_URL` to the preferred public orig
 - `components/project-evidence.tsx`: actual team-project images with source attribution.
 - `contents/projects/`: selected project notes.
 - `contents/notes/index.md`: English writing index.
-- `contents/notes/device-readback/index.md`: an English engineering note using a generic example.
+- `contents/notes/dev/device-readback/index.md`: an English engineering note using a generic example.
 - Existing Korean guides remain explicitly labelled study archives, with their original date and AI assistance disclosure.
 - `lib/profile.ts` and `lib/projects.ts`: concise homepage copy.
 - `public/CV.pdf`: current CV copy, updated from the owner's confirmed facts.

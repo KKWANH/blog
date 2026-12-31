@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { ArrowUpRight, ChevronDown, Gauge, Trophy } from 'lucide-react'
 
 const ProjectEvidence = dynamic(() => import('@/components/project-evidence').then((module) => module.ProjectEvidence), { loading: () => <p role="status">Opening project material…</p> })
@@ -45,8 +46,8 @@ export function SelectedWork() {
     <section id="selected-work" className="selected-work" aria-labelledby="selected-work-title">
       <span id="selected-project" className="legacy-project-anchor" />
       <div className="profile-section-heading">
-        <h2 id="selected-work-title">Selected projects</h2>
-        <p>Featured mobility &amp; software projects with real architecture, hardware and prototypes.</p>
+        <h2 id="selected-work-title">Projects</h2>
+        <p>Open one for the demo film, photos and diagrams.</p>
       </div>
       <div className="selected-work-list">
         {projects.map((project) => {
@@ -90,6 +91,16 @@ export function SelectedWork() {
             </article>
           )
         })}
+        <article className="selected-work-record">
+          <h3>
+            <Link prefetch={false} href="/projects/earprint">
+              <img className="project-record-icon" src="/earprint-logo.svg" alt="" />
+              <span className="project-record-titles"><strong>Earprint</strong><small>Personal project, on hold</small></span>
+              <span className="selected-work-topic">Explore a YouTube Music library through artists, listening patterns and recommendations</span>
+              <ArrowUpRight className="selected-work-chevron" aria-hidden="true" />
+            </Link>
+          </h3>
+        </article>
       </div>
     </section>
   )

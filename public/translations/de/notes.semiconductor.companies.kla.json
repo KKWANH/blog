@@ -1,0 +1,161 @@
+{
+ "Home": [
+  "Start"
+ ],
+ "Notes": [
+  "Notizen"
+ ],
+ "About": [
+  "Über mich"
+ ],
+ "Map": [
+  "Karte"
+ ],
+ "CV": [
+  "Lebenslauf"
+ ],
+ "글 목록": [
+  "Alle Beiträge"
+ ],
+ "노트": [
+  "Notizen"
+ ],
+ "반도체": [
+  "Halbleiter"
+ ],
+ "기초 이론 가이드": [
+  "Grundlagen-Leitfaden"
+ ],
+ "회사": [
+  "Unternehmen"
+ ],
+ "개발 자료": [
+  "Entwicklungsressourcen"
+ ],
+ "설정값과 실제값": [
+  "Einstell- und Ist-Werte"
+ ],
+ "AI 학습 가이드": [
+  "KI-Lernleitfaden"
+ ],
+ "역할": [
+  "Aufgabe"
+ ],
+ "Get in touch": [
+  "Kontakt"
+ ],
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Copy email address": [
+  "E-Mail-Adresse kopieren"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "CV (PDF)": [
+  "Lebenslauf (PDF)"
+ ],
+ "Owner tools": [
+  "Inhaber-Tools"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Last updated: ‖⟦⟧": [
+  "Zuletzt aktualisiert: "
+ ],
+ "Privacy & statistics": [
+  "Datenschutz & Statistiken"
+ ],
+ "Visit statistics": [
+  "Besucherstatistiken"
+ ],
+ "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
+  "Wenn aktiviert, zählt diese Seite öffentliche Seitenaufrufe, grobe Verweisquellen wie Google oder LinkedIn sowie Seitenwechsel-Summen. Unbekannte Websites werden in einer gemeinsamen Kategorie „Sonstige externe“ zusammengefasst. Die Statistiken speichern keine IP-Adressen, URL-Query-Strings oder individuellen Browserverläufe."
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "Optionale Cookies nutzen eine zufällige Kennung, um täglich wiederkehrende Browser und Sitzungen zu zählen. Diese Zahlen umfassen nur Besucher, die zugestimmt haben. Du kannst deine Einwilligung hier jederzeit widerrufen."
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "Diese Einstellungen nutzen ein notwendiges Kontroll-Cookie, um die Auswahl tabübergreifend konsistent zu halten. Ein Präferenz-Cookie merkt sich einen Widerruf. Wenn der Server nicht erreichbar ist, erlaubt ein versiegeltes, reines Widerrufs-Token einen erneuten Versuch, ohne die Besucherzählung wieder aufzunehmen."
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "Auf diesem Deployment sind keine Statistiken aktiviert."
+ ],
+ "Close": [
+  "Schließen"
+ ],
+ "Pause motion": [
+  "Bewegung pausieren"
+ ],
+ "Desktop": [
+  "Desktop"
+ ],
+ "Business card": [
+  "Visitenkarte"
+ ],
+ "Next wallpaper": [
+  "Nächstes Hintergrundbild"
+ ],
+ "Switch between Light and Retro": [
+  "Zwischen Hell und Retro wechseln"
+ ],
+ "Look": [
+  "Aussehen"
+ ],
+ "Light": [
+  "Hell"
+ ],
+ "Retro": [
+  "Retro"
+ ],
+ "Wallpaper": [
+  "Hintergrundbild"
+ ],
+ "Day": [
+  "Tag"
+ ],
+ "Sunset": [
+  "Sonnenuntergang"
+ ],
+ "Night": [
+  "Nacht"
+ ],
+ "Snow": [
+  "Schnee"
+ ],
+ "Sea": [
+  "Meer"
+ ],
+ "Space": [
+  "Weltraum"
+ ],
+ "Wafer": [
+  "Wafer"
+ ],
+ "Confetti": [
+  "Konfetti"
+ ],
+ "Travel map": [
+  "Reisekarte"
+ ],
+ "Plain": [
+  "Schlicht"
+ ],
+ "Cat": [
+  "Katze"
+ ],
+ "At home": [
+  "Zuhause"
+ ],
+ "Out": [
+  "Draußen"
+ ]
+}

@@ -5,6 +5,10 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/editor', destination: '/about', permanent: true },
+      // Notes live in folders now. Temporary until the folder names settle.
+      { source: '/notes/ai', destination: '/notes/dev/ai', permanent: false },
+      { source: '/notes/device-readback', destination: '/notes/dev/device-readback', permanent: false },
+      { source: '/notes/kla', destination: '/notes/semiconductor/companies/kla', permanent: false },
       { source: '/projects', destination: '/about#selected-work', permanent: true },
       // The standalone card used to be a hand-copied HTML file; it now renders the About card component.
       { source: '/business-card.html', destination: '/card', permanent: true },

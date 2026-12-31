@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { SiteHeader } from '@/components/site-header'
-import { SiteFooter } from '@/components/site-footer'
+import { PageWindow } from '@/components/desktop/page-window'
 
 export default function GlobalError({
   error,
@@ -16,15 +15,13 @@ export default function GlobalError({
   }, [error])
 
   return (
-    <div className="relative min-h-screen flex flex-col">
-      <SiteHeader />
-
+    <PageWindow title="Something broke" className="alert-window">
       <main id="main-content" className="site-width notebook-error">
         <div>
-          <h1 className="font-display text-5xl md:text-6xl tracking-tight leading-none">
+          <h1>
             Something broke.
           </h1>
-          <p className="text-sm leading-7 text-muted-foreground">
+          <p>
             The page could not be loaded. Try again, or head back to the home page.
           </p>
           <div className="flex items-center justify-center gap-3">
@@ -44,8 +41,6 @@ export default function GlobalError({
           </div>
         </div>
       </main>
-
-      <SiteFooter />
-    </div>
+    </PageWindow>
   )
 }

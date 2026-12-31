@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowDown, ArrowDownToLine, ArrowUpRight, ContactRound, Mail, ArrowLeft, ArrowRight, Expand, QrCode } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpRight, ContactRound, Mail, ArrowLeft, ArrowRight, Expand, QrCode } from 'lucide-react'
 import { TiltSurface } from '@/components/tilt-surface'
 import { BusinessCardFace } from '@/components/business-card'
 import { CopyText } from '@/components/copy-email'
@@ -17,7 +17,6 @@ const portraits = [
 ] as const
 
 export function PaperIntroduction() {
-  const [mailbox, domain] = profile.contact.split('@')
   const [activePortrait, setActivePortrait] = useState<number | null>(null)
   const opener = useRef<HTMLAnchorElement | null>(null)
   const portraitStrip = useRef<HTMLElement | null>(null)
@@ -42,7 +41,6 @@ export function PaperIntroduction() {
           <a href="/contact.vcf" download="Kwanho_Kim.vcf" onClick={() => trackAction('cta_save_vcf')}><ContactRound aria-hidden="true" />Save contact</a>
           <a href="/card" target="_blank" onClick={() => trackAction('cta_standalone_card')}><QrCode aria-hidden="true" />Standalone card &amp; QR</a>
           <a href={profile.linkedin} onClick={() => trackAction('outbound_linkedin')}>LinkedIn <ArrowUpRight aria-hidden="true" /></a>
-          <a href="#experience-kla">Current work at KLA <ArrowDown aria-hidden="true" /></a>
         </div>
         <CopyText text={recruiterBrief} label="Copy profile summary" success="Profile summary copied." />
       </div>

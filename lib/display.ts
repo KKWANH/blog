@@ -1,0 +1,25 @@
+export const DISPLAY_KEYS = { look: 'kwanho-look', wallpaper: 'kwanho-wallpaper', pet: 'kwanho-pet', window: 'kwanho-window' } as const
+export type DisplaySetting = keyof typeof DISPLAY_KEYS
+
+export const looks = [['light', 'Light'], ['retro', 'Retro']] as const
+/** The first is the default. Drawn ones live in public/wallpapers (scripts/build-desktop-art.mjs). */
+export const wallpapers = [
+  ['day', 'Day'], ['sunset', 'Sunset'], ['night', 'Night'], ['snow', 'Snow'], ['sea', 'Sea'], ['space', 'Space'],
+  ['wafer', 'Wafer'], ['confetti', 'Confetti'], ['map', 'Travel map'], ['plain', 'Plain'],
+] as const
+/** The drawings are public/pets/*.png (scripts/build-pets.mjs); "none" loads no pet code at all. */
+export const petNames = [['cat', 'Cat'], ['shadow', 'Black cat'], ['grey', 'Grey cat'], ['husky', 'Husky'], ['puppy', 'Puppy'], ['fox', 'Fox'], ['none', 'None']] as const
+export const wallpaperImage = (name: string) => name === 'plain' ? undefined : name === 'map' ? 'url(/wallpaper.svg)' : `url(/wallpapers/${name}.png)`
+
+export function currentDisplay() {
+  const { look = 'light', wallpaper = wallpapers[0][0], pet = petNames[0][0], window = 'normal' } = document.documentElement.dataset
+  return { look, wallpaper, pet, window }
+}
+export function setDisplay(setting: DisplaySetting, value: string) {
+  document.documentElement.dataset[setting] = value
+  try { localStorage.setItem(DISPLAY_KEYS[setting], value) } catch {}
+  dispatchEvent(new Event('desk:display'))
+}
+
+/** Runs in <head> so a saved look never flashes in after the default one. */
+export const displayScript = `try{var d=document.documentElement.dataset,k=${JSON.stringify(DISPLAY_KEYS)};for(var n in k){var v=localStorage.getItem(k[n]);if(/^[a-z]+$/.test(v||''))d[n]=v}}catch(e){}`

@@ -1,0 +1,50 @@
+{
+ "글 목록": [
+  "Posts"
+ ],
+ "노트": [
+  "Notes"
+ ],
+ "반도체": [
+  "Semiconductors"
+ ],
+ "기초 이론 가이드": [
+  "Foundations guide"
+ ],
+ "회사": [
+  "Companies"
+ ],
+ "개발 자료": [
+  "Dev resources"
+ ],
+ "설정값과 실제값": [
+  "Setpoints and actuals"
+ ],
+ "AI 학습 가이드": [
+  "AI learning guide"
+ ],
+ "이미지 획득": [
+  "Image Acquisition"
+ ],
+ "결함 검출": [
+  "Defect Detection"
+ ],
+ "정상 패턴과 비교, 이상 탐지": [
+  "Comparison with normal patterns, anomaly detection"
+ ],
+ "분류": [
+  "Classification"
+ ],
+ "공정 피드백": [
+  "Process Feedback"
+ ],
+ "원인 찾아 장비 조정 → 수율↑": [
+  "Identify cause and adjust equipment → Yield ↑"
+ ],
+ "역할": [
+  "Role"
+ ],
+ "식각": [
+  "Etching"
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "Home": [
+  "홈"
+ ],
+ "Notes": [
+  "노트"
+ ],
+ "About": [
+  "소개"
+ ],
+ "Map": [
+  "지도"
+ ],
+ "CV": [
+  "이력서"
+ ],
+ "Hello": [
+  "안녕하세요"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Software engineer at KLA in Leuven, Belgium.": [
+  "벨기에 루벤의 KLA에서 근무하는 소프트웨어 엔지니어입니다."
+ ],
+ "I write C++ device software for semiconductor inspection equipment: machine interfaces, and what happens when a machine needs to recover from a fault.": [
+  "반도체 검사 장비용 C++ 장치 소프트웨어를 개발합니다. 장비 인터페이스와 오류 발생 시 복구 과정을 다룹니다."
+ ],
+ "Read the CV": [
+  "이력서 보기"
+ ],
+ "About me": [
+  "소개"
+ ],
+ "Leuven, Belgium": [
+  "벨기에 루벤"
+ ],
+ "Work": [
+  "경력"
+ ],
+ "KLA‖C++ Engineer‖Aug 2026–Present": [
+  "KLA",
+  "C++ 엔지니어",
+  "2026년 8월–현재"
+ ],
+ "Pickit 3D‖Research & Software Engineer‖Aug 2025–Mar 2026": [
+  "Pickit 3D",
+  "연구 및 소프트웨어 엔지니어",
+  "2025년 8월–2026년 3월"
+ ],
+ "Bosch‖V2X Communication Intern‖Jun–Nov 2024": [
+  "Bosch",
+  "V2X 통신 인턴",
+  "2024년 6월–11월"
+ ],
+ "3 jobs": [
+  "경력 3건"
+ ],
+ "Projects": [
+  "프로젝트"
+ ],
+ "Color Saves Life‖Eye tracking and simulation to help drivers see. First place, digital.auto & mobility challenge, BCX 2024.": [
+  "Color Saves Life",
+  "운전자의 시야 확보를 돕는 시선 추적 및 시뮬레이션 프로젝트입니다. BCX 2024 digital.auto & mobility challenge에서 1위를 차지했습니다."
+ ],
+ "PiRacer instrument cluster‖A live speedometer on a Raspberry Pi, with CAN bus and Qt.": [
+  "PiRacer 계기판",
+  "CAN 버스와 Qt를 사용해 Raspberry Pi에서 구현한 실시간 속도계입니다."
+ ],
+ "2 projects": [
+  "프로젝트 2개"
+ ],
+ "Semiconductors": [
+  "반도체"
+ ],
+ "Dev notes": [
+  "개발 노트"
+ ],
+ "Business card": [
+  "명함"
+ ],
+ "Email me": [
+  "이메일 보내기"
+ ],
+ "Get in touch": [
+  "연락하기"
+ ],
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Copy email address": [
+  "이메일 주소 복사"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "CV (PDF)": [
+  "이력서 (PDF)"
+ ],
+ "Owner tools": [
+  "관리자 도구"
+ ],
+ "Last updated: ‖⟦⟧": [
+  "마지막 업데이트: "
+ ],
+ "Privacy & statistics": [
+  "개인정보 및 통계"
+ ],
+ "Visit statistics": [
+  "방문 통계"
+ ],
+ "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
+  "활성화하면 이 사이트는 공개 페이지 조회수, Google이나 LinkedIn 같은 대략적인 유입 경로, 페이지 간 이동 합계를 집계합니다. 알 수 없는 사이트는 “기타 외부” 항목에 함께 집계됩니다. 통계에는 IP 주소, URL 쿼리 문자열 또는 개별 방문 기록이 저장되지 않습니다."
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "선택적 쿠키는 무작위 식별자를 사용해 일일 재방문 브라우저 수와 세션을 집계합니다. 해당 수치는 동의한 방문자만 포함합니다. 언제든지 여기에서 동의를 철회할 수 있습니다."
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "이 설정은 탭 간에 선택 상태를 일관되게 유지하기 위해 필수 제어 쿠키를 사용합니다. 환경설정 쿠키는 동의 철회 여부를 기억합니다. 서버를 사용할 수 없는 경우, 방문자 집계를 재개하지 않고 재시도할 수 있도록 봉인된 철회 전용 토큰을 사용합니다."
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "이 배포 환경에서는 통계가 활성화되어 있지 않습니다."
+ ],
+ "Close": [
+  "닫기"
+ ],
+ "Pause motion": [
+  "움직임 일시정지"
+ ],
+ "Desktop": [
+  "데스크톱"
+ ],
+ "Next wallpaper": [
+  "다음 배경화면"
+ ],
+ "Switch between Light and Retro": [
+  "라이트와 레트로 전환"
+ ],
+ "Tidy up the windows": [
+  "창 정리"
+ ],
+ "Look": [
+  "테마"
+ ],
+ "Light": [
+  "라이트"
+ ],
+ "Retro": [
+  "레트로"
+ ],
+ "Wallpaper": [
+  "배경화면"
+ ],
+ "Day": [
+  "낮"
+ ],
+ "Sunset": [
+  "노을"
+ ],
+ "Night": [
+  "밤"
+ ],
+ "Snow": [
+  "눈"
+ ],
+ "Sea": [
+  "바다"
+ ],
+ "Space": [
+  "우주"
+ ],
+ "Wafer": [
+  "웨이퍼"
+ ],
+ "Confetti": [
+  "컨페티"
+ ],
+ "Travel map": [
+  "여행 지도"
+ ],
+ "Plain": [
+  "단색"
+ ],
+ "Cat": [
+  "고양이"
+ ],
+ "At home": [
+  "집에 있음"
+ ],
+ "Out": [
+  "외출 중"
+ ]
+}

@@ -1,0 +1,94 @@
+/* The Retro look (Display settings in the taskbar). An extra coat over the same markup. To remove it: delete
+   this file and its import in app/layout.tsx, the "retro" entry in lib/display.ts and the
+   "Switch between Light and Retro" button in components/desktop/start-menu.tsx.
+   Everything is scoped to .desk-page, so /card, /cv and /admin never change. Galmuri14 is a pixel face: only 15, 30 or 45px. */
+@font-face { font-family: 'Galmuri14'; src: url('/font/Galmuri14-latin.woff2') format('woff2'); font-display: swap; unicode-range: U+20-7E, U+A0-FF, U+2010-2026, U+2190-2193; }
+@font-face { font-family: 'Galmuri14'; src: url('/font/Galmuri14-hangul.woff2') format('woff2'); font-display: swap; unicode-range: U+3131-318E, U+AC00-D7A3; }
+
+html[data-look="retro"] {
+  --face: #cdcac3; --lit: #fff; --shade: #85827b; --edge: #1b1b1b; --title: #20408f;
+  --up: inset -1px -1px var(--edge), inset 1px 1px var(--lit), inset -2px -2px var(--shade), inset 2px 2px #e6e3dc;
+  --down: inset -1px -1px var(--lit), inset 1px 1px var(--shade), inset -2px -2px #e6e3dc, inset 2px 2px var(--edge);
+}
+html[data-look="retro"] body { --font-play: 'Galmuri14', var(--font-sans); }
+html[data-look="retro"] .desk-page {
+  --icons: 236px; --border-strong: #6d6a63; --muted: #e4e1da; --muted-foreground: #4b4943; --warm-accent: #b3240f;
+
+  /* Taskbar */
+  & .notebook-header { background: var(--face); box-shadow: inset 0 1px var(--lit); font-family: var(--font-play); }
+  & :is(.bar-menu > button, .tasks a) { height: 34px; border-radius: 0; background: var(--face); box-shadow: var(--up); font: 15px/1 var(--font-play); color: #000; }
+  & :is(.bar-menu > button[aria-expanded="true"], .tasks a[aria-current], .tasks a:active) { box-shadow: var(--down); background: #dedbd4; }
+  & .wordmark-name { font: 15px/1 var(--font-play); letter-spacing: 0; }
+  & .tasks { gap: 4px; border-left: 2px groove #fff; }
+  & .tasks a { flex: 0 1 124px; }
+  & .tasks a::after { display: none; }
+  & .header-controls { gap: 4px; }
+  & .header-clock { padding: 9px 10px; box-shadow: inset -1px -1px var(--lit), inset 1px 1px var(--shade); font: 15px/16px var(--font-play); color: #000; }
+  & .start-menu .bar-panel { width: 270px; padding: 4px 4px 4px 36px; background: linear-gradient(90deg, var(--title) 30px, transparent 0) 3px 3px / calc(100% - 6px) calc(100% - 6px) no-repeat var(--face); }
+  & :is(.start-menu, .language-menu) .bar-panel :is(a, button) { border-radius: 0; font: 15px/1.2 var(--font-play); }
+  & :is(.start-menu, .language-menu) .bar-panel :is(a, button):hover { background: var(--title); color: #fff; }
+
+  /* Windows */
+  & :is(.desk-window, .bar-panel) { border: 0; border-radius: 0; background: var(--face); box-shadow: var(--up), 4px 4px 0 #0003; }
+  & .desk-window { padding: 4px; }
+  & .window-body { border-radius: 0; }
+  & :is(.window-body, .atlas-panel, .notes-side, .desk-body) { scrollbar-width: auto; scrollbar-color: auto; }
+  & :is(.window-body, .atlas-panel, .notes-side, .desk-body)::-webkit-scrollbar { width: 16px; }
+  & :is(.window-body, .atlas-panel, .notes-side, .desk-body)::-webkit-scrollbar-track { background: repeating-conic-gradient(var(--face) 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
+  & :is(.window-body, .atlas-panel, .notes-side, .desk-body)::-webkit-scrollbar-thumb { background: var(--face); box-shadow: var(--up); }
+  & .desk-bar { height: 28px; padding-left: 6px; border: 0; border-radius: 0; background: var(--title); }
+  & .desk-bar span { font: 15px/1 var(--font-play); color: #fff; }
+  & .bar-button { width: 26px; height: 28px; }
+  & .bar-button:last-child { width: 28px; padding-right: 2px; }
+  & .bar-button i { width: 22px; height: 20px; border-radius: 0; background: var(--face); box-shadow: var(--up); color: #000; }
+  & .bar-button:hover i { background: var(--face); color: #000; }
+  & .bar-button[data-kind="roll"][aria-expanded="true"] i::before { background-position: 50% 100%; background-size: 8px 2px; }
+  & .bar-button:active i { box-shadow: var(--down); }
+  & .bar-button:focus-visible { outline-color: #fff; }
+  & .desk-body, & .window-body { background: #fff; box-shadow: inset 1px 1px var(--shade); }
+  & .desk-foot { height: 26px; margin-top: 4px; border: 0; border-radius: 0; background-color: transparent; box-shadow: inset -1px -1px var(--lit), inset 1px 1px var(--shade); font: 15px/1 var(--font-play); color: #000; }
+  & .window-body > main { width: 100%; max-width: none !important; padding-inline: max(28px, (100% - 66rem) / 2); }
+  & .window-body > .atlas-page { padding: 0; }
+  & :is(.atlas-stage, .notes-tabs) { border-radius: 0; }
+
+  /* Type and controls */
+  & :is(h1:not(.paper-business-card *), .profile-section-heading h2, .atlas-panel h2) { font-weight: 400; letter-spacing: 0; }
+  & h1:not(.paper-business-card *) { font-size: 30px; line-height: 1.3; }
+  & .profile-section-heading h2, & .atlas-panel h2 { font-size: 30px; }
+  & .atlas-panel h2 { font-size: 15px; }
+  & .action-button, & .create-open, & .atlas-steps button, & .notes-menu { border: 0; border-radius: 0; background: var(--face); box-shadow: var(--up); font: 15px/1 var(--font-play); color: #000; }
+  & :is(.action-button, .create-open, .atlas-steps button):active { box-shadow: var(--down); }
+  & .action-primary { outline: 1px solid #000; }
+  & :is(.atlas-unit, .atlas-controls, .atlas-finder input, .atlas-key ul) { border-radius: 0; }
+  & .display-settings .bar-panel { padding: 14px; font: 15px/1.2 var(--font-play); }
+  & .display-settings .bar-panel legend { font-weight: 400; }
+  & .display-settings .bar-panel label { border: 0; border-radius: 0; background: var(--face); box-shadow: var(--up); font-weight: 400; }
+  & .display-settings .bar-panel label:has(:checked) { box-shadow: var(--down); background: #dedbd4; }
+  & .display-wallpapers label { font-size: 15px; padding: 6px 4px 8px; }
+
+
+  /* Desktop icons */
+  & .desk-icons a > span { border-radius: 0; background: #000a; color: #fff; font: 15px/1.35 var(--font-play); }
+  & .desk-icons a:is(:hover, :focus-visible) > span { background: var(--title); outline: 1px dotted #fff; }
+  & :is(.tree-row[data-current="true"], .tree-home[aria-current], .atlas-list button[aria-current]) { border-radius: 0; background: var(--title); }
+}
+@media (max-width: 1000px) {
+  html[data-look="retro"] .desk-page {
+    & .tasks a { flex: 0 1 40px; min-width: 0; justify-content: center; padding: 0 2px; }
+    & .tasks a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+}
+@media (max-width: 700px) {
+  html[data-look="retro"]:has(.desk-page) { --taskbar: 44px; }
+  html[data-look="retro"] .desk-page {
+    & .header-inner { height: 44px; }
+    & .tasks { gap: 3px; }
+    & .desk-icons.folder-view ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    & .bar-menu > button { min-width: 36px; }
+    & .page-window:not(.alert-window) { padding: 0; box-shadow: none; }
+    & .window-body > main:not(.atlas-page) { padding-inline: 16px; }
+  }
+}
+/* The translation notice is outside the page, so it gets its coat here. */
+html[data-look="retro"] .translate-notice { border: 0; border-radius: 0; background: var(--face); box-shadow: var(--up), 4px 4px 0 #0003; }
+html[data-look="retro"] .translate-notice i { border: 0; border-radius: 0; box-shadow: var(--down); background: repeating-linear-gradient(90deg, #20408f 0 10px, #fff 10px 12px); }

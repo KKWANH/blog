@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
+import { PageWindow } from '@/components/desktop/page-window'
 import {
   ContentFooterMeta,
   ContentHero,
@@ -13,6 +12,7 @@ import {
   rewriteRelativeMedia,
   rewriteRelativeMediaInReactNode,
 } from '@/lib/content'
+import { shareImage } from '@/lib/share-image'
 import { absoluteUrl } from '@/lib/site'
 import { extractTocItemsFromMarkdown, type TocItem } from '@/lib/toc'
 
@@ -29,7 +29,8 @@ function decodeSlug(slug: string[]) {
 }
 
 export async function generateStaticParams() {
-  return getAllContentPages().map((page) => ({ slug: page.slug }))
+  // /notes has its own workspace route.
+  return getAllContentPages().filter((page) => page.slug[0] !== 'notes').map((page) => ({ slug: page.slug }))
 }
 
 export async function generateMetadata({
@@ -54,7 +55,7 @@ export async function generateMetadata({
       type: 'article',
       title: baseMetadata.title ?? page.title,
       description: baseMetadata.description ?? page.description ?? page.excerpt,
-      images: [{ url: absoluteUrl('/og-image.png'), width: 1200, height: 630, alt: 'Kwanho Kim' }],
+      images: [shareImage(page.href, page.title)],
     },
   }
 }
@@ -81,22 +82,21 @@ export default async function ContentPage({
   const html =
     page.kind === 'markdown' ? rewriteRelativeMedia(page.html ?? '', decodedSlug) : ''
 
-  // The travel atlas is a full-bleed globe under the header, not a reading page.
+  const isAbout = page.slugPath === 'about'
+
+  // The travel atlas fills its window, without a reading column.
   if (page.bodyClassName === 'atlas-page' && Component) {
     return (
-      <div className="atlas-shell">
-        <SiteHeader />
+      <PageWindow title="Map" icon="map" className="atlas-window">
         <main id="main-content" className="atlas-page">
           <Component />
         </main>
-      </div>
+      </PageWindow>
     )
   }
 
   return (
-    <div>
-      <SiteHeader />
-
+    <PageWindow title={isAbout ? 'About me' : page.title} icon={isAbout ? 'about' : undefined}>
       <main id="main-content" className="site-width">
         <ContentHero page={page} decodedSlug={decodedSlug} />
 
@@ -115,9 +115,7 @@ export default async function ContentPage({
           {page.bodyClassName !== 'profile-page' ? <ContentFooterMeta page={page} /> : null}
         </article>
       </main>
-
-      <SiteFooter />
-    </div>
+    </PageWindow>
   )
 }
 

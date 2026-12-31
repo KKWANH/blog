@@ -1,13 +1,13 @@
 'use client'
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { usePathname } from 'next/navigation'
 import routes from '@/contents/public-routes.generated.json'
 import { coarseReferral } from '@/lib/analytics-model'
 
 type StatisticsStatus = { enabled: boolean; prepared: boolean; consented: boolean; privacySignal: boolean; hasChoice: boolean; revocationPending: boolean }
 const initial: StatisticsStatus = { enabled: false, prepared: false, consented: false, privacySignal: false, hasChoice: true, revocationPending: false }
-const StatisticsContext = createContext({ status: initial, refresh: async () => {}, prepare: async () => {}, save: async (_enabled: boolean) => {}, saving: false, error: '' })
+const StatisticsContext = createContext({ status: initial, refresh: async () => {}, prepare: async () => {}, show: () => {}, save: async (_enabled: boolean) => {}, saving: false, error: '' })
 const publicPaths = new Set(routes.paths)
 
 export function VisitStatisticsProvider({ children, possible = true }: { children: ReactNode; possible?: boolean }) {
@@ -84,10 +84,13 @@ export function VisitStatisticsProvider({ children, possible = true }: { childre
     lastWithdrawalRetry.current = Date.now()
     void save(false)
   }, [status, save])
+  const dialog = useRef<HTMLDialogElement>(null)
+  const show = useCallback(() => { void prepare(); dialog.current?.showModal() }, [prepare])
   return (
-    <StatisticsContext.Provider value={{ status, refresh, prepare, save, saving, error }}>
+    <StatisticsContext.Provider value={{ status, refresh, prepare, show, save, saving, error }}>
       {children}
       <CookieConsentBanner />
+      <StatisticsDialog dialog={dialog} />
     </StatisticsContext.Provider>
   )
 }
@@ -151,11 +154,15 @@ export function CookieConsentBanner() {
   )
 }
 
+/** Opens the privacy settings. The dialog itself belongs to the provider, so it stays when a menu closes. */
 export function StatisticsPreference() {
-  const { status, prepare, save, saving, error } = useContext(StatisticsContext)
-  const dialog = useRef<HTMLDialogElement>(null)
-  return <>
-    <button type="button" className="privacy-link" onClick={() => { void prepare(); dialog.current?.showModal() }}>Privacy &amp; statistics</button>
+  const { show } = useContext(StatisticsContext)
+  return <button type="button" className="privacy-link" onClick={show}>Privacy &amp; statistics</button>
+}
+
+function StatisticsDialog({ dialog }: { dialog: RefObject<HTMLDialogElement | null> }) {
+  const { status, save, saving, error } = useContext(StatisticsContext)
+  return (
     <dialog ref={dialog} className="privacy-dialog" aria-labelledby="statistics-privacy-title" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close() }}>
       <div><h2 id="statistics-privacy-title">Visit statistics</h2>
         <p>When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.</p>
@@ -167,5 +174,6 @@ export function StatisticsPreference() {
         <button type="button" className="action-button" onClick={() => dialog.current?.close()}>Close</button>
       </div>
     </dialog>
-  </>
+  )
+
 }

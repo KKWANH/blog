@@ -1,0 +1,358 @@
+{
+ "Home": [
+  "Accueil"
+ ],
+ "Notes": [
+  "Notes"
+ ],
+ "About": [
+  "À propos"
+ ],
+ "Map": [
+  "Carte"
+ ],
+ "CV": [
+  "CV"
+ ],
+ "About me": [
+  "À propos de moi"
+ ],
+ "Device software & machine interfaces": [
+  "Logiciels d’équipements et interfaces machine"
+ ],
+ "Read the CV": [
+  "Consulter le CV"
+ ],
+ "Email Kwanho": [
+  "Écrire à Kwanho"
+ ],
+ "Save contact": [
+  "Enregistrer le contact"
+ ],
+ "Standalone card & QR": [
+  "Carte autonome et QR code"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Copy profile summary": [
+  "Copier le résumé du profil"
+ ],
+ "View portrait": [
+  "Voir le portrait"
+ ],
+ "Scroll the portraits · Tap to expand": [
+  "Faire défiler les portraits · Appuyer pour agrandir"
+ ],
+ "Experience": [
+  "Expérience"
+ ],
+ "1.5+ yrs‖ in industry, ‖6+ yrs‖ of writing software.": [
+  "Plus de 1,5 an",
+  " en industrie, ",
+  "plus de 6 ans",
+  " de développement logiciel."
+ ],
+ "C++ Engineer‖KLA": [
+  "Ingénieur C++",
+  "KLA"
+ ],
+ "ICOS Division · Zeta team‖Leuven, Belgium": [
+  "Division ICOS · Équipe Zeta",
+  "Louvain, Belgique"
+ ],
+ "Designing and implementing fault recovery for the equipment’s lift mechanism in C++, with team review (in progress).": [
+  "Conception et implémentation en C++ de la reprise sur défaut pour le mécanisme de levage de l’équipement, en revue d’équipe (en cours)."
+ ],
+ "Exposed the camera’s device-reported white-balance settings in the operator UI.": [
+  "Exposition dans l’interface opérateur des réglages de balance des blancs remontés par la caméra."
+ ],
+ "Refactored serial device control and logging into a shared equipment layer.": [
+  "Refactorisation du pilotage des périphériques série et de la journalisation dans une couche équipement partagée."
+ ],
+ "Aug 2026–Present‖5 mos": [
+  "Août 2026–Aujourd’hui",
+  "5 mois"
+ ],
+ "Research & Software Engineer‖Pickit 3D": [
+  "Ingénieur R&D logiciel",
+  "Pickit 3D"
+ ],
+ "System design & integration‖Leuven, Belgium": [
+  "Conception système et intégration",
+  "Louvain, Belgique"
+ ],
+ "Traced a field communication failure to a port conflict, shipped the fix and documented checks against recurrence.": [
+  "Diagnostic d’une panne de communication sur site liée à un conflit de ports, déploiement du correctif et documentation des vérifications préventives."
+ ],
+ "Built a reusable Python WebSocket client with reconnect, backoff and message validation, shared across internal tools.": [
+  "Développement d’un client WebSocket réutilisable en Python avec reconnexion, backoff et validation des messages, partagé entre plusieurs outils internes."
+ ],
+ "Built a timezone-aware log download and conversion workflow with a multilingual UI for incident triage.": [
+  "Développement d’un flux de téléchargement et de conversion de logs gérant les fuseaux horaires, avec une interface multilingue pour le triage d’incidents."
+ ],
+ "Developed system and network configuration screens with input validation and safe defaults.": [
+  "Développement d’écrans de configuration système et réseau avec validation des saisies et valeurs par défaut sûres."
+ ],
+ "Aug 2025–Mar 2026‖8 mos": [
+  "Août 2025–Mars 2026",
+  "8 mois"
+ ],
+ "V2X Communication Intern‖Bosch": [
+  "Stagiaire en communication V2X",
+  "Bosch"
+ ],
+ "Vehicle communication‖Hildesheim, Germany": [
+  "Communication véhicule",
+  "Hildesheim, Allemagne"
+ ],
+ "Built a V2X demonstrator for safety-critical scenarios; defined message interfaces and validated end-to-end behaviour in test runs.": [
+  "Réalisation d’un démonstrateur V2X pour des scénarios critiques pour la sécurité ; définition des interfaces de messages et validation du comportement de bout en bout lors d’essais."
+ ],
+ "Integrated communication modules behind explicit data contracts between components.": [
+  "Intégration de modules de communication derrière des contrats de données explicites entre composants."
+ ],
+ "Built the operator interface for an eBike safety prototype in React.": [
+  "Développement en React de l’interface opérateur d’un prototype de sécurité pour eBike."
+ ],
+ "Jun–Nov 2024‖6 mos": [
+  "Juin–Nov. 2024",
+  "6 mois"
+ ],
+ "Projects": [
+  "Projets"
+ ],
+ "Open one for the demo film, photos and diagrams.": [
+  "Ouvrez un projet pour voir la vidéo de démo, les photos et les schémas."
+ ],
+ "Color Saves Life‖Feb 2024 · BCX Hackathon Team Project": [
+  "Color Saves Life",
+  "Févr. 2024 · Projet d’équipe du hackathon BCX"
+ ],
+ "Driver visual-assistance prototype: eye tracking, image processing and simulation": [
+  "Prototype d’assistance visuelle à la conduite : suivi oculaire, traitement d’image et simulation"
+ ],
+ "1st‖digital.auto & mobility challenge": [
+  "1er",
+  "digital.auto & mobility challenge"
+ ],
+ "PiRacer Instrument Cluster‖SEA:ME Automotive Project · Embedded Systems": [
+  "PiRacer Instrument Cluster",
+  "Projet automobile SEA:ME · Systèmes embarqués"
+ ],
+ "Real-time digital speedometer cluster with CAN bus, D-Bus IPC & Qt/QML on Raspberry Pi": [
+  "Compteur de vitesse numérique temps réel avec bus CAN, IPC D-Bus et Qt/QML sur Raspberry Pi"
+ ],
+ "Earprint‖Personal project, on hold‖Explore a YouTube Music library through artists, listening patterns and recommendations": [
+  "Earprint",
+  "Projet personnel, en pause",
+  "Explorer une bibliothèque YouTube Music à travers ses artistes, ses habitudes d’écoute et des recommandations"
+ ],
+ "Education": [
+  "Formation"
+ ],
+ "Mechatronics": [
+  "Mécatronique"
+ ],
+ "Korea National Open University, Prime College‖Bachelor’s degree in progress.": [
+  "Korea National Open University, Prime College",
+  "Licence en cours."
+ ],
+ "Feb 2026–Present": [
+  "Févr. 2026–Aujourd’hui"
+ ],
+ "Artificial Intelligence": [
+  "Intelligence artificielle"
+ ],
+ "Korea National Open University‖Bachelor’s degree.": [
+  "Korea National Open University",
+  "Licence."
+ ],
+ "Graduated Feb 2025": [
+  "Diplômé en févr. 2025"
+ ],
+ "Computer Engineering": [
+  "Génie informatique"
+ ],
+ "Academic Credit Bank System‖Bachelor’s degree.": [
+  "Academic Credit Bank System",
+  "Licence."
+ ],
+ "Graduated Aug 2020": [
+  "Diplômé en août 2020"
+ ],
+ "Business Administration": [
+  "Administration des affaires"
+ ],
+ "Graduated Aug 2022": [
+  "Diplômé en août 2022"
+ ],
+ "42 Seoul / Wolfsburg": [
+  "42 Seoul / Wolfsburg"
+ ],
+ "Software engineering program": [
+  "Programme d’ingénierie logicielle"
+ ],
+ "Completed": [
+  "Terminé"
+ ],
+ "SEA:ME": [
+  "SEA:ME"
+ ],
+ "Automotive & Mobility": [
+  "Automobile et mobilité"
+ ],
+ "Jul 2023–Jun 2024": [
+  "Juil. 2023–juin 2024"
+ ],
+ "Skills": [
+  "Compétences"
+ ],
+ "My own rating of how well I know each one.": [
+  "Ma propre évaluation de mon niveau de maîtrise pour chacune."
+ ],
+ "Strong": [
+  "Solide"
+ ],
+ "C++, C, Python, Git": [
+  "C++, C, Python, Git"
+ ],
+ "Comfortable": [
+  "À l'aise"
+ ],
+ "Shell / Bash, JavaScript, TypeScript, React, HTML, CSS, Software interfaces, Fault recovery, CARLA, Docker, Linux, Docker Compose, Processes & pipes, Network programming, Figma, UI design basics": [
+  "Shell / Bash, JavaScript, TypeScript, React, HTML, CSS, Interfaces logicielles, Reprise sur panne, CARLA, Docker, Linux, Docker Compose, Processus et pipes, Programmation réseau, Figma, Bases du design UI"
+ ],
+ "Learning now": [
+  "En cours d'apprentissage"
+ ],
+ "C#, Java, NGINX, Unity, Matplotlib, MNE": [
+  "C#, Java, NGINX, Unity, Matplotlib, MNE"
+ ],
+ "See all 39 skills and where I used them": [
+  "Voir les 39 compétences et où je les ai utilisées"
+ ],
+ "Get in touch": [
+  "Me contacter"
+ ],
+ "contact@kwanho.dev": [
+  "contact@kwanho.dev"
+ ],
+ "Copy email address": [
+  "Copier l'adresse e-mail"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "CV (PDF)": [
+  "CV (PDF)"
+ ],
+ "Owner tools": [
+  "Outils propriétaire"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Last updated: ‖⟦⟧": [
+  "Dernière mise à jour : "
+ ],
+ "Privacy & statistics": [
+  "Confidentialité et statistiques"
+ ],
+ "Visit statistics": [
+  "Statistiques de visite"
+ ],
+ "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
+  "Lorsqu'elles sont activées, ce site comptabilise les vues de pages publiques, les sources de provenance générales telles que Google ou LinkedIn et les totaux de navigation d'une page à l'autre. Les sites inconnus partagent une catégorie « Autre site externe ». Les statistiques ne conservent ni adresse IP, ni chaîne de requête d'URL, ni historique de navigation individuel."
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "Des cookies optionnels utilisent un identifiant aléatoire pour compter chaque jour les navigateurs récurrents et les sessions. Ces chiffres ne concernent que les visiteurs qui y consentent. Vous pouvez retirer votre consentement ici à tout moment."
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "Ces paramètres utilisent un cookie de contrôle nécessaire pour garder vos choix cohérents d'un onglet à l'autre. Un cookie de préférence mémorise le retrait. Si le serveur est indisponible, un jeton scellé réservé à la révocation permet de réessayer sans reprendre le comptage des visites."
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "Les statistiques ne sont pas activées sur ce déploiement."
+ ],
+ "Close": [
+  "Fermer"
+ ],
+ "Pause motion": [
+  "Suspendre les animations"
+ ],
+ "Desktop": [
+  "Bureau"
+ ],
+ "Business card": [
+  "Carte de visite"
+ ],
+ "Next wallpaper": [
+  "Fond d'écran suivant"
+ ],
+ "Switch between Light and Retro": [
+  "Basculer entre Clair et Rétro"
+ ],
+ "Look": [
+  "Apparence"
+ ],
+ "Light": [
+  "Clair"
+ ],
+ "Retro": [
+  "Rétro"
+ ],
+ "Wallpaper": [
+  "Fond d'écran"
+ ],
+ "Day": [
+  "Jour"
+ ],
+ "Sunset": [
+  "Coucher de soleil"
+ ],
+ "Night": [
+  "Nuit"
+ ],
+ "Snow": [
+  "Neige"
+ ],
+ "Sea": [
+  "Mer"
+ ],
+ "Space": [
+  "Espace"
+ ],
+ "Wafer": [
+  "Wafer"
+ ],
+ "Confetti": [
+  "Confettis"
+ ],
+ "Travel map": [
+  "Carte de voyages"
+ ],
+ "Plain": [
+  "Uni"
+ ],
+ "Cat": [
+  "Chat"
+ ],
+ "At home": [
+  "À la maison"
+ ],
+ "Out": [
+  "Dehors"
+ ],
+ "Opening project material…": [
+  "Ouverture des documents du projet…"
+ ],
+ "Close the full list": [
+  "Fermer la liste complète"
+ ],
+ "Opening the skills…": [
+  "Ouverture des compétences…"
+ ]
+}

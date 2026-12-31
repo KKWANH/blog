@@ -2,18 +2,19 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MapPin } from 'lucide-react'
-import { SiteHeader } from '@/components/site-header'
-import { SiteFooter } from '@/components/site-footer'
+import { PageWindow } from '@/components/desktop/page-window'
 import { PhotoGallery } from '@/components/photo-gallery'
 import { photographPreview, photographs, photographyPublished, portraitsPublished } from '@/lib/photographs'
 import { travelGalleries } from '@/lib/travel-galleries'
 import { visitedCities } from '@/contents/travel/cities'
+import { shareImage } from '@/lib/share-image'
 import { absoluteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Photographs',
   description: 'Photographs and travel collections by Kwanho Kim.',
   alternates: { canonical: absoluteUrl('/photography') },
+  openGraph: { url: absoluteUrl('/photography'), title: 'Photographs', images: [shareImage('/photography', 'Photographs')] },
   robots: { index: photographyPublished, follow: photographyPublished },
 }
 
@@ -23,8 +24,7 @@ export default function PhotographyPage() {
   const portraits = portraitsPublished ? photographs : preview ? photographPreview : []
   const places = new Set(visitedCities.map((place) => place.id))
   return (
-    <>
-      <SiteHeader />
+    <PageWindow title="Photos" icon="photos">
       <main id="main-content" className="site-width photography-page">
         <header className="photography-intro">
           <h1>Frames to keep.</h1>
@@ -49,7 +49,6 @@ export default function PhotographyPage() {
           </section>
         ) : null}
       </main>
-      <SiteFooter />
-    </>
+    </PageWindow>
   )
 }
