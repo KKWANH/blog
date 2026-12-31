@@ -3,6 +3,7 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { CompanyMark } from '@/components/company-mark'
 import { DeskWindow } from '@/components/desktop/desk-window'
+import { DeskCat } from '@/components/desktop/cat'
 import { DesktopIcon } from '@/components/desktop/icons'
 import { FolderIcon } from '@/components/notes-app/icons'
 import { getNoteTree } from '@/lib/notes'
@@ -19,7 +20,7 @@ export default function HomePage() {
     <div className="desk-page">
       <SiteHeader />
       <main id="main-content" className="desk">
-        <DeskWindow title="Hello" status={profile.location} className="desk-hello">
+        <DeskWindow title="Hello" status={profile.location} className="desk-hello" perch={<DeskCat />}>
           <img src="/window-portrait-720.webp" alt="Kwanho looking down beside a sunlit window and green foliage" width="720" height="405" fetchPriority="high" />
           <div>
             <h1>Kwanho Kim</h1>

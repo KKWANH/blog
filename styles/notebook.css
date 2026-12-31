@@ -54,30 +54,6 @@
 .wordmark svg { width: 29px; height: 34px; color: var(--ink-blue); }
 .wordmark-name { font-size: 1.03rem; font-weight: 600; letter-spacing: -.025em; }
 .header-controls { display: flex; align-items: center; gap: 1rem; }
-.main-nav { display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.7rem); }
-.main-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: .9rem;
-  color: var(--muted-foreground);
-  text-underline-offset: .4rem;
-}
-.main-nav a:hover, .main-nav a[aria-current] { color: var(--foreground); text-decoration: underline; }
-.menu-button {
-  display: inline-flex;
-  min-width: 44px;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted-foreground);
-  cursor: pointer;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
-}
-.menu-button { display: none; gap: .5rem; font-size: .9rem; }
 .text-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: .35rem; }
 .text-link:hover { color: var(--ink-blue); text-decoration-color: currentColor; }
 .text-link svg { width: 16px; height: 16px; }
@@ -164,18 +140,13 @@
 .loading-lines div:last-child { width: 65%; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .text-link, .main-nav a, .footer-links a { transition: color 140ms ease; }
+  .text-link, .footer-links a { transition: color 140ms ease; }
 }
 
 @media (max-width: 47.99rem) {
   .site-width { width: min(100% - 1.5rem, 42rem); }
   .header-inner { min-height: 3.25rem; gap: .25rem; }
   .header-controls { gap: .2rem; }
-  .header-cv { padding-inline: .4rem; }
-  .menu-button { display: inline-flex; }
-  .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - var(--site-header-height, 3.25rem)); overflow-y: auto; background: var(--background); padding: .5rem 1.25rem 1rem; border-bottom: 1px solid var(--border); }
-  .main-nav[data-open="true"] { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .main-nav a { min-height: 48px; padding-inline: .5rem; font-size: 1rem; }
   .project-entry { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding-block: 1.8rem; }
   .project-entry h3 { font-size: 1.8rem; }
   .notebook-footer { margin-top: 2rem; padding-top: 2rem; }

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { FolderIcon, PageIcon } from '@/components/notes-app/icons'
-import { TranslateControl } from '@/components/translate-control'
 import { NoteBody } from '@/components/notes-app/note-body'
 import { formatContentDate, getContentPage, rewriteRelativeMediaInReactNode } from '@/lib/content'
 import { findNote, flattenNotes, getNoteTree, type NoteNode } from '@/lib/notes'
@@ -47,13 +46,12 @@ export default async function NotePage({ params }: Props) {
   const toc = page.kind === 'tsx' ? page.toc ?? [] : extractTocItemsFromMarkdown(page.content ?? '')
   const Component = page.Component
   return (
-    <div key={node.href} className="note-page" data-translate>
+    <div key={node.href} className="note-page">
       <article lang={page.lang}>
         <Trail trail={trail} />
         <h1>{page.title}</h1>
         {page.subtitle ? <p className="note-lead">{page.subtitle}</p> : null}
         {page.date ? <p className="note-date"><time dateTime={page.date}>{formatContentDate(page.date)}</time></p> : null}
-        <TranslateControl source={page.lang === 'en' ? 'en' : 'ko'} />
         {page.draft ? <p className="note-notice" lang="ko">초안입니다. 공개 사이트에는 나오지 않습니다. 다 쓰면 <code>index.md</code>에서 <code>draft: true</code> 줄을 지우세요.</p> : null}
         {page.category === 'Study archive' ? (
           <p className="note-notice" lang="ko">2026년 6월에 AI의 도움을 받아 공개 자료로 정리한 글입니다.{node.href.endsWith('/kla') ? ' KLA에서 하는 제 업무와는 관계가 없습니다.' : ''}</p>

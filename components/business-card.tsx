@@ -5,7 +5,7 @@ import { profile } from '@/lib/profile'
    base (proposal 3): no rule, contact block bottom-left, QR seal bottom-right. */
 export function BusinessCardFace({ id = 'business-card-face', headingId = 'profile-name' }: { id?: string; headingId?: string }) {
   return (
-    <div className="paper-business-card card-centered" id={id}>
+    <div className="paper-business-card card-centered" translate="no" id={id}>
       <span className="paper-light" aria-hidden="true" />
       <p className="paper-card-role debossed">{profile.role}</p>
       <div className="paper-card-center-stack">

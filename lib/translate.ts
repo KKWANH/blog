@@ -1,57 +1,69 @@
-export type Language = 'ko' | 'en' | 'ja'
-export type Translate = (text: string) => Promise<string>
-
-type BrowserTranslator = {
-  availability(pair: { sourceLanguage: string; targetLanguage: string }): Promise<'unavailable' | 'downloadable' | 'downloading' | 'available'>
-  create(options: { sourceLanguage: string; targetLanguage: string; signal?: AbortSignal; monitor?: (target: EventTarget) => void }): Promise<{ translate(text: string, options?: { signal?: AbortSignal }): Promise<string>; destroy(): void }>
-}
+import type { Language } from './languages.ts'
 
 /**
- * The one place that knows who translates. Today that is the translator built into Chrome and Edge: free, on the
- * reader's own computer, no key. A keyed service such as Google Cloud Translation would replace the body of this
- * function. Resolves to null when this browser cannot translate the pair.
+ * Text to translate, one block (paragraph, list item, button) at a time. The site and scripts/translate-pages.mjs both
+ * use these functions, so the texts saved by the script are found again in the browser. Only the words inside existing
+ * text nodes ever change: images, code, charts, links and React's own elements stay as they are.
  */
-export async function openTranslator(from: Language, to: Language, signal: AbortSignal, onDownload: (part: number) => void): Promise<Translate | null> {
-  const api = (globalThis as { Translator?: BrowserTranslator }).Translator
-  const pair = { sourceLanguage: from, targetLanguage: to }
-  if (!api) return null
-  // Some Chromium-based apps expose the API without a translator behind it, and the question is never answered.
-  const available = await Promise.race([api.availability(pair), new Promise<'unavailable'>((resolve) => setTimeout(resolve, 4000, 'unavailable'))])
-  if (available === 'unavailable') return null
-  const translator = await api.create({ ...pair, signal, monitor: (target) => target.addEventListener('downloadprogress', (event) => onDownload((event as ProgressEvent).loaded)) })
-  signal.addEventListener('abort', () => translator.destroy(), { once: true })
-  return (text) => translator.translate(text, { signal })
+export type Block = { key: string; nodes: Text[] }
+export type Saved = Record<string, string[]>
+
+const NEVER = 'script, style, svg, pre, textarea, input, select, [data-nosnippet], [translate="no"]'
+const FIXED = 'code, time'
+const INLINE = 'a, strong, em, b, i, u, span, small, code, mark, sub, sup, abbr, time, cite, q, kbd'
+export const JOIN = '\u2016'
+
+/** Whether an element has words of its own around its links and emphasis. A plain row of links or labels does not. */
+const isSentence = (element: Element) => element.matches(INLINE) || Array.from(element.childNodes).some((node) => node.nodeType === 3 && /[\p{L}\p{N}]/u.test(node.nodeValue ?? ''))
+
+export function collectBlocks(root: Element, textOf: (node: Text) => string = (node) => node.data): Block[] {
+  const groups = new Map<Element, Text[]>()
+  const walker = root.ownerDocument.createTreeWalker(root, 4 /* text */)
+  while (walker.nextNode()) {
+    const node = walker.currentNode as Text, parent = node.parentElement
+    if (!parent || !textOf(node).trim() || parent.closest(NEVER)) continue
+    let block: Element = parent
+    while (block !== root && block.matches(INLINE) && block.parentElement && isSentence(block.parentElement)) block = block.parentElement
+    const group = groups.get(block)
+    if (group) group.push(node)
+    else groups.set(block, [node])
+  }
+  const blocks: Block[] = []
+  for (const group of groups.values()) {
+    const nodes: Text[] = [], parts: string[] = []
+    for (const node of group) {
+      const text = textOf(node).replace(/\s+/g, ' '), fixed = node.parentElement?.closest(FIXED)
+      // Code gives the translator context; a date only changes the key from one build to the next.
+      if (fixed) parts.push(fixed.matches('time') ? '\u27e6\u27e7' : `\u27e6${text}\u27e7`)
+      else if (/\p{L}/u.test(text)) { parts.push(text); nodes.push(node) }
+    }
+    if (nodes.length) blocks.push({ key: parts.join(JOIN).trim(), nodes })
+  }
+  return blocks
 }
 
-const SKIP = 'code, pre, svg, script, style, button, input, textarea, time, [translate="no"]'
-const EMPHASIS = 'strong, em, b, i'
-
-/** Which language a text is mostly written in. */
-export function languageOf(text: string): Language {
+/** Which language a text is mostly written in. The site is written in Korean and English. */
+export function languageOf(text: string): 'ko' | 'en' | 'ja' {
   if (/[\u3040-\u30ff]/.test(text)) return 'ja'
   const hangul = text.match(/[\uac00-\ud7a3]/g)?.length ?? 0, latin = text.match(/[a-z]/gi)?.length ?? 0
   return hangul > latin * 0.25 ? 'ko' : 'en'
 }
 
-/**
- * Runs of text to translate, in reading order. Only the text inside existing text nodes ever changes, so images,
- * charts, links and React's own elements stay as they are. A paragraph whose only markup is emphasis is one run,
- * because translating it in pieces would break the sentence.
- */
-export function collectRuns(root: Element): Text[][] {
-  const runs: Text[][] = [], byBlock = new Map<Element, Text[]>()
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
-  while (walker.nextNode()) {
-    const node = walker.currentNode as Text, parent = node.parentElement
-    if (!parent || !node.data.trim() || parent.closest(SKIP)) continue
-    let block: Element = parent
-    while (block.matches(EMPHASIS) && block.parentElement) block = block.parentElement
-    const whole = Array.from(block.children).every((child) => child.matches(EMPHASIS) && !child.children.length)
-    const open = whole ? byBlock.get(block) : undefined
-    if (open) { open.push(node); continue }
-    const run = [node]
-    runs.push(run)
-    if (whole) byBlock.set(block, run)
-  }
-  return runs
+type BrowserTranslator = {
+  availability(pair: { sourceLanguage: string; targetLanguage: string }): Promise<string>
+  create(options: { sourceLanguage: string; targetLanguage: string; signal?: AbortSignal }): Promise<{ translate(text: string, options?: { signal?: AbortSignal }): Promise<string> }>
+}
+
+/** For text with no saved translation: the translator built into desktop Chrome and Edge. Null where there is none. */
+export async function browserTranslator(from: string, to: Language, signal: AbortSignal) {
+  const api = (globalThis as { Translator?: BrowserTranslator }).Translator
+  if (!api) return null
+  const pair = { sourceLanguage: from, targetLanguage: to }
+  try {
+    // Some Chromium-based apps expose the API without a translator behind it, and the question is never answered.
+    const ready = await Promise.race([api.availability(pair), new Promise<string>((resolve) => setTimeout(resolve, 3000, 'unavailable'))])
+    if (ready === 'unavailable') return null
+    const translator = await api.create({ ...pair, signal })
+    return (text: string) => translator.translate(text, { signal })
+  } catch { return null }
 }

@@ -1,14 +1,14 @@
 # Design: a light desktop
 
-The site is a small, light desktop. The header is its menu bar, note folders are real folders, and the home page has windows and icons. White paper and near-black ink carry the content; one red marks where you are and what is selected; folder colours are the playful part.
+The site is a small, light desktop. One taskbar sits at the bottom in every look, note folders are real folders, and the home page has windows and icons. Light aims for a tidy workspace: hairlines, small controls, compact text, one quiet grey for bars. White paper and near-black ink carry the content; one red marks where you are and what is selected; folder colours are the playful part.
 
-The desktop idea is an entrance, not an operating system. Windows roll up and can be dragged with a mouse, and nothing else is simulated. Every icon is an ordinary link, and every fact on the home page is readable without touching a window. Icons and title bars are drawn for this site; never copy Apple's, Microsoft's or another project's artwork.
+The desktop idea is an entrance, not an operating system. Windows roll up and move, a cat naps on one of them, and nothing else is simulated. Every icon is an ordinary link, and every fact on the home page is readable without touching a window. Icons and title bars are drawn for this site; never copy Apple's, Microsoft's or another project's artwork.
 
 ## Identity and type
 
-The name/domain is the wordmark. There is no separate K monogram. Browser icons use a quiet crop of the window photograph.
+The logo is an ink tile with a white stem and a red pointer that together read as K (`app/icon.svg`); it opens the start menu. The browser icons come from the same file.
 
-Pretendard is the typeface for Korean and English text. Jua, a round face with a single weight, sets names, page titles and window titles; never ask it for bold or tight tracking. Galmuri14 appears only in the Retro look, at 15, 30 or 45px. Figtree stays on the business card, the CV sheet and `/admin`. Bastliga One is reserved for the business-card signature. OFL notices accompany the font files.
+Pretendard is the typeface for Korean and English, titles included. Galmuri14 appears only in the Retro look, at 15, 30 or 45px. Figtree stays on the business card, the CV sheet and `/admin`. Bastliga One is reserved for the business-card signature. OFL notices accompany the font files.
 
 Name/type hierarchy is responsive. Headings carry their own weight: no tracked label sits above a heading, except the printed role line on the business card. Facts that used to live in such labels sit below the heading.
 
@@ -20,7 +20,7 @@ One theme, white. Tokens live in `app/globals.css`; take colours from them by ro
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Ground | `--background` | `#FFFFFF` (the home desktop and map use `#F4F5F7`) |
+| Ground | `--background` | `#FFFFFF` (the globe uses `#F4F5F7`; the desktop shows a wallpaper, Day by default) |
 | Ink, primary buttons, pressed controls | `--foreground` | `#17191C` |
 | Secondary ink | `--muted-foreground` | `#5D636B` |
 | Rule | `--border` | `#DCDFE3` |
@@ -38,8 +38,9 @@ Three things keep their own look: `/admin` (dark cockpit, tokens in `styles/admi
 
 - `motion-provider.tsx`: system reduced-motion preference, pause persistence, page visibility and shared availability.
 - `tilt-surface.tsx`: stable hit area; frame-scheduled CSS-variable updates; touch direction threshold; offscreen reset.
-- `desktop/page-window.tsx`: the window every page opens in. `desktop/icons.tsx`: flat two-tone shapes without outlines, like the note folders; a darker shape sits behind a lighter one.
-- `desktop/desk-window.tsx`: mouse drag from the title bar or the lower bar at 1000px and wider, clamped so the bar stays reachable; the roll-up button works everywhere.
+- `desktop/page-window.tsx`: the window every page opens in. `desktop/icons.tsx`: pages are the note folder in their own colour with one white emblem and one thing peeking out; the card and the mail are objects. Flat, two tones, no outlines.
+- `desktop/use-window-drag.ts`: every window moves by its bars from 701px up, clamped so the bar stays reachable. It uses left/top rather than a transform, so sticky parts inside keep working.
+- Translating blurs the page under a small progress window; without motion it only dims.
 - `lib/physics.ts`: springs (damping ratio + response), momentum projection, rubber-banding and release velocity, shared by the gestures below.
 - `use-photo-swipe.ts`: the photo viewer pages sideways and dismisses downwards; buttons and keys hint the same direction.
 
@@ -61,7 +62,7 @@ Normal mobile cards retain the landscape ratio. At enlarged type, the card can g
 
 Public project artifacts have useful alternative text, intrinsic image proportions and visible full-size links.
 
-The header is 56px on desktop and 52px on phones, with 44px targets. Pause is available in the footer. Reduced motion or manual pause removes spatial effects; gestures still track the finger and close with a short fade. Reduced transparency and increased contrast replace glass with solid surfaces. Content and native links remain available.
+The taskbar is 46px on desktop with 38px buttons and 54px on phones with 44px or taller targets. Pause is available in the footer. Reduced motion or manual pause removes spatial effects; gestures still track the finger and close with a short fade. Reduced transparency and increased contrast replace glass with solid surfaces. Content and native links remain available.
 
 Dialogs retain opaque text/background during entry; only a small scale transition remains. Focus is contained and returned to the opener. Controls target at least 44px.
 

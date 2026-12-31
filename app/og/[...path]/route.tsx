@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 import { DesktopIcon, type DesktopIconName } from '@/components/desktop/icons'
+import { FolderIcon } from '@/components/notes-app/icons'
 import { getAllContentPages, getContentPage } from '@/lib/content'
 import { findNote, flattenNotes, getNoteTree } from '@/lib/notes'
 import { photographyPublished } from '@/lib/photographs'
@@ -34,23 +35,22 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
   const title = href === '/home' ? 'Kwanho Kim' : href === '/notes' ? 'Notes' : about?.title ?? page?.title ?? note?.title
   if (!title) return new Response('Not found', { status: 404 })
 
-  const [ground, portrait, latin, korean, logo] = await Promise.all([asset('og-ground.png'), asset('og-portrait.jpg'), asset('fonts/jua-latin.woff'), asset('fonts/jua-korean.woff'), readFile(join(process.cwd(), 'app/icon.svg'), 'utf8')])
+  const [ground, portrait, bold] = await Promise.all([asset('og-ground.png'), asset('og-portrait.jpg'), readFile(join(process.cwd(), 'node_modules/pretendard/dist/web/static/woff/Pretendard-Bold.woff'))])
   const [front, back] = folders[note?.color ?? 'yellow'] ?? folders.yellow
-  const folder = uri(logo.replace('#ffc92e', front).replace('#dfa200', back), 'image/svg+xml')
   const home = href === '/home', bar = home ? 'Hello' : about?.bar ?? (href.startsWith('/notes') ? 'Notes' : 'Projects')
 
   return new ImageResponse(
-    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Jua', color: '#17191c' }}>
+    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Pretendard', color: '#17191c' }}>
       <img src={uri(ground, 'image/png')} width={1200} height={630} style={{ position: 'absolute', top: 0, left: 0 }} />
-      <div style={{ display: 'flex', flexDirection: 'column', width: 1000, height: 460, background: '#fff', border: '4px solid #17191c', borderRadius: 22, boxShadow: '0 26px 50px rgba(16, 32, 60, .35)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 66, borderBottom: '4px solid #17191c', fontSize: 32 }}>
-          <div style={{ position: 'absolute', left: 22, width: 28, height: 28, border: '4px solid #17191c', borderRadius: 7, display: 'flex' }} />
+      <div style={{ display: 'flex', flexDirection: 'column', width: 1000, height: 460, background: '#fff', border: '2px solid #c9ced6', borderRadius: 22, boxShadow: '0 26px 50px rgba(16, 32, 60, .35)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 62, padding: '0 28px', borderBottom: '2px solid #e3e6eb', fontSize: 27, color: '#5d636b' }}>
           {bar}
+          <div style={{ display: 'flex', gap: 14 }}>{['#ffc92e', '#5b9bff', '#ff7759'].map((colour) => <div key={colour} style={{ width: 20, height: 20, borderRadius: 10, background: colour }} />)}</div>
         </div>
         <div style={{ display: 'flex', flex: 1, alignItems: 'center' }}>
           {home
-            ? <img src={uri(portrait, 'image/jpeg')} width={440} height={386} style={{ borderBottomLeftRadius: 17, borderRight: '4px solid #17191c' }} />
-            : <div style={{ display: 'flex', width: 280, justifyContent: 'center', transform: 'scale(2.1)' }}>{about ? <div style={{ display: 'flex', width: 96, height: 80 }}><DesktopIcon name={about.icon} /></div> : <img src={folder} width={88} height={88} />}</div>}
+            ? <img src={uri(portrait, 'image/jpeg')} width={440} height={386} style={{ borderBottomLeftRadius: 20 }} />
+            : <div style={{ display: 'flex', width: 280, justifyContent: 'center', transform: 'scale(2.1)' }}>{about ? <div style={{ display: 'flex', width: 96, height: 80 }}><DesktopIcon name={about.icon} /></div> : <div style={{ display: 'flex', width: 96, height: 80 }}><FolderIcon front={front} back={back} papers={1} /></div>}</div>}
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: home ? '0 40px 0 48px' : '0 56px 0 24px' }}>
             <div style={{ display: 'flex', fontSize: home ? 80 : title.length > 34 ? 54 : 68, lineHeight: 1.15, wordBreak: 'keep-all' }}>{title}</div>
             <div style={{ display: 'flex', marginTop: 20, fontSize: 32, color: '#5d636b' }}>{home ? 'Software engineer in Leuven' : 'kwanho.dev'}</div>
@@ -58,6 +58,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
         </div>
       </div>
     </div>,
-    { width: 1200, height: 630, fonts: [{ name: 'Jua', data: latin, weight: 400, style: 'normal' }, { name: 'Jua Korean', data: korean, weight: 400, style: 'normal' }] },
+    { width: 1200, height: 630, fonts: [{ name: 'Pretendard', data: bold, weight: 700, style: 'normal' }] },
   )
 }

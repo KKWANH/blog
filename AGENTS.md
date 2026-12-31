@@ -29,12 +29,13 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 
 ### 2. Palette, Type & Home
 - White ground, ink `#17191c`, one accent `#c8321b` (token `--warm-accent`); primary buttons are ink. Rules and exceptions are in DESIGN.md.
-- Pretendard for text; Jua (`--font-play`, one weight, never bold) for names, page titles and window titles; Figtree only on the card, the CV sheet and `/admin`.
-- **Every page is a window:** `components/desktop/page-window.tsx` holds the menu bar, title bar, close button (back to Home) and footer. New pages use it instead of placing the header and footer themselves.
-- **Display settings** (monitor button in the menu bar): look (Light, Retro) and wallpaper, kept in localStorage and applied by `lib/display.ts` before the first paint. Retro lives entirely in `styles/retro.css`; its first lines say how to remove it. Neither touches `/card`, `/cv` or `/admin`.
+- Pretendard for everything; page titles are bold with slight negative tracking (`--font-play` is only swapped by Retro for its pixel face). Figtree only on the card, the CV sheet and `/admin`.
+- **Every page is a window:** `components/desktop/page-window.tsx` holds the taskbar, title bar, close button (back to Home) and footer. New pages use it instead of placing the header and footer themselves.
+- **Taskbar (`components/site-header.tsx`):** one bar at the bottom in every look: start menu, page buttons, language, display settings, the visitor's clock. Panels are `components/desktop/bar-menu.tsx`. Leave room for it with `--taskbar`.
+- **Display settings** (monitor button): look (Light, Retro), wallpaper and cat, kept in localStorage and applied by `lib/display.ts` before the first paint. The first wallpaper in that file is the default (Day). Retro lives in `styles/retro.css`; its first lines say how to remove it. None of this touches `/card`, `/cv` or `/admin`.
 - **Generated art:** `node scripts/build-desktop-art.mjs` draws the pixel wallpapers, `favicon.ico`, `apple-icon.png` and the link-preview backgrounds. The logo source is `app/icon.svg`.
 - **Link previews:** `app/og/[...path]/route.tsx` draws one picture per published page at build time; pages point to it with `shareImage()`.
-- **Home (`app/page.tsx`) is a light desktop:** windows (`components/desktop/desk-window.tsx`) roll up and drag with a mouse, by the title bar or the lower bar; icons are real links; folder icons come from `getNoteTree()` with `titleEn` from `folder.json`. The wallpaper (`app/wallpaper.svg/route.ts`) is drawn from `contents/travel` at build time.
+- **Home (`app/page.tsx`) is a light desktop:** windows (`components/desktop/desk-window.tsx`) roll up; every window, page windows included, moves by its bars from 701px up (`use-window-drag.ts`); the pixel cat is `cat.tsx`; icons are real links; folder icons come from `getNoteTree()` with `titleEn` from `folder.json`. The Travel map wallpaper (`app/wallpaper.svg/route.ts`) is drawn from `contents/travel` at build time.
 - Icons are original drawings. Do not copy Apple, Microsoft or ryOS artwork.
 
 ### 3. About Page Hierarchy & Content
@@ -87,7 +88,7 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 - **Folders are the menu and the addresses.** Each directory under `contents/notes` may hold `folder.json` (`title`, `titleEn` for English pages, `order`, `color`: yellow, blue, green, red or pink; `page: true` for a planned page). Names starting with `_` or `.` are skipped.
 - A page is `index.md` (Markdown, HTML blocks, and ` ```chart ` JSON bar charts) or a registered `index.tsx`. New pages start from `contents/notes/_template/index.md`.
 - **Drafts:** `draft: true` pages, planned pages and empty folders appear in development only, never on the public site.
-- **Translation:** one control on every note (`components/translate-control.tsx`), no translated files. It uses the translator built into desktop Chrome and Edge and changes only text nodes, so images, code and charts stay. `lib/translate.ts` is the one place to swap in a keyed service. Mark text that must stay with `translate="no"`.
+- **Translation:** the language button in the taskbar works on every page (`components/language-provider.tsx`; languages in `lib/languages.ts`). Translations are made once and saved in `public/translations/<language>/<page>.json`; text without one falls back to the translator built into desktop Chrome and Edge. After changing texts: `npm run build`, then `npm run translate` (only new or changed texts are sent, to Gemini through the signed-in `agy`; `--check` only counts), then commit the JSON files. A line corrected by hand there is kept. Published pages only, so drafts are never sent. `lib/translate.ts` decides what one text is; the script and the site share it, so changing it means translating again. Only text nodes change, so images, code and charts stay. Mark text that must stay with `translate="no"`.
 - The "새로 만들기" form posts to `/api/notes`, which answers only on localhost in development.
 - Old addresses (`/notes/kla`, `/notes/ai`, `/notes/device-readback`) redirect in `next.config.mjs`.
 

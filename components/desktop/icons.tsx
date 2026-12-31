@@ -1,42 +1,30 @@
 import type { ReactNode } from 'react'
+import { FolderIcon } from '@/components/notes-app/icons'
 
 /**
- * Desktop icons in the note folders' language (components/notes-app/icons.tsx): flat shapes, two tones,
- * no outlines. A darker shape always sits behind a lighter one.
+ * Desktop icons in the note folders' language: flat shapes, two tones, no outlines. Pages of the site are the same
+ * folder with one white emblem and one thing peeking out; objects such as the card stay objects.
  */
 function Icon({ children }: { children: ReactNode }) {
   return <svg className="desk-icon" viewBox="0 0 96 80" aria-hidden="true">{children}</svg>
 }
 
+const sheet = <rect x="17" y="15" width="60" height="46" rx="3" fill="#fff" />
+const NotesIcon = () => (
+  <FolderIcon front="#ffc92e" back="#dfa200" inside={<>{sheet}<path d="M25 22h30" stroke="#c3cedd" strokeWidth="3" strokeLinecap="round" /></>}
+    emblem={<path d="m37 60 2.5-9.5 17-17a4.2 4.2 0 0 1 6 0l1 1a4.2 4.2 0 0 1 0 6l-17 17Z" fill="#fff" />} />
+)
 const AboutIcon = () => (
-  <Icon>
-    <path d="M42 2h12v12H42Z" fill="#7a5bd6" />
-    <rect x="16" y="9" width="64" height="66" rx="9" fill="#8f74e0" />
-    <rect x="16" y="9" width="64" height="61" rx="9" fill="#b7a2f5" />
-    <rect x="24" y="21" width="48" height="41" rx="6" fill="#f3eeff" />
-    <path d="M30 62c0-12 7-18 18-18s18 6 18 18Z" fill="#2c3550" />
-    <circle cx="48" cy="38" r="11" fill="#ffd9bd" />
-    <path d="M36 38c-3-12 4-17 13-16 9 0 14 6 11 16-1-6-5-8-10-8-6 1-12 1-14 8Z" fill="#35302f" />
-    <g fill="none" stroke="#35302f" strokeWidth="1.6"><circle cx="43.6" cy="40" r="3.4" /><circle cx="52.4" cy="40" r="3.4" /></g>
-    <rect x="41" y="13" width="14" height="4" rx="2" fill="#7a5bd6" />
-  </Icon>
+  <FolderIcon front="#a78bfa" back="#7a5bd6" inside={<><rect x="17" y="13" width="60" height="48" rx="3" fill="#fff" /><rect x="21" y="17" width="52" height="40" rx="1.5" fill="#ffd9bd" /></>}
+    emblem={<><circle cx="48" cy="42" r="7.5" fill="#fff" /><path d="M33 64c0-8 6-12 15-12s15 4 15 12Z" fill="#fff" /></>} />
 )
 const MapIcon = () => (
-  <Icon>
-    <path d="m8 22 26-10v54L8 76Z" fill="#5fc48f" /><path d="m34 12 28 10v54L34 66Z" fill="#8bdcae" /><path d="m62 22 26-10v54L62 76Z" fill="#5fc48f" />
-    <path d="m8 52 26-13 28 13 26-13v13L62 65 34 52 8 65Z" fill="#8cc8ff" /><path d="m34 39 28 13v13L34 52Z" fill="#b5dcff" />
-    <path d="M18 34c10-6 14 4 24 1" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 6" />
-    <path d="M59 47S44 32 44 21a15 15 0 0 1 30 0c0 11-15 26-15 26Z" fill="#ee5a3d" /><path d="M59 47S74 32 74 21A15 15 0 0 0 59 6Z" fill="#d1452a" /><circle cx="59" cy="21" r="6" fill="#fff" />
-  </Icon>
+  <FolderIcon front="#3cc3cf" back="#178a98" inside={<><path d="M17 17 37 13l20 4 20-4v44H17Z" fill="#dff5d3" /><path d="M37 13l20 4v40H37Z" fill="#bfe8ae" /><path d="M20 26c12-8 18 4 30-1s16-4 24-6" fill="none" stroke="#5b9bff" strokeWidth="3" strokeLinecap="round" /></>}
+    emblem={<path fillRule="evenodd" d="M48 66S35 55 35 46a13 13 0 0 1 26 0c0 9-13 20-13 20Zm0-15.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" fill="#fff" />} />
 )
 const CvIcon = () => (
-  <Icon>
-    <path d="M24 6h40l14 14v49a7 7 0 0 1-7 7H24a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7Z" fill="#c3cedd" />
-    <path d="M24 3h36l18 18v45a7 7 0 0 1-7 7H24a7 7 0 0 1-7-7V10a7 7 0 0 1 7-7Z" fill="#fff" />
-    <path d="M60 3v11a7 7 0 0 0 7 7h11Z" fill="#d6dfeb" />
-    <rect x="25" y="12" width="17" height="19" rx="4" fill="#5b9bff" /><circle cx="33.5" cy="19" r="4" fill="#fff" /><path d="M27 31c0-9 13-9 13 0Z" fill="#fff" />
-    <path d="M47 18h9M47 27h21M27 41h42M27 50h42M27 59h26" stroke="#c3cedd" strokeWidth="4" strokeLinecap="round" />
-  </Icon>
+  <FolderIcon front="#ff7759" back="#d1452a" inside={<>{sheet}<path d="M25 22h20" stroke="#8b95a5" strokeWidth="3.5" strokeLinecap="round" /></>}
+    emblem={<path fillRule="evenodd" d="M36 34h17l8 8v20a3 3 0 0 1-3 3H36a3 3 0 0 1-3-3V37a3 3 0 0 1 3-3Zm3 13.5v3.5h16v-3.5Zm0 7.5v3.5h11V55Z" fill="#fff" />} />
 )
 const CardIcon = () => (
   <Icon>
@@ -49,10 +37,9 @@ const CardIcon = () => (
 )
 const MailIcon = () => (
   <Icon>
-    <path d="M8 32 42 7a10 10 0 0 1 12 0l34 25v34a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8Z" fill="#d95f97" />
-    <rect x="18" y="12" width="60" height="48" rx="4" fill="#fff" />
-    <path d="M48 41S35 33 35 25c0-7 10-9 13-2 3-7 13-5 13 2 0 8-13 16-13 16Z" fill="#ff7759" />
-    <path d="m8 32 40 27 40-27v34a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8Z" fill="#ff9cc8" /><path d="M11 72 40 50c5-4 11-4 16 0l29 22a8 8 0 0 1-5 2H16a8 8 0 0 1-5-2Z" fill="#ffb8d7" />
+    <path d="M6 30 43 5a9 9 0 0 1 10 0l37 25v35a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8Z" fill="#2f6fdb" />
+    <g className="paper-1"><rect x="16" y="14" width="64" height="48" rx="3" fill="#fff" /><path d="M25 25h30M25 34h44" stroke="#c3cedd" strokeWidth="3.5" strokeLinecap="round" /></g>
+    <path d="m6 32 42 26 42-26v33a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8Z" fill="#7db4ff" /><path d="M9 71 40 49c5-3.5 11-3.5 16 0l31 22a8 8 0 0 1-5 2H14a8 8 0 0 1-5-2Z" fill="#a6cdff" />
   </Icon>
 )
 const PhotosIcon = () => (
@@ -71,7 +58,7 @@ const HomeIcon = () => (
   </Icon>
 )
 
-const icons = { home: HomeIcon, about: AboutIcon, map: MapIcon, cv: CvIcon, card: CardIcon, mail: MailIcon, photos: PhotosIcon }
+const icons = { home: HomeIcon, notes: NotesIcon, about: AboutIcon, map: MapIcon, cv: CvIcon, card: CardIcon, mail: MailIcon, photos: PhotosIcon }
 export type DesktopIconName = keyof typeof icons
 export function DesktopIcon({ name }: { name: DesktopIconName }) {
   const Drawing = icons[name]
