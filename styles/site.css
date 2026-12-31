@@ -120,6 +120,9 @@ html[data-wallpaper="plain"] { --desk: #f4f5f7; --wallpaper: none; }
 .display-settings fieldset + fieldset { margin-top: 14px; }
 .display-looks, .display-wallpapers { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 .display-wallpapers { grid-template-columns: repeat(3, 1fr); }
+.display-pets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.display-settings .display-pets label { flex-direction: column; justify-content: flex-end; gap: 4px; padding: 7px 4px 6px; font-size: .78rem; }
+.display-pets svg { width: 40px; height: 36px; }
 .display-settings label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 34px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
 .display-settings label:hover { background: var(--soft); }
 .display-settings input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -155,35 +158,32 @@ html[data-wallpaper="plain"] { --desk: #f4f5f7; --wallpaper: none; }
 .desk-icons a:is(:hover, :focus-visible) > span { background: #2f6fdb; color: #fff; }
 html[data-motion="on"] .desk-icons a:is(:hover, :focus-visible) > svg { transform: translateY(-3px); }
 
-/* The cat sits on the Hello window and travels with it. */
-.desk-cat { position: absolute; right: 26px; bottom: 100%; width: 60px; height: 45px; cursor: pointer; }
-.desk-cat svg { display: block; width: 60px; height: 45px; overflow: visible; }
-.desk-cat:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: 3px; border-radius: 6px; }
-.desk-cat span { position: absolute; left: 18px; top: -8px; font: 18px/1 var(--font-play); color: #e23b57; -webkit-text-stroke: 3px #fff; paint-order: stroke; pointer-events: none; }
-.desk-cat[data-mood="asleep"] span { top: 8px; color: #17191c; }
-html[data-cat="off"] .desk-cat { display: none; }
-@keyframes cat-tail { 0%, 78%, 86%, 94% { visibility: visible; } 80%, 88%, 96%, 100% { visibility: hidden; } }
-@keyframes cat-blink { 0%, 94%, 100% { visibility: visible; } 95%, 98% { visibility: hidden; } }
-@keyframes cat-float { from { opacity: 0; transform: translateY(8px); } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-20px); } }
-.cat-tail-out { visibility: hidden; }
-html[data-motion="on"] .cat-tail-up { animation: cat-tail 5s step-end infinite; }
-html[data-motion="on"] .cat-tail-out { animation: cat-tail 5s step-end infinite reverse; }
-html[data-motion="on"] .cat-eyes { animation: cat-blink 4.3s step-end infinite; }
-html[data-motion="on"] .desk-cat span { animation: cat-float 1.8s ease-out both; }
-html[data-motion="on"] .desk-cat[data-mood="asleep"] span { animation: cat-float 3s ease-in-out infinite; }
-
-/* Translating: the page goes soft under a small progress window, then comes back in the new language. */
-.desk-page :is(main, .notes-side) { transition: opacity 260ms, filter 260ms; }
-html[data-translating] .desk-page :is(main, .notes-side) { opacity: .4; filter: blur(3px); }
-html[data-motion="off"][data-translating] .desk-page :is(main, .notes-side) { filter: none; }
-.translate-notice { position: fixed; z-index: 45; left: 50%; bottom: calc(var(--taskbar, 0px) + 20px); translate: -50% 0; width: max-content; max-width: min(100vw - 32px, 460px); border: 1px solid #17191c38; border-radius: 10px; background: #fff; box-shadow: 0 16px 40px -10px #17191c80; font-size: .9rem; line-height: 1.5; }
-.translate-notice[data-shown="false"] { visibility: hidden; }
-.translate-notice p { padding: 12px 18px; }
-.translate-notice button { min-height: 44px; margin: -8px 8px 4px; padding: 0 10px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
-.translate-notice[data-state="working"] { bottom: auto; top: 42%; width: min(100vw - 48px, 320px); text-align: center; font-weight: 600; }
-.translate-notice i { display: block; height: 14px; margin: 0 18px 18px; border: 1px solid #17191c4d; border-radius: 4px; background: repeating-linear-gradient(90deg, #5b9bff 0 12px, #fff 12px 16px); }
-@keyframes translate-bar { to { background-position-x: 32px; } }
-html[data-motion="on"] .translate-notice i { animation: translate-bar 500ms linear infinite; }
+/* The pet: components/desktop/pet.tsx places it; it stands on its own bottom edge. */
+.desk-pet { position: absolute; z-index: 30; left: 0; top: 0; width: 60px; height: 45px; margin: -45px 0 0 -30px; cursor: grab; touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.desk-pet[data-act="held"] { cursor: grabbing; }
+.desk-pet:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: 3px; border-radius: 6px; }
+.desk-pet svg { display: block; width: 60px; height: 45px; overflow: visible; }
+.desk-pet > i { display: block; transform-origin: 50% 100%; }
+.desk-pet > b { position: absolute; left: 50%; bottom: calc(100% + 3px); padding: 3px 7px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px #17191c38; color: #17191c; font: 600 12px/1.2 var(--font-sans); white-space: nowrap; translate: -50% 0; pointer-events: none; }
+@keyframes pet-one { 50%, 100% { visibility: hidden; } }
+@keyframes pet-two { 0% { visibility: hidden; } 50%, 100% { visibility: visible; } }
+@keyframes pet-hop { 30% { transform: translateY(-12px) scale(.97, 1.04); } 60%, 100% { transform: none; } }
+@keyframes pet-land { 0% { transform: scale(1.22, .7); } 60% { transform: scale(.95, 1.06); } }
+@keyframes pet-held { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes pet-toy { 50% { transform: translateX(16px) rotate(200deg); } }
+@keyframes pet-doze { 50% { transform: scale(1.03, .95); } }
+.pet-two { visibility: hidden; }
+html[data-motion="on"] .desk-pet {
+  & .pet-one { animation: pet-one 2.6s step-end infinite; }
+  & .pet-two { visibility: visible; animation: pet-two 2.6s step-end infinite; }
+  &[data-act="walk"] :is(.pet-one, .pet-two) { animation-duration: .28s; }
+  &:is([data-act="play"], [data-act="happy"], [data-act="talk"]) :is(.pet-one, .pet-two) { animation-duration: .5s; }
+  &:is([data-act="play"], [data-act="happy"]) > i { animation: pet-hop .8s ease-out infinite; }
+  &[data-act="land"] > i { animation: pet-land 260ms ease-out; }
+  &[data-act="held"] > i { transform-origin: 50% 0; animation: pet-held 340ms ease-in-out infinite alternate; }
+  &[data-act="sleep"] > i { animation: pet-doze 3s ease-in-out infinite; }
+  & .pet-toy { transform-box: fill-box; transform-origin: 50% 50%; animation: pet-toy 1.6s ease-in-out infinite; }
+}
 
 @media (max-width: 900px) {
   .desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

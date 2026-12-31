@@ -2,7 +2,7 @@
 
 The site is a small, light desktop. One taskbar sits at the bottom in every look, note folders are real folders, and the home page has windows and icons. Light aims for a tidy workspace: hairlines, small controls, compact text, one quiet grey for bars. White paper and near-black ink carry the content; one red marks where you are and what is selected; folder colours are the playful part.
 
-The desktop idea is an entrance, not an operating system. Windows roll up and move, a cat naps on one of them, and nothing else is simulated. Every icon is an ordinary link, and every fact on the home page is readable without touching a window. Icons and title bars are drawn for this site; never copy Apple's, Microsoft's or another project's artwork.
+The desktop idea is an entrance, not an operating system. Windows roll up and move, a pet lives on top of them, and nothing else is simulated. Every icon is an ordinary link, and every fact on the home page is readable without touching a window. Icons and title bars are drawn for this site; never copy Apple's, Microsoft's or another project's artwork.
 
 ## Identity and type
 

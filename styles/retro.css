@@ -60,7 +60,6 @@ html[data-look="retro"] .desk-page {
   & .display-settings .bar-panel label:has(:checked) { box-shadow: var(--down); background: #dedbd4; }
   & .display-wallpapers label { font-size: 15px; padding: 6px 4px 8px; }
 
-  & .desk-cat { bottom: 100%; }
 
   /* Desktop icons */
   & .desk-icons a > span { border-radius: 0; background: #000a; color: #fff; font: 15px/1.35 var(--font-play); }
@@ -80,6 +79,7 @@ html[data-look="retro"] .desk-page {
   html[data-look="retro"] .desk-page {
     & .header-inner { height: 44px; }
     & .tasks { gap: 3px; }
+    & .desk-icons.folder-view ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     & .bar-menu > button { min-width: 36px; }
     & .page-window:not(.alert-window) { padding: 0; box-shadow: none; }
     & .page-window > main:not(.atlas-page) { padding-inline: 16px; }

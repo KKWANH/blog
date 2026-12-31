@@ -1,4 +1,4 @@
-export const DISPLAY_KEYS = { look: 'kwanho-look', wallpaper: 'kwanho-wallpaper', cat: 'kwanho-cat' } as const
+export const DISPLAY_KEYS = { look: 'kwanho-look', wallpaper: 'kwanho-wallpaper', pet: 'kwanho-pet' } as const
 export type DisplaySetting = keyof typeof DISPLAY_KEYS
 
 export const looks = [['light', 'Light'], ['retro', 'Retro']] as const
@@ -7,15 +7,18 @@ export const wallpapers = [
   ['day', 'Day'], ['sunset', 'Sunset'], ['night', 'Night'], ['snow', 'Snow'], ['sea', 'Sea'], ['space', 'Space'],
   ['wafer', 'Wafer'], ['confetti', 'Confetti'], ['map', 'Travel map'], ['plain', 'Plain'],
 ] as const
+/** Drawn in components/desktop/pet-sprites.ts; "none" loads no pet code at all. */
+export const petNames = [['cat', 'Cat'], ['shadow', 'Black cat'], ['dog', 'Dog'], ['duck', 'Duck'], ['robot', 'Robot'], ['none', 'None']] as const
 export const wallpaperImage = (name: string) => name === 'plain' ? undefined : name === 'map' ? 'url(/wallpaper.svg)' : `url(/wallpapers/${name}.png)`
 
 export function currentDisplay() {
-  const { look = 'light', wallpaper = wallpapers[0][0], cat = 'on' } = document.documentElement.dataset
-  return { look, wallpaper, cat }
+  const { look = 'light', wallpaper = wallpapers[0][0], pet = petNames[0][0] } = document.documentElement.dataset
+  return { look, wallpaper, pet }
 }
 export function setDisplay(setting: DisplaySetting, value: string) {
   document.documentElement.dataset[setting] = value
   try { localStorage.setItem(DISPLAY_KEYS[setting], value) } catch {}
+  dispatchEvent(new Event('desk:display'))
 }
 
 /** Runs in <head> so a saved look never flashes in after the default one. */

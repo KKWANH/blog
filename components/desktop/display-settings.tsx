@@ -3,9 +3,11 @@
 import { useState } from 'react'
 import { Monitor } from 'lucide-react'
 import { BarMenu } from '@/components/desktop/bar-menu'
-import { currentDisplay, looks, setDisplay, wallpaperImage, wallpapers, type DisplaySetting } from '@/lib/display'
+import { currentDisplay, looks, petNames, setDisplay, wallpaperImage, wallpapers, type DisplaySetting } from '@/lib/display'
+import { pets } from '@/components/desktop/pet-sprites'
+import { Pixels } from '@/components/desktop/pixels'
 
-/** Look, wallpaper and cat. Kept in this browser; lib/display.ts applies them before the first paint. */
+/** Look, wallpaper and pet. Kept in this browser; lib/display.ts applies them before the first paint. */
 export function DisplaySettings() {
   return <BarMenu label="Display settings" className="display-settings" trigger={<Monitor aria-hidden="true" />}>{() => <Settings />}</BarMenu>
 }
@@ -28,9 +30,9 @@ function Settings() {
         </div>
       </fieldset>
       <fieldset>
-        <legend>Cat</legend>
-        <div className="display-looks">
-          {[['on', 'At home'], ['off', 'Out']].map(([value, label]) => <label key={value}><input type="radio" name="cat" checked={chosen.cat === value} onChange={() => choose('cat', value)} />{label}</label>)}
+        <legend>Pet</legend>
+        <div className="display-pets">
+          {petNames.map(([value, label]) => <label key={value}><input type="radio" name="pet" checked={chosen.pet === value} onChange={() => choose('pet', value)} />{pets[value] ? <svg viewBox="0 0 20 18" shapeRendering="crispEdges" aria-hidden="true"><Pixels rows={pets[value].sit[0]} colours={pets[value].colours} /></svg> : null}{label}</label>)}
         </div>
       </fieldset>
     </>
