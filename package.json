@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "postinstall": "node scripts/prepare-map-worker.mjs",
-    "prebuild": "node scripts/prepare-map-worker.mjs && node scripts/build-repository-index.mjs && node scripts/build-public-routes.mjs && node scripts/build-meta.mjs",
+    "prebuild": "node scripts/check-notes.mjs && node scripts/prepare-map-worker.mjs && node scripts/build-repository-index.mjs && node scripts/build-public-routes.mjs && node scripts/build-meta.mjs",
     "dev": "node scripts/dev-server.mjs",
     "dev:edit": "node scripts/dev-editor.mjs",
     "preview": "node scripts/dev-server.mjs --production",
