@@ -142,7 +142,7 @@ function ico(images) {
 fs.mkdirSync(path.join(root, 'public/wallpapers'), { recursive: true })
 for (const name of Object.keys(scenes)) await landscape(name)
 for (const paint of Object.values(painters)) await paint()
-// Backgrounds for the link previews (app/og): the day wallpaper at 3x. The portrait comes from build-avatar.mjs.
+// Backgrounds for the link previews (app/og): the day wallpaper at 3x. The portrait comes from build-pixel-portrait.mjs.
 const scaled = await sharp(path.join(root, 'public/wallpapers/day.png')).resize(1440, 810, { kernel: 'nearest' }).png().toBuffer()
 await sharp(scaled).extract({ left: 120, top: 150, width: 1200, height: 630 }).png({ palette: true, compressionLevel: 9 }).toFile(path.join(root, 'assets/og-ground.png'))
 const logo = fs.readFileSync(path.join(root, 'app/icon.svg'))

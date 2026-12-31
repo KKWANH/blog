@@ -21,7 +21,7 @@ export default function HomePage() {
       <SiteHeader />
       <Desk>
         <DeskWindow title="Hello" status={profile.location} className="desk-hello">
-          <img src="/avatar-window.png" alt="Pixel drawing of Kwanho in glasses and a purple cardigan, by a train window with a sunny forest outside" width="960" height="460" fetchPriority="high" />
+          <img src="/window-portrait-pixel.png" alt="Pixel version of a photo: Kwanho in glasses, looking down beside a window with green foliage" width="1024" height="488" fetchPriority="high" />
           <div>
             <h1>Kwanho Kim</h1>
             <p className="desk-role">Software engineer at KLA in Leuven, Belgium.</p>
