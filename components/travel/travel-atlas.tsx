@@ -62,7 +62,7 @@ export function TravelAtlas({ places, galleries }: { places: TravelCity[]; galle
     setQuery('')
     requestAnimationFrame(() => {
       panel.current?.scrollTo({ top: 0 })
-      if (matchMedia('(max-width: 860px)').matches) scrollTo({ top: 0 })
+      if (matchMedia('(max-width: 860px)').matches) panel.current?.closest('.window-body')?.scrollTo({ top: 0 })
       if (focus) heading.current?.focus({ preventScroll: true })
     })
   }

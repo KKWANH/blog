@@ -84,10 +84,10 @@ export default async function ContentPage({
 
   const isAbout = page.slugPath === 'about'
 
-  // The travel atlas fills its window, without a reading column or a footer.
+  // The travel atlas fills its window, without a reading column.
   if (page.bodyClassName === 'atlas-page' && Component) {
     return (
-      <PageWindow title="Map" icon="map" className="atlas-window" footer={false}>
+      <PageWindow title="Map" icon="map" className="atlas-window">
         <main id="main-content" className="atlas-page">
           <Component />
         </main>

@@ -2,11 +2,11 @@
 
 The site is a small, light desktop. One taskbar sits at the bottom in every look, note folders are real folders, and the home page has windows and icons. Light aims for a tidy workspace: hairlines, small controls, compact text, one quiet grey for bars. White paper and near-black ink carry the content; one red marks where you are and what is selected; folder colours are the playful part.
 
-The desktop idea is an entrance, not an operating system. Windows roll up and move, a pet lives on top of them, and nothing else is simulated. Every icon is an ordinary link, and every fact on the home page is readable without touching a window. Icons and title bars are drawn for this site; never copy Apple's, Microsoft's or another project's artwork.
+The desktop idea is an entrance, not an operating system. Windows roll up, move and fill the screen above the taskbar; the page never scrolls, only the inside of a window does, so its bar and close button stay put. A pet lives on top of the windows, and nothing else is simulated. Every icon is an ordinary link, and every fact on the home page is readable without touching a window. Icons and title bars are drawn for this site; never copy Apple's, Microsoft's or another project's artwork.
 
 ## Identity and type
 
-The logo is an ink tile with a white stem and a red pointer that together read as K (`app/icon.svg`); it opens the start menu. The browser icons come from the same file.
+The logo is a 16×16 pixel drawing of a beige tube monitor with a white K on a blue screen (`app/icon.svg`); it opens the start menu. Show it at multiples of 16px where possible. The browser icons come from the same file.
 
 Pretendard is the typeface for Korean and English, titles included. Galmuri14 appears only in the Retro look, at 15, 30 or 45px. Figtree stays on the business card, the CV sheet and `/admin`. Bastliga One is reserved for the business-card signature. OFL notices accompany the font files.
 
@@ -62,7 +62,7 @@ Normal mobile cards retain the landscape ratio. At enlarged type, the card can g
 
 Public project artifacts have useful alternative text, intrinsic image proportions and visible full-size links.
 
-The taskbar is 46px on desktop with 38px buttons and 54px on phones with 44px or taller targets. Pause is available in the footer. Reduced motion or manual pause removes spatial effects; gestures still track the finger and close with a short fade. Reduced transparency and increased contrast replace glass with solid surfaces. Content and native links remain available.
+The taskbar is 46px on desktop with 38px buttons and 54px on phones with 44px or taller targets. Pause is available in the display settings. Reduced motion or manual pause removes spatial effects; gestures still track the finger and close with a short fade. Reduced transparency and increased contrast replace glass with solid surfaces. Content and native links remain available.
 
 Dialogs retain opaque text/background during entry; only a small scale transition remains. Focus is contained and returned to the opener. Controls target at least 44px.
 
@@ -78,7 +78,7 @@ The future gallery uses a contact sheet, collection filters and a keyboard-opera
 
 The site's interface is English; `/notes` is Korean. Every note has the same translate control (see AGENTS.md, Translation). Korean study archives keep their AI/public-source provenance. Career descriptions distinguish contribution, current stage and validation limits. Ariadne is an AI-built/configured experiment, not evidence of retrieval-system expertise.
 
-Owner tools have one public entrance, the footer's Owner tools link to `/admin`, which links on to `/about/manage` and `/travel/manage`. No other public page shows an owner control. Local editing and authenticated repository editing share validation/conflict handling. Published writes require the configured owner's encrypted GitHub session, origin and CSRF checks; see `docs/travel-owner.md`. Public visitors retain read-only access.
+Owner tools have one public entrance, the start menu's Owner tools link to `/admin`, which links on to `/about/manage` and `/travel/manage`. No other public page shows an owner control. Local editing and authenticated repository editing share validation/conflict handling. Published writes require the configured owner's encrypted GitHub session, origin and CSRF checks; see `docs/travel-owner.md`. Public visitors retain read-only access.
 
 ## Floor rules
 

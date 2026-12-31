@@ -16,7 +16,7 @@
   --ink-accent: #17191c; --ink-blue: #17191c; --warm-accent: #c8321b;
   --brand-emerald: #1f6f50; --brand-cyan: #1d5f96; --brand-violet: #94405f; --brand-amber: #875f19;
   --note-red: #b42318; --note-pink: #a12067;
-  --scrollbar-thumb: #b9bec5; --scrollbar-thumb-hover: #8b929b;
+  --scrollbar-thumb: #b9bec5;
 }
 /* Folder colours, shared by the desktop and the notes. */
 [data-color="yellow"] { --folder: #ffc92e; --folder-back: #dfa200; }
@@ -153,47 +153,8 @@
   }
 }
 
-/* =====================================================================
- * Custom Global Scrollbar — Elegant forest/sage styling for dark and light
- * =====================================================================*/
-
-:root {
-  --scrollbar-track: transparent;
-  --scrollbar-thumb: #434343;
-  --scrollbar-thumb-hover: #387554;
-}
-
-html, body, * {
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-}
-
-::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--scrollbar-track);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 6px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-  transition: background-color 160ms ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
+/* Thin, quiet scrollbars. */
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
 
 /* =====================================================================
  * Content entrance — subtle fade-up on page load / navigation

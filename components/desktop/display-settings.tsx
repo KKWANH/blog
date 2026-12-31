@@ -4,8 +4,9 @@ import { useState } from 'react'
 import { Monitor } from 'lucide-react'
 import { BarMenu } from '@/components/desktop/bar-menu'
 import { currentDisplay, looks, petNames, setDisplay, wallpaperImage, wallpapers, type DisplaySetting } from '@/lib/display'
-import { pets } from '@/components/desktop/pet-sprites'
-import { Pixels } from '@/components/desktop/pixels'
+import { PetPicture } from '@/components/desktop/pet-picture'
+import { MotionControl } from '@/components/motion-provider'
+import { StatisticsPreference } from '@/components/visit-statistics'
 
 /** Look, wallpaper and pet. Kept in this browser; lib/display.ts applies them before the first paint. */
 export function DisplaySettings() {
@@ -32,9 +33,10 @@ function Settings() {
       <fieldset>
         <legend>Pet</legend>
         <div className="display-pets">
-          {petNames.map(([value, label]) => <label key={value}><input type="radio" name="pet" checked={chosen.pet === value} onChange={() => choose('pet', value)} />{pets[value] ? <svg viewBox="0 0 20 18" shapeRendering="crispEdges" aria-hidden="true"><Pixels rows={pets[value].sit[0]} colours={pets[value].colours} /></svg> : null}{label}</label>)}
+          {petNames.map(([value, label]) => <label key={value}><input type="radio" name="pet" checked={chosen.pet === value} onChange={() => choose('pet', value)} />{value === 'none' ? null : <PetPicture kind={value} act="sit" scale={2} />}{label}</label>)}
         </div>
       </fieldset>
+      <div className="display-more"><MotionControl /><StatisticsPreference /></div>
     </>
   )
 }

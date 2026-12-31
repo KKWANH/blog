@@ -19,7 +19,7 @@ export function useWindowDrag<T extends HTMLElement>(onTidy?: () => void) {
 
   const grab = useCallback((event: PointerEvent<HTMLElement>) => {
     const node = frame.current
-    if (!node || event.button !== 0 || (event.target as Element).closest('button, a') || !matchMedia('(min-width: 701px)').matches) return
+    if (!node || event.button !== 0 || (event.target as Element).closest('button, a') || !matchMedia('(min-width: 701px)').matches || node.dataset.full === 'true') return
     event.preventDefault()
     const bar = event.currentTarget, box = node.getBoundingClientRect(), from = { ...offset.current }
     // Part of the title bar always stays on the screen, so a window can be brought back.

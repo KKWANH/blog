@@ -70,26 +70,10 @@
 .project-details[open] summary { color: var(--ink-blue); }
 .project-details p { max-width: 36rem; line-height: 1.75; padding-bottom: .6rem; }
 .project-details .project-stack { font-size: .8rem; }
-
-.notebook-footer { border-top: 1px solid var(--border); margin-top: 4rem; padding-block: 3rem 1.5rem; }
-.footer-main { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 2rem; }
-.footer-main > div { min-width: 0; max-width: 100%; }
-.footer-label { font-size: .85rem; color: var(--muted-foreground); }
-.footer-email { display: inline-block; max-width: 100%; margin-top: .4rem; font-size: clamp(1.3rem, 3vw, 1.9rem); letter-spacing: -.025em; min-height: 44px; text-underline-offset: .3rem; }
-.footer-email:hover { text-decoration: underline; }
-.footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; text-underline-offset: .25rem; }
-.footer-links a:hover { text-decoration: underline; color: var(--ink-blue); }
 .copy-email { font-size: .8rem; color: var(--muted-foreground); }
 .copy-email button { min-height: 44px; text-decoration: underline; text-underline-offset: .2rem; }
 .copy-email button[aria-disabled="true"] { cursor: progress; }
 .copy-email [role="status"] { display: block; min-height: 1.4rem; line-height: 1.4; }
-.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #17191c0f; font-size: .82rem; color: var(--muted-foreground); }
-.footer-info { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .6rem; }
-.footer-info p { margin: 0; }
-.footer-dot { color: #868d96; }
-.footer-last-updated { color: #5d636b; font-variant-numeric: tabular-nums; }
-.footer-actions { display: flex; align-items: center; gap: 1rem; }
 .content-hero { padding-block: 1.5rem 2.5rem; border-bottom: 1px solid var(--border); }
 .breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; font-size: .8rem; color: var(--muted-foreground); }
 .breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: underline; text-underline-offset: .2rem; }
@@ -140,7 +124,7 @@
 .loading-lines div:last-child { width: 65%; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .text-link, .footer-links a { transition: color 140ms ease; }
+  .text-link { transition: color 140ms ease; }
 }
 
 @media (max-width: 47.99rem) {
@@ -149,9 +133,6 @@
   .header-controls { gap: .2rem; }
   .project-entry { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding-block: 1.8rem; }
   .project-entry h3 { font-size: 1.8rem; }
-  .notebook-footer { margin-top: 2rem; padding-top: 2rem; }
-  .footer-main { flex-direction: column; gap: 1.5rem; }
-  .footer-bottom { margin-top: 1.5rem; }
   .content-hero { padding-block: 1rem 2rem; }
   .content-hero h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); }
   .content-subtitle { font-size: 1.05rem; }
@@ -173,7 +154,7 @@
 @media print {
   /* Named page so only the CV loses the browser margin; notes keep their default print margins. */
   @page cv { size: A4; margin: 0; }
-  .notebook-header, .notebook-footer, .reading-toc, .skip-link, .html-cv-toolbar { display: none !important; }
+  .notebook-header, .reading-toc, .skip-link, .html-cv-toolbar { display: none !important; }
   .site-width { width: 100%; }
   body { background: white !important; color: #252525 !important; }
   .cv-route-page { padding: 0 !important; background: transparent !important; min-height: auto !important; }

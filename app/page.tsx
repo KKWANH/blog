@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
-import { SiteFooter } from '@/components/site-footer'
 import { CompanyMark } from '@/components/company-mark'
 import { DeskWindow } from '@/components/desktop/desk-window'
 import { DeskPet } from '@/components/desktop/desk-pet'
@@ -71,9 +70,8 @@ export default function HomePage() {
             <li><a href={`mailto:${profile.contact}`}><DesktopIcon name="mail" /><span>Email me</span></a></li>
           </ul>
         </nav>
+        <DeskPet />
       </main>
-      <DeskPet />
-      <SiteFooter />
     </div>
   )
 }

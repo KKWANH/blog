@@ -149,5 +149,5 @@ await sharp(path.join(root, 'public/window-portrait.webp')).resize(660, 580, { f
 const logo = fs.readFileSync(path.join(root, 'app/icon.svg'))
 const draw = (size) => sharp(logo, { density: 72 * size / 16 }).resize(size, size).png().toBuffer()
 fs.writeFileSync(path.join(root, 'app/favicon.ico'), ico(await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await draw(size) })))))
-await sharp({ create: { width: 180, height: 180, channels: 3, background: '#17191c' } }).composite([{ input: await draw(180) }]).png().toFile(path.join(root, 'app/apple-icon.png'))
+await sharp({ create: { width: 180, height: 180, channels: 3, background: '#8fc3ee' } }).composite([{ input: await draw(180) }]).png().toFile(path.join(root, 'app/apple-icon.png'))
 console.log('Wallpapers and browser icons written.')

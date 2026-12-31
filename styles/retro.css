@@ -31,18 +31,24 @@ html[data-look="retro"] .desk-page {
   /* Windows */
   & :is(.desk-window, .bar-panel) { border: 0; border-radius: 0; background: var(--face); box-shadow: var(--up), 4px 4px 0 #0003; }
   & .desk-window { padding: 4px; }
+  & .window-body { border-radius: 0; }
+  & :is(.window-body, .atlas-panel, .notes-side, .desk-body) { scrollbar-width: auto; scrollbar-color: auto; }
+  & :is(.window-body, .atlas-panel, .notes-side, .desk-body)::-webkit-scrollbar { width: 16px; }
+  & :is(.window-body, .atlas-panel, .notes-side, .desk-body)::-webkit-scrollbar-track { background: repeating-conic-gradient(var(--face) 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
+  & :is(.window-body, .atlas-panel, .notes-side, .desk-body)::-webkit-scrollbar-thumb { background: var(--face); box-shadow: var(--up); }
   & .desk-bar { height: 28px; padding-left: 6px; border: 0; border-radius: 0; background: var(--title); }
   & .desk-bar span { font: 15px/1 var(--font-play); color: #fff; }
-  & .bar-button { width: 34px; height: 28px; }
+  & .bar-button { width: 26px; height: 28px; }
+  & .bar-button:last-child { width: 28px; padding-right: 2px; }
   & .bar-button i { width: 22px; height: 20px; border-radius: 0; background: var(--face); box-shadow: var(--up); color: #000; }
   & .bar-button:hover i { background: var(--face); color: #000; }
   & .bar-button[data-kind="roll"][aria-expanded="true"] i::before { background-position: 50% 100%; background-size: 8px 2px; }
   & .bar-button:active i { box-shadow: var(--down); }
   & .bar-button:focus-visible { outline-color: #fff; }
-  & .desk-body, & .page-window > :is(main, .notes-frame) { background: #fff; box-shadow: inset 1px 1px var(--shade); }
+  & .desk-body, & .window-body { background: #fff; box-shadow: inset 1px 1px var(--shade); }
   & .desk-foot { height: 26px; margin-top: 4px; border: 0; border-radius: 0; background-color: transparent; box-shadow: inset -1px -1px var(--lit), inset 1px 1px var(--shade); font: 15px/1 var(--font-play); color: #000; }
-  & .page-window > main { width: 100%; max-width: none !important; padding-inline: max(28px, (100% - 66rem) / 2); }
-  & .page-window > .atlas-page { padding: 0; }
+  & .window-body > main { width: 100%; max-width: none !important; padding-inline: max(28px, (100% - 66rem) / 2); }
+  & .window-body > .atlas-page { padding: 0; }
   & :is(.atlas-stage, .notes-tabs) { border-radius: 0; }
 
   /* Type and controls */
@@ -65,8 +71,6 @@ html[data-look="retro"] .desk-page {
   & .desk-icons a > span { border-radius: 0; background: #000a; color: #fff; font: 15px/1.35 var(--font-play); }
   & .desk-icons a:is(:hover, :focus-visible) > span { background: var(--title); outline: 1px dotted #fff; }
   & :is(.tree-row[data-current="true"], .tree-home[aria-current], .atlas-list button[aria-current]) { border-radius: 0; background: var(--title); }
-  & :is(.footer-last-updated, .footer-last-updated time, .footer-dot) { color: #3d3b36; }
-  & .notebook-footer { background: var(--face); margin-top: 0; box-shadow: inset 0 1px var(--lit); }
 }
 @media (max-width: 1000px) {
   html[data-look="retro"] .desk-page {
@@ -82,7 +86,7 @@ html[data-look="retro"] .desk-page {
     & .desk-icons.folder-view ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     & .bar-menu > button { min-width: 36px; }
     & .page-window:not(.alert-window) { padding: 0; box-shadow: none; }
-    & .page-window > main:not(.atlas-page) { padding-inline: 16px; }
+    & .window-body > main:not(.atlas-page) { padding-inline: 16px; }
   }
 }
 /* The translation notice is outside the page, so it gets its coat here. */

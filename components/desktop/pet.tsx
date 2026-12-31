@@ -2,28 +2,33 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useMotion } from '@/components/motion-provider'
-import { pets, toyColours } from '@/components/desktop/pet-sprites'
-import { Pixels } from '@/components/desktop/pixels'
+import { PetPicture, petSheet } from '@/components/desktop/pet-picture'
+import { petNames } from '@/lib/display'
 
-type Act = 'sit' | 'walk' | 'sleep' | 'play' | 'talk' | 'happy' | 'held' | 'air' | 'land'
+type Act = 'sit' | 'look' | 'walk' | 'run' | 'ready' | 'sleep' | 'talk' | 'happy' | 'held' | 'air' | 'land'
 type Ledge = { node: Element; left: number; right: number; top: number }
-const HALF = 26, TALL = 45, GRAVITY = 1700
+const SCALE = 3, GRAVITY = 1700
+/** Milliseconds per frame, and the drawing to use when a pet has none of its own for an action. */
+const paces: Partial<Record<Act, number>> = { sit: 240, look: 700, talk: 170, walk: 105, run: 70, happy: 170, air: 140, held: 90 }
+const stand: Partial<Record<Act, string[]>> = { walk: ['walk', 'run'], run: ['run', 'walk'], air: ['run', 'walk'], held: ['run', 'walk'], ready: ['ready', 'sit'], land: ['ready', 'sit'], happy: ['talk', 'sit'], talk: ['talk', 'look'], look: ['look', 'sit'] }
+const says: Record<string, string[]> = { husky: ['woof', 'awoo'], puppy: ['woof', 'arf'], fox: ['yip', 'yip yip'] }
 const between = (low: number, high: number) => low + Math.random() * (high - low)
 const clamp = (value: number, low: number, high: number) => Math.min(Math.max(low, high), Math.max(low, value))
 
 /**
- * Lives on the window tops and the taskbar. It chooses for itself what to do next: sit, walk, talk, play, sleep, jump to
- * another window or go and see the pointer. It can be petted, carried, thrown and dropped, and it rides along when its
+ * Lives on the window tops and the taskbar. It chooses for itself what to do next: sit, look around, walk, dash
+ * about, talk, sleep, jump to another window or go and see the pointer. It can be petted, carried, thrown and dropped, and it rides along when its
  * window is moved. Frames are only computed while it moves; without motion it just sits.
  */
 export default function Pet({ kind }: { kind: string }) {
-  const { enabled } = useMotion(), pet = pets[kind] ?? pets.cat
+  const { enabled } = useMotion(), sheet = petSheet(kind)
+  const HALF = sheet.width * SCALE / 2 - 6, TALL = sheet.height * SCALE
   const frame = useRef<HTMLButtonElement>(null), pat = useRef(() => {})
   const spot = useRef<{ node: Element | null; x: number }>({ node: null, x: 0 })
   const [act, setAct] = useState<Act>('sit'), [say, setSay] = useState(''), [left, setLeft] = useState(false)
 
   useEffect(() => {
-    const node = frame.current!, page = node.closest('.desk-page')!, bar = page.querySelector('.notebook-header')!
+    const node = frame.current!, desk = node.closest('.desk')!, page = node.closest('.desk-page')!, bar = page.querySelector('.notebook-header')!
     const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]
     const pointer = { x: -1, at: 0 }
     let timer = 0, tick = 0, dragged = false
@@ -32,11 +37,11 @@ export default function Pet({ kind }: { kind: string }) {
     const here = () => { const box = (spot.current.node ?? bar).getBoundingClientRect(); return { left: box.left, width: box.width, top: box.top, x: box.left + spot.current.x } }
     /** On a window it scrolls with the page; on the taskbar, in the air and in the hand it belongs to the screen. */
     function put(x: number, y: number, fixed: boolean) {
-      const box = fixed ? { left: 0, top: 0 } : page.getBoundingClientRect()
+      const box = desk.getBoundingClientRect(), left = fixed ? 0 : box.left, top = fixed ? 0 : box.top - desk.scrollTop
       node.style.position = fixed ? 'fixed' : 'absolute'
-      node.style.transform = `translate(${x - box.left}px, ${y - box.top}px)`
+      node.style.transform = `translate(${x - left}px, ${y - top}px)`
     }
-    function stand() {
+    function rest() {
       if (!spot.current.node?.isConnected) return
       const width = spot.current.node.getBoundingClientRect().width
       spot.current.x = clamp(spot.current.x, HALF, width - HALF)
@@ -54,16 +59,21 @@ export default function Pet({ kind }: { kind: string }) {
       tick = requestAnimationFrame(loop)
     }
 
-    function walk(to: number) {
-      const speed = kind === 'dog' ? 78 : kind === 'duck' ? 38 : 54, start = spot.current.x, way = Math.sign(to - start)
-      setLeft(way < 0); pose('walk')
+    function walk(to: number, fast = false, then?: () => void) {
+      const speed = fast ? 190 : sheet.acts.walk ? 52 : 90, start = spot.current.x, way = Math.sign(to - start) || 1
+      setLeft(way < 0); pose(fast ? 'run' : 'walk')
       run((seconds) => {
         spot.current.x += way * speed * seconds
         const done = (to - spot.current.x) * way <= 0
-        stand()
-        if (done) pose('sit', '', between(900, 2600))
+        rest()
+        if (done) { if (then) then(); else pose('sit', '', between(1200, 3400)) }
         return !done
       })
+    }
+    /** From one end of the window to the other and back. */
+    function dash(times: number) {
+      const width = here().width
+      walk(spot.current.x > width / 2 ? HALF : width - HALF, true, times > 1 ? () => dash(times - 1) : undefined)
     }
     /** Flies with gravity until it meets a ledge from above. A jump aims at one ledge; a fall takes the first. */
     function fly(x: number, y: number, vx: number, vy: number, aim?: Element) {
@@ -81,7 +91,7 @@ export default function Pet({ kind }: { kind: string }) {
     }
     function land(ledge: Ledge, x: number, speed = 0) {
       spot.current = { node: ledge.node, x: x - ledge.left }
-      stand()
+      rest()
       const hard = speed > 1050
       pose('land', hard ? '!' : '', hard ? 700 : 260, () => pose('sit', '', between(700, 1800)))
       if (!enabled) setAct('sit')
@@ -93,7 +103,8 @@ export default function Pet({ kind }: { kind: string }) {
       const x = clamp(from.x + between(-90, 90), target.left + HALF + 6, target.right - HALF - 6)
       const peak = Math.max(4, Math.min(from.top, target.top) - 34), up = Math.sqrt(2 * GRAVITY * Math.max(20, from.top - peak))
       const time = up / GRAVITY + Math.sqrt(2 * Math.max(20, target.top - peak) / GRAVITY)
-      fly(from.x, from.top, (x - from.x) / time, -up, target.node)
+      setLeft(x < from.x)
+      pose('ready', '', 320, () => fly(from.x, from.top, (x - from.x) / time, -up, target.node))
     }
 
     function decide() {
@@ -104,13 +115,15 @@ export default function Pet({ kind }: { kind: string }) {
       if (now.top < 0 || now.top > innerHeight) return pose('sit', '', 4000)
       const near = performance.now() - pointer.at < 5000 && Math.abs(pointer.x - now.x) > 70 && pointer.x > now.left && pointer.x < now.left + now.width
       const chance = Math.random()
-      if (near && chance < .4) return walk(clamp(pointer.x - now.left, HALF, now.width - HALF))
-      if (chance < .5) return walk(clamp(spot.current.x + between(90, 320) * (Math.random() < .5 ? -1 : 1), HALF, now.width - HALF))
+      const wide = now.width > sheet.width * SCALE * 3
+      if (near && wide && chance < .4) return walk(clamp(pointer.x - now.left, HALF, now.width - HALF), true)
+      if (chance < .44) return walk(clamp(spot.current.x + between(80, 300) * (Math.random() < .5 ? -1 : 1), HALF, now.width - HALF))
+      if (chance < .52 && wide) return dash(pick([2, 3]))
       if (chance < .64) return jump()
-      if (chance < .76) return pose('play', '', between(3000, 5200))
-      if (chance < .86) return pose('talk', pick(pet.says), 1800)
-      if (chance < .93) return pose('sleep', 'z z', between(7000, 13_000))
-      pose('sit', '', between(1500, 4000))
+      if (chance < .78) return pose('look', '', between(1400, 3600))
+      if (chance < .86) return pose('talk', pick(says[kind] ?? ['meow', 'mrrp', 'purr']), 1500)
+      if (chance < .93) return pose('sleep', 'z z', between(8000, 16_000))
+      pose('sit', '', between(2000, 5000))
     }
 
     pat.current = () => { if (dragged) { dragged = false; return } stop(); clearTimeout(timer); setAct('happy'); setSay('♥'); timer = window.setTimeout(decide, 1700) }
@@ -142,8 +155,8 @@ export default function Pet({ kind }: { kind: string }) {
     }
 
     if (!spot.current.node?.isConnected) { const first = page.querySelector('.desk-window') ?? bar; spot.current = { node: first, x: first.getBoundingClientRect().width - 60 } }
-    const resting = () => { if (!['held', 'air'].includes(node.dataset.act ?? '')) stand() }
-    stand(); node.style.visibility = 'visible'
+    const resting = () => { if (!['held', 'air'].includes(node.dataset.act ?? '')) rest() }
+    rest(); node.style.visibility = 'visible'
     pose('sit', '', between(1200, 2500))
     const watch = (event: PointerEvent) => { pointer.x = event.clientX; pointer.at = performance.now() }
     const moved = new MutationObserver(resting), resized = new ResizeObserver(resting)
@@ -156,20 +169,13 @@ export default function Pet({ kind }: { kind: string }) {
       stop(); moved.disconnect(); resized.disconnect()
       removeEventListener('resize', resting); removeEventListener('pointermove', watch); node.removeEventListener('pointerdown', take)
     }
-  }, [enabled, kind, pet])
+  }, [enabled, kind, sheet, HALF, TALL])
 
-  const asleep = act === 'sleep', [one, two] = asleep ? [pet.sleep, null] : act === 'walk' || act === 'air' ? pet.walk : pet.sit
+  const picture = (stand[act] ?? [act]).find((name) => sheet.acts[name]) ?? 'sit'
+  const name = petNames.find(([value]) => value === kind)?.[1].toLowerCase() ?? 'cat'
   return (
-    <button ref={frame} type="button" className="desk-pet" data-act={act} style={{ visibility: 'hidden' }} translate="no" aria-label={`Pet the ${kind === 'shadow' ? 'black cat' : kind}`} onClick={() => pat.current()}>
-      <i>
-        <svg viewBox="0 0 24 18" shapeRendering="crispEdges" aria-hidden="true">
-          <g transform={left ? 'translate(24 0) scale(-1 1)' : undefined}>
-            <g className={two ? 'pet-one' : undefined}><Pixels rows={one} colours={pet.colours} closed={asleep || act === 'happy'} /></g>
-            {two ? <g className="pet-two"><Pixels rows={two} colours={pet.colours} closed={act === 'happy'} /></g> : null}
-            {act === 'play' ? <g className="pet-toy"><Pixels rows={pet.toy} colours={toyColours} x={23} y={12} /></g> : null}
-          </g>
-        </svg>
-      </i>
+    <button ref={frame} type="button" className="desk-pet" data-act={act} style={{ visibility: 'hidden', width: sheet.width * SCALE, height: TALL, margin: `${-TALL}px 0 0 ${-sheet.width * SCALE / 2}px` }} translate="no" aria-label={`Pet the ${name}`} onClick={() => pat.current()}>
+      <span style={left ? { scale: '-1 1' } : undefined}><PetPicture kind={kind} act={picture} scale={SCALE} pace={enabled ? paces[act] : 0} /></span>
       {say ? <b aria-hidden="true">{say}</b> : null}
     </button>
   )

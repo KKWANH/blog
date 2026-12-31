@@ -87,6 +87,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       html.lang = target
       delete html.dataset.translating
       setState(file || changed.current.size ? 'done' : 'failed')
+      // An English page read in English: nothing was translated, so there is nothing to tell.
+      if (!rest.length && !changed.current.size) setNotice(false)
       void asked.then(() => { if (!signal.aborted && unknown && changed.current.size) setState('partly') })
       observer.observe(page!, { childList: true, characterData: true, subtree: true })
       await wait(6000)

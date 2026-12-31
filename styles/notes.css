@@ -2,7 +2,7 @@
 
 /* Frame */
 .notes-frame { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 48px; max-width: 1400px; margin: 0 auto; padding: 0 28px; }
-.notes-side { position: sticky; top: var(--site-header-height, 57px); align-self: start; max-height: calc(100vh - var(--site-header-height, 57px)); overflow-y: auto; padding: 24px 0; font-size: 15px; }
+.notes-side { position: sticky; top: 0; align-self: start; max-height: calc(var(--window-height) - 33px); overflow-y: auto; padding: 24px 0; font-size: 15px; }
 .notes-menu { display: none; }
 .notes-side ul { list-style: none; margin: 0; padding: 0; }
 .notes-side ul ul { padding-left: 18px; }
@@ -38,15 +38,17 @@
 .create-actions button:disabled { opacity: .5; }
 
 /* Open pages */
-.notes-main { min-width: 0; min-height: 80vh; padding-bottom: 96px; }
-.notes-tabs { position: sticky; top: var(--site-header-height, 57px); z-index: 5; display: flex; gap: 2px; overflow-x: auto; background: #fff; border-bottom: 1px solid var(--border); font-size: 14px; }
+.notes-main { min-width: 0; padding-bottom: 96px; }
+.notes-tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: 2px; overflow-x: auto; background: #fff; border-bottom: 1px solid var(--border); font-size: 14px; }
 .notes-tabs > span { display: flex; align-items: center; flex: none; color: var(--muted-foreground); border-bottom: 3px solid transparent; }
 .notes-tabs > span[data-current="true"] { color: var(--foreground); font-weight: 600; border-bottom-color: var(--warm-accent); }
 .notes-tabs a { display: flex; align-items: center; min-height: 44px; padding: 3px 0 0 12px; }
 .notes-tabs a:hover { color: var(--foreground); }
 .notes-tabs button { width: 32px; height: 44px; padding-top: 3px; display: grid; place-items: center; }
 .notes-tabs svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.notes-app :is(.notes-side, .notes-tabs) :focus-visible { outline: 2px solid var(--warm-accent); outline-offset: -2px; }
+.notes-app :is(.notes-side, .notes-tabs) :focus-visible { outline: 2px solid var(--warm-accent); outline-offset: -2px; border-radius: 6px; }
+.notes-app .tree-row:has(a:focus-visible) { outline: 2px solid var(--warm-accent); outline-offset: 1px; }
+.notes-app .tree-row a:focus-visible { outline: none; }
 
 /* Folder page */
 .notes-main > main { padding-top: 40px; }
@@ -63,12 +65,12 @@
 .note-empty code { font-size: .92em; background: var(--muted); padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
 .note-notice { margin-top: 20px; padding: 12px 16px; border-radius: 8px; background: var(--muted); font-size: 15px; max-width: 44em; }
 .note-page .note-doc { margin-top: 48px; }
-.note-toc { position: sticky; top: calc(var(--site-header-height, 57px) + 72px); align-self: start; max-height: calc(100vh - 160px); overflow-y: auto; font-size: 14px; line-height: 1.45; }
+.note-toc { position: sticky; top: 72px; align-self: start; max-height: calc(var(--window-height) - 140px); overflow-y: auto; font-size: 14px; line-height: 1.45; }
 .note-toc ul { list-style: none; margin: 0; padding: 0; }
 .note-toc a { display: block; padding: 5px 0; color: var(--muted-foreground); }
 .note-toc a:hover { color: var(--foreground); }
 .note-toc [data-level="3"] { padding-left: 12px; }
-.notes-app :where(h2, h3, section)[id] { scroll-margin-top: 130px; }
+.notes-app :where(h2, h3, section)[id] { scroll-margin-top: 64px; }
 
 .note-body { margin-top: 32px; font-size: 1.0625rem; line-height: 1.75; }
 .note-body h2 { margin: 52px 0 12px; font-size: 1.55rem; line-height: 1.35; font-weight: 700; letter-spacing: -.015em; }
