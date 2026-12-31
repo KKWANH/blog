@@ -83,7 +83,7 @@ html[data-wallpaper="plain"] { --desk: #f4f5f7; --wallpaper: none; }
 .desk-page { position: relative; isolation: isolate; display: flow-root; height: 100dvh; overflow: clip; }
 .desk-page::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--wallpaper); background-color: var(--desk); image-rendering: pixelated; }
 .desk {
-  position: relative; isolation: isolate; box-sizing: border-box; height: 100%; overflow: hidden auto; scrollbar-width: none !important; padding: 60px max(24px, (100% - 1192px) / 2) calc(var(--taskbar) + 28px);
+  position: relative; isolation: isolate; box-sizing: border-box; height: 100%; overflow: hidden auto; outline: none; scrollbar-width: none !important; padding: 60px max(24px, (100% - 1192px) / 2) calc(var(--taskbar) + 28px);
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) var(--icons, 184px); grid-template-rows: auto 1fr; gap: 20px; align-items: start;
 }
 .desk-window { position: relative; min-width: 0; background: #fff; border: 1px solid #17191c38; border-radius: 10px; box-shadow: 0 1px 3px #17191c1f, 0 16px 40px -14px #17191c61; }
@@ -147,7 +147,7 @@ html[data-window="full"] .page-window > :is(.desk-bar, .window-body), .desk-wind
 /* Home */
 .desk-body a:focus-visible, .desk-icons a:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: 2px; }
 .desk-hello { grid-row: 1 / 3; }
-.desk-hello .desk-body > img { display: block; width: 100%; aspect-ratio: 2.1; object-fit: cover; object-position: 60% 24%; }
+.desk-hello .desk-body > img { display: block; width: 100%; aspect-ratio: 96 / 46; object-fit: cover; object-position: 55% 100%; image-rendering: pixelated; }
 .desk-hello .desk-body > div { padding: 20px 22px 22px; }
 .desk-hello h1 { font-size: 2.1rem; line-height: 1.15; }
 .desk-hello .desk-role { margin-top: 6px; font-size: 1.02rem; line-height: 1.45; font-weight: 600; color: var(--foreground); }
@@ -205,6 +205,7 @@ html[data-motion="on"] .desk-pet {
   .desk-icons.folder-view ul { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .page-window.page-window:not(.alert-window) { --window-height: calc(100dvh - var(--taskbar)); width: 100%; margin: 0; border-width: 0; border-radius: 0; box-shadow: none; }
   .bar-button[data-kind="full"] { display: none; }
+  .desk > [data-full="true"] .bar-button[data-kind="full"] { display: grid; }
   .desk-bar, .desk-foot { touch-action: auto; }
   .header-inner { height: 54px; padding: 0 4px; gap: 2px; }
   .start-menu .wordmark-name { display: none; }
@@ -282,4 +283,9 @@ html[data-motion="off"][data-translating] .desk-page :is(main, .notes-side) { fi
 @keyframes translate-bar { to { background-position-x: 32px; } }
 html[data-motion="on"] .translate-notice i { animation: translate-bar 500ms linear infinite; }
 
-@media print { .desk-page, .page-window.page-window, .window-body, .desk { height: auto !important; overflow: visible !important; } }
+/* On paper a page is only its text: no wallpaper, window or menus. */
+@media print {
+  .desk-page, .page-window.page-window, .window-body, .desk { display: block !important; width: auto !important; height: auto !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; overflow: visible !important; }
+  .desk-page::before, .page-window > .desk-bar, .bar-buttons, .desk-pet, .desk-icons, .translate-notice, .notes-side, .notes-tabs, .notes-menu, .note-toc { display: none !important; }
+  .notes-frame, .note-page { display: block !important; padding: 0 !important; }
+}

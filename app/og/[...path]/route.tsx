@@ -35,7 +35,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
   const title = href === '/home' ? 'Kwanho Kim' : href === '/notes' ? 'Notes' : about?.title ?? page?.title ?? note?.title
   if (!title) return new Response('Not found', { status: 404 })
 
-  const [ground, portrait, bold] = await Promise.all([asset('og-ground.png'), asset('og-portrait.jpg'), readFile(join(process.cwd(), 'node_modules/pretendard/dist/web/static/woff/Pretendard-Bold.woff'))])
+  const [ground, portrait, bold] = await Promise.all([asset('og-ground.png'), asset('og-portrait.png'), readFile(join(process.cwd(), 'node_modules/pretendard/dist/web/static/woff/Pretendard-Bold.woff'))])
   const [front, back] = folders[note?.color ?? 'yellow'] ?? folders.yellow
   const home = href === '/home', bar = home ? 'Hello' : about?.bar ?? (href.startsWith('/notes') ? 'Notes' : 'Projects')
 
@@ -49,7 +49,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
         </div>
         <div style={{ display: 'flex', flex: 1, alignItems: 'center' }}>
           {home
-            ? <img src={uri(portrait, 'image/jpeg')} width={440} height={386} style={{ borderBottomLeftRadius: 20 }} />
+            ? <img src={uri(portrait, 'image/png')} width={440} height={386} style={{ borderBottomLeftRadius: 20 }} />
             : <div style={{ display: 'flex', width: 280, justifyContent: 'center', transform: 'scale(2.1)' }}>{about ? <div style={{ display: 'flex', width: 96, height: 80 }}><DesktopIcon name={about.icon} /></div> : <div style={{ display: 'flex', width: 96, height: 80 }}><FolderIcon front={front} back={back} papers={1} /></div>}</div>}
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: home ? '0 40px 0 48px' : '0 56px 0 24px' }}>
             <div style={{ display: 'flex', fontSize: home ? 80 : title.length > 34 ? 54 : 68, lineHeight: 1.15, wordBreak: 'keep-all' }}>{title}</div>

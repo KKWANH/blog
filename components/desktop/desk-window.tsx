@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useState, type ReactNode } from 'react'
 import { useWindowDrag } from '@/components/desktop/use-window-drag'
 
 /** A window on the home desktop. It moves by either bar and rolls up into its title bar. */
@@ -8,6 +8,16 @@ export function DeskWindow({ title, status, className = '', children }: { title:
   const [rolled, setRolled] = useState(false), [full, setFull] = useState(false), body = useId()
   const { frame, grab } = useWindowDrag<HTMLElement>(() => { setRolled(false); setFull(false) })
   const fill = () => { setRolled(false); setFull(!full) }
+
+  // What a full window covers cannot be reached with the keyboard either. Escape makes it small again.
+  useEffect(() => {
+    if (!full) return
+    const covered = Array.from(frame.current!.parentElement!.children).filter((other) => other !== frame.current)
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !document.querySelector('.bar-menu > [aria-expanded="true"]')) setFull(false) }
+    covered.forEach((other) => other.toggleAttribute('inert', true))
+    document.addEventListener('keydown', escape)
+    return () => { covered.forEach((other) => other.toggleAttribute('inert', false)); document.removeEventListener('keydown', escape) }
+  }, [full, frame])
 
   return (
     <section ref={frame} className={`desk-window ${className}`} data-rolled={rolled} data-full={full} aria-label={title}>

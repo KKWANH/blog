@@ -17,8 +17,8 @@ const clamp = (value: number, low: number, high: number) => Math.min(Math.max(lo
 
 /**
  * Lives on the window tops and the taskbar. It chooses for itself what to do next: sit, look around, walk, dash
- * about, talk, sleep, jump to another window or go and see the pointer. It can be petted, carried, thrown and dropped, and it rides along when its
- * window is moved. Frames are only computed while it moves; without motion it just sits.
+ * about, talk, sleep, jump to another window or go and see the pointer. It can be petted, carried, thrown and dropped,
+ * and it rides along when its window is moved. Frames are only computed while it moves; without motion it just sits.
  */
 export default function Pet({ kind }: { kind: string }) {
   const { enabled } = useMotion(), sheet = petSheet(kind)
@@ -111,8 +111,8 @@ export default function Pet({ kind }: { kind: string }) {
       stop()
       if (!enabled) return pose('sit')
       const now = here()
-      // Scrolled out of sight: wait, do not work.
-      if (now.top < 0 || now.top > innerHeight) return pose('sit', '', 4000)
+      // Scrolled out of sight or behind a full window: wait, do not work.
+      if (page.querySelector('.desk-window[data-full="true"]') || now.top < 0 || now.top > innerHeight) return pose('sit', '', 4000)
       const near = performance.now() - pointer.at < 5000 && Math.abs(pointer.x - now.x) > 70 && pointer.x > now.left && pointer.x < now.left + now.width
       const chance = Math.random()
       const wide = now.width > sheet.width * SCALE * 3

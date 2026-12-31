@@ -167,10 +167,11 @@ html[data-motion="off"] .portrait-contact-sheet a { transform: none; transition:
 .card-page-toolbar .action-button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .85rem; color: var(--foreground); }
 .card-page-toolbar svg { width: 16px; height: 16px; }
 @media print {
-  @page { size: 85mm 55mm; margin: 0; }
+  /* A named page: a plain @page would shrink every page of the site to a business card. */
+  @page card { size: 85mm 55mm; margin: 0; }
   html, body { background: none !important; }
   .card-page-toolbar, .skip-link { display: none !important; }
-  .card-page { min-block-size: 0; display: block; padding: 0; }
+  .card-page { min-block-size: 0; display: block; padding: 0; page: card; }
   .card-page-holder { inline-size: 85mm; }
   .card-page-holder .paper-business-card { inline-size: 85mm; block-size: 55mm; min-block-size: 0; aspect-ratio: auto; border: 0; box-shadow: none !important; }
 }

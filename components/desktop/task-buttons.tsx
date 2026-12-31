@@ -10,7 +10,7 @@ const items: Array<{ href: string; label: string; icon: DesktopIconName }> = [
   { href: '/notes', label: 'Notes', icon: 'notes' },
   { href: '/about', label: 'About', icon: 'about' },
   { href: '/travel', label: 'Map', icon: 'map' },
-  ...(photographyPublished || process.env.NODE_ENV === 'development' ? [{ href: '/photography', label: 'Photos', icon: 'photos' as const }] : []),
+  ...(photographyPublished ? [{ href: '/photography', label: 'Photos', icon: 'photos' as const }] : []),
   { href: '/cv', label: 'CV', icon: 'cv' },
 ]
 

@@ -13,12 +13,12 @@ export function useKeptScroll(body: RefObject<HTMLElement | null>, path: string)
     setTimeout(() => { returning = false })
     if (back) node.scrollTop = read()[path] ?? 0
     else if (!location.hash) node.scrollTop = 0
-    // Arrow keys and Page Down should move the text without a click first.
-    if (document.activeElement === document.body) node.focus({ preventScroll: true })
-    let timer = 0
-    const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ ...read(), [path]: Math.round(node.scrollTop) })) } catch {} }
-    const scrolled = () => { clearTimeout(timer); timer = window.setTimeout(keep, 120) }
+    // Arrow keys and Page Down should move the text without a click first, also after a link in the taskbar.
+    if (!node.contains(document.activeElement)) node.focus({ preventScroll: true })
+    let timer = 0, top = node.scrollTop
+    const keep = () => { timer = 0; try { sessionStorage.setItem(KEY, JSON.stringify({ ...read(), [path]: Math.round(top) })) } catch {} }
+    const scrolled = () => { clearTimeout(timer); top = node.scrollTop; timer = window.setTimeout(keep, 120) }
     node.addEventListener('scroll', scrolled, { passive: true })
-    return () => { clearTimeout(timer); node.removeEventListener('scroll', scrolled) }
+    return () => { if (timer) { clearTimeout(timer); keep() } node.removeEventListener('scroll', scrolled) }
   }, [body, path])
 }

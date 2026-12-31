@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { CompanyMark } from '@/components/company-mark'
+import { Desk } from '@/components/desktop/desk'
 import { DeskWindow } from '@/components/desktop/desk-window'
 import { DeskPet } from '@/components/desktop/desk-pet'
 import { DesktopIcon } from '@/components/desktop/icons'
@@ -18,9 +19,9 @@ export default function HomePage() {
   return (
     <div className="desk-page">
       <SiteHeader />
-      <main id="main-content" className="desk">
+      <Desk>
         <DeskWindow title="Hello" status={profile.location} className="desk-hello">
-          <img src="/window-portrait-720.webp" alt="Kwanho looking down beside a sunlit window and green foliage" width="720" height="405" fetchPriority="high" />
+          <img src="/avatar-window.png" alt="Pixel drawing of Kwanho in glasses and a purple cardigan, by a train window with a sunny forest outside" width="960" height="460" fetchPriority="high" />
           <div>
             <h1>Kwanho Kim</h1>
             <p className="desk-role">Software engineer at KLA in Leuven, Belgium.</p>
@@ -71,7 +72,7 @@ export default function HomePage() {
           </ul>
         </nav>
         <DeskPet />
-      </main>
+      </Desk>
     </div>
   )
 }
