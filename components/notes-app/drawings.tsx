@@ -14,7 +14,7 @@ const drawings: Record<string, { view: string; label: string; caption: string; a
       <path d="M262 62v88M282 62v88M302 62v88" stroke="#17191c" strokeWidth="3" />
       <ellipse cx="452" cy="122" rx="62" ry="17" fill="#8c9de0" /><ellipse cx="452" cy="116" rx="62" ry="17" fill="#aebcf2" /><path d="M408 82h88v14h-88Z" fill="#5d636b" /><path d="M446 52h12v30h-12Z" fill="#5d636b" />
       <circle cx="632" cy="106" r="48" fill="#aebcf2" /><path d="M598 88a40 40 0 0 1 20-19" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" /><path d="m625 156 7-9 7 9Z" fill="var(--background)" />
-      <Label x={90} y={196} middle>1. 결정 키우기</Label><Label x={282} y={196} middle>2. 자르기</Label><Label x={452} y={196} middle>3~5. 갈고 닦기</Label><Label x={632} y={196} middle>노치가 있는 완성품</Label>
+      <Label x={90} y={196} middle>결정 키우기</Label><Label x={282} y={196} middle>자르기</Label><Label x={452} y={196} middle>갈고 닦기</Label><Label x={632} y={196} middle>노치가 있는 완성품</Label>
     </>,
   },
   litho: {
@@ -38,7 +38,7 @@ const drawings: Record<string, { view: string; label: string; caption: string; a
       <g fill="#7cc4ff"><circle cx="160" cy="46" r="7" /><circle cx="184" cy="58" r="7" /><circle cx="172" cy="116" r="7" /><circle cx="146" cy="110" r="7" /><circle cx="202" cy="112" r="7" /></g>
       <Down x={530} y={36} color="#7a5bd6" /><Down x={545} y={104} color="#7a5bd6" /><Down x={560} y={36} color="#7a5bd6" />
       <Label x={175} y={236} middle>등방성: 주로 습식</Label><Label x={545} y={236} middle>이방성: 반응성 이온 식각</Label>
-      <Label x={40} y={64}>감광막</Label><Label x={48} y={192}>깎을 층</Label><Label x={175} y={258} middle>활성 입자가 사방으로 반응</Label><Label x={545} y={258} middle>이온이 바닥을 먼저 두드림</Label>
+      <Label x={40} y={64}>감광막</Label><Label x={48} y={192}>깎을 층</Label><Label x={175} y={258} middle>약품이 사방으로 파고듦</Label><Label x={545} y={258} middle>이온이 바닥을 먼저 두드림</Label>
     </>,
   },
 }

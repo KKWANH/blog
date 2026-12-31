@@ -6,17 +6,15 @@
 .sticker-shadow { fill: #17191c; stroke: #17191c; stroke-width: 13; opacity: .2; transition: transform 160ms cubic-bezier(.2, .8, .3, 1); }
 html[data-stickers="off"] :is(.loose-stickers, .hello-sticker, .atlas-sticker, .note-sticker) { display: none !important; }
 
-/* Home: a badge on the Hello window and three loose ones on the desk below the windows */
+/* Home: a name tag on the Profile window and three loose ones below it */
 .desk-hello .hello-sticker { position: absolute; z-index: 1; right: -18px; bottom: -26px; width: 132px; --tilt: -6deg; pointer-events: none; }
 .desk > .desk-hello[data-full="true"] .hello-sticker { right: 32px; bottom: 56px; }
 .desk-window[data-rolled="true"] .hello-sticker { display: none; }
-.loose-stickers { display: contents; }
-.loose-stickers > span { position: absolute; z-index: 999990; width: calc(92px * var(--ui)); touch-action: none; cursor: grab; user-select: none; -webkit-tap-highlight-color: transparent; bottom: calc(var(--taskbar) + 34px * var(--ui)); left: calc(max(24px, (100% - 1192px * var(--ui)) / 2) + var(--at) * var(--ui)); }
+/* In the second row beside Projects: their feet line up with that window's, under the Profile window. */
+.loose-stickers { grid-column: 1; grid-row: 2; align-self: end; display: flex; align-items: flex-end; gap: calc(22px * var(--ui)); padding: 0 0 calc(4px * var(--ui)) calc(18px * var(--ui)); pointer-events: none; }
+.loose-stickers > span { position: relative; z-index: 999990; width: calc(84px * var(--ui)); pointer-events: auto; touch-action: none; cursor: grab; user-select: none; -webkit-tap-highlight-color: transparent; }
 .loose-stickers .sticker { width: 100%; transition: scale 160ms cubic-bezier(.2, .8, .3, 1); }
-.loose-stickers [data-name="wafer"] { --at: 26px; }
 .loose-stickers [data-name="wafer"] .sticker { --tilt: 8deg; }
-.loose-stickers [data-name="cpp"] { --at: 138px; margin-bottom: -10px; }
-.loose-stickers [data-name="fries"] { --at: 248px; margin-bottom: 4px; }
 .loose-stickers [data-name="fries"] .sticker { --tilt: 7deg; }
 .loose-stickers [data-held="true"] { cursor: grabbing; }
 .loose-stickers [data-held="true"] .sticker { scale: 1.08; }

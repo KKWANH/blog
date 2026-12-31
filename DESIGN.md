@@ -38,7 +38,7 @@ Three things keep their own look: `/admin` (dark cockpit, tokens in `styles/admi
 
 Seven habits, checked on every page in both looks:
 
-- **Hierarchy:** one thing is seen first. On Home that is the Hello window, in an article the title, on the map the globe.
+- **Hierarchy:** one thing is seen first. On Home that is the Profile window, in an article the title, on the map the globe.
 - **Balance:** a heavy shape on the left (portrait, list) is answered by lighter ones on the right. Check it by squinting at a screenshot.
 - **Contrast:** size and weight first, colour last. Text keeps 4.5:1 on whatever is behind it.
 - **Alignment:** everything in a window starts on one left edge. Only stickers may sit askew, by 4 to 8 degrees.

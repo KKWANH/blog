@@ -65,7 +65,7 @@
 .note-body figcaption { margin-top: 10px; font-size: 14px; color: var(--muted-foreground); }
 .note-body img { width: 100%; height: auto; }
 .note-body .slot { aspect-ratio: 2; display: grid; place-items: center; background: var(--muted); color: var(--muted-foreground); }
-.note-body .table { margin-top: 20px; overflow-x: auto; }
+.note-body .table { display: block; margin-top: 20px; overflow-x: auto; }
 .note-body table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 1rem; }
 .note-body th { text-align: left; font-size: 14px; font-weight: 600; color: var(--muted-foreground); border-bottom: 2px solid var(--foreground); }
 .note-body :is(th, td) { padding: 12px 16px 12px 0; vertical-align: top; }

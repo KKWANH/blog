@@ -23,7 +23,7 @@ export default function HomePage() {
       <SiteHeader />
       <Desk>
         <LooseStickers />
-        <DeskWindow title="Hello" status={profile.location} className="desk-hello">
+        <DeskWindow title="Profile" status={profile.location} className="desk-hello">
           <img src="/portrait-pixel.png" alt="Pixel version of a photo: Kwanho in round glasses on a train, hand on chin, looking out of a blue window" width="1008" height="1674" fetchPriority="high" />
           <div>
             <h1>Kwanho Kim</h1>

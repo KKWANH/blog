@@ -3,7 +3,7 @@
 import { useEffect, useRef, type PointerEvent } from 'react'
 import { Sticker, type StickerName } from '@/components/desktop/sticker'
 
-const STORE = 'kwanho-stickers'
+const STORE = 'kwanho-sticker-places'
 const names: StickerName[] = ['wafer', 'cpp', 'fries']
 type Places = Partial<Record<string, [number, number]>>
 const read = (): Places => { try { return JSON.parse(localStorage.getItem(STORE) ?? '{}') ?? {} } catch { return {} } }

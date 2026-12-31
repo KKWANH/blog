@@ -102,7 +102,7 @@ function landscape(name) {
     for (let y = -15; y <= 15; y += STEP) for (let x = -15; x <= 15; x += STEP) if (x * x + y * y < 225 && (x + 7) ** 2 + (y + 4) ** 2 > 170) set(382 + x, 46 + y, '#fff3c4')
   }
   if (name === 'sunset') for (let y = -26; y <= 26; y += STEP) for (let x = -26; x <= 26; x += STEP) if (x * x + y * y < 676 && !(y > 2 && y % 6 > 3)) set(338 + x, 158 + y, '#fff0b0')
-  for (const [cx, cy, size] of [[92, 58, 1], [246, 34, 0.8], [408, 88, 1], [330, 66, 0.55]]) {
+  for (const [cx, cy, size] of [[92, 104, 0.8], [246, 24, 0.8], [381, 110, 0.5], [330, 34, 0.55]]) {
     for (const [dx, dy, r] of [[-26, 4, 11], [-10, -4, 16], [10, -2, 14], [27, 5, 10]]) for (let y = -r; y <= r; y += STEP) for (let x = -r; x <= r; x += STEP) {
       const py = cy + dy * size + y * size
       if (x * x + y * y < r * r && py < cy + 9 * size) set(cx + dx * size + x * size, py, y > r * 0.25 + (dither(x + 40, y + 40) - 8) / 4 ? scene.cloud[1] : scene.cloud[0])
@@ -111,20 +111,23 @@ function landscape(name) {
   const ridge = [(x) => 186 + 9 * Math.sin(x / 62) + 5 * Math.sin(x / 23), (x) => 208 + 16 * Math.sin(x / 95 + 2) + 3 * Math.sin(x / 31), (x) => 236 + 20 * Math.sin(x / 120 + 4.2)]
   const hill = (index) => { for (let x = 0; x < W; x += STEP) { const top = ridge[index](x); for (let y = Math.max(0, snap(top)); y < H; y += STEP) set(x, y, mix(scene.hills[index], (y - top) / 46, x, y)) } }
   hill(0)
-  // A town on the far ridge: gabled houses around a town hall with thin spires.
-  for (let x = 150; x < 262; x += 9 + Math.floor(random() * 4)) {
-    const w = 8, h = 9 + Math.floor(random() * 8), y = 192 - h
-    box(x, y, w, h + 14, scene.stone[random() > 0.5 ? 0 : 1])
+  hill(1)
+  for (let n = 0; n < 15; n++) { const x = 14 + n * 33 + random() * 14; if (x > 316 && x < 396) continue; const y = ridge[1](x) + 5 + random() * 10; for (let j = -5; j <= 4; j += STEP) for (let i = -4; i <= 4; i += STEP) if (i * i + j * j * 0.7 < 16) set(x + i, y + j, mix(scene.trees ?? scene.hills[2], (j + i * 0.6 + 5) / 8, x + i, y + j)) }
+  // A town on the right of the middle hill, where the icons end and no window covers it: gabled houses around a town hall with thin spires.
+  const ground = 220, hall = 342
+  for (let x = 322; x < 394; x += 9 + Math.floor(random() * 4)) {
+    const w = 8, h = 10 + Math.floor(random() * 8), y = snap(Math.max(ground - 6, ridge[1](x) + 9) - h)
+    box(x, y, w, h + 2, scene.stone[random() > 0.5 ? 0 : 1])
     for (let row = 0; row < 5; row += STEP) box(x + row, y - STEP - row, w - row * 2, STEP, scene.roof)
     for (const at of [1.5, 5]) { box(x + at, y + 3, 1.5, 2, scene.glass); box(x + at, y + 7, 1.5, 2, scene.glass) }
     box(x - STEP, y, w + 1, STEP, scene.roof)
   }
-  box(192, 160, 30, 46, scene.stone[0]); box(192, 160, 3, 46, scene.stone[1]); box(219, 160, 3, 46, scene.stone[1])
-  for (let row = 0; row < 11; row += STEP) box(194 + row, 160 - STEP - row, 26 - row * 2, STEP, scene.roof)
-  for (const x of [191, 206, 220]) { box(x, 146, 3, 16, scene.stone[1]); for (let row = 0; row < 14; row += STEP) box(x + 1.5 - row / 9, 132 + row, row / 4.5 + STEP, STEP, scene.roof) }
-  for (let y = 166; y < 186; y += 7) for (let x = 197; x < 218; x += 4) { box(x, y, 2, 4, scene.glass); box(x + STEP, y - STEP, 1, STEP, scene.glass); box(x, y + 2, 2, STEP, scene.stone[1]) }
-  hill(1)
-  for (let n = 0; n < 15; n++) { const x = 14 + n * 33 + random() * 14, y = ridge[1](x) + 5 + random() * 10; for (let j = -5; j <= 4; j += STEP) for (let i = -4; i <= 4; i += STEP) if (i * i + j * j * 0.7 < 16) set(x + i, y + j, mix(scene.trees ?? scene.hills[2], (j + i * 0.6 + 5) / 8, x + i, y + j)) }
+  const top = ground - 32
+  box(hall, top, 30, 32, scene.stone[0]); box(hall, top, 3, 32, scene.stone[1]); box(hall + 27, top, 3, 32, scene.stone[1])
+  for (let row = 0; row < 9; row += STEP) box(hall + 2 + row, top - STEP - row, 26 - row * 2, STEP, scene.roof)
+  for (const x of [hall - 1, hall + 14, hall + 28]) { box(x, top - 10, 3, 12, scene.stone[1]); for (let row = 0; row < 11; row += STEP) box(x + 1.5 - row / 7, top - 21 + row, row / 3.5 + STEP, STEP, scene.roof) }
+  for (let y = top + 5; y < top + 21; y += 7) for (let x = hall + 5; x < hall + 26; x += 4) { box(x, y, 2, 4, scene.glass); box(x + STEP, y - STEP, 1, STEP, scene.glass); box(x, y + 2, 2, STEP, scene.stone[1]) }
+  box(hall + 13, ground - 7, 4, 7, scene.roof)
   hill(2)
   if (name === 'day') for (let n = 0; n < 260; n++) { const x = random() * W; set(x, ridge[2](x) + 4 + random() * 40, random() > 0.5 ? '#fff4b8' : '#ffffff') }
   if (name === 'snow') for (let n = 0; n < 900; n++) { const size = n % 5 ? STEP : 1; box(random() * W, random() * H, size, size, '#ffffff') }

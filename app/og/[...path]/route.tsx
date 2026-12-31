@@ -37,7 +37,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
 
   const [ground, portrait, bold] = await Promise.all([asset('og-ground.png'), asset('og-portrait.png'), readFile(join(process.cwd(), 'node_modules/pretendard/dist/web/static/woff/Pretendard-Bold.woff'))])
   const [front, back] = folders[note?.color ?? 'yellow'] ?? folders.yellow
-  const home = href === '/home', bar = home ? 'Hello' : about?.bar ?? (href.startsWith('/notes') ? 'Notes' : 'Projects')
+  const home = href === '/home', bar = home ? 'Profile' : about?.bar ?? (href.startsWith('/notes') ? 'Notes' : 'Projects')
 
   return new ImageResponse(
     <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Pretendard', color: '#17191c' }}>
