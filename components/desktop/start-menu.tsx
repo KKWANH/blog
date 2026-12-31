@@ -13,7 +13,10 @@ export function StartMenu() {
   const home = usePathname() === '/'
   function nextWallpaper() {
     const names = wallpapers.map(([name]) => name as string)
-    setDisplay('wallpaper', names[(names.indexOf(currentDisplay().wallpaper) + 1) % names.length])
+    const { wallpaper } = currentDisplay()
+    // From "Time of day", go on after the scene that is showing, so the picture always changes.
+    const shown = wallpaper === 'auto' ? document.documentElement.dataset.sky ?? 'day' : wallpaper
+    setDisplay('wallpaper', names[(names.indexOf(shown) + 1) % names.length])
   }
   return (
     <BarMenu label="kwanho.dev menu" className="start-menu" trigger={<><img src="/icon.svg" alt="" width="22" height="22" /><span className="wordmark-name" translate="no">kwanho<span className="wordmark-domain">.dev</span></span></>}>

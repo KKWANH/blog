@@ -1,15 +1,20 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Monitor } from 'lucide-react'
 import { BarMenu } from '@/components/desktop/bar-menu'
-import { currentDisplay, looks, petNames, setDisplay, wallpaperImage, wallpapers, type DisplaySetting } from '@/lib/display'
+import { currentDisplay, followSky, looks, petNames, setDisplay, wallpaperImage, wallpapers, type DisplaySetting } from '@/lib/display'
 import { PetPicture } from '@/components/desktop/pet-picture'
 import { MotionControl } from '@/components/motion-provider'
 import { StatisticsPreference } from '@/components/visit-statistics'
 
 /** Look, wallpaper and pet. Kept in this browser; lib/display.ts applies them before the first paint. */
 export function DisplaySettings() {
+  useEffect(() => {
+    const timer = setInterval(followSky, 60_000)
+    document.addEventListener('visibilitychange', followSky)
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', followSky) }
+  }, [])
   return <BarMenu label="Display settings" className="display-settings" trigger={<Monitor aria-hidden="true" />}>{() => <Settings />}</BarMenu>
 }
 
@@ -27,7 +32,7 @@ function Settings() {
       <fieldset>
         <legend>Wallpaper</legend>
         <div className="display-wallpapers">
-          {wallpapers.map(([value, label]) => <label key={value}><input type="radio" name="wallpaper" checked={chosen.wallpaper === value} onChange={() => choose('wallpaper', value)} /><i style={{ backgroundImage: wallpaperImage(value) }} aria-hidden="true" />{label}</label>)}
+          {wallpapers.map(([value, label]) => <label key={value}><input type="radio" name="wallpaper" checked={chosen.wallpaper === value} onChange={() => choose('wallpaper', value)} />{value === 'auto' ? <i className="sky-preview" aria-hidden="true">{['day', 'sunset', 'night'].map((scene) => <b key={scene} style={{ backgroundImage: wallpaperImage(scene) }} />)}</i> : <i style={{ backgroundImage: wallpaperImage(value) }} aria-hidden="true" />}{label}</label>)}
         </div>
       </fieldset>
       <fieldset>

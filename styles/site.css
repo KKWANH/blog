@@ -91,8 +91,8 @@ html {
 @media (max-width: 1440px) and (max-height: 810px) and (min-resolution: 2dppx) { html { --paper-scale: 1.5; } }
 @media (min-width: 1921px), (min-height: 1081px) { html { --paper-scale: 3; } }
 @media (min-width: 2881px), (min-height: 1621px) { html { --paper-scale: 4; } }
-html[data-wallpaper="sunset"] { --desk: #4b3b7c; --scene: url('/wallpapers/sunset.png'); }
-html[data-wallpaper="night"] { --desk: #0d1030; --scene: url('/wallpapers/night.png'); }
+html:is([data-wallpaper="sunset"], [data-sky="sunset"]:is([data-wallpaper="auto"], :not([data-wallpaper]))) { --desk: #4b3b7c; --scene: url('/wallpapers/sunset.png'); }
+html:is([data-wallpaper="night"], [data-sky="night"]:is([data-wallpaper="auto"], :not([data-wallpaper]))) { --desk: #0d1030; --scene: url('/wallpapers/night.png'); }
 html[data-wallpaper="snow"] { --desk: #8fa9c8; --scene: url('/wallpapers/snow.png'); }
 html[data-wallpaper="sea"] { --desk: #3f9fd8; --scene: url('/wallpapers/sea.png'); }
 html[data-wallpaper="space"] { --desk: #0b0a1f; --scene: url('/wallpapers/space.png'); }
@@ -106,6 +106,8 @@ html:is([data-wallpaper="snow"], [data-wallpaper="confetti"], [data-wallpaper="m
 /* The page itself never scrolls: Home and every window scroll inside, so bars stay where they are. */
 .desk-page { position: relative; isolation: isolate; display: flow-root; height: 100dvh; overflow: clip; }
 .desk-page::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--wallpaper); background-color: var(--desk); image-rendering: pixelated; }
+/* "Time of day": the next light over the present one, on the same pixels. */
+html:is([data-wallpaper="auto"], :not([data-wallpaper])) .desk-page::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--sky-next, none) 50% 100% / calc(960px * var(--paper-scale)) auto no-repeat; opacity: var(--sky-mix, 0); image-rendering: pixelated; }
 .desk {
   position: relative; isolation: isolate; box-sizing: border-box; height: 100%; overflow: hidden auto; outline: none; scrollbar-width: none !important; padding: calc(60px * var(--ui)) max(24px, (100% - 1192px * var(--ui)) / 2) calc(var(--taskbar) + 28px);
   display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) calc(var(--icons, 208px) * var(--ui)); grid-template-rows: minmax(calc(268px * var(--ui)), auto) minmax(calc(246px * var(--ui)), auto) 1fr; gap: calc(20px * var(--ui)); align-items: start;
@@ -167,6 +169,8 @@ html[data-window="full"] .page-window > :is(.desk-bar, .window-body), .desk-wind
 .display-settings label:has(:checked) { border-color: var(--foreground); box-shadow: inset 0 0 0 1px var(--foreground); font-weight: 600; }
 .display-settings label:has(:focus-visible) { outline: 2px solid var(--warm-accent); outline-offset: 2px; }
 .display-wallpapers label { flex-direction: column; justify-content: flex-start; gap: 3px; padding: 5px 5px 6px; font-size: .78rem; }
+.display-wallpapers .sky-preview { display: flex; overflow: hidden; }
+.sky-preview b { flex: 1; background: 60% 100% / auto 100% no-repeat; }
 .display-wallpapers i { width: 100%; height: 46px; border-radius: 3px; background: #f4f5f7 50% 100% / cover no-repeat; }
 
 /* Home */
@@ -392,7 +396,7 @@ html[data-motion="on"] .translate-notice i { animation: translate-bar 500ms line
 /* On paper a page is only its text: no wallpaper, window or menus. */
 @media print {
   .desk-page, .page-window.page-window, .window-body, .desk { display: block !important; width: auto !important; height: auto !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; overflow: visible !important; }
-  .desk-page::before, .page-window > .desk-bar, .bar-buttons, .desk-pet, .desk-icons, .translate-notice, .notes-side, .notes-tabs, .notes-menu, .note-toc { display: none !important; }
+  .desk-page::before, .desk-page::after, .page-window > .desk-bar, .bar-buttons, .desk-pet, .desk-icons, .translate-notice, .notes-side, .notes-tabs, .notes-menu, .note-toc { display: none !important; }
   .notes-frame, .note-page { display: block !important; padding: 0 !important; }
 }
 @media (max-width: 700px) {

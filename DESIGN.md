@@ -20,7 +20,7 @@ One theme, white. Tokens live in `app/globals.css`; take colours from them by ro
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Ground | `--background` | `#FFFFFF` (the globe uses `#F4F5F7`; the desktop shows a wallpaper, Day by default) |
+| Ground | `--background` | `#FFFFFF` (the globe uses `#F4F5F7`; the desktop shows a wallpaper, Day, Sunset or Night by the visitor's clock by default) |
 | Ink, primary buttons, pressed controls | `--foreground` | `#17191C` |
 | Secondary ink | `--muted-foreground` | `#5D636B` |
 | Rule | `--border` | `#DCDFE3` |
