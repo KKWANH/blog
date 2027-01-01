@@ -38,12 +38,12 @@ export function Bars({ dim, visits, chosen, choose }: { dim: string; visits: Vis
   const [all, setAll] = useState(false), counts = new Map<string, number>()
   for (const visit of visits) for (const value of reads[dim](visit)) counts.set(value, (counts.get(value) ?? 0) + 1)
   const rows = [...counts].sort((a, b) => b[1] - a[1]), most = Math.max(1, rows[0]?.[1] ?? 1)
-  if (!rows.length) return <p className="ad-empty">Nothing here in this selection.</p>
-  return <><ul className="ad-bars">{rows.slice(0, all ? 60 : 8).map(([value, count]) => <li key={value}><button type="button" aria-pressed={chosen === value} onClick={() => choose(dim, value)}><i style={{ width: `${count / most * 100}%` }} aria-hidden="true" /><span>{show(dim, value)}</span><b>{count}</b><small>{Math.round(count / visits.length * 100)}%</small></button></li>)}</ul>{rows.length > 8 ? <button type="button" className="ad-more" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${rows.length}`}</button> : null}</>
+  if (!rows.length) return <p className="board-empty">Nothing here in this selection.</p>
+  return <><ul className="board-bars">{rows.slice(0, all ? 60 : 8).map(([value, count]) => <li key={value}><button type="button" aria-pressed={chosen === value} onClick={() => choose(dim, value)}><i style={{ width: `${count / most * 100}%` }} aria-hidden="true" /><span>{show(dim, value)}</span><b>{count}</b><small>{Math.round(count / visits.length * 100)}%</small></button></li>)}</ul>{rows.length > 8 ? <button type="button" className="board-more" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${rows.length}`}</button> : null}</>
 }
 function Tabs({ dims, visits, filters, choose }: { dims: Array<[string, string]>; visits: (without: string) => Visit[]; filters: Filters; choose: (dim: string, value: string) => void }) {
   const [dim, setDim] = useState(dims[0][0])
-  return <><div className="ad-choice" role="group" aria-label="Choose a list">{dims.map(([value, label]) => <button key={value} type="button" aria-pressed={dim === value} onClick={() => setDim(value)}>{label}</button>)}</div><Bars key={dim} dim={dim} visits={visits(dim)} chosen={filters[dim]} choose={choose} /></>
+  return <><div className="board-choice" role="group" aria-label="Choose a list">{dims.map(([value, label]) => <button key={value} type="button" aria-pressed={dim === value} onClick={() => setDim(value)}>{label}</button>)}</div><Bars key={dim} dim={dim} visits={visits(dim)} chosen={filters[dim]} choose={choose} /></>
 }
 
 function Pages({ visits, chosen, choose }: { visits: Visit[]; chosen?: string; choose: (dim: string, value: string) => void }) {
@@ -54,13 +54,13 @@ function Pages({ visits, chosen, choose }: { visits: Visit[]; chosen?: string; c
     rows.set(step.p, row)
   })
   const list = [...rows].map(([path, row]) => ({ path, views: row.views, time: middle(row.times), depth: middle(row.depths), left: row.left / row.views * 100 })).sort((a, b) => b[sort] - a[sort]).slice(0, 14), most = Math.max(1, ...list.map((row) => row.views))
-  if (!list.length) return <p className="ad-empty">No pages in this selection.</p>
+  if (!list.length) return <p className="board-empty">No pages in this selection.</p>
   return (
-    <div className="ad-scroll"><table className="ad-pages">
+    <div className="board-scroll"><table className="board-pages">
       <thead><tr><th>Page</th>{([['views', 'Views'], ['time', 'Time'], ['depth', 'Read to'], ['left', 'Left here']] as const).map(([key, label]) => <th key={key} aria-sort={sort === key ? 'descending' : undefined}><button type="button" onClick={() => setSort(key)}>{label}</button></th>)}</tr></thead>
       <tbody>{list.map((row) => <tr key={row.path} data-chosen={chosen === row.path}>
         <td><button type="button" aria-pressed={chosen === row.path} title={row.path} onClick={() => choose('page', row.path)}><i style={{ width: `${row.views / most * 100}%` }} aria-hidden="true" /><span>{pageName(row.path)}</span></button></td>
-        <td>{row.views}</td><td>{row.time ? length(row.time) : 'None'}</td><td><span className="ad-depth" aria-hidden="true"><i style={{ height: `${row.depth}%` }} /></span>{Math.round(row.depth)}%</td><td>{Math.round(row.left)}%</td>
+        <td>{row.views}</td><td>{row.time ? length(row.time) : 'None'}</td><td><span className="board-depth" aria-hidden="true"><i style={{ height: `${row.depth}%` }} /></span>{Math.round(row.depth)}%</td><td>{Math.round(row.left)}%</td>
       </tr>)}</tbody>
     </table></div>
   )
@@ -71,17 +71,17 @@ export function VisitRow({ visit, now, open, toggle }: { visit: Visit; now: numb
   const total = seconds(visit), here = now - visit.end < 300_000
   const story = [...visit.steps.map((step) => ({ t: step.t, page: true as const, step })), ...visit.acts.map((act) => ({ t: act.t, page: false as const, act }))].sort((a, b) => a.t - b.t)
   return (
-    <li className="ad-visit">
+    <li className="board-visit">
       <button type="button" aria-expanded={open} onClick={toggle}>
         <ChevronRight aria-hidden="true" />
-        <span className="ad-who"><strong>{nickname(visit.id)}</strong>{here ? <em>Now</em> : null}<small>{new Date(visit.start).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}, {clock(visit.start)}</small></span>
-        <span className="ad-where">{flag(visit.country)} {visit.city || countryName(visit.country)}<small>{visit.device}, {visit.browser}</small></span>
-        <span className="ad-from">{sourceName(visit)}<small>{languageName(visit.language || 'zz')}</small></span>
-        <span className="ad-trip">
-          <span className="ad-strip" aria-hidden="true">{visit.steps.map((step, index) => <i key={index} title={`${pageName(step.p)}, ${length(step.s)}`} style={{ flexGrow: Math.max(1, step.s), background: tones[index % 4] }} />)}</span>
+        <span className="board-who"><strong>{nickname(visit.id)}</strong>{here ? <em>Now</em> : null}<small>{new Date(visit.start).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}, {clock(visit.start)}</small></span>
+        <span className="board-where">{flag(visit.country)} {visit.city || countryName(visit.country)}<small>{visit.device}, {visit.browser}</small></span>
+        <span className="board-from">{sourceName(visit)}<small>{languageName(visit.language || 'zz')}</small></span>
+        <span className="board-trip">
+          <span className="board-strip" aria-hidden="true">{visit.steps.map((step, index) => <i key={index} title={`${pageName(step.p)}, ${length(step.s)}`} style={{ flexGrow: Math.max(1, step.s), background: tones[index % 4] }} />)}</span>
           <small>{visit.steps.map((step) => pageName(step.p)).slice(0, 4).join(', ')}{visit.steps.length > 4 ? ` and ${visit.steps.length - 4} more` : ''}</small>
         </span>
-        <span className="ad-total">{total ? length(total) : 'Under 1 s'}{visit.acts.some((act) => isGoal(act.a)) ? <small>{visit.acts.filter((act) => isGoal(act.a)).length} pressed</small> : null}</span>
+        <span className="board-total">{total ? length(total) : 'Under 1 s'}{visit.acts.some((act) => isGoal(act.a)) ? <small>{visit.acts.filter((act) => isGoal(act.a)).length} pressed</small> : null}</span>
       </button>
       {open ? <ol>{story.map((one, index) => <li key={index} data-act={!one.page}><time>{clock(one.t, true)}</time>{one.page ? <><strong>{pageName(one.step.p)}</strong><span>{one.step.s ? `${length(one.step.s)}, read to ${one.step.y}%` : 'Left at once'}</span></> : <><strong>{actName(one.act.a)}</strong><span>on {pageName(one.act.p)}</span></>}</li>)}<li data-act="end"><time>{clock(visit.end, true)}</time><strong>{here ? 'Last sign of life' : 'Left'}</strong></li></ol> : null}
     </li>
@@ -92,13 +92,13 @@ function LinkMaker({ choose, known }: { choose: (value: string) => void; known: 
   const [name, setName] = useState(''), [page, setPage] = useState('/'), [copied, setCopied] = useState(false)
   const via = name.toLowerCase().trim().replace(/[^a-z0-9_-]+/g, '-').replace(/^-|-$/g, '').slice(0, 32), link = `https://www.kwanho.dev${page === '/' ? '/' : page}?via=${via || 'name'}`
   return (
-    <div className="ad-link">
+    <div className="board-link">
       <p>Give each post, CV or business card its own link and you will see which one brought people. Use the name of the place, not of a person: everyone can read it in the address.</p>
       <label>For<input value={name} maxLength={40} placeholder="linkedin-new-year" onChange={(event) => { setName(event.target.value); setCopied(false) }} /></label>
       <label>Opens<select value={page} onChange={(event) => { setPage(event.target.value); setCopied(false) }}><option value="/">Home</option><option value="/cv">CV</option><option value="/about">About</option><option value="/notes">Notes</option></select></label>
       <output>{link}</output>
       <button type="button" className="action-button action-primary" disabled={!via} onClick={() => void navigator.clipboard.writeText(link).then(() => setCopied(true), () => {})}>{copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? 'Copied' : 'Copy link'}</button>
-      {known.length ? <p className="ad-known">Used so far: {known.map((one) => <button key={one} type="button" onClick={() => choose(`Link: ${one}`)}>{one}</button>)}</p> : null}
+      {known.length ? <p className="board-known">Used so far: {known.map((one) => <button key={one} type="button" onClick={() => choose(`Link: ${one}`)}>{one}</button>)}</p> : null}
     </div>
   )
 }
@@ -107,9 +107,9 @@ export type VisitData = { visits: Visit[]; now: number; collecting: boolean }
 export const figures = (list: Visit[]) => ({ visits: list.length, pages: list.length ? list.reduce((sum, one) => sum + one.steps.length, 0) / list.length : 0, time: middle(list.map(seconds)), one: list.length ? list.filter((one) => one.steps.length === 1).length / list.length * 100 : 0, goals: list.filter((one) => one.acts.some((act) => isGoal(act.a)) || one.steps.some((step) => step.p === '/cv')).length })
 export function LiveNow({ data, go }: { data: VisitData; go: (id: string) => void }) {
   const live = data.visits.filter((one) => data.now - one.end < 300_000)
-  return <p className="ad-live" data-on={live.length > 0}>{live.length ? <>{live.length === 1 ? 'One visitor' : `${live.length} visitors`} in the last 5 minutes: {live.slice(0, 3).map((one) => <button key={one.id} type="button" onClick={() => go(one.id)}>{one.city || (one.country === 'ZZ' ? 'Someone' : countryName(one.country))} on {pageName(one.steps.at(-1)!.p)}</button>)}</> : 'Nobody here right now'}</p>
+  return <p className="board-live" data-on={live.length > 0}>{live.length ? <>{live.length === 1 ? 'One visitor' : `${live.length} visitors`} in the last 5 minutes: {live.slice(0, 3).map((one) => <button key={one.id} type="button" onClick={() => go(one.id)}>{one.city || (one.country === 'ZZ' ? 'Someone' : countryName(one.country))} on {pageName(one.steps.at(-1)!.p)}</button>)}</> : 'Nobody here right now'}</p>
 }
-export const NoVisits = () => <section className="ad-panel owner-first"><h2>No visits noted yet</h2><p>Single visits are noted since 1 January 2027; older days are under <Link prefetch={false} href="/admin/totals">Daily totals</Link>. Browsers in which you signed in are not counted. To try it, open the site on a phone that never signed in: the visit appears here within half a minute.</p></section>
+export const NoVisits = () => <section className="board-panel owner-first"><h2>No visits noted yet</h2><p>Single visits are noted since 1 January 2027; older days are under <Link prefetch={false} href="/admin/totals">Daily totals</Link>. Browsers in which you signed in are not counted. To try it, open the site on a phone that never signed in: the visit appears here within half a minute.</p></section>
 
 const ranges = [[1, 'Today'], [7, '7 days'], [30, '30 days'], [90, '90 days']] as const
 export function AdminVisits() {
@@ -141,7 +141,7 @@ export function AdminVisits() {
 
   const current = figures(visits), past = figures(before.filter((one) => pass(one, 'time'))), compare = !range && past.visits >= 5
   const change = (a: number, b: number, was: string, unit = '%') => { if (!compare || !b) return null; const by = unit === '%' ? (a - b) / b * 100 : a - b; return `${by >= 0 ? '+' : ''}${Math.round(by)}${unit}, was ${was}` }
-  if (!data.visits.length) return <div className="ad">{!data.collecting ? <p className="admin-notice">Collection is off.</p> : null}<NoVisits /><section className="ad-panel"><header><h2>Make a named link</h2></header><LinkMaker known={[]} choose={() => {}} /></section></div>
+  if (!data.visits.length) return <div className="board">{!data.collecting ? <p className="admin-notice">Collection is off.</p> : null}<NoVisits /><section className="board-panel"><header><h2>Make a named link</h2></header><LinkMaker known={[]} choose={() => {}} /></section></div>
 
   const showVisit = (id: string) => { setFilters({}); setRange(null); setOpen(id); setTimeout(() => document.getElementById('visit-list')?.scrollIntoView({ block: 'start' })) }
   const active = Object.entries(filters), known = [...new Set(data.visits.map((one) => one.via).filter(Boolean))]
@@ -150,35 +150,35 @@ export function AdminVisits() {
     ['Left after one page', `${Math.round(current.one)}%`, change(current.one, past.one, `${Math.round(past.one)}%`, ' points')], ['Opened the CV or made contact', String(current.goals), current.visits ? `${Math.round(current.goals / current.visits * 100)}% of visits` : null],
   ]
   return (
-    <div className="ad">
-      <div className="ad-bar">
-        <div className="ad-choice" role="group" aria-label="Period">{ranges.map(([value, label]) => <button key={value} type="button" aria-pressed={days === value} onClick={() => { setDays(value); setRange(null) }}>{label}</button>)}</div>
+    <div className="board">
+      <div className="board-bar">
+        <div className="board-choice" role="group" aria-label="Period">{ranges.map(([value, label]) => <button key={value} type="button" aria-pressed={days === value} onClick={() => { setDays(value); setRange(null) }}>{label}</button>)}</div>
         <LiveNow data={data} go={showVisit} />
       </div>
-      {active.length || range ? <div className="ad-filters" role="status"><span>Only visits</span>{active.map(([dim, value]) => <button key={dim} type="button" onClick={() => choose(dim, value)}><small>{dimName[dim]}</small>{show(dim, value)}<X aria-label="Remove" /></button>)}{range ? <button type="button" onClick={() => setRange(null)}><small>Time</small>{new Date(range[0]).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} to {new Date(range[1]).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}<X aria-label="Remove" /></button> : null}<button type="button" className="ad-more" onClick={() => { setFilters({}); setRange(null) }}>Clear all</button></div> : null}
+      {active.length || range ? <div className="board-filters" role="status"><span>Only visits</span>{active.map(([dim, value]) => <button key={dim} type="button" onClick={() => choose(dim, value)}><small>{dimName[dim]}</small>{show(dim, value)}<X aria-label="Remove" /></button>)}{range ? <button type="button" onClick={() => setRange(null)}><small>Time</small>{new Date(range[0]).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} to {new Date(range[1]).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}<X aria-label="Remove" /></button> : null}<button type="button" className="board-more" onClick={() => { setFilters({}); setRange(null) }}>Clear all</button></div> : null}
       {error ? <p role="alert" className="admin-error">{error}</p> : null}
       {!data.collecting ? <p className="admin-notice">Collection is off.</p> : null}
 
-      <dl className="ad-cards">{cards.map(([label, value, note]) => <div key={label}><dt>{label}</dt><dd>{value}</dd>{note ? <small>{note}</small> : null}</div>)}</dl>
-      {compare ? <p className="ad-note">Compared with the {days === 1 ? 'day' : `${days} days`} before.</p> : null}
-      <section className="ad-panel"><header><h2>Visits over time</h2><p>Press a bar or drag across several. Everything below follows.</p></header><Timeline all={inRange} shown={pick('time')} from={from} to={days === 1 ? to : Math.max(to, from + HOUR)} chosen={range} choose={setRange} /></section>
-      <section className="ad-panel"><header><h2>Paths through the site</h2><p>Point at a page to follow the people who opened it. Press to keep only them.</p></header><Flow visits={visits} source={sourceName} title={pageName} chosen={filters} choose={(column, value) => choose(`step${column}`, value)} /></section>
-      <div className="ad-two ad-wide-first">
-        <section className="ad-panel"><header><h2>Where they were</h2></header><WorldMap visits={inRange.filter((one) => pass(one, 'city') )} chosen={filters.city ?? filters.country ?? null} choose={choose} /></section>
-        <section className="ad-panel"><header><h2>Places</h2></header><Tabs dims={[['country', 'Countries'], ['city', 'Towns'], ['language', 'Languages']]} visits={pick} filters={filters} choose={choose} /></section>
+      <dl className="board-cards">{cards.map(([label, value, note]) => <div key={label}><dt>{label}</dt><dd>{value}</dd>{note ? <small>{note}</small> : null}</div>)}</dl>
+      {compare ? <p className="board-note">Compared with the {days === 1 ? 'day' : `${days} days`} before.</p> : null}
+      <section className="board-panel"><header><h2>Visits over time</h2><p>Press a bar or drag across several. Everything below follows.</p></header><Timeline all={inRange} shown={pick('time')} from={from} to={days === 1 ? to : Math.max(to, from + HOUR)} chosen={range} choose={setRange} /></section>
+      <section className="board-panel"><header><h2>Paths through the site</h2><p>Point at a page to follow the people who opened it. Press to keep only them.</p></header><Flow visits={visits} source={sourceName} title={pageName} chosen={filters} choose={(column, value) => choose(`step${column}`, value)} /></section>
+      <div className="board-two board-wide-first">
+        <section className="board-panel"><header><h2>Where they were</h2></header><WorldMap visits={inRange.filter((one) => pass(one, 'city') )} chosen={filters.city ?? filters.country ?? null} choose={choose} /></section>
+        <section className="board-panel"><header><h2>Places</h2></header><Tabs dims={[['country', 'Countries'], ['city', 'Towns'], ['language', 'Languages']]} visits={pick} filters={filters} choose={choose} /></section>
       </div>
-      <div className="ad-two">
-        <section className="ad-panel"><header><h2>How they came, what they did</h2></header><Tabs dims={[['source', 'Came from'], ['act', 'Pressed']]} visits={pick} filters={filters} choose={choose} /></section>
-        <section className="ad-panel"><header><h2>What they used</h2></header><Tabs dims={[['device', 'Device'], ['browser', 'Browser'], ['os', 'System']]} visits={pick} filters={filters} choose={choose} /></section>
+      <div className="board-two">
+        <section className="board-panel"><header><h2>How they came, what they did</h2></header><Tabs dims={[['source', 'Came from'], ['act', 'Pressed']]} visits={pick} filters={filters} choose={choose} /></section>
+        <section className="board-panel"><header><h2>What they used</h2></header><Tabs dims={[['device', 'Device'], ['browser', 'Browser'], ['os', 'System']]} visits={pick} filters={filters} choose={choose} /></section>
       </div>
-      <section className="ad-panel"><header><h2>Pages</h2><p>Press a heading to sort. Time and depth are the middle value.</p></header><Pages visits={pick('page')} chosen={filters.page} choose={choose} /></section>
-      <div className="ad-two">
-        <section className="ad-panel"><header><h2>When they come</h2><p>In this computer’s time.</p></header><WeekHours visits={pick('hour')} chosen={filters.hour ?? null} choose={(value) => choose('hour', value)} /></section>
-        <section className="ad-panel"><header><h2>Make a named link</h2></header><LinkMaker known={known} choose={(value) => choose('source', value)} /></section>
+      <section className="board-panel"><header><h2>Pages</h2><p>Press a heading to sort. Time and depth are the middle value.</p></header><Pages visits={pick('page')} chosen={filters.page} choose={choose} /></section>
+      <div className="board-two">
+        <section className="board-panel"><header><h2>When they come</h2><p>In this computer’s time.</p></header><WeekHours visits={pick('hour')} chosen={filters.hour ?? null} choose={(value) => choose('hour', value)} /></section>
+        <section className="board-panel"><header><h2>Make a named link</h2></header><LinkMaker known={known} choose={(value) => choose('source', value)} /></section>
       </div>
-      <section className="ad-panel" id="visit-list"><header><h2>Every visit</h2><p>{visits.length === inRange.length ? `${visits.length} in this period` : `${visits.length} of ${inRange.length}`}. The names are made up to tell them apart.</p></header>
-        <ul className="ad-visits">{visits.slice(0, most).map((one) => <VisitRow key={one.id} visit={one} now={now} open={open === one.id} toggle={() => setOpen(open === one.id ? null : one.id)} />)}</ul>
-        {visits.length > most ? <button type="button" className="ad-more" onClick={() => setMost(most + 40)}>Show more</button> : null}
+      <section className="board-panel" id="visit-list"><header><h2>Every visit</h2><p>{visits.length === inRange.length ? `${visits.length} in this period` : `${visits.length} of ${inRange.length}`}. The names are made up to tell them apart.</p></header>
+        <ul className="board-visits">{visits.slice(0, most).map((one) => <VisitRow key={one.id} visit={one} now={now} open={open === one.id} toggle={() => setOpen(open === one.id ? null : one.id)} />)}</ul>
+        {visits.length > most ? <button type="button" className="board-more" onClick={() => setMost(most + 40)}>Show more</button> : null}
       </section>
       <p className="admin-muted">Places come from the network address and are rough; the address itself is not kept. Robots, your own devices, browsers that ask not to be followed and people who declined are not in here.</p>
     </div>

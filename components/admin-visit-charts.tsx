@@ -28,24 +28,24 @@ export function Timeline({ all, shown, from, to, chosen, choose }: { all: Visit[
   const some = step === DAY || step === HOUR ? 1 : 4, every = Math.ceil(64 / each / some) * some, tick = (bin: number) => new Date(from + bin * step).toLocaleString('en-GB', step === HOUR ? { hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short' })
   const pick = (a: number, b: number) => choose([from + a * step, from + (b + 1) * step])
   return (
-    <div ref={box} className="ad-chart">
+    <div ref={box} className="board-chart">
       <svg width={width} height={height} role="group" aria-label="Visits over time"
         onMouseDown={(event) => event.preventDefault()}
         onPointerDown={(event) => { if (event.button) return; event.currentTarget.setPointerCapture(event.pointerId); setDrag([at(event), at(event)]) }}
         onPointerMove={(event) => { setOver(at(event)); if (drag) setDrag([drag[0], at(event)]) }} onPointerLeave={() => setOver(null)} onPointerCancel={() => setDrag(null)}
         onPointerUp={() => { if (!drag) return; const [a, b] = [Math.min(...drag), Math.max(...drag)]; setDrag(null); if (range && chosen && a === b && Math.floor((chosen[0] - from) / step) === a && chosen[1] - chosen[0] === step) choose(null); else pick(a, b) }}>
-        {[0, .5, 1].map((part) => <g key={part}><line className="ad-line" x1={left} x2={width} y1={y(top * part)} y2={y(top * part)} /><text x={left - 7} y={y(top * part) + 4} textAnchor="end">{Math.round(top * part)}</text></g>)}
-        {range ? <rect className="ad-brush" x={left + range[0] * each} y={4} width={(range[1] - range[0] + 1) * each} height={base - 4} rx={4} /> : null}
+        {[0, .5, 1].map((part) => <g key={part}><line className="board-line" x1={left} x2={width} y1={y(top * part)} y2={y(top * part)} /><text x={left - 7} y={y(top * part) + 4} textAnchor="end">{Math.round(top * part)}</text></g>)}
+        {range ? <rect className="board-brush" x={left + range[0] * each} y={4} width={(range[1] - range[0] + 1) * each} height={base - 4} rx={4} /> : null}
         {back.map((value, bin) => {
           const x = left + bin * each + Math.min(2, each * .12), wide = Math.max(1, each - Math.min(4, each * .24))
           return <g key={bin} tabIndex={value ? 0 : -1} role="button" aria-label={`${name(bin)}, ${plural(value)}`} onFocus={() => setOver(bin)} onBlur={() => setOver(null)} onKeyDown={press(() => pick(bin, bin))}>
-            {value ? <rect className="ad-faint" x={x} y={y(value)} width={wide} height={base - y(value)} rx={Math.min(3, wide / 3)} /> : null}
-            {front[bin] ? <rect className="ad-mark" data-over={over === bin} x={x} y={y(front[bin])} width={wide} height={base - y(front[bin])} rx={Math.min(3, wide / 3)} /> : null}
+            {value ? <rect className="board-faint" x={x} y={y(value)} width={wide} height={base - y(value)} rx={Math.min(3, wide / 3)} /> : null}
+            {front[bin] ? <rect className="board-mark" data-over={over === bin} x={x} y={y(front[bin])} width={wide} height={base - y(front[bin])} rx={Math.min(3, wide / 3)} /> : null}
             {bin % every === 0 && left + bin * each + 44 < width ? <text x={x} y={height - 7}>{tick(bin)}</text> : null}
           </g>
         })}
       </svg>
-      {over !== null ? <p className="ad-tip" style={{ left: Math.min(width - 90, Math.max(90, left + (over + .5) * each)) }}><strong>{name(over)}</strong>{plural(front[over])}{front[over] !== back[over] ? ` of ${back[over]}` : ''}</p> : null}
+      {over !== null ? <p className="board-tip" style={{ left: Math.min(width - 90, Math.max(90, left + (over + .5) * each)) }}><strong>{name(over)}</strong>{plural(front[over])}{front[over] !== back[over] ? ` of ${back[over]}` : ''}</p> : null}
     </div>
   )
 }
@@ -89,8 +89,8 @@ export function WorldMap({ visits, chosen, choose }: { visits: Visit[]; chosen: 
   const across = (degrees: number) => (degrees - west + x) * scale * narrow
   const seen = new Set(visits.map((one) => other[one.country] ?? countryName(one.country))), most = Math.max(1, ...places.map((one) => one.count)), lost = places.filter((one) => !one.at).reduce((sum, one) => sum + one.count, 0)
   return (
-    <div ref={box} className="ad-chart ad-map">
-      <div className="ad-choice" role="group" aria-label="Part of the map">{(Object.keys(views) as Array<keyof typeof views>).map((name) => <button key={name} type="button" aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}</div>
+    <div ref={box} className="board-chart board-map">
+      <div className="board-choice" role="group" aria-label="Part of the map">{(Object.keys(views) as Array<keyof typeof views>).map((name) => <button key={name} type="button" aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}</div>
       <svg width={width} height={tall} role="group" aria-label="Where visitors were">
         <g transform={`scale(${scale * narrow} ${scale}) translate(${-west + x} ${north + y})`}>{land.map((one, index) => <path key={index} d={one.path} data-seen={seen.has(one.name)} />)}</g>
         {places.filter((one) => one.at).map((one) => {
@@ -98,8 +98,8 @@ export function WorldMap({ visits, chosen, choose }: { visits: Visit[]; chosen: 
           return <circle key={one.key} cx={cx} cy={cy} r={5 + Math.sqrt(one.count / most) * Math.min(13, width / 50)} data-chosen={chosen === one.value} tabIndex={0} role="button" aria-label={`${one.label}, ${plural(one.count)}`} onClick={pick} onKeyDown={press(pick)} onPointerEnter={() => setOver(one)} onPointerLeave={() => setOver(null)} onFocus={() => setOver(one)} onBlur={() => setOver(null)} />
         })}
       </svg>
-      {over?.at ? <p className="ad-tip" style={{ left: Math.min(width - 90, Math.max(90, across(over.at[0]))), top: Math.max(0, (north - over.at[1] + y) * scale - 66) }}><strong>{over.label}</strong>{plural(over.count)}</p> : null}
-      {lost ? <p className="ad-note">{plural(lost)} without a known place.</p> : null}
+      {over?.at ? <p className="board-tip" style={{ left: Math.min(width - 90, Math.max(90, across(over.at[0]))), top: Math.max(0, (north - over.at[1] + y) * scale - 66) }}><strong>{over.label}</strong>{plural(over.count)}</p> : null}
+      {lost ? <p className="board-note">{plural(lost)} without a known place.</p> : null}
     </div>
   )
 }
@@ -136,20 +136,20 @@ export function Flow({ visits, source, title, chosen, choose }: { visits: Visit[
       return { ...link, thick, y1: link.from.y + a, y2: link.to.y + b }
     })
   }, [routes, nodeOf])
-  if (!visits.length) return <p className="ad-empty" ref={box as never}>No visits in this selection.</p>
+  if (!visits.length) return <p className="board-empty" ref={box as never}>No visits in this selection.</p>
   return (
-    <div ref={box} className="ad-chart ad-flow" data-over={Boolean(over)}>
+    <div ref={box} className="board-chart board-flow" data-over={Boolean(over)}>
       <svg width={width} height={tall} role="group" aria-label="Paths through the site">
-        {Array.from({ length: columns }, (_, column) => <text key={column} className="ad-head-text" x={x(column)} y={12}>{column === 0 ? 'Came from' : column === 1 ? 'First page' : column === 2 ? 'Second' : column === 3 ? 'Third' : 'Fourth'}</text>)}
+        {Array.from({ length: columns }, (_, column) => <text key={column} className="board-head-text" x={x(column)} y={12}>{column === 0 ? 'Came from' : column === 1 ? 'First page' : column === 2 ? 'Second' : column === 3 ? 'Third' : 'Fourth'}</text>)}
         {links.map((link) => {
           const x1 = x(link.from.column) + bar, x2 = x(link.to.column), mid = (x1 + x2) / 2, part = over ? link.ids.filter((id) => over.ids.has(id)).length / link.ids.length : 0
           const ribbon = (size: number) => { const a = link.thick * size, b = link.thick * size; return `M${x1} ${link.y1}C${mid} ${link.y1} ${mid} ${link.y2} ${x2} ${link.y2}V${link.y2 + b}C${mid} ${link.y2 + b} ${mid} ${link.y1 + a} ${x1} ${link.y1 + a}Z` }
-          return <g key={`${link.from.id}>${link.to.id}`}><path d={ribbon(1)} /><title>{`${link.from.column ? title(link.from.label) : link.from.label} to ${title(link.to.label)}: ${plural(link.ids.length)}`}</title>{part ? <path className="ad-follow" d={ribbon(part)} /> : null}</g>
+          return <g key={`${link.from.id}>${link.to.id}`}><path d={ribbon(1)} /><title>{`${link.from.column ? title(link.from.label) : link.from.label} to ${title(link.to.label)}: ${plural(link.ids.length)}`}</title>{part ? <path className="board-follow" d={ribbon(part)} /> : null}</g>
         })}
         {nodes.map((node) => {
           const pick = () => { if (node.label !== 'Other') choose(node.column, node.label) }, name = node.column ? title(node.label) : node.label, share = over ? [...node.ids].filter((id) => over.ids.has(id)).length : node.ids.size, most = Math.floor(label / 7.4) - String(share).length - 1
-          return <g key={node.id} className="ad-node" data-chosen={chosen[`step${node.column}`] === node.label} data-off={!share} tabIndex={0} role="button" aria-label={`${name}, ${plural(node.ids.size)}`} onClick={pick} onKeyDown={press(pick)} onPointerEnter={() => setOver(node)} onPointerLeave={() => setOver(null)} onFocus={() => setOver(node)} onBlur={() => setOver(null)}>
-            <rect className="ad-hit" x={x(node.column) - 4} y={node.y - 5} width={label + 10} height={Math.max(20, node.height + 10)} />
+          return <g key={node.id} className="board-node" data-chosen={chosen[`step${node.column}`] === node.label} data-off={!share} tabIndex={0} role="button" aria-label={`${name}, ${plural(node.ids.size)}`} onClick={pick} onKeyDown={press(pick)} onPointerEnter={() => setOver(node)} onPointerLeave={() => setOver(null)} onFocus={() => setOver(node)} onBlur={() => setOver(null)}>
+            <rect className="board-hit" x={x(node.column) - 4} y={node.y - 5} width={label + 10} height={Math.max(20, node.height + 10)} />
             <rect x={x(node.column)} y={node.y} width={bar} height={node.height} rx={2} />
             <text x={x(node.column) + bar + 6} y={node.y + Math.max(5, node.height / 2) + 4}>{name.length > most ? `${name.slice(0, most - 1)}…` : name}<tspan dx={5}>{share}</tspan></text>
           </g>
@@ -167,7 +167,7 @@ export function WeekHours({ visits, chosen, choose }: { visits: Visit[]; chosen:
   for (const visit of visits) counts.set(weekHour(visit), (counts.get(weekHour(visit)) ?? 0) + 1)
   const most = Math.max(1, ...counts.values())
   return (
-    <div className="ad-hours" role="group" aria-label="Visits by weekday and hour">
+    <div className="board-hours" role="group" aria-label="Visits by weekday and hour">
       {weekdays.map((day) => [<span key={day}>{day}</span>, ...Array.from({ length: 24 }, (_, hour) => { const key = `${day} ${String(hour).padStart(2, '0')}:00`, value = counts.get(key) ?? 0; return <button key={key} type="button" disabled={!value} aria-pressed={chosen === key} aria-label={`${key}, ${plural(value)}`} title={`${key}: ${plural(value)}`} style={{ '--heat': value ? .18 + value / most * .82 : 0 } as never} onClick={() => choose(key)} /> })])}
       <span />{Array.from({ length: 24 }, (_, hour) => <small key={hour}>{hour % 6 ? '' : String(hour).padStart(2, '0')}</small>)}
     </div>

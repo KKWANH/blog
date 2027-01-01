@@ -61,7 +61,7 @@ export function AdminInsights({ report }: { report: AnalyticsReport }) {
   const scopeLabel = focusDate ? formatDate(focusDate) : `last ${report.days.length} days`
 
   return <div className="ai">
-    <dl className="ad-cards">
+    <dl className="board-cards">
       <Kpi label="Page views" hint={`${Math.round(totals.views / Math.max(1, scope.length))} a day`} value={totals.views} />
       <Kpi label="Arrivals" hint="Visits that began here" value={totals.entries} />
       <Kpi label="Pages an arrival" hint="On average" value={totals.entries ? +(totals.views / totals.entries).toFixed(1) : 0} />
@@ -69,7 +69,7 @@ export function AdminInsights({ report }: { report: AnalyticsReport }) {
       <Kpi label="Clicks" hint="CV, e-mail, contact, card, LinkedIn" value={totals.clicks} />
     </dl>
 
-    <section className="ad-panel ai-wide">
+    <section className="board-panel ai-wide">
       <header className="ai-head">
         <div><h2>Traffic over time</h2><p>Hover to read a day, click to filter every panel below to that day.</p></div>
         <div className="ai-legend" role="group" aria-label="Series">
@@ -96,7 +96,7 @@ export function AdminInsights({ report }: { report: AnalyticsReport }) {
     </div>
 
     <div className="ai-grid ai-grid-2">
-      <section className="ad-panel">
+      <section className="board-panel">
         <header className="ai-head">
           <div><h2>Time of day</h2><p>Page views per hour, {localTime ? 'Brussels time' : 'UTC'}.</p></div>
           <div className="ai-toggle" role="group" aria-label="Time zone">
@@ -109,7 +109,7 @@ export function AdminInsights({ report }: { report: AnalyticsReport }) {
       <WeekdayPanel days={scope} />
     </div>
 
-    <section className="ad-panel ai-wide">
+    <section className="board-panel ai-wide">
       <header className="ai-head"><div><h2>Paths through the site</h2><p>Which page people opened next.</p></div></header>
       {breakdown.flows.length ? <ol className="ai-flows">{breakdown.flows.slice(0, 12).map((flow) => <li key={`${flow.from}>${flow.to}`}>
         <code>{flow.from}</code><span aria-hidden="true">→</span><code>{flow.to}</code><strong>{flow.count}</strong>
@@ -171,7 +171,7 @@ function TrafficLines({ days, hidden, focusDate, onFocus }: { days: AnalyticsDay
 
 function BarPanel({ title, rows, empty, help }: { title: string; rows: Row[]; empty: string; help?: Record<string, string> }) {
   const total = Math.max(1, rows.reduce((value, row) => value + row.count, 0)), max = Math.max(1, ...rows.map((row) => row.count))
-  return <section className="ad-panel">
+  return <section className="board-panel">
     <header className="ai-head"><div><h2>{title}</h2></div></header>
     {rows.length ? <ul className="ai-bars">{rows.slice(0, 8).map((row) => <li key={row.name} title={help?.[row.name]}>
       <div><span>{row.name}</span><b>{row.count.toLocaleString()} <small>{Math.round((row.count / total) * 100)}%</small></b></div>
@@ -187,7 +187,7 @@ function SharePanel({ title, rows, empty }: { title: string; rows: Row[]; empty:
   const top = rows.slice(0, 3), rest = rows.slice(3).reduce((value, row) => value + row.count, 0)
   const parts = rest ? [...top, { name: 'Other', count: rest }] : top
   const total = Math.max(1, parts.reduce((value, row) => value + row.count, 0))
-  return <section className="ad-panel">
+  return <section className="board-panel">
     <header className="ai-head"><div><h2>{title}</h2></div></header>
     {parts.length ? <>
       <div className="ai-share" role="img" aria-label={parts.map((row) => `${row.name} ${Math.round((row.count / total) * 100)}%`).join(', ')}>
@@ -232,7 +232,7 @@ function WeekdayPanel({ days }: { days: AnalyticsDay[] }) {
   const totals = names.map(() => 0)
   for (const day of days) totals[(new Date(day.date + 'T12:00:00Z').getUTCDay() + 6) % 7] += day.views
   const max = Math.max(1, ...totals)
-  return <section className="ad-panel">
+  return <section className="board-panel">
     <header className="ai-head"><div><h2>Day of the week</h2><p>Page views per weekday in the selection.</p></div></header>
     <div className="ai-columns" role="img" aria-label={names.map((name, index) => `${name} ${totals[index]}`).join(', ')}>
       {names.map((name, index) => <div key={name} title={`${name}: ${totals[index]} page views`}>
@@ -255,7 +255,7 @@ function DataExplorer({ days }: { days: AnalyticsDay[] }) {
     const link = Object.assign(document.createElement('a'), { href: url, download: `kwanho-dev-traffic-${days[0]?.date}-${days.at(-1)?.date}.csv` })
     link.click(); URL.revokeObjectURL(url)
   }
-  return <section className="ad-panel ai-wide">
+  return <section className="board-panel ai-wide">
     <header className="ai-head">
       <div><h2>Daily data</h2><p>Every day in the range, newest first.</p></div>
       <div className="ai-toggle">

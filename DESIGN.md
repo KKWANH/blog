@@ -32,7 +32,7 @@ The accent marks the current page, the selected item and focus. It is never a la
 
 The map's stay levels are one ramp, `globePalette` in `components/travel/travel-types.ts`: pale yellow for a short visit to dark red for places lived in. Ocean, land and borders are the `colors` constant in `travel-globe.tsx`.
 
-`/admin` is a white window like every other page; there blue (`--ad-blue`) is a count and the accent marks what was chosen. Two things keep their own look: the business card (ivory cotton stock) and the CV sheet (white paper, ink, red section names). The photo viewer stays dark so the picture is the brightest thing on screen.
+`/admin` is a white window like every other page; there blue (`--board-blue`) is a count and the accent marks what was chosen. Two things keep their own look: the business card (ivory cotton stock) and the CV sheet (white paper, ink, red section names). The photo viewer stays dark so the picture is the brightest thing on screen.
 
 ## Composition
 

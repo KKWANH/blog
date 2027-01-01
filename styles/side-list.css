@@ -1,6 +1,8 @@
 /* The list beside a page: folders and notes in Notes, sections in About. */
 .notes-frame { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 48px; max-width: 1400px; margin: 0 auto; padding: 0 28px; }
 .notes-side { position: sticky; top: 0; align-self: start; max-height: calc(var(--window-height) / var(--ui) - 33px); overflow-y: auto; padding: 24px 0; font-size: 15px; }
+.notes-side :focus-visible { outline-offset: -2px; }
+.notes-side [data-current="true"] :focus-visible { outline-color: #fff; outline-offset: -4px; }
 .notes-menu { display: none; }
 .notes-side ul { list-style: none; margin: 0; padding: 0; }
 .notes-side ul ul { padding-left: 18px; }

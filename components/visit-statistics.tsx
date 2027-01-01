@@ -128,7 +128,7 @@ export function CookieConsentBanner() {
         <p>
           <strong>Visit statistics</strong> For each visit this site notes the pages you open and for how long, the town you are roughly in, your kind of device and the link you came by. No name, no IP address. May a cookie also count you when you come back? Decline and nothing more is noted.
         </p>
-        <div className="cookie-consent-actions">
+        <div className="privacy-answers">
           <button
             type="button"
             className="action-button action-primary"

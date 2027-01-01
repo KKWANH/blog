@@ -366,6 +366,14 @@ try {
       assert.ok(fs.existsSync(path.join(root, 'public', photo[key].slice(1))))
     }
   }
+  // Ad blockers hide whatever is called an ad, and the page then looks empty to its readers.
+  for (const folder of ['components', 'app', 'styles']) for (const file of fs.readdirSync(path.join(root, folder), { recursive: true })) {
+    if (!/\.(tsx|css)$/.test(file)) continue
+    const text = fs.readFileSync(path.join(root, folder, file), 'utf8')
+    const names = file.endsWith('.css') ? text.match(/[.#][a-z][\w-]*/g) ?? [] : [...text.matchAll(/(?:className|id)=(?:"([^"]*)"|\{([^}]*)\})/g)].flatMap((found) => (found[1] ?? found[2]).split(/[^\w-]+/))
+    for (const name of names) assert.doesNotMatch(name.replace(/^[.#]/, ''), /^(ads?|advert\w*|banner|sponsor\w*)(-|$)/, `${folder}/${file}: ad blockers hide "${name}"`)
+  }
+  console.log('class names: none that ad blockers hide')
   console.log('photography: manifest, unique IDs and local image references passed')
 } finally {
   fs.rmSync(fixtures, { recursive: true, force: true })

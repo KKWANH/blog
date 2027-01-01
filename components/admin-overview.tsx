@@ -36,7 +36,7 @@ const day = (at: number | string) => new Date(at).toLocaleDateString('en-GB', { 
 const moment = (at: number | string) => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 
 function Part<T>({ title, href, link, read, children }: { title: string; href: string; link: string; read: Read<T>; children: (data: T) => ReactNode }) {
-  return <section className="ad-panel"><header><h2>{title}</h2><Link prefetch={false} href={href}>{link}</Link></header>{read.data ? children(read.data) : <p className="ad-empty" role={read.error ? 'alert' : 'status'}>{read.error ? 'This could not be loaded. It is tried again every minute.' : 'Loading…'}</p>}</section>
+  return <section className="board-panel"><header><h2>{title}</h2><Link prefetch={false} href={href}>{link}</Link></header>{read.data ? children(read.data) : <p className="board-empty" role={read.error ? 'alert' : 'status'}>{read.error ? 'This could not be loaded. It is tried again every minute.' : 'Loading…'}</p>}</section>
 }
 
 export function AdminOverview() {
@@ -59,28 +59,28 @@ export function AdminOverview() {
   return (
     <>
       <div className="owner-title"><h1>Overview</h1>{data ? <LiveNow data={data} go={(id) => router.push(`/admin/visits?open=${id}`)} /> : null}</div>
-      <div className="ad">
-        {!data ? <p className="ad-empty" role={visits.error ? 'alert' : 'status'}>{visits.error ? 'Visits could not be loaded. They are tried again every half minute.' : 'Loading visits…'}</p> : !data.visits.length ? <NoVisits /> : <>
-          <dl className="ad-cards owner-cards">{cards.map(([label, value, note]) => <div key={label}><dt>{label}</dt><dd>{value}</dd><small>{note}</small></div>)}</dl>
-          <div className="ad-two ad-wide-first">
-            <section className="ad-panel"><header><h2>This week</h2><p>Press a bar to see those visits.</p></header><Timeline all={week.all} shown={week.all} from={week.from} to={week.to} chosen={null} choose={(range) => { if (range) router.push(`/admin/visits?from=${range[0]}&to=${range[1]}`) }} /></section>
-            <section className="ad-panel"><header><h2>Came from</h2></header><Bars dim="source" visits={week.all} choose={(_, value) => router.push(`/admin/visits?source=${encodeURIComponent(value)}`)} /></section>
+      <div className="board">
+        {!data ? <p className="board-empty" role={visits.error ? 'alert' : 'status'}>{visits.error ? 'Visits could not be loaded. They are tried again every half minute.' : 'Loading visits…'}</p> : !data.visits.length ? <NoVisits /> : <>
+          <dl className="board-cards owner-cards">{cards.map(([label, value, note]) => <div key={label}><dt>{label}</dt><dd>{value}</dd><small>{note}</small></div>)}</dl>
+          <div className="board-two board-wide-first">
+            <section className="board-panel"><header><h2>This week</h2><p>Press a bar to see those visits.</p></header><Timeline all={week.all} shown={week.all} from={week.from} to={week.to} chosen={null} choose={(range) => { if (range) router.push(`/admin/visits?from=${range[0]}&to=${range[1]}`) }} /></section>
+            <section className="board-panel"><header><h2>Came from</h2></header><Bars dim="source" visits={week.all} choose={(_, value) => router.push(`/admin/visits?source=${encodeURIComponent(value)}`)} /></section>
           </div>
-          <section className="ad-panel"><header><h2>Latest visits</h2><Link prefetch={false} href="/admin/visits">All visits</Link></header>
-            <ul className="ad-visits">{data.visits.slice(0, 5).map((one) => <VisitRow key={one.id} visit={one} now={now} open={open === one.id} toggle={() => setOpen(open === one.id ? null : one.id)} />)}</ul>
+          <section className="board-panel"><header><h2>Latest visits</h2><Link prefetch={false} href="/admin/visits">All visits</Link></header>
+            <ul className="board-visits">{data.visits.slice(0, 5).map((one) => <VisitRow key={one.id} visit={one} now={now} open={open === one.id} toggle={() => setOpen(open === one.id ? null : one.id)} />)}</ul>
           </section>
         </>}
-        <div className="ad-two">
+        <div className="board-two">
           <Part title="Writing" href="/notes/write" link="Write" read={notes}>{({ notes: list }) => list.length ? (
             <ul className="owner-rows" lang="ko">{list.slice(0, 5).map((note) => <li key={note.id}><Link prefetch={false} href={`/notes/write?id=${note.id}`}><strong>{note.title || '제목 없음'}</strong><span lang="en" data-state={note.href ? note.waiting ? 'waiting' : 'live' : 'draft'}>{note.href ? note.waiting ? 'Live, edited since' : 'Live' : 'Draft'}</span><time dateTime={new Date(note.changed).toISOString()} lang="en">{day(note.changed)}</time></Link></li>)}</ul>
-          ) : <p className="ad-empty">Nothing written on the site yet. Drafts you start under Write appear here.</p>}</Part>
+          ) : <p className="board-empty">Nothing written on the site yet. Drafts you start under Write appear here.</p>}</Part>
           <Part title="AI limits" href="/admin/ai" link="Details" read={ai}>{({ usage }) => usage ? (
             <ul className="owner-rows">{([['Claude', usage.claude.limits], ['Gemini', usage.gemini.limits]] as const).map(([name, limits]) => { const tool = readTool(limits, Date.now()); return <li key={name}><div><strong>{name}</strong><span data-advice={tool.advice}>{words[tool.advice]}</span><small>{tool.worst && tool.advice !== 'unknown' ? `${Math.round(tool.worst.left)}% left` : ''}</small></div></li> })}
               <li><div><strong>Local models</strong><span data-advice={usage.local.running ? 'go' : 'unknown'}>{usage.local.running ? 'No limit' : 'Not running'}</span><small /></div></li>
-              <li className="ad-note">Read {moment(usage.at)}</li></ul>
-          ) : <p className="ad-empty">The Mac has not sent any figures. Run <code>npm run ai:usage</code> there.</p>}</Part>
+              <li className="board-note">Read {moment(usage.at)}</li></ul>
+          ) : <p className="board-empty">The Mac has not sent any figures. Run <code>npm run ai:usage</code> there.</p>}</Part>
         </div>
-        <section className="ad-panel"><header><h2>Site</h2></header>
+        <section className="board-panel"><header><h2>Site</h2></header>
           <dl className="owner-facts">
             <div><dt>Version</dt><dd>{release ? <a href={`https://github.com/KKWANH/blog/commit/${release}`}>{release}</a> : 'This computer'}</dd></div>
             <div><dt>Last change</dt><dd>{moment(updated)}</dd></div>

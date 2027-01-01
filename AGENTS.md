@@ -58,6 +58,7 @@ This repository powers Kwanho Kim's personal engineering portfolio and career pl
 
 ### 4. Admin Telemetry & Multi-Device Deployment
 - **Frame:** `app/admin/layout.tsx` is a window with the side list of Notes and About; `components/admin-frame.tsx` holds the one sign-in for all pages (`useOwner()`), the list and the notice that a newer version is live. A new page needs an entry there. Styles: `styles/admin.css`, measured on the page itself (`@container owner`).
+- **Class names:** never `ad`, `ad-…`, `banner` or `sponsor`: ad blockers hide them and the page looks empty (it happened here). `check-content.mjs` stops it.
 - **Stricter headers:** only `/admin` has the nonce policy from `proxy.ts`; the display script is allowed there by its hash. Headers stay until a page is loaded anew, so links from `/admin` to the rest of the site load the page instead of switching softly.
 - **Daily totals (`/admin/totals`, `components/admin-insights.tsx`):** sums by day, older than the single visits; a press on a day filters the panels.
 - **Overview (`/admin`, `components/admin-overview.tsx`):** today and this week, who is here now, the latest visits, drafts and published notes, AI limits and the state of the site. Its bars open Visits already filtered (`?source=`, `?from=&to=`, `?open=`).

@@ -25,10 +25,10 @@ export function AdminTotals() {
     return () => { run.abort(); document.removeEventListener('visibilitychange', again) }
   }, [load])
   return (
-    <div className="ad">
-      <div className="ad-bar">
-        <div className="ad-choice" role="group" aria-label="Period">{ranges.map(([value, label]) => <button key={value} type="button" aria-pressed={days === value} onClick={() => setDays(value)}>{label}</button>)}</div>
-        <p className="ad-note">Sums for each day (UTC), kept since before single visits were.</p>
+    <div className="board">
+      <div className="board-bar">
+        <div className="board-choice" role="group" aria-label="Period">{ranges.map(([value, label]) => <button key={value} type="button" aria-pressed={days === value} onClick={() => setDays(value)}>{label}</button>)}</div>
+        <p className="board-note">Sums for each day (UTC), kept since before single visits were.</p>
       </div>
       {error ? <p role="alert" className="admin-error">{error}</p> : null}
       {report ? <>

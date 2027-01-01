@@ -59,7 +59,7 @@ export function AiUsageBoard() {
   if (!data) return error ? <p role="alert" className="admin-error">{error}</p> : <p role="status">Loading AI usage…</p>
   const { usage, local } = data
   const again = <button type="button" className="action-button" disabled={busy} onClick={() => void load(local)}><RefreshCw aria-hidden="true" />{busy ? 'Reading…' : local ? 'Read again' : 'Refresh'}</button>
-  if (!usage) return <section className="ad-panel owner-first"><h2>No figures yet</h2><p>{local ? 'Read them from this Mac.' : 'The Mac has not sent any. Run npm run ai:usage there.'}</p>{again}{error ? <p role="alert" className="admin-error">{error}</p> : null}</section>
+  if (!usage) return <section className="board-panel owner-first"><h2>No figures yet</h2><p>{local ? 'Read them from this Mac.' : 'The Mac has not sent any. Run npm run ai:usage there.'}</p>{again}{error ? <p role="alert" className="admin-error">{error}</p> : null}</section>
 
   const claude = readTool(usage.claude.limits, now), gemini = readTool(usage.gemini.limits, now)
   const today = usage.local.days.at(-1), biggest = [...usage.local.models].sort((a, b) => b.size - a.size).find((one) => one.size < usage.local.memory * .7)
@@ -75,7 +75,7 @@ export function AiUsageBoard() {
       {error ? <p role="alert" className="admin-error">{error}</p> : null}
       <div className="usage-tools">
         {([['Claude', claude, usage.claude.limits], ['Gemini', gemini, usage.gemini.limits]] as const).map(([name, tool, limits]) => (
-          <section key={name} className="ad-panel" data-advice={tool.advice}>
+          <section key={name} className="board-panel" data-advice={tool.advice}>
             <h3>{name}</h3>
             <p className="usage-word">{words[tool.advice]}</p>
             <p>{sentence(tool.worst, now)}</p>
@@ -84,7 +84,7 @@ export function AiUsageBoard() {
             {name === 'Claude' && !usage.claude.signedIn ? <small>To read Claude’s limits automatically, sign in once in Terminal: <code>claude auth login</code></small> : null}
           </section>
         ))}
-        <section className="ad-panel" data-advice={usage.local.running ? 'go' : 'unknown'}>
+        <section className="board-panel" data-advice={usage.local.running ? 'go' : 'unknown'}>
           <h3>Local models</h3>
           <p className="usage-word">{usage.local.running ? 'No limit' : 'Not running'}</p>
           <p>{usage.local.running ? `Free and private; only this Mac’s speed counts. ${today?.requests ? `${today.requests} requests today, ${span(today.seconds * 1000)} of work.` : 'Not used today.'}` : 'Open Ollama on the Mac to use them.'}</p>
@@ -93,7 +93,7 @@ export function AiUsageBoard() {
       </div>
       <p className="admin-muted">The bar is what has been used. The dark line is how much of the time has gone: a bar that stops before it is a slower pace than the limit allows.</p>
 
-      <section className="ad-panel">
+      <section className="board-panel">
         <h2>Claude, tokens a day</h2>
         <p className="usage-legend"><span data-part="main">Main conversation</span><span data-part="agents">Subagents</span></p>
         <ol className="usage-days">{usage.claude.days.map((day) => {
@@ -103,16 +103,16 @@ export function AiUsageBoard() {
         <p>{main + agents ? `In the last 7 days subagents used ${percent(agents / (main + agents) * 100)} of the tokens.` : 'Nothing in the last 7 days.'} New input and answers count; text read again from the cache is in the table.</p>
       </section>
 
-      <section className="ad-panel usage-table">
+      <section className="board-panel usage-table">
         <h2>Claude by model, last 7 days</h2>
-        <div className="ad-scroll"><table><thead><tr><th>Model</th><th>Where</th><th>Requests</th><th>Answers</th><th>New input</th><th>From cache</th></tr></thead><tbody>
+        <div className="board-scroll"><table><thead><tr><th>Model</th><th>Where</th><th>Requests</th><th>Answers</th><th>New input</th><th>From cache</th></tr></thead><tbody>
           {usage.claude.models.flatMap((one) => (['main', 'agents'] as const).filter((part) => one[part].requests).map((part) => <tr key={one.name + part}><td>{one.name}</td><td>{part === 'main' ? 'Main' : 'Subagents'}</td><td>{one[part].requests.toLocaleString('en')}</td><td>{short(one[part].output)}</td><td>{short(one[part].input)}</td><td>{short(one[part].cached)}</td></tr>))}
         </tbody></table></div>
       </section>
 
-      <section className="ad-panel usage-table">
+      <section className="board-panel usage-table">
         <h2>Gemini and local models by day</h2>
-        <div className="ad-scroll"><table><thead><tr><th>Day</th><th>Gemini runs</th><th>Local requests</th><th>Local time</th></tr></thead><tbody>
+        <div className="board-scroll"><table><thead><tr><th>Day</th><th>Gemini runs</th><th>Local requests</th><th>Local time</th></tr></thead><tbody>
           {usage.gemini.days.map((day, index) => ({ ...day, local: usage.local.days[index] })).filter((day) => day.runs || day.local?.requests).reverse().map((day) => <tr key={day.date}><td>{date(day.date)}</td><td>{day.runs}</td><td>{day.local?.requests ?? 0}</td><td>{day.local?.seconds ? span(day.local.seconds * 1000) : 'None'}</td></tr>)}
         </tbody></table></div>
         <p className="admin-muted">Antigravity does not keep token counts in a form that can be read here, so Gemini is counted in runs. Claude covers Claude Code on this Mac; chats on claude.ai count toward the limits above, not the tokens.</p>
