@@ -71,8 +71,7 @@ async function readPages() {
         ${library}
         const found = new Set(), skip = '.notes-side, .desk-pet, .new-year, .pet-bowl, .film-start'
         const read = () => collectBlocks(document.body).forEach(({ key }) => found.add(key)), rest = (time = 120) => new Promise((resolve) => setTimeout(resolve, time))
-        const title = document.title.replace(/ · kwanho\\.dev$/, '')
-        if (title !== document.title) found.add(title)
+        found.add(document.title)
         const press = async (buttons, time) => { for (const button of buttons) if (button.isConnected && !button.closest(skip)) { button.click(); await rest(time); read() } }
         const all = (selector, inside = document) => [...inside.querySelectorAll(selector)]
         await rest(); read()

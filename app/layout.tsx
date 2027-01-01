@@ -39,13 +39,11 @@ const bastliga = localFont({
 })
 
 const description =
-  'Kwanho Kim, Software Engineer at KLA in Leuven. C++ device software, machine interfaces, projects and technical notes.'
+  'Software engineer at KLA in Leuven. C++ device software, projects and notes.'
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Kwanho Kim — kwanho.dev',
-    template: '%s · kwanho.dev',
-  },
+  // Every page gives only its own short name: a browser tab shows about ten letters.
+  title: 'Kwanho Kim',
   description,
   metadataBase: new URL(siteUrl),
   alternates: {
@@ -55,7 +53,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: siteUrl,
     siteName: 'kwanho.dev',
-    title: 'Kwanho Kim — kwanho.dev',
+    title: 'Kwanho Kim',
     description,
     images: [shareImage('/', 'Kwanho Kim, software engineer at KLA')],
   },

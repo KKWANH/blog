@@ -9,7 +9,6 @@ type Choice = Language | 'original'
 type State = 'original' | 'working' | 'done' | 'partly' | 'failed'
 const LanguageContext = createContext<{ language: Choice; state: State; choose: (language: Choice) => void } | null>(null)
 const wait = (time: number) => new Promise((resolve) => setTimeout(resolve, time))
-const SITE = / · kwanho\.dev$/
 const isOnPage = (node: Spot) => node.nodeType === 2 ? Boolean((node as Attr).ownerElement?.isConnected) : node.isConnected
 
 /** Saved translations stay in memory, so going from page to page shows them at once. */
@@ -88,8 +87,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         return !find(key)
       })
       body.querySelectorAll('time').forEach((time) => { if (!time.closest('[translate="no"]')) time.childNodes.forEach((node) => { if (node.nodeType === 3) write(node as Text, translateDate(textOf(node as Text), target)) }) })
-      const from = title.current?.to === document.title ? title.current.from : document.title, name = from.replace(SITE, ''), words = find(name) ?? english(name)
-      if (words) { const to = words[0] + from.slice(name.length); if (document.title !== to) document.title = to; title.current = { from, to: document.title } }
+      const from = title.current?.to === document.title ? title.current.from : document.title, words = find(from) ?? english(from)
+      if (words) { const to = words[0]; if (document.title !== to) document.title = to; title.current = { from, to: document.title } }
       body.querySelectorAll('[lang]').forEach((element) => { const value = element.getAttribute('lang')!; if (value !== target && !element.closest('[translate="no"], .sticker')) { marked.push([element, value]); element.setAttribute('lang', target) } })
       if (process.env.NODE_ENV === 'development') Object.assign(window, { untranslated: rest.map(({ key }) => key) })
       return rest

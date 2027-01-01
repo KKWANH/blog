@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { HtmlCv } from '@/components/html-cv'
 
-export const metadata: Metadata = { title: 'CV (submission) — Kwanho Kim', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'CV (submission)', robots: { index: false, follow: false } }
 
 /* Submission copy of the CV with grades. Grades live only in the git-ignored
    .private/cv-submission.json and this route exists only on the local dev server;

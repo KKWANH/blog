@@ -2,7 +2,7 @@ import { TravelAtlas } from '@/components/travel/travel-atlas'
 import { travelStore } from '@/lib/travel-store'
 import { galleriesByPlace } from '@/lib/travel-galleries'
 
-export const title = "Places I've been"
+export const title = 'Map'
 export const description =
   'A globe of the cities Kwanho Kim has visited, from short stops to places lived, with photographs where there are some.'
 export const excerpt =

@@ -3,7 +3,7 @@ import { PageWindow } from '@/components/desktop/page-window'
 import { HtmlCv } from '@/components/html-cv'
 
 export const metadata: Metadata = {
-  title: 'CV — Kwanho Kim',
+  title: 'CV',
   description: 'Software Engineer CV: experience at KLA, Pickit 3D and Bosch, education and technical skills.',
 }
 
