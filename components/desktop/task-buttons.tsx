@@ -19,7 +19,7 @@ export function TaskButtons() {
   const path = usePathname()
   return (
     <nav className="tasks" aria-label="Main navigation">
-      {items.map(({ href, label, icon }) => {
+      {[...items, ...(path.startsWith('/admin') ? [{ href: '/admin', label: 'Owner', icon: 'owner' as const }] : [])].map(({ href, label, icon }) => {
         const here = path === href, inside = href !== '/' && path.startsWith(`${href}/`)
         return <Link key={href} prefetch={false} href={href} aria-current={here ? 'page' : inside ? 'location' : undefined}><DesktopIcon name={icon} /><span>{label}</span></Link>
       })}

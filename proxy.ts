@@ -1,10 +1,14 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
+import { displayScript } from '@/lib/display'
+
+/** The one script written into every page (app/layout.tsx): it is allowed by what it says. */
+const known = createHash('sha256').update(displayScript).digest('base64')
 
 export function proxy(request: NextRequest) {
   if (process.env.NODE_ENV !== 'production') return NextResponse.next()
   const nonce = randomBytes(18).toString('base64')
-  const policy = `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`
+  const policy = `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'sha256-${known}' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`
   const headers = new Headers(request.headers)
   headers.set('x-nonce', nonce)
   headers.set('Content-Security-Policy', policy)

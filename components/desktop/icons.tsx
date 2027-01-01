@@ -58,7 +58,12 @@ const HomeIcon = () => (
   </Icon>
 )
 
-const icons = { home: HomeIcon, notes: NotesIcon, about: AboutIcon, map: MapIcon, cv: CvIcon, card: CardIcon, mail: MailIcon, photos: PhotosIcon }
+const OwnerIcon = () => (
+  <FolderIcon front="#64748b" back="#3f4b5e" inside={<>{sheet}<path d="M27 54V40M38 54V29M49 54V35M60 54V23" stroke="#5b9bff" strokeWidth="5" strokeLinecap="round" /></>}
+    emblem={<path fillRule="evenodd" d="M37 40a9.500 9.500 0 0 1 9 6.500h18v6h-4v6h-6v-6h-8A9.500 9.500 0 1 1 37 40Zm0 6.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" fill="#fff" />} />
+)
+
+const icons = { owner: OwnerIcon, home: HomeIcon, notes: NotesIcon, about: AboutIcon, map: MapIcon, cv: CvIcon, card: CardIcon, mail: MailIcon, photos: PhotosIcon }
 export type DesktopIconName = keyof typeof icons
 export function DesktopIcon({ name }: { name: DesktopIconName }) {
   const Drawing = icons[name]

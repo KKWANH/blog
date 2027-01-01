@@ -8,7 +8,7 @@ The desktop idea is an entrance, not an operating system. Windows roll up, move 
 
 The logo is a 16×16 pixel drawing of a beige tube monitor with a white K on a blue screen (`app/icon.svg`); it opens the start menu. Show it at multiples of 16px where possible. The browser icons come from the same file.
 
-Pretendard is the typeface for Korean and English, titles included. Galmuri14 appears only in the Retro look, at 15, 30 or 45px. Figtree stays on the business card, the CV sheet and `/admin`. Bastliga One is reserved for the business-card signature. OFL notices accompany the font files.
+Pretendard is the typeface for Korean and English, titles included. Galmuri14 appears only in the Retro look, at 15, 30 or 45px. Figtree stays on the business card and the CV sheet. Bastliga One is reserved for the business-card signature. OFL notices accompany the font files.
 
 Name/type hierarchy is responsive. Headings carry their own weight: no tracked label sits above a heading, except the printed role line on the business card. Facts that used to live in such labels sit below the heading.
 
@@ -32,7 +32,7 @@ The accent marks the current page, the selected item and focus. It is never a la
 
 The map's stay levels are one ramp, `globePalette` in `components/travel/travel-types.ts`: pale yellow for a short visit to dark red for places lived in. Ocean, land and borders are the `colors` constant in `travel-globe.tsx`.
 
-Three things keep their own look: `/admin` (dark cockpit, tokens in `styles/admin.css`), the business card (ivory cotton stock) and the CV sheet (white paper, ink, red section names). The photo viewer stays dark so the picture is the brightest thing on screen.
+`/admin` is a white window like every other page; there blue (`--ad-blue`) is a count and the accent marks what was chosen. Two things keep their own look: the business card (ivory cotton stock) and the CV sheet (white paper, ink, red section names). The photo viewer stays dark so the picture is the brightest thing on screen.
 
 ## Composition
 

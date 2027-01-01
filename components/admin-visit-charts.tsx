@@ -8,7 +8,7 @@ export const HOUR = 3_600_000, DAY = 86_400_000
 const plural = (count: number, word = 'visit') => `${count} ${word}${count === 1 ? '' : 's'}`
 const press = (action: () => void) => (event: KeyboardEvent) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); action() } }
 /** Drawings are made in real pixels, so text stays the same size on a phone and on a big screen. */
-function useWidth() {
+export function useWidth() {
   const box = useRef<HTMLDivElement>(null), [width, setWidth] = useState(900)
   useEffect(() => { const watch = new ResizeObserver(([entry]) => setWidth(Math.max(260, entry.contentRect.width))); watch.observe(box.current!); return () => watch.disconnect() }, [])
   return [box, width] as const
@@ -21,7 +21,8 @@ export function Timeline({ all, shown, from, to, chosen, choose }: { all: Visit[
   const count = (visits: Visit[]) => { const list = Array(bins).fill(0) as number[]; for (const { start } of visits) { const bin = Math.floor((start - from) / step); if (bin >= 0 && bin < bins) list[bin]++ } return list }
   const back = count(all), front = count(shown), top = Math.ceil(Math.max(4, ...back) / 2) * 2, height = 190, base = height - 26, left = 28, each = (width - left) / bins
   const y = (value: number) => base - value / top * (base - 14)
-  const at = (event: PointerEvent) => Math.min(bins - 1, Math.max(0, Math.floor((event.clientX - box.current!.getBoundingClientRect().left - left) / each)))
+  // On big screens the page is zoomed: the pointer is in screen pixels, the drawing is not.
+  const at = (event: PointerEvent) => { const seen = box.current!.getBoundingClientRect(); return Math.min(bins - 1, Math.max(0, Math.floor(((event.clientX - seen.left) / (seen.width / width) - left) / each))) }
   const range = drag ? [Math.min(...drag), Math.max(...drag)] : chosen ? [Math.floor((chosen[0] - from) / step), Math.ceil((chosen[1] - from) / step) - 1] : null
   const name = (bin: number) => new Date(from + bin * step).toLocaleString('en-GB', step === DAY ? { weekday: 'short', day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
   const some = step === DAY || step === HOUR ? 1 : 4, every = Math.ceil(64 / each / some) * some, tick = (bin: number) => new Date(from + bin * step).toLocaleString('en-GB', step === HOUR ? { hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short' })

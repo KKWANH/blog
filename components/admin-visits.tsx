@@ -1,7 +1,10 @@
 'use client'
 
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Check, ChevronRight, Copy, X } from 'lucide-react'
+import { useOwner } from '@/components/admin-frame'
 import { referralLabels } from '@/lib/analytics-model'
 import type { Visit } from '@/lib/visit-log'
 import { countryName, DAY, flag, Flow, HOUR, Timeline, weekHour, WeekHours, WorldMap } from '@/components/admin-visit-charts'
@@ -15,7 +18,7 @@ const pageName = (path: string) => { if (path === '/') return 'Home'; const last
 const sourceName = (visit: Visit) => visit.via ? `Link: ${visit.via}` : visit.source === 'other' && visit.host ? visit.host : visit.browser === 'LinkedIn app' ? 'LinkedIn' : referralLabels[visit.source] ?? visit.source
 const actName = (act: string) => act.startsWith('out:') ? `Went to ${act.slice(4).replace(/^www\./, '')}` : act.startsWith('file:') ? `Downloaded ${act.slice(5)}` : ({ email: 'Pressed e-mail', pet: 'Petted the cat', fireworks: 'Set off fireworks' } as Record<string, string>)[act] ?? act
 const seconds = (visit: Visit) => visit.steps.reduce((sum, step) => sum + step.s, 0)
-const length = (value: number) => value < 60 ? `${Math.round(value)} s` : value < 3600 ? `${Math.floor(value / 60)} min ${Math.round(value % 60)} s` : `${Math.floor(value / 3600)} h ${Math.round(value % 3600 / 60)} min`
+export const length = (value: number) => value < 60 ? `${Math.round(value)} s` : value < 3600 ? `${Math.floor(value / 60)} min ${Math.round(value % 60)} s` : `${Math.floor(value / 3600)} h ${Math.round(value % 3600 / 60)} min`
 const middle = (list: number[]) => { if (!list.length) return 0; const sorted = [...list].sort((a, b) => a - b), half = sorted.length >> 1; return sorted.length % 2 ? sorted[half] : (sorted[half - 1] + sorted[half]) / 2 }
 const clock = (at: number, second = false) => new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', ...(second ? { second: '2-digit' } : {}) })
 const isGoal = (act: string) => act !== 'pet' && act !== 'fireworks'
@@ -31,7 +34,7 @@ const languageName = (code: string) => { try { return code === 'zz' ? 'Not known
 const show = (dim: string, value: string) => dim === 'country' ? `${flag(value)} ${countryName(value)}`.trim() : dim === 'city' ? value.split('|')[0] : dim === 'language' ? languageName(value) : dim === 'act' ? actName(value) : dim === 'page' || /^step[1-4]$/.test(dim) ? pageName(value) : value
 const dimName: Record<string, string> = { source: 'From', page: 'Opened', country: 'Country', city: 'Town', device: 'Device', browser: 'Browser', os: 'System', language: 'Language', act: 'Did', hour: 'At', step0: 'From', step1: 'First page', step2: 'Second page', step3: 'Third page', step4: 'Fourth page' }
 
-function Bars({ dim, visits, chosen, choose }: { dim: string; visits: Visit[]; chosen?: string; choose: (dim: string, value: string) => void }) {
+export function Bars({ dim, visits, chosen, choose }: { dim: string; visits: Visit[]; chosen?: string; choose: (dim: string, value: string) => void }) {
   const [all, setAll] = useState(false), counts = new Map<string, number>()
   for (const visit of visits) for (const value of reads[dim](visit)) counts.set(value, (counts.get(value) ?? 0) + 1)
   const rows = [...counts].sort((a, b) => b[1] - a[1]), most = Math.max(1, rows[0]?.[1] ?? 1)
@@ -63,8 +66,8 @@ function Pages({ visits, chosen, choose }: { visits: Visit[]; chosen?: string; c
   )
 }
 
-const tones = ['#3f9fcf', '#8fcbe8', '#2a7196', '#c3e4f3']
-function VisitRow({ visit, now, open, toggle }: { visit: Visit; now: number; open: boolean; toggle: () => void }) {
+const tones = ['#2472b0', '#8dbbe0', '#155082', '#bcd8ee']
+export function VisitRow({ visit, now, open, toggle }: { visit: Visit; now: number; open: boolean; toggle: () => void }) {
   const total = seconds(visit), here = now - visit.end < 300_000
   const story = [...visit.steps.map((step) => ({ t: step.t, page: true as const, step })), ...visit.acts.map((act) => ({ t: act.t, page: false as const, act }))].sort((a, b) => a.t - b.t)
   return (
@@ -100,10 +103,19 @@ function LinkMaker({ choose, known }: { choose: (value: string) => void; known: 
   )
 }
 
+export type VisitData = { visits: Visit[]; now: number; collecting: boolean }
+export const figures = (list: Visit[]) => ({ visits: list.length, pages: list.length ? list.reduce((sum, one) => sum + one.steps.length, 0) / list.length : 0, time: middle(list.map(seconds)), one: list.length ? list.filter((one) => one.steps.length === 1).length / list.length * 100 : 0, goals: list.filter((one) => one.acts.some((act) => isGoal(act.a)) || one.steps.some((step) => step.p === '/cv')).length })
+export function LiveNow({ data, go }: { data: VisitData; go: (id: string) => void }) {
+  const live = data.visits.filter((one) => data.now - one.end < 300_000)
+  return <p className="ad-live" data-on={live.length > 0}>{live.length ? <>{live.length === 1 ? 'One visitor' : `${live.length} visitors`} in the last 5 minutes: {live.slice(0, 3).map((one) => <button key={one.id} type="button" onClick={() => go(one.id)}>{one.city || (one.country === 'ZZ' ? 'Someone' : countryName(one.country))} on {pageName(one.steps.at(-1)!.p)}</button>)}</> : 'Nobody here right now'}</p>
+}
+export const NoVisits = () => <section className="ad-panel owner-first"><h2>No visits noted yet</h2><p>Single visits are noted since 1 January 2027; older days are under <Link prefetch={false} href="/admin/totals">Daily totals</Link>. Browsers in which you signed in are not counted. To try it, open the site on a phone that never signed in: the visit appears here within half a minute.</p></section>
+
 const ranges = [[1, 'Today'], [7, '7 days'], [30, '30 days'], [90, '90 days']] as const
-export function AdminVisits({ signedOut }: { signedOut: () => void }) {
-  const [days, setDays] = useState<number>(7), [data, setData] = useState<{ visits: Visit[]; now: number; collecting: boolean } | null>(null), [error, setError] = useState('')
-  const [filters, setFilters] = useState<Filters>({}), [range, setRange] = useState<[number, number] | null>(null), [open, setOpen] = useState<string | null>(null), [most, setMost] = useState(20)
+export function AdminVisits() {
+  const { signedOut } = useOwner(), asked = useSearchParams()
+  const [days, setDays] = useState<number>(7), [data, setData] = useState<VisitData | null>(null), [error, setError] = useState('')
+  const [filters, setFilters] = useState<Filters>((): Filters => asked.get('source') ? { source: asked.get('source')! } : {}), [range, setRange] = useState<[number, number] | null>(() => Number(asked.get('from')) && Number(asked.get('to')) ? [Number(asked.get('from')), Number(asked.get('to'))] : null), [open, setOpen] = useState<string | null>(asked.get('open')), [most, setMost] = useState(20)
   const load = useCallback(async () => {
     try {
       const response = await fetch(`/api/admin/visits?days=${days}`, { cache: 'no-store' }), next = await response.json()
@@ -127,10 +139,12 @@ export function AdminVisits({ signedOut }: { signedOut: () => void }) {
   const choose = useCallback((dim: string, value: string) => { setMost(20); setFilters((old) => { const next = { ...old }; if (next[dim] === value) delete next[dim]; else next[dim] = value; return next }) }, [])
   if (!data) return error ? <p role="alert" className="admin-error">{error}</p> : <p role="status">Loading visits…</p>
 
-  const figures = (list: Visit[]) => ({ visits: list.length, pages: list.length ? list.reduce((sum, one) => sum + one.steps.length, 0) / list.length : 0, time: middle(list.map(seconds)), one: list.length ? list.filter((one) => one.steps.length === 1).length / list.length * 100 : 0, goals: list.filter((one) => one.acts.some((act) => isGoal(act.a)) || one.steps.some((step) => step.p === '/cv')).length })
   const current = figures(visits), past = figures(before.filter((one) => pass(one, 'time'))), compare = !range && past.visits >= 5
   const change = (a: number, b: number, was: string, unit = '%') => { if (!compare || !b) return null; const by = unit === '%' ? (a - b) / b * 100 : a - b; return `${by >= 0 ? '+' : ''}${Math.round(by)}${unit}, was ${was}` }
-  const live = data.visits.filter((one) => now - one.end < 300_000), active = Object.entries(filters), known = [...new Set(data.visits.map((one) => one.via).filter(Boolean))]
+  if (!data.visits.length) return <div className="ad">{!data.collecting ? <p className="admin-notice">Collection is off.</p> : null}<NoVisits /><section className="ad-panel"><header><h2>Make a named link</h2></header><LinkMaker known={[]} choose={() => {}} /></section></div>
+
+  const showVisit = (id: string) => { setFilters({}); setRange(null); setOpen(id); setTimeout(() => document.getElementById('visit-list')?.scrollIntoView({ block: 'start' })) }
+  const active = Object.entries(filters), known = [...new Set(data.visits.map((one) => one.via).filter(Boolean))]
   const cards: Array<[string, string, string | null]> = [
     ['Visits', String(current.visits), change(current.visits, past.visits, String(past.visits))], ['Pages a visit', current.pages.toFixed(1), change(current.pages, past.pages, past.pages.toFixed(1))], ['Typical time', length(current.time), change(current.time, past.time, length(past.time))],
     ['Left after one page', `${Math.round(current.one)}%`, change(current.one, past.one, `${Math.round(past.one)}%`, ' points')], ['Opened the CV or made contact', String(current.goals), current.visits ? `${Math.round(current.goals / current.visits * 100)}% of visits` : null],
@@ -139,12 +153,11 @@ export function AdminVisits({ signedOut }: { signedOut: () => void }) {
     <div className="ad">
       <div className="ad-bar">
         <div className="ad-choice" role="group" aria-label="Period">{ranges.map(([value, label]) => <button key={value} type="button" aria-pressed={days === value} onClick={() => { setDays(value); setRange(null) }}>{label}</button>)}</div>
-        <p className="ad-live" data-on={live.length > 0}>{live.length ? <>{live.length === 1 ? 'One visitor' : `${live.length} visitors`} in the last 5 minutes: {live.slice(0, 3).map((one) => <button key={one.id} type="button" onClick={() => { setFilters({}); setRange(null); setOpen(one.id); setTimeout(() => document.getElementById('visit-list')?.scrollIntoView({ block: 'start' })) }}>{one.city || (one.country === 'ZZ' ? 'Someone' : countryName(one.country))} on {pageName(one.steps.at(-1)!.p)}</button>)}</> : 'Nobody here right now'}</p>
+        <LiveNow data={data} go={showVisit} />
       </div>
       {active.length || range ? <div className="ad-filters" role="status"><span>Only visits</span>{active.map(([dim, value]) => <button key={dim} type="button" onClick={() => choose(dim, value)}><small>{dimName[dim]}</small>{show(dim, value)}<X aria-label="Remove" /></button>)}{range ? <button type="button" onClick={() => setRange(null)}><small>Time</small>{new Date(range[0]).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} to {new Date(range[1]).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}<X aria-label="Remove" /></button> : null}<button type="button" className="ad-more" onClick={() => { setFilters({}); setRange(null) }}>Clear all</button></div> : null}
       {error ? <p role="alert" className="admin-error">{error}</p> : null}
       {!data.collecting ? <p className="admin-notice">Collection is off.</p> : null}
-      {!data.visits.length ? <p className="ad-panel ad-empty">No visits noted yet. This log began on 1 January 2027; the older daily sums are under Totals. Your own devices are left out.</p> : null}
 
       <dl className="ad-cards">{cards.map(([label, value, note]) => <div key={label}><dt>{label}</dt><dd>{value}</dd>{note ? <small>{note}</small> : null}</div>)}</dl>
       {compare ? <p className="ad-note">Compared with the {days === 1 ? 'day' : `${days} days`} before.</p> : null}

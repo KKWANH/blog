@@ -1,6 +1,7 @@
 import { adminConfiguration, adminStore, localAdminSetupAllowed, verifyAdminPassword } from '@/lib/admin-config'
 import { adminCsrfAllowed, adminWriteOrigin, clientRateKey, issueAdminSession, readAdminSession, revokeAdminSession } from '@/lib/admin-auth'
 import { cookieHeader, privateCookieName } from '@/lib/private-cookies'
+import { release } from '@/lib/release'
 import { HttpInputError, readJsonBody } from '@/lib/http-input'
 
 export const runtime = 'nodejs'
@@ -13,7 +14,7 @@ export async function GET(request: Request) {
     const config = adminConfiguration()
     if (!config) return json({ configured: false, authenticated: false, setupAvailable: localAdminSetupAllowed(request) })
     const store = adminStore(config), session = await readAdminSession(request, process.env, config, store)
-    return json({ configured: true, authenticated: Boolean(session), setupAvailable: false, csrf: session?.csrf, expires: session?.expires, analyticsEnabled: config.analyticsEnabled })
+    return json({ configured: true, authenticated: Boolean(session), setupAvailable: false, csrf: session?.csrf, expires: session?.expires, analyticsEnabled: config.analyticsEnabled, ...(session ? { release: release() } : {}) })
   } catch { return json({ configured: false, authenticated: false, setupAvailable: false, error: 'Admin configuration or private storage is unavailable.' }, 503) }
 }
 export async function POST(request: Request) {

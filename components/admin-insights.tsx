@@ -3,14 +3,14 @@
 import { useState, type MouseEvent, type PointerEvent } from 'react'
 import { Download } from 'lucide-react'
 import type { AnalyticsDay, AnalyticsReport } from '@/lib/admin-types'
+import { useWidth } from '@/components/admin-visit-charts'
 import { referralLabels } from '@/lib/analytics-model'
 
-/* Validated with the dataviz palette check on the admin panel surface (#10291e):
-   lightness band, chroma, CVD and normal-vision separation, and contrast all pass. */
+/* On white: blue, amber and pink stay apart for colour-blind readers, and each has at least 3:1. */
 const series = [
-  { key: 'views', label: 'Page views', color: '#b8862a' },
-  { key: 'entries', label: 'Arrivals', color: '#3f9fcf' },
-  { key: 'visitors', label: 'Opted-in visitors', color: '#c95883' },
+  { key: 'views', label: 'Page views', color: '#2472b0' },
+  { key: 'entries', label: 'Arrivals', color: '#b06a00' },
+  { key: 'visitors', label: 'Visitors', color: '#b03a6b' },
 ] as const
 type SeriesKey = typeof series[number]['key']
 type Row = { name: string; count: number }
@@ -42,7 +42,6 @@ export function AdminInsights({ report }: { report: AnalyticsReport }) {
   const [hidden, setHidden] = useState<Set<SeriesKey>>(new Set())
   const [localTime, setLocalTime] = useState(true)
   const scope = focusDate ? report.days.filter((day) => day.date === focusDate) : report.days
-  const clicksPerDay = report.days.map((day) => sum(day.conversions))
   const totals = {
     views: scope.reduce((total, day) => total + day.views, 0),
     entries: scope.reduce((total, day) => total + day.entries, 0),
@@ -62,15 +61,15 @@ export function AdminInsights({ report }: { report: AnalyticsReport }) {
   const scopeLabel = focusDate ? formatDate(focusDate) : `last ${report.days.length} days`
 
   return <div className="ai">
-    <div className="ai-kpis">
-      <Kpi label="Page views" value={totals.views} trend={report.days.map((day) => day.views)} />
-      <Kpi label="Arrivals" hint="Visits that started on this site" value={totals.entries} trend={report.days.map((day) => day.entries)} />
-      <Kpi label="Opted-in visitors" hint="Only visitors who allowed the optional cookie" value={totals.visitors} trend={report.days.map((day) => day.visitors)} />
-      <Kpi label="Clicks" hint="CV, email, contact, card and LinkedIn buttons" value={totals.clicks} trend={clicksPerDay} />
-      <Kpi label="Pages per arrival" value={totals.entries ? +(totals.views / totals.entries).toFixed(1) : 0} />
-    </div>
+    <dl className="ad-cards">
+      <Kpi label="Page views" hint={`${Math.round(totals.views / Math.max(1, scope.length))} a day`} value={totals.views} />
+      <Kpi label="Arrivals" hint="Visits that began here" value={totals.entries} />
+      <Kpi label="Pages an arrival" hint="On average" value={totals.entries ? +(totals.views / totals.entries).toFixed(1) : 0} />
+      <Kpi label="Visitors" hint="Who allowed the cookie" value={totals.visitors} />
+      <Kpi label="Clicks" hint="CV, e-mail, contact, card, LinkedIn" value={totals.clicks} />
+    </dl>
 
-    <section className="ai-panel ai-wide">
+    <section className="ad-panel ai-wide">
       <header className="ai-head">
         <div><h2>Traffic over time</h2><p>Hover to read a day, click to filter every panel below to that day.</p></div>
         <div className="ai-legend" role="group" aria-label="Series">
@@ -97,7 +96,7 @@ export function AdminInsights({ report }: { report: AnalyticsReport }) {
     </div>
 
     <div className="ai-grid ai-grid-2">
-      <section className="ai-panel">
+      <section className="ad-panel">
         <header className="ai-head">
           <div><h2>Time of day</h2><p>Page views per hour, {localTime ? 'Brussels time' : 'UTC'}.</p></div>
           <div className="ai-toggle" role="group" aria-label="Time zone">
@@ -110,7 +109,7 @@ export function AdminInsights({ report }: { report: AnalyticsReport }) {
       <WeekdayPanel days={scope} />
     </div>
 
-    <section className="ai-panel ai-wide">
+    <section className="ad-panel ai-wide">
       <header className="ai-head"><div><h2>Paths through the site</h2><p>Which page people opened next.</p></div></header>
       {breakdown.flows.length ? <ol className="ai-flows">{breakdown.flows.slice(0, 12).map((flow) => <li key={`${flow.from}>${flow.to}`}>
         <code>{flow.from}</code><span aria-hidden="true">→</span><code>{flow.to}</code><strong>{flow.count}</strong>
@@ -121,33 +120,24 @@ export function AdminInsights({ report }: { report: AnalyticsReport }) {
   </div>
 }
 
+const shortDate = (date: string) => new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 function formatDate(date: string) {
   return new Date(date + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
 }
 
-function Sparkline({ values }: { values: number[] }) {
-  const max = Math.max(1, ...values), width = 100, height = 28
-  const points = values.map((value, index) => `${(index / Math.max(1, values.length - 1)) * width},${height - 2 - (value / max) * (height - 4)}`).join(' ')
-  return <svg className="ai-spark" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true"><polyline points={points} /></svg>
-}
-
-function Kpi({ label, value, hint, trend }: { label: string; value: number; hint?: string; trend?: number[] }) {
-  return <article className="ai-kpi" title={hint}>
-    <span>{label}</span>
-    <strong>{value.toLocaleString()}</strong>
-    {trend ? <Sparkline values={trend} /> : <small>{hint ?? 'Average across the range'}</small>}
-  </article>
+function Kpi({ label, value, hint }: { label: string; value: number; hint: string }) {
+  return <div><dt>{label}</dt><dd>{value.toLocaleString('en')}</dd><small>{hint}</small></div>
 }
 
 function TrafficLines({ days, hidden, focusDate, onFocus }: { days: AnalyticsDay[]; hidden: Set<SeriesKey>; focusDate: string | null; onFocus: (date: string | null) => void }) {
   const [hover, setHover] = useState<number | null>(null)
-  const width = 960, height = 260, pad = { top: 16, right: 18, bottom: 30, left: 36 }
+  const [box, width] = useWidth(), height = 240, pad = { top: 12, right: 18, bottom: 26, left: 30 }
   const visible = series.filter((item) => !hidden.has(item.key))
   const max = Math.max(1, ...days.flatMap((day) => visible.map((item) => day[item.key])))
   const niceMax = Math.max(4, Math.ceil(max / 4) * 4)
   const x = (index: number) => pad.left + (index / Math.max(1, days.length - 1)) * (width - pad.left - pad.right)
   const y = (value: number) => pad.top + (1 - value / niceMax) * (height - pad.top - pad.bottom)
-  const labelEvery = Math.ceil(days.length / 10)
+  const labelEvery = Math.ceil(days.length / Math.max(2, Math.floor(width / 80)))
   function indexAt(event: PointerEvent<SVGSVGElement> | MouseEvent<SVGSVGElement>) {
     const box = event.currentTarget.getBoundingClientRect()
     const relative = ((event.clientX - box.left) / box.width) * width
@@ -155,13 +145,13 @@ function TrafficLines({ days, hidden, focusDate, onFocus }: { days: AnalyticsDay
   }
   const active = hover ?? (focusDate ? days.findIndex((day) => day.date === focusDate) : null)
   const activeDay = active !== null && active >= 0 ? days[active] : null
-  return <div className="ai-chart">
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Daily page views, arrivals and opted-in visitors" onPointerMove={(event) => setHover(indexAt(event))} onPointerLeave={() => setHover(null)} onClick={(event) => { const date = days[indexAt(event)].date; onFocus(date === focusDate ? null : date) }}>
+  return <div ref={box} className="ai-chart">
+    <svg width={width} height={height} role="img" aria-label="Daily page views, arrivals and opted-in visitors" onPointerMove={(event) => setHover(indexAt(event))} onPointerLeave={() => setHover(null)} onClick={(event) => { const date = days[indexAt(event)].date; onFocus(date === focusDate ? null : date) }}>
       {[0, 0.25, 0.5, 0.75, 1].map((step) => <g key={step}>
         <line className="ai-grid-line" x1={pad.left} x2={width - pad.right} y1={y(niceMax * step)} y2={y(niceMax * step)} />
         <text className="ai-axis" x={pad.left - 8} y={y(niceMax * step) + 4} textAnchor="end">{Math.round(niceMax * step)}</text>
       </g>)}
-      {days.map((day, index) => index % labelEvery === 0 || index === days.length - 1 ? <text key={day.date} className="ai-axis" x={x(index)} y={height - 8} textAnchor="middle">{day.date.slice(5).replace('-', '/')}</text> : null)}
+      {days.map((day, index) => index % labelEvery === 0 && x(index) + 24 < width ? <text key={day.date} className="ai-axis" x={x(index)} y={height - 8} textAnchor="middle">{shortDate(day.date)}</text> : null)}
       {visible.map((item) => <g key={item.key}>
         <path d={`M${x(0)},${y(0)} ` + days.map((day, index) => `L${x(index)},${y(day[item.key])}`).join(' ') + ` L${x(days.length - 1)},${y(0)} Z`} fill={item.color} opacity={item.key === 'views' ? 0.1 : 0} />
         <polyline className="ai-line" points={days.map((day, index) => `${x(index)},${y(day[item.key])}`).join(' ')} stroke={item.color} />
@@ -172,7 +162,7 @@ function TrafficLines({ days, hidden, focusDate, onFocus }: { days: AnalyticsDay
       </g> : null}
       <rect x={0} y={0} width={width} height={height} fill="transparent" style={{ cursor: 'pointer' }} />
     </svg>
-    {activeDay ? <div className="ai-tip" style={{ left: `${(x(active!) / width) * 100}%` }}>
+    {activeDay ? <div className="ai-tip" style={{ left: Math.min(width - 90, Math.max(90, x(active!))) }}>
       <strong>{formatDate(activeDay.date)}</strong>
       {visible.map((item) => <span key={item.key}><i style={{ background: item.color }} />{item.label}<b>{activeDay[item.key]}</b></span>)}
     </div> : null}
@@ -181,7 +171,7 @@ function TrafficLines({ days, hidden, focusDate, onFocus }: { days: AnalyticsDay
 
 function BarPanel({ title, rows, empty, help }: { title: string; rows: Row[]; empty: string; help?: Record<string, string> }) {
   const total = Math.max(1, rows.reduce((value, row) => value + row.count, 0)), max = Math.max(1, ...rows.map((row) => row.count))
-  return <section className="ai-panel">
+  return <section className="ad-panel">
     <header className="ai-head"><div><h2>{title}</h2></div></header>
     {rows.length ? <ul className="ai-bars">{rows.slice(0, 8).map((row) => <li key={row.name} title={help?.[row.name]}>
       <div><span>{row.name}</span><b>{row.count.toLocaleString()} <small>{Math.round((row.count / total) * 100)}%</small></b></div>
@@ -192,12 +182,12 @@ function BarPanel({ title, rows, empty, help }: { title: string; rows: Row[]; em
 }
 
 /* Parts of one whole: a single 100% bar with a 2px surface gap between segments. */
-const shareColors = ['#b8862a', '#3f9fcf', '#c95883', '#6f8c79']
+const shareColors = ['#2472b0', '#b06a00', '#b03a6b', '#7a828c']
 function SharePanel({ title, rows, empty }: { title: string; rows: Row[]; empty: string }) {
   const top = rows.slice(0, 3), rest = rows.slice(3).reduce((value, row) => value + row.count, 0)
   const parts = rest ? [...top, { name: 'Other', count: rest }] : top
   const total = Math.max(1, parts.reduce((value, row) => value + row.count, 0))
-  return <section className="ai-panel">
+  return <section className="ad-panel">
     <header className="ai-head"><div><h2>{title}</h2></div></header>
     {parts.length ? <>
       <div className="ai-share" role="img" aria-label={parts.map((row) => `${row.name} ${Math.round((row.count / total) * 100)}%`).join(', ')}>
@@ -215,24 +205,25 @@ function brusselsOffset() {
   return Math.round((local.getTime() - utc.getTime()) / 3_600_000)
 }
 function HourCurve({ hours, localTime }: { hours: Row[]; localTime: boolean }) {
+  const [box, measured] = useWidth()
   const [hover, setHover] = useState<number | null>(null)
   const offset = localTime ? brusselsOffset() : 0
   const counts = Array.from({ length: 24 }, () => 0)
   for (const row of hours) { const hour = Number(row.name.slice(0, 2)); if (Number.isInteger(hour)) counts[(hour + offset + 24) % 24] += row.count }
-  const width = 480, height = 180, pad = { top: 12, right: 10, bottom: 26, left: 10 }
+  const width = measured, height = 170, pad = { top: 12, right: 16, bottom: 26, left: 16 }
   const max = Math.max(1, ...counts)
   const x = (hour: number) => pad.left + (hour / 23) * (width - pad.left - pad.right)
   const y = (value: number) => pad.top + (1 - value / max) * (height - pad.top - pad.bottom)
   const line = counts.map((count, hour) => `${x(hour)},${y(count)}`).join(' ')
-  if (!counts.some(Boolean)) return <p className="ai-empty">Recorded from the next visit on.</p>
-  return <div className="ai-chart">
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Page views by hour of day" onPointerMove={(event) => { const box = event.currentTarget.getBoundingClientRect(); setHover(Math.max(0, Math.min(23, Math.round((((event.clientX - box.left) / box.width) * width - pad.left) / (width - pad.left - pad.right) * 23)))) }} onPointerLeave={() => setHover(null)}>
-      <path d={`M${x(0)},${y(0)} L${line.split(' ').join(' L')} L${x(23)},${y(0)} Z`} fill="#b8862a" opacity={0.14} />
-      <polyline className="ai-line" points={line} stroke="#b8862a" />
+  if (!counts.some(Boolean)) return <div ref={box}><p className="ai-empty">Recorded from the next visit on.</p></div>
+  return <div ref={box} className="ai-chart">
+    <svg width={width} height={height} role="img" aria-label="Page views by hour of day" onPointerMove={(event) => { const box = event.currentTarget.getBoundingClientRect(); setHover(Math.max(0, Math.min(23, Math.round((((event.clientX - box.left) / box.width) * width - pad.left) / (width - pad.left - pad.right) * 23)))) }} onPointerLeave={() => setHover(null)}>
+      <path d={`M${x(0)},${y(0)} L${line.split(' ').join(' L')} L${x(23)},${y(0)} Z`} fill="#2472b0" opacity={0.14} />
+      <polyline className="ai-line" points={line} stroke="#2472b0" />
       {[0, 6, 12, 18, 23].map((hour) => <text key={hour} className="ai-axis" x={x(hour)} y={height - 6} textAnchor="middle">{String(hour).padStart(2, '0')}h</text>)}
-      {hover !== null ? <g><line className="ai-cross" x1={x(hover)} x2={x(hover)} y1={pad.top} y2={height - pad.bottom} /><circle cx={x(hover)} cy={y(counts[hover])} r={5} fill="#b8862a" className="ai-dot" /></g> : null}
+      {hover !== null ? <g><line className="ai-cross" x1={x(hover)} x2={x(hover)} y1={pad.top} y2={height - pad.bottom} /><circle cx={x(hover)} cy={y(counts[hover])} r={5} fill="#2472b0" className="ai-dot" /></g> : null}
     </svg>
-    {hover !== null ? <div className="ai-tip" style={{ left: `${(x(hover) / width) * 100}%` }}><strong>{String(hover).padStart(2, '0')}:00–{String(hover).padStart(2, '0')}:59</strong><span>{counts[hover]} page views</span></div> : null}
+    {hover !== null ? <div className="ai-tip" style={{ left: Math.min(width - 90, Math.max(90, x(hover))) }}><strong>{String(hover).padStart(2, '0')}:00–{String(hover).padStart(2, '0')}:59</strong><span>{counts[hover]} page views</span></div> : null}
   </div>
 }
 
@@ -241,7 +232,7 @@ function WeekdayPanel({ days }: { days: AnalyticsDay[] }) {
   const totals = names.map(() => 0)
   for (const day of days) totals[(new Date(day.date + 'T12:00:00Z').getUTCDay() + 6) % 7] += day.views
   const max = Math.max(1, ...totals)
-  return <section className="ai-panel">
+  return <section className="ad-panel">
     <header className="ai-head"><div><h2>Day of the week</h2><p>Page views per weekday in the selection.</p></div></header>
     <div className="ai-columns" role="img" aria-label={names.map((name, index) => `${name} ${totals[index]}`).join(', ')}>
       {names.map((name, index) => <div key={name} title={`${name}: ${totals[index]} page views`}>
@@ -264,7 +255,7 @@ function DataExplorer({ days }: { days: AnalyticsDay[] }) {
     const link = Object.assign(document.createElement('a'), { href: url, download: `kwanho-dev-traffic-${days[0]?.date}-${days.at(-1)?.date}.csv` })
     link.click(); URL.revokeObjectURL(url)
   }
-  return <section className="ai-panel ai-wide">
+  return <section className="ad-panel ai-wide">
     <header className="ai-head">
       <div><h2>Daily data</h2><p>Every day in the range, newest first.</p></div>
       <div className="ai-toggle">
