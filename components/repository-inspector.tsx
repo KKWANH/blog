@@ -36,18 +36,18 @@ export function RepositoryInspector({ repository, onTechnology }: { repository: 
   const technologies = detail?.technologies ?? repository.technologies
   return <div className="repository-inspector" key={repository.name}>
     <p className="repository-context"><FolderGit2 aria-hidden="true" />{repositoryScopeLabels[repository.scope]}</p>
-    <h3>{repository.name}</h3>
+    <h3 translate="no">{repository.name}</h3>
     {repository.status === 'needs-review' ? <p className="repository-review-note">Source updated by sync. Contribution and technology changes need review.</p> : null}
     <p>{repository.scopeNote}</p>
     {repository.description ? <p className="repository-description">{repository.description}</p> : null}
-    <div className="catalogue-technologies">{technologies.map((tech) => onTechnology && preference(tech.id).visibility !== 'hidden'
+    <div className="catalogue-technologies" translate="no">{technologies.map((tech) => onTechnology && preference(tech.id).visibility !== 'hidden'
       ? <button type="button" key={tech.id} onClick={() => onTechnology(tech.id)} title={detail?.technologies.find((item) => item.id === tech.id)?.evidence.map((evidence) => `${evidence.path}: ${evidence.basis}`).join('\n')}><CareerIcon skill={tech.id} />{tech.label}</button>
       : <span key={tech.id} title={preference(tech.id).visibility === 'hidden' ? 'Historical repository technology; hidden from the skill profile.' : undefined}><CareerIcon skill={tech.id} />{tech.label}</span>)}</div>
     {repository.status === 'empty' ? <p>No source files in this repository at the review date.</p> : <>
       <h4>{repository.sourceCount} inspected files</h4>
       {!detail && !error ? <p role="status">Loading source records…</p> : null}
       {error ? <p role="alert">{error} <button type="button" className="text-link" onClick={() => setRetry((value) => value + 1)}>Try again</button></p> : null}
-      <ul className="repository-source-files">{files.map((file) => <li key={file.path}><a href={file.url} target="_blank" rel="noopener noreferrer"><FileCode2 aria-hidden="true" /><span>{file.path}</span><ArrowUpRight aria-hidden="true" /></a></li>)}</ul>
+      <ul className="repository-source-files">{files.map((file) => <li key={file.path}><a href={file.url} target="_blank" rel="noopener noreferrer"><FileCode2 aria-hidden="true" /><span translate="no">{file.path}</span><ArrowUpRight aria-hidden="true" /></a></li>)}</ul>
       {detail && repository.sourceCount > 5 ? <button className="repository-more-files" type="button" onClick={() => setAllFiles((value) => !value)}>{allFiles ? 'Show fewer files' : `Show all ${repository.sourceCount} files`}</button> : null}
     </>}
     {detail?.limitations.map((note) => <p className="repository-review-note" key={note}>{note}</p>)}

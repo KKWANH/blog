@@ -1,238 +1,576 @@
 {
- "Home": [
-  "홈"
+ "0 places found": [
+  "장소 0곳을 찾았습니다"
  ],
- "Notes": [
-  "노트"
+ "1 place": [
+  "1곳"
  ],
- "About": [
-  "소개"
+ "104 places found": [
+  "장소 104곳을 찾았습니다"
  ],
- "Map": [
-  "지도"
- ],
- "CV": [
-  "이력서"
- ],
- "Countries": [
-  "국가"
- ],
- "Cities": [
-  "도시"
- ],
- "Short visit": [
-  "짧은 방문"
+ "2 places": [
+  "2곳"
  ],
  "2+ days": [
   "2일 이상"
  ],
+ "26 places": [
+  "26곳"
+ ],
+ "3 places": [
+  "3곳"
+ ],
+ "30 places": [
+  "30곳"
+ ],
+ "4 places": [
+  "4곳"
+ ],
+ "5 places": [
+  "5곳"
+ ],
  "5+ days": [
   "5일 이상"
  ],
- "Lived there": [
-  "거주"
+ "6 places": [
+  "6곳"
+ ],
+ "7 places": [
+  "7곳"
+ ],
+ "All countries": [
+  "모든 나라"
+ ],
+ "Amsterdam": [
+  "암스테르담"
+ ],
+ "Angeles City": [
+  "앙헬레스"
+ ],
+ "Antwerpen": [
+  "안트베르펜"
+ ],
+ "Anyang": [
+  "안양"
+ ],
+ "Austria": [
+  "오스트리아"
+ ],
+ "Baden-Baden": [
+  "바덴바덴"
+ ],
+ "Baguio": [
+  "바기오"
+ ],
+ "Barcelona": [
+  "바르셀로나"
+ ],
+ "Belgium": [
+  "벨기에"
+ ],
+ "Berlin": [
+  "베를린"
+ ],
+ "Bilbao": [
+  "빌바오"
+ ],
+ "Bonn": [
+  "본"
+ ],
+ "Braunschweig": [
+  "브라운슈바이크"
+ ],
+ "Breda": [
+  "브레다"
+ ],
+ "Bremen": [
+  "브레멘"
+ ],
+ "Brighton": [
+  "브라이턴"
+ ],
+ "Brugge": [
+  "브뤼허"
+ ],
+ "Brussels": [
+  "브뤼셀"
+ ],
+ "Budapest": [
+  "부다페스트"
+ ],
+ "Busan": [
+  "부산"
+ ],
+ "Cambodia": [
+  "캄보디아"
+ ],
+ "Canterbury": [
+  "캔터베리"
+ ],
+ "Cebu City": [
+  "세부"
+ ],
+ "Chengdu": [
+  "청두"
+ ],
+ "Cheongdo": [
+  "청도"
+ ],
+ "Cheongsong": [
+  "청송"
+ ],
+ "Cheorwon": [
+  "철원"
+ ],
+ "Chiang Dao": [
+  "치앙다오"
+ ],
+ "Chiang Mai": [
+  "치앙마이"
+ ],
+ "Chiang Rai": [
+  "치앙라이"
+ ],
+ "China": [
+  "중국"
+ ],
+ "Chuncheon": [
+  "춘천"
+ ],
+ "Chungju": [
+  "충주"
+ ],
+ "Cities": [
+  "도시"
+ ],
+ "Close Map and go to the desktop": [
+  "지도를 닫고 바탕 화면으로"
+ ],
+ "Colmar": [
+  "콜마르"
+ ],
+ "Countries": [
+  "국가"
+ ],
+ "Cuxhaven": [
+  "쿡스하펜"
+ ],
+ "Czech Republic": [
+  "체코"
+ ],
+ "Daegu": [
+  "대구"
+ ],
+ "Dinant": [
+  "디낭"
+ ],
+ "Donghae City": [
+  "동해시"
+ ],
+ "Dortmund": [
+  "도르트문트"
+ ],
+ "Edinburgh": [
+  "에든버러"
+ ],
+ "Efteling": [
+  "에프텔링"
+ ],
+ "Fang": [
+  "팡"
  ],
  "Find a place": [
   "장소 검색"
  ],
+ "Florence": [
+  "피렌체"
+ ],
+ "France": [
+  "프랑스"
+ ],
+ "Frankfurt am Main": [
+  "프랑크푸르트"
+ ],
+ "Freiburg": [
+  "프라이부르크"
+ ],
+ "Fujinomiya": [
+  "후지노미야"
+ ],
+ "Full size Map window": [
+  "지도 창 전체 화면"
+ ],
+ "Füssen": [
+  "퓌센"
+ ],
+ "Gangneung": [
+  "강릉"
+ ],
+ "Gapyeong": [
+  "가평"
+ ],
+ "Gent": [
+  "헨트"
+ ],
+ "Germany": [
+  "독일"
+ ],
+ "Gifhorn": [
+  "기프호른"
+ ],
+ "Globe view": [
+  "지구본 보기"
+ ],
+ "Go east": [
+  "동쪽으로"
+ ],
+ "Go west": [
+  "서쪽으로"
+ ],
+ "Goslar": [
+  "고슬라어"
+ ],
+ "Gumi": [
+  "구미"
+ ],
+ "Gwangyang": [
+  "광양"
+ ],
+ "Haenam": [
+  "해남"
+ ],
+ "Hallstatt": [
+  "할슈타트"
+ ],
+ "Hamburg": [
+  "함부르크"
+ ],
+ "Hannover": [
+  "하노버"
+ ],
+ "Hanoi": [
+  "하노이"
+ ],
+ "Hildesheim": [
+  "힐데스하임"
+ ],
+ "Hinterzarten": [
+  "힌터차르텐"
+ ],
+ "Hungary": [
+  "헝가리"
+ ],
+ "Hạ Long": [
+  "하롱"
+ ],
+ "In ‖Austria": [
+  "",
+  "오스트리아 안에서"
+ ],
+ "In ‖Belgium": [
+  "",
+  "벨기에 안에서"
+ ],
+ "In ‖Cambodia": [
+  "",
+  "캄보디아 안에서"
+ ],
+ "In ‖China": [
+  "",
+  "중국 안에서"
+ ],
+ "In ‖Czech Republic": [
+  "",
+  "체코 안에서"
+ ],
+ "In ‖France": [
+  "",
+  "프랑스 안에서"
+ ],
+ "In ‖Germany": [
+  "",
+  "독일 안에서"
+ ],
+ "In ‖Italy": [
+  "",
+  "이탈리아 안에서"
+ ],
+ "In ‖Japan": [
+  "",
+  "일본 안에서"
+ ],
+ "In ‖Morocco": [
+  "",
+  "모로코 안에서"
+ ],
+ "In ‖Netherlands": [
+  "",
+  "네덜란드 안에서"
+ ],
+ "In ‖Philippines": [
+  "",
+  "필리핀 안에서"
+ ],
+ "In ‖South Korea": [
+  "",
+  "대한민국 안에서"
+ ],
+ "In ‖Spain": [
+  "",
+  "스페인 안에서"
+ ],
+ "In ‖Thailand": [
+  "",
+  "태국 안에서"
+ ],
+ "In ‖United Kingdom": [
+  "",
+  "영국 안에서"
+ ],
+ "In ‖Vietnam": [
+  "",
+  "베트남 안에서"
+ ],
+ "Incheon": [
+  "인천"
+ ],
+ "Interlaken": [
+  "인터라켄"
+ ],
+ "Istanbul": [
+  "이스탄불"
+ ],
+ "Italy": [
+  "이탈리아"
+ ],
+ "Japan": [
+  "일본"
+ ],
+ "Jeungpyeong": [
+  "증평"
+ ],
+ "Jinan": [
+  "지난"
+ ],
+ "Kortrijk": [
+  "코르트레이크"
+ ],
+ "Kutná Hora": [
+  "쿠트나호라"
+ ],
+ "Köln": [
+  "쾰른"
+ ],
+ "Leuven": [
+  "루벤"
+ ],
+ "Lived there": [
+  "거주"
+ ],
+ "London": [
+  "런던"
+ ],
+ "Longest stay": [
+  "가장 오래 머문 기간"
+ ],
+ "Luxembourg": [
+  "룩셈부르크"
+ ],
+ "Lüneburg": [
+  "뤼네부르크"
+ ],
+ "Manila": [
+  "마닐라"
+ ],
+ "Marrakesh": [
+  "마라케시"
+ ],
+ "Merzouga": [
+  "메르주가"
+ ],
+ "Miryang": [
+  "밀양"
+ ],
+ "Morocco": [
+  "모로코"
+ ],
+ "Munich": [
+  "뮌헨"
+ ],
+ "Namwon": [
+  "남원"
+ ],
+ "Namyangju": [
+  "남양주"
+ ],
+ "Nearest places by longitude": [
+  "경도가 가까운 장소"
+ ],
+ "Netherlands": [
+  "네덜란드"
+ ],
+ "No place matches “‖⟦⟧": [
+  "맞는 장소가 없습니다: “"
+ ],
+ "Oostende": [
+  "오스텐더"
+ ],
+ "Osaka": [
+  "오사카"
+ ],
+ "Pagudpud": [
+  "파구드푸드"
+ ],
+ "Pai": [
+  "빠이"
+ ],
+ "Paris": [
+  "파리"
+ ],
+ "Philippines": [
+  "필리핀"
+ ],
+ "Phnom Penh": [
+  "프놈펜"
+ ],
+ "Pisa": [
+  "피사"
+ ],
  "Places I've been": [
   "다녀온 곳"
+ ],
+ "Pohang": [
+  "포항"
+ ],
+ "Pompei": [
+  "폼페이"
+ ],
+ "Potsdam": [
+  "포츠담"
+ ],
+ "Prague": [
+  "프라하"
+ ],
+ "Quedlinburg": [
+  "크베들린부르크"
+ ],
+ "Rome": [
+  "로마"
+ ],
+ "Rotterdam": [
+  "로테르담"
+ ],
+ "Rust": [
+  "루스트"
+ ],
+ "Sacheon": [
+  "사천"
+ ],
+ "Salzburg": [
+  "잘츠부르크"
+ ],
+ "Sandwich": [
+  "샌드위치"
+ ],
+ "Search results": [
+  "검색 결과"
+ ],
+ "Seoul": [
+  "서울"
+ ],
+ "Short visit": [
+  "짧은 방문"
+ ],
+ "Show on the globe": [
+  "지구본에 표시할 것"
+ ],
+ "Show the whole globe": [
+  "지구본 전체 보기"
+ ],
+ "Siem Reap": [
+  "시엠레아프"
+ ],
+ "Sokcho": [
+  "속초"
+ ],
+ "South Korea": [
+  "대한민국"
+ ],
+ "Spain": [
+  "스페인"
+ ],
+ "Strasbourg": [
+  "스트라스부르"
+ ],
+ "Stuttgart": [
+  "슈투트가르트"
+ ],
+ "Suwon": [
+  "수원"
+ ],
+ "Switzerland": [
+  "스위스"
+ ],
+ "Taeback": [
+  "태백"
+ ],
+ "Thailand": [
+  "태국"
+ ],
+ "Tokyo": [
+  "도쿄"
+ ],
+ "Turkey": [
+  "튀르키예"
+ ],
+ "Ulsan": [
+  "울산"
+ ],
+ "United Kingdom": [
+  "영국"
+ ],
+ "Velké Popovice": [
+  "벨케포포비체"
+ ],
+ "Venice": [
+  "베네치아"
+ ],
+ "Vienna": [
+  "빈"
+ ],
+ "Vietnam": [
+  "베트남"
+ ],
+ "Wernigerode": [
+  "베르니게로데"
+ ],
+ "Where I've lived": [
+  "살았던 곳"
+ ],
+ "Wolfsburg": [
+  "볼프스부르크"
+ ],
+ "Würzburg": [
+  "뷔르츠부르크"
+ ],
+ "Wŏnju": [
+  "원주"
+ ],
+ "Yeongdeok": [
+  "영덕"
+ ],
+ "Yeongyang": [
+  "영양"
+ ],
+ "Yeosu": [
+  "여수"
  ],
  "towns and cities in ‖ countries. ‖ of the towns have been home.": [
   "개 도시와 마을, ",
   "개국을 다녀왔습니다. 그중 ",
   "곳에서 살았습니다."
  ],
- "Where I've lived": [
-  "살았던 곳"
- ],
- "Angeles City": [
-  "앙헬레스"
- ],
- "Philippines": [
-  "필리핀"
- ],
- "Anyang": [
-  "안양"
- ],
- "South Korea": [
-  "대한민국"
- ],
- "Baguio": [
-  "바기오"
- ],
- "Cebu City": [
-  "세부"
- ],
- "Hildesheim": [
-  "힐데스하임"
- ],
- "Germany": [
-  "독일"
- ],
- "Jeungpyeong": [
-  "증평"
- ],
- "Leuven": [
-  "뢰번"
- ],
- "Belgium": [
-  "벨기에"
- ],
- "Suwon": [
-  "수원"
- ],
- "Wolfsburg": [
-  "볼프스부르크"
- ],
- "30 places": [
-  "30곳"
- ],
- "26 places": [
-  "26곳"
- ],
- "7 places": [
-  "7곳"
- ],
- "6 places": [
-  "6곳"
- ],
- "Italy": [
-  "이탈리아"
- ],
- "5 places": [
-  "5곳"
- ],
- "Netherlands": [
-  "네덜란드"
- ],
- "Thailand": [
-  "태국"
- ],
- "United Kingdom": [
-  "영국"
- ],
- "Czech Republic": [
-  "체코"
- ],
- "4 places": [
-  "4곳"
- ],
- "Austria": [
-  "오스트리아"
- ],
- "3 places": [
-  "3곳"
- ],
- "France": [
-  "프랑스"
- ],
- "Japan": [
-  "일본"
- ],
- "Cambodia": [
-  "캄보디아"
- ],
- "2 places": [
-  "2곳"
- ],
- "China": [
-  "중국"
- ],
- "Morocco": [
-  "모로코"
- ],
- "Spain": [
-  "스페인"
- ],
- "Vietnam": [
-  "베트남"
- ],
- "Hungary": [
-  "헝가리"
- ],
- "1 place": [
-  "1곳"
- ],
- "Luxembourg": [
-  "룩셈부르크"
- ],
- "Switzerland": [
-  "스위스"
- ],
- "Turkey": [
-  "튀르키예"
- ],
- "Desktop": [
-  "데스크톱"
- ],
- "Business card": [
-  "명함"
- ],
- "GitHub": [
-  "GitHub"
- ],
- "LinkedIn": [
-  "LinkedIn"
- ],
- "Next wallpaper": [
-  "다음 배경화면"
- ],
- "Switch between Light and Retro": [
-  "라이트와 레트로 전환"
- ],
- "Look": [
-  "테마"
- ],
- "Light": [
-  "라이트"
- ],
- "Retro": [
-  "레트로"
- ],
- "Wallpaper": [
-  "배경화면"
- ],
- "Day": [
-  "낮"
- ],
- "Sunset": [
-  "노을"
- ],
- "Night": [
-  "밤"
- ],
- "Snow": [
-  "눈"
- ],
- "Sea": [
-  "바다"
- ],
- "Space": [
-  "우주"
- ],
- "Wafer": [
-  "웨이퍼"
- ],
- "Confetti": [
-  "컨페티"
- ],
- "Travel map": [
-  "여행 지도"
- ],
- "Plain": [
-  "단색"
- ],
- "Cat": [
-  "고양이"
- ],
- "At home": [
-  "집에 있음"
- ],
- "Out": [
-  "외출 중"
- ],
- "Time of day": [
-  "시간대"
+ "Český Krumlov": [
+  "체스키크룸로프"
  ]
 }

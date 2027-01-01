@@ -1,161 +1,64 @@
 {
- "Home": [
-  "ホーム"
+ "11. KLA Leuven (= ICOS)": [
+  "11. KLA Leuven (= ICOS)"
  ],
- "Notes": [
-  "ノート"
+ "A public-source study guide to inspection, metrology and the company. Korean original, June 2026.": [
+  "検査、計測、および企業に関する公開ソースの学習ガイド。韓国語オリジナル、2026年6月。"
  ],
- "About": [
-  "プロフィール"
+ "ADC‖Automatic Defect Classification": [
+  "ADC",
+  "Automatic Defect Classification"
  ],
- "Map": [
-  "マップ"
+ "Applied Materials 🇺🇸": [
+  "Applied Materials 🇺🇸"
  ],
- "CV": [
-  "CV"
+ "BBP‖Broadband Plasma": [
+  "BBP",
+  "Broadband Plasma"
  ],
- "글 목록": [
-  "記事一覧"
+ "Brightfield": [
+  "ブライトフィールド"
  ],
- "노트": [
-  "ノート"
+ "Brightfield / Darkfield": [
+  "Brightfield / Darkfield"
  ],
- "반도체": [
-  "半導体"
+ "Darkfield": [
+  "ダークフィールド"
  ],
- "기초 이론 가이드": [
-  "基礎理論ガイド"
+ "Die-to-database": [
+  "Die-to-database"
  ],
- "회사": [
-  "会社"
+ "KLA Leuven (= ICOS)": [
+  "KLA Leuven (= ICOS)"
  ],
- "개발 자료": [
-  "開発資料"
+ "KLA: company and technology": [
+  "KLA：企業と技術"
  ],
- "설정값과 실제값": [
-  "設定値と実際の値"
+ "Lam Research 🇺🇸": [
+  "Lam Research 🇺🇸"
  ],
- "AI 학습 가이드": [
-  "AI学習ガイド"
+ "Milpitas": [
+  "ミルピタス"
  ],
- "Get in touch": [
-  "お問い合わせ"
+ "PCB & Component Inspection": [
+  "PCBおよびコンポーネント検査"
  ],
- "contact@kwanho.dev": [
-  "contact@kwanho.dev"
+ "R. Wallace": [
+  "R. Wallace"
  ],
- "Copy email address": [
-  "メールアドレスをコピー"
+ "Semi PC President": [
+  "Semi PC プレジデント"
  ],
- "GitHub": [
-  "GitHub"
+ "Semiconductor Process Control": [
+  "半導体プロセス制御"
  ],
- "LinkedIn": [
-  "LinkedIn"
+ "Semiconductor Process Control(~90%), Specialty Semiconductor Process, PCB & Component Inspection.": [
+  "半導体プロセス制御（約90%）、特殊半導体プロセス、PCBおよびコンポーネント検査。"
  ],
- "Instagram": [
-  "Instagram"
+ "Specialty Semiconductor Process": [
+  "特殊半導体プロセス"
  ],
- "CV (PDF)": [
-  "CV (PDF)"
- ],
- "Owner tools": [
-  "管理者ツール"
- ],
- "Kwanho Kim": [
-  "Kwanho Kim"
- ],
- "Privacy & statistics": [
-  "プライバシーと統計"
- ],
- "Visit statistics": [
-  "アクセス統計"
- ],
- "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
-  "有効な場合、このサイトは公開ページの閲覧数、GoogleやLinkedInなどの大まかな参照元、ページ間の遷移数の合計を集計します。不明なサイトは「その他の外部サイト」としてまとめてカウントされます。統計データにはIPアドレス、URLクエリ文字列、個人の閲覧履歴は保存されません。"
- ],
- "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
-  "オプションのCookieでは、ランダムな識別子を使って日次のリピートブラウザ数とセッション数を集計します。これらの数値は同意した訪問者のみが対象です。同意はいつでもここで取り消せます。"
- ],
- "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
-  "これらの設定では、タブ間で選択内容を一貫させるために必須の制御用Cookieを使用します。同意の取り消しは設定用Cookieに記録されます。サーバーが利用できない場合でも、封印された取り消し専用トークンにより、アクセス集計を再開することなく再試行できます。"
- ],
- "Statistics are not enabled on this deployment.": [
-  "このデプロイでは統計機能が無効になっています。"
- ],
- "Close": [
-  "閉じる"
- ],
- "Pause motion": [
-  "アニメーションを一時停止"
- ],
- "Desktop": [
-  "デスクトップ"
- ],
- "Business card": [
-  "名刺"
- ],
- "Next wallpaper": [
-  "次の壁紙"
- ],
- "Switch between Light and Retro": [
-  "ライトとレトロを切り替え"
- ],
- "Look": [
-  "外観"
- ],
- "Light": [
-  "ライト"
- ],
- "Retro": [
-  "レトロ"
- ],
- "Wallpaper": [
-  "壁紙"
- ],
- "Day": [
-  "昼"
- ],
- "Sunset": [
-  "夕暮れ"
- ],
- "Night": [
-  "夜"
- ],
- "Snow": [
-  "雪"
- ],
- "Sea": [
-  "海"
- ],
- "Space": [
-  "宇宙"
- ],
- "Wafer": [
-  "ウェハー"
- ],
- "Confetti": [
-  "紙吹雪"
- ],
- "Travel map": [
-  "旅行マップ"
- ],
- "Plain": [
-  "無地"
- ],
- "Cat": [
-  "猫"
- ],
- "At home": [
-  "自宅"
- ],
- "Out": [
-  "外出"
- ],
- "마지막 업데이트": [
-  "最終更新"
- ],
- "Time of day": [
-  "時間帯"
+ "Throughput ↔ Sensitivity": [
+  "スループット ↔ 感度"
  ]
 }

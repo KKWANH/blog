@@ -44,7 +44,8 @@ export function NotesShell({ tree, canCreate, children }: { tree: NoteNode[]; ca
             <li key={node.href} data-color={node.color}>
               <div className="tree-row" data-current={node.href === path}>
                 {node.children.length ? (
-                  <button type="button" aria-expanded={open} aria-label={`${node.title} ${open ? '접기' : '펼치기'}`} onClick={() => setToggled({ ...toggled, [node.href]: !open })}>
+                  <button type="button" aria-expanded={open} onClick={() => setToggled({ ...toggled, [node.href]: !open })}>
+                    <span className="sr-only">{node.title} <b>{open ? '접기' : '펼치기'}</b></span>
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg>
                   </button>
                 ) : <span className="tree-gap" />}
@@ -79,7 +80,7 @@ export function NotesShell({ tree, canCreate, children }: { tree: NoteNode[]; ca
           <nav className="notes-tabs" aria-label="열어 둔 글" lang="ko">
             {tabs.map((href) => {
               const title = nodes.find((node) => node.href === href)?.title ?? href
-              return <span key={href} data-current={href === path}><Link href={href} aria-current={href === path ? 'page' : undefined}>{title}</Link><button type="button" aria-label={`${title} 닫기`} onClick={() => close(href)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7" /></svg></button></span>
+              return <span key={href} data-current={href === path}><Link href={href} aria-current={href === path ? 'page' : undefined}>{title}</Link><button type="button" onClick={() => close(href)}><span className="sr-only">{title} <b>닫기</b></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7" /></svg></button></span>
             })}
           </nav>
         ) : null}

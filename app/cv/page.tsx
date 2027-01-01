@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function CvPage() {
   return (
     <PageWindow title="CV" icon="cv" className="cv-window">
-      <main id="main-content" className="cv-route-page" lang="en" translate="no">
+      <main id="main-content" className="cv-route-page" lang="en">
         <HtmlCv />
       </main>
     </PageWindow>

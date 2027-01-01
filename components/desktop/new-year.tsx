@@ -48,7 +48,7 @@ export function NewYear() {
   if (!year) return null
   return (
     <>
-      <button ref={box} type="button" className="new-year" data-lit={lit} translate="no" aria-label={`Set off the ${year} fireworks`} onClick={light}>
+      <button ref={box} type="button" className="new-year" data-lit={lit} aria-label={`Set off the ${year} fireworks`} onClick={light}>
         <svg viewBox="0 0 19 18" width="57" height="54" shapeRendering="crispEdges" aria-hidden="true">
           <path className="new-year-spark" d="M15 0h1v1h1v1h-1v1h-1v-1h-1v-1h1Z" fill="#ffc92e" />
           <path d="M15 3h1v2h-1Z" fill="#6b7280" />

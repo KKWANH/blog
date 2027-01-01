@@ -1,89 +1,569 @@
 {
- "Home": [
-  "ホーム"
+ "0 places found": [
+  "見つかりませんでした"
  ],
- "Notes": [
-  "ノート"
+ "1 place": [
+  "1 箇所"
  ],
- "About": [
-  "プロフィール"
+ "104 places found": [
+  "104 件見つかりました"
  ],
- "Map": [
-  "マップ"
+ "2 places": [
+  "2 箇所"
  ],
- "CV": [
-  "CV"
+ "2+ days": [
+  "2日以上"
  ],
- "Desktop": [
-  "デスクトップ"
+ "26 places": [
+  "26か所"
  ],
- "Business card": [
-  "名刺"
+ "3 places": [
+  "3 箇所"
  ],
- "GitHub": [
-  "GitHub"
+ "30 places": [
+  "30か所"
  ],
- "LinkedIn": [
-  "LinkedIn"
+ "4 places": [
+  "4か所"
  ],
- "Next wallpaper": [
-  "次の壁紙"
+ "5 places": [
+  "5か所"
  ],
- "Switch between Light and Retro": [
-  "ライトとレトロを切り替え"
+ "5+ days": [
+  "5日以上"
  ],
- "Look": [
-  "外観"
+ "6 places": [
+  "6か所"
  ],
- "Light": [
-  "ライト"
+ "7 places": [
+  "7か所"
  ],
- "Retro": [
-  "レトロ"
+ "All countries": [
+  "すべての国"
  ],
- "Wallpaper": [
-  "壁紙"
+ "Amsterdam": [
+  "アムステルダム"
  ],
- "Day": [
-  "昼"
+ "Angeles City": [
+  "Angeles City"
  ],
- "Sunset": [
-  "夕暮れ"
+ "Antwerpen": [
+  "Antwerpen"
  ],
- "Night": [
-  "夜"
+ "Anyang": [
+  "Anyang"
  ],
- "Snow": [
-  "雪"
+ "Austria": [
+  "オーストリア"
  ],
- "Sea": [
-  "海"
+ "Baden-Baden": [
+  "バーデン＝バーデン"
  ],
- "Space": [
-  "宇宙"
+ "Baguio": [
+  "Baguio"
  ],
- "Wafer": [
-  "ウェハー"
+ "Barcelona": [
+  "バルセロナ"
  ],
- "Confetti": [
-  "紙吹雪"
+ "Belgium": [
+  "ベルギー"
  ],
- "Travel map": [
-  "旅行マップ"
+ "Berlin": [
+  "ベルリン"
  ],
- "Plain": [
-  "無地"
+ "Bilbao": [
+  "ビルバオ"
  ],
- "Cat": [
-  "猫"
+ "Bonn": [
+  "ボン"
  ],
- "At home": [
-  "自宅"
+ "Braunschweig": [
+  "ブラウンシュヴィヒ"
  ],
- "Out": [
-  "外出"
+ "Breda": [
+  "ブレダ"
  ],
- "Time of day": [
-  "時間帯"
+ "Bremen": [
+  "ブレーメン"
+ ],
+ "Brighton": [
+  "ブライトン"
+ ],
+ "Brugge": [
+  "Brugge"
+ ],
+ "Brussels": [
+  "Brussels"
+ ],
+ "Budapest": [
+  "ブダペスト"
+ ],
+ "Busan": [
+  "釜山"
+ ],
+ "Cambodia": [
+  "カンボジア"
+ ],
+ "Canterbury": [
+  "カンタベリー"
+ ],
+ "Cebu City": [
+  "Cebu City"
+ ],
+ "Chengdu": [
+  "成都"
+ ],
+ "Cheongdo": [
+  "清道"
+ ],
+ "Cheongsong": [
+  "清松"
+ ],
+ "Cheorwon": [
+  "徹原"
+ ],
+ "Chiang Dao": [
+  "チャンダオ"
+ ],
+ "Chiang Mai": [
+  "チェンマイ"
+ ],
+ "Chiang Rai": [
+  "チェンライ"
+ ],
+ "China": [
+  "中国"
+ ],
+ "Chuncheon": [
+  "春川"
+ ],
+ "Chungju": [
+  "忠州"
+ ],
+ "Cities": [
+  "都市"
+ ],
+ "Close Map and go to the desktop": [
+  "マップを閉じてデスクトップに戻る"
+ ],
+ "Colmar": [
+  "Colmar"
+ ],
+ "Countries": [
+  "国"
+ ],
+ "Cuxhaven": [
+  "ククスハフェン"
+ ],
+ "Czech Republic": [
+  "チェコ"
+ ],
+ "Daegu": [
+  "大邱"
+ ],
+ "Dinant": [
+  "Dinant"
+ ],
+ "Donghae City": [
+  "東海市"
+ ],
+ "Dortmund": [
+  "ドルトムント"
+ ],
+ "Edinburgh": [
+  "Edinburgh"
+ ],
+ "Efteling": [
+  "エフテリング"
+ ],
+ "Fang": [
+  "ファン"
+ ],
+ "Find a place": [
+  "場所を探す"
+ ],
+ "Florence": [
+  "Florence"
+ ],
+ "France": [
+  "フランス"
+ ],
+ "Frankfurt am Main": [
+  "フランクフルト・アム・マイン"
+ ],
+ "Freiburg": [
+  "フライブルク"
+ ],
+ "Fujinomiya": [
+  "富士宮"
+ ],
+ "Full size Map window": [
+  "フルサイズのマップウィンドウ"
+ ],
+ "Füssen": [
+  "フュッセン"
+ ],
+ "Gangneung": [
+  "江陵"
+ ],
+ "Gapyeong": [
+  "加平"
+ ],
+ "Gent": [
+  "Gent"
+ ],
+ "Germany": [
+  "ドイツ"
+ ],
+ "Gifhorn": [
+  "ギフホルン"
+ ],
+ "Globe view": [
+  "グローバルビュー"
+ ],
+ "Go east": [
+  "東へ行く"
+ ],
+ "Go west": [
+  "西へ行く"
+ ],
+ "Goslar": [
+  "ゴスラー"
+ ],
+ "Gumi": [
+  "亀尾"
+ ],
+ "Gwangyang": [
+  "光陽"
+ ],
+ "Haenam": [
+  "海南"
+ ],
+ "Hallstatt": [
+  "Hallstatt"
+ ],
+ "Hamburg": [
+  "ハンブルク"
+ ],
+ "Hannover": [
+  "ハノーファー"
+ ],
+ "Hanoi": [
+  "ハノイ"
+ ],
+ "Hildesheim": [
+  "Hildesheim"
+ ],
+ "Hinterzarten": [
+  "ヒンターツァルテン"
+ ],
+ "Hungary": [
+  "ハンガリー"
+ ],
+ "Hạ Long": [
+  "ハロン湾"
+ ],
+ "In ‖Austria": [
+  "",
+  "Austria"
+ ],
+ "In ‖Belgium": [
+  "",
+  "Belgium"
+ ],
+ "In ‖Cambodia": [
+  "",
+  "Cambodia"
+ ],
+ "In ‖China": [
+  "",
+  "China"
+ ],
+ "In ‖Czech Republic": [
+  "",
+  "Czech Republic"
+ ],
+ "In ‖France": [
+  "",
+  "France"
+ ],
+ "In ‖Germany": [
+  "",
+  "Germany"
+ ],
+ "In ‖Italy": [
+  "",
+  "Italy"
+ ],
+ "In ‖Japan": [
+  "",
+  "Japan"
+ ],
+ "In ‖Morocco": [
+  "",
+  "Morocco"
+ ],
+ "In ‖Netherlands": [
+  "",
+  "Netherlands"
+ ],
+ "In ‖Philippines": [
+  "",
+  "Philippines"
+ ],
+ "In ‖South Korea": [
+  "韓国の",
+  "内"
+ ],
+ "In ‖Spain": [
+  "",
+  "Spain"
+ ],
+ "In ‖Thailand": [
+  "",
+  "Thailand"
+ ],
+ "In ‖United Kingdom": [
+  "",
+  "United Kingdom"
+ ],
+ "Incheon": [
+  "仁川"
+ ],
+ "Interlaken": [
+  "インターラークンネン"
+ ],
+ "Istanbul": [
+  "イスタンブール"
+ ],
+ "Italy": [
+  "イタリア"
+ ],
+ "Japan": [
+  "日本"
+ ],
+ "Jeungpyeong": [
+  "清坪"
+ ],
+ "Jinan": [
+  "済南"
+ ],
+ "Kortrijk": [
+  "Kortrijk"
+ ],
+ "Kutná Hora": [
+  "Kutná Hora"
+ ],
+ "Köln": [
+  "ケルン"
+ ],
+ "Leuven": [
+  "ルーヴェン"
+ ],
+ "Lived there": [
+  "居住"
+ ],
+ "London": [
+  "ロンドン"
+ ],
+ "Longest stay": [
+  "最長滞在"
+ ],
+ "Luxembourg": [
+  "ルクセンブルク"
+ ],
+ "Lüneburg": [
+  "リュネブルク"
+ ],
+ "Manila": [
+  "Manila"
+ ],
+ "Marrakesh": [
+  "マラケシュ"
+ ],
+ "Merzouga": [
+  "メルズーガ"
+ ],
+ "Miryang": [
+  "密陽"
+ ],
+ "Morocco": [
+  "モロッコ"
+ ],
+ "Munich": [
+  "ミュンヘン"
+ ],
+ "Namwon": [
+  "南元"
+ ],
+ "Namyangju": [
+  "南陽주시"
+ ],
+ "Nearest places by longitude": [
+  "経度による近接場所"
+ ],
+ "Netherlands": [
+  "オランダ"
+ ],
+ "Oostende": [
+  "オステンデ"
+ ],
+ "Osaka": [
+  "Osaka"
+ ],
+ "Pagudpud": [
+  "Pagudpud"
+ ],
+ "Pai": [
+  "パイ"
+ ],
+ "Paris": [
+  "Paris"
+ ],
+ "Philippines": [
+  "Philippines"
+ ],
+ "Phnom Penh": [
+  "プノンペン"
+ ],
+ "Pisa": [
+  "ピサ"
+ ],
+ "Places I've been": [
+  "訪れた場所"
+ ],
+ "Pohang": [
+  "浦項"
+ ],
+ "Pompei": [
+  "ポンペイ"
+ ],
+ "Potsdam": [
+  "ポツダム"
+ ],
+ "Prague": [
+  "Prague"
+ ],
+ "Quedlinburg": [
+  "Quedlinburg"
+ ],
+ "Rome": [
+  "Rome"
+ ],
+ "Rotterdam": [
+  "ロッテルダム"
+ ],
+ "Rust": [
+  "Rust"
+ ],
+ "Sacheon": [
+  "泗川"
+ ],
+ "Salzburg": [
+  "Salzburg"
+ ],
+ "Sandwich": [
+  "Sandwich"
+ ],
+ "Search results": [
+  "検索結果"
+ ],
+ "Seoul": [
+  "ソウル"
+ ],
+ "Short visit": [
+  "短期間の滞在"
+ ],
+ "Show on the globe": [
+  "グローブ上に表示"
+ ],
+ "Show the whole globe": [
+  "全世界を表示"
+ ],
+ "Siem Reap": [
+  "シェムリアップ"
+ ],
+ "Sokcho": [
+  "束草"
+ ],
+ "South Korea": [
+  "South Korea"
+ ],
+ "Spain": [
+  "スペイン"
+ ],
+ "Strasbourg": [
+  "Strasbourg"
+ ],
+ "Stuttgart": [
+  "シュトゥットガルト"
+ ],
+ "Suwon": [
+  "水原"
+ ],
+ "Switzerland": [
+  "スイス"
+ ],
+ "Taeback": [
+  "太白"
+ ],
+ "Thailand": [
+  "タイ"
+ ],
+ "Tokyo": [
+  "Tokyo"
+ ],
+ "Turkey": [
+  "トルコ"
+ ],
+ "Ulsan": [
+  "蔚山"
+ ],
+ "United Kingdom": [
+  "イギリス"
+ ],
+ "Velké Popovice": [
+  "Velké Popovice"
+ ],
+ "Venice": [
+  "Venice"
+ ],
+ "Vienna": [
+  "Vienna"
+ ],
+ "Vietnam": [
+  "ベトナム"
+ ],
+ "Wernigerode": [
+  "Wernigerode"
+ ],
+ "Where I've lived": [
+  "居住地"
+ ],
+ "Wolfsburg": [
+  "ヴォルフスブルク"
+ ],
+ "Würzburg": [
+  "Würzburg"
+ ],
+ "Wŏnju": [
+  "遠州"
+ ],
+ "Yeongdeok": [
+  "永徳"
+ ],
+ "Yeongyang": [
+  "永陽"
+ ],
+ "Yeosu": [
+  "麗水"
+ ],
+ "towns and cities in ‖ countries. ‖ of the towns have been home.": [
+  "の町や都市",
+  ", ",
+  "の町に住んだことがあります。"
+ ],
+ "Český Krumlov": [
+  "Český Krumlov"
  ]
 }

@@ -103,7 +103,7 @@ Color Saves Life uses actual team screenshots and a silent demonstration with de
 
 The future gallery uses a contact sheet, collection filters and a keyboard-operable image viewer. A clearly labelled local preview does not become a public empty gallery. See `docs/photography.md`.
 
-The site's interface is English; `/notes` is Korean. Every note has the same translate control (see AGENTS.md, Translation). Korean study archives keep their AI/public-source provenance. Career descriptions distinguish contribution, current stage and validation limits. Ariadne is an AI-built/configured experiment, not evidence of retrieval-system expertise.
+The site's interface is English; `/notes` is Korean. Every public page, tooltips and diagrams included, follows the chosen language; stickers and the business card keep their own words (see AGENTS.md, Translation). Korean study archives keep their AI/public-source provenance. Career descriptions distinguish contribution, current stage and validation limits. Ariadne is an AI-built/configured experiment, not evidence of retrieval-system expertise.
 
 Owner tools have one public entrance, the start menu's Owner tools link to `/admin`, which links on to `/about/manage` and `/travel/manage`. No other public page shows an owner control. Local editing and authenticated repository editing share validation/conflict handling. Published writes require the configured owner's encrypted GitHub session, origin and CSRF checks; see `docs/travel-owner.md`. Public visitors retain read-only access.
 

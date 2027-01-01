@@ -133,7 +133,7 @@ export function TravelAtlas({ places, galleries }: { places: TravelCity[]; galle
 
         {term ? (
           <section aria-label="Search results">
-            {matches.length ? <ul className="atlas-list">{matches.slice(0, 30).map((match) => row(match, match.country))}</ul> : <p className="atlas-note">No place matches “{query}”.</p>}
+            {matches.length ? <ul className="atlas-list">{matches.slice(0, 30).map((match) => row(match, match.country))}</ul> : <p className="atlas-note">No place matches “<span data-value>{query}</span>”.</p>}
           </section>
         ) : country ? (
           <>

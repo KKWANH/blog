@@ -1,137 +1,41 @@
 {
- "Home": [
-  "ホーム"
+ "A browser extension collects selected music-library data. The web application combines that material with music metadata to build a listening profile and routes into related artists.": [
+  "ブラウザ拡張機能が選択されたミュージックライブラリのデータを収集します。Webアプリケーションはそのデータと音楽メタデータを組み合わせてリスニングプロファイルを作成し、関連するアーティストへのルートを構築します。"
  ],
- "Notes": [
-  "ノート"
+ "A project about what we listen to.": [
+  "私たちが何を聴いているかについてのプロジェクト。"
  ],
- "About": [
-  "プロフィール"
+ "Close Earprint and go to the desktop": [
+  "Close Earprint and go to the desktop"
  ],
- "Map": [
-  "マップ"
+ "Development is on hold.": [
+  "開発は一時停止しています。"
  ],
- "CV": [
-  "CV"
+ "Earprint": [
+  "Earprint"
  ],
- "Projects": [
+ "Earprint is a personal music project built around YouTube Music listening data. It uses imported tracks to explore artists, listening patterns and recommendations.": [
+  "EarprintはYouTube Musicのリスニングデータに基づいて構築された個人向けの音楽プロジェクトです。インポートされたトラックを使用して、アーティスト、リスニングパターン、およびレコメンドを探索します。"
+ ],
+ "Full size Earprint window": [
+  "Earprintを全画面表示"
+ ],
+ "Implementation": [
+  "実装"
+ ],
+ "Personal project": [
+  "個人プロジェクト"
+ ],
+ "The project": [
   "プロジェクト"
  ],
- "Get in touch": [
-  "お問い合わせ"
+ "The project uses Next.js and TypeScript, a Chrome extension and a PostgreSQL database with vector search. Music metadata and model-assisted analysis support the exploration features.": [
+  "このプロジェクトではNext.jsとTypeScript、Chrome拡張機能、およびベクトル検索を備えたPostgreSQLデータベースを使用しています。音楽メタデータとモデル支援による分析が、探索機能のサポートを担っています。"
  ],
- "contact@kwanho.dev": [
-  "contact@kwanho.dev"
+ "The work spans the browser extension, data processing and the interface for exploring the results. Recommendations and generated descriptions are suggestions drawn from the available data, rather than a psychological assessment of the listener.": [
+  "このプロジェクトは、ブラウザ拡張機能、データ処理、および結果を探索するためのインターフェースにわたります。レコメンドや生成された説明は、利用可能なデータから抽出された提案であり、リスナーの心理的な評価ではありません。"
  ],
- "Copy email address": [
-  "メールアドレスをコピー"
- ],
- "GitHub": [
-  "GitHub"
- ],
- "LinkedIn": [
-  "LinkedIn"
- ],
- "Instagram": [
-  "Instagram"
- ],
- "CV (PDF)": [
-  "CV (PDF)"
- ],
- "Owner tools": [
-  "管理者ツール"
- ],
- "Kwanho Kim": [
-  "Kwanho Kim"
- ],
- "Privacy & statistics": [
-  "プライバシーと統計"
- ],
- "Visit statistics": [
-  "アクセス統計"
- ],
- "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
-  "有効な場合、このサイトは公開ページの閲覧数、GoogleやLinkedInなどの大まかな参照元、ページ間の遷移数の合計を集計します。不明なサイトは「その他の外部サイト」としてまとめてカウントされます。統計データにはIPアドレス、URLクエリ文字列、個人の閲覧履歴は保存されません。"
- ],
- "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
-  "オプションのCookieでは、ランダムな識別子を使って日次のリピートブラウザ数とセッション数を集計します。これらの数値は同意した訪問者のみが対象です。同意はいつでもここで取り消せます。"
- ],
- "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
-  "これらの設定では、タブ間で選択内容を一貫させるために必須の制御用Cookieを使用します。同意の取り消しは設定用Cookieに記録されます。サーバーが利用できない場合でも、封印された取り消し専用トークンにより、アクセス集計を再開することなく再試行できます。"
- ],
- "Statistics are not enabled on this deployment.": [
-  "このデプロイでは統計機能が無効になっています。"
- ],
- "Close": [
-  "閉じる"
- ],
- "Pause motion": [
-  "アニメーションを一時停止"
- ],
- "Desktop": [
-  "デスクトップ"
- ],
- "Business card": [
-  "名刺"
- ],
- "Next wallpaper": [
-  "次の壁紙"
- ],
- "Switch between Light and Retro": [
-  "ライトとレトロを切り替え"
- ],
- "Look": [
-  "外観"
- ],
- "Light": [
-  "ライト"
- ],
- "Retro": [
-  "レトロ"
- ],
- "Wallpaper": [
-  "壁紙"
- ],
- "Day": [
-  "昼"
- ],
- "Sunset": [
-  "夕暮れ"
- ],
- "Night": [
-  "夜"
- ],
- "Snow": [
-  "雪"
- ],
- "Sea": [
-  "海"
- ],
- "Space": [
-  "宇宙"
- ],
- "Wafer": [
-  "ウェハー"
- ],
- "Confetti": [
-  "紙吹雪"
- ],
- "Travel map": [
-  "旅行マップ"
- ],
- "Plain": [
-  "無地"
- ],
- "Cat": [
-  "猫"
- ],
- "At home": [
-  "自宅"
- ],
- "Out": [
-  "外出"
- ],
- "Time of day": [
-  "時間帯"
+ "Visit the project site": [
+  "プロジェクトサイトを訪問"
  ]
 }

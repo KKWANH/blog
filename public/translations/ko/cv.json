@@ -1,0 +1,147 @@
+{
+ "1st‖ place": [
+  "1",
+  "위"
+ ],
+ "Artificial Intelligence‖Bachelor’s, Korea National Open University": [
+  "인공지능",
+  "학사, 한국방송통신대학교"
+ ],
+ "Bosch‖V2X Communication Intern": [
+  "Bosch",
+  "V2X 통신 인턴"
+ ],
+ "Built a V2X demonstrator for safety-critical scenarios; validated end-to-end messaging in test runs.": [
+  "안전이 중요한 상황을 위한 V2X 시연 장치를 만들고, 시험 주행에서 메시지가 끝에서 끝까지 전달되는지 검증했습니다."
+ ],
+ "Built a reusable Python WebSocket client with reconnect, backoff and message validation.": [
+  "재연결, 백오프, 메시지 검증을 갖춘 재사용 가능한 Python WebSocket 클라이언트를 만들었습니다."
+ ],
+ "Built a timezone-aware log download and conversion workflow with a multilingual UI for triage.": [
+  "시간대를 고려한 로그 내려받기와 변환 과정을 여러 언어의 UI로 만들어 문제 분류에 썼습니다."
+ ],
+ "Built the driver-assistance Python client, integrated eye tracking with simulation and delivered the demo.": [
+  "운전자 보조 Python 클라이언트를 만들고, 시선 추적을 시뮬레이션과 통합해 시연했습니다."
+ ],
+ "Business Administration‖Bachelor’s, Academic Credit Bank System": [
+  "경영학",
+  "학사, 학점은행제"
+ ],
+ "C++ device software & integration": [
+  "C++ 장치 소프트웨어와 통합"
+ ],
+ "C++ engineer building device software for semiconductor inspection equipment at KLA, after robot-vision integration at Pickit 3D and V2X prototyping at Bosch. Focus: serial device control, fault recovery, and logging that makes field failures diagnosable.": [
+  "KLA에서 반도체 검사 장비의 장치 소프트웨어를 만드는 C++ 엔지니어입니다. 이전에는 Pickit 3D에서 로봇 비전 통합을, Bosch에서 V2X 시제품을 맡았습니다. 관심 분야는 시리얼 장치 제어, 장애 복구, 현장 문제를 진단할 수 있게 하는 로그입니다."
+ ],
+ "C++17 (primary; studying C++23/26), C, Python; TypeScript / JavaScript, Bash": [
+  "C++17 (주력, C++23/26 공부 중), C, Python; TypeScript / JavaScript, Bash"
+ ],
+ "CV — Kwanho Kim": [
+  "CV — 김관호"
+ ],
+ "Close CV and go to the desktop": [
+  "CV를 닫고 바탕 화면으로"
+ ],
+ "Computer Engineering‖Bachelor’s, Academic Credit Bank System": [
+  "컴퓨터공학",
+  "학사, 학점은행제"
+ ],
+ "Copy text": [
+  "텍스트 복사"
+ ],
+ "Designing and implementing fault recovery for the equipment’s lift mechanism in C++‖ (in progress).": [
+  "장비 리프트 장치의 장애 복구를 C++로 설계하고 구현하고 있습니다",
+  " (진행 중)."
+ ],
+ "Device software": [
+  "장치 소프트웨어"
+ ],
+ "Download PDF": [
+  "PDF 받기"
+ ],
+ "Full size CV window": [
+  "CV 창 전체 화면"
+ ],
+ "Git, Make; AI coding agents (Claude Code, Devin) for refactoring and tests": [
+  "Git, Make; 리팩터링과 테스트에 AI 코딩 에이전트 사용 (Claude Code, Devin)"
+ ],
+ "Integration": [
+  "통합"
+ ],
+ "KLA‖C++ Engineer": [
+  "KLA",
+  "C++ 엔지니어"
+ ],
+ "Korean: Native, English: Fluent (IELTS 7.5, 2025), Japanese: Learner": [
+  "한국어: 모국어, 영어: 유창 (IELTS 7.5, 2025), 일본어: 배우는 중"
+ ],
+ "Kwanho Kim CV": [
+  "김관호 CV"
+ ],
+ "Mechatronics‖Bachelor’s in progress, KNOU Prime College": [
+  "메카트로닉스",
+  "학사 과정 재학, 한국방송통신대학교 프라임칼리지"
+ ],
+ "Mobility prototypes‖Hildesheim, Germany": [
+  "모빌리티 시제품",
+  "독일 힐데스하임"
+ ],
+ "One page, A4": [
+  "A4 한 장"
+ ],
+ "Operator UIs": [
+  "작업자 화면"
+ ],
+ "Pickit 3D‖Research & Software Engineer": [
+  "Pickit 3D",
+  "연구 및 소프트웨어 엔지니어"
+ ],
+ "Print": [
+  "인쇄"
+ ],
+ "Project": [
+  "프로젝트"
+ ],
+ "Qt/QML, React": [
+  "Qt/QML, React"
+ ],
+ "REST, WebSocket, D-Bus, ROS 1/2; Docker; CARLA simulation": [
+  "REST, WebSocket, D-Bus, ROS 1/2; Docker; CARLA 시뮬레이션"
+ ],
+ "Robotics & 3D vision‖Leuven, Belgium": [
+  "로봇과 3D 비전",
+  "벨기에 루벤"
+ ],
+ "SEA:ME‖Automotive & Mobility‖Wolfsburg": [
+  "SEA:ME",
+  "자동차와 모빌리티",
+  "볼프스부르크"
+ ],
+ "Semiconductor inspection‖Leuven, Belgium": [
+  "반도체 검사",
+  "벨기에 루벤"
+ ],
+ "Serial device control, logging and diagnostics; fault-recovery design; CAN (basic)": [
+  "시리얼 장치 제어, 로그와 진단, 장애 복구 설계, CAN (기초)"
+ ],
+ "Software Engineer": [
+  "소프트웨어 엔지니어"
+ ],
+ "Software engineering‖Seoul / Wolfsburg": [
+  "소프트웨어 엔지니어링",
+  "서울 / 볼프스부르크"
+ ],
+ "Tooling & AI": [
+  "도구와 AI"
+ ],
+ "Traced a field communication failure to a port conflict, fixed it and documented recurrence checks.": [
+  "현장 통신 장애의 원인이 포트 충돌임을 찾아 고치고, 재발 확인 방법을 문서로 남겼습니다."
+ ],
+ "Training": [
+  "교육"
+ ],
+ "digital.auto & mobility challenge‖Bosch ConnectedExperience 2024 hackathon": [
+  "digital.auto & 모빌리티 챌린지",
+  "Bosch ConnectedExperience 2024 해커톤"
+ ]
+}

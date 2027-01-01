@@ -1,0 +1,976 @@
+{
+ ", separate from my work at KLA": [
+  ", KLAでの活動とは別個のものです"
+ ],
+ ". Listed under technical skills in": [
+  "技術スキルとして記載されています"
+ ],
+ "/index.md": [
+  "/index.md"
+ ],
+ "16 seconds · Silent": [
+  "16秒 ・ 無音"
+ ],
+ "1st place": [
+  "1位"
+ ],
+ "2 min‖ read": [
+  "2 min",
+  " 読了"
+ ],
+ "2026년 6월에 AI의 도움을 받아 공개 자료로 정리한 글입니다.": [
+  "2026年6月にAIの助けを借りて、公開資料をもとにまとめた記事です。"
+ ],
+ "2부 요약:": [
+  "2部 要約:"
+ ],
+ "A supporting part of my software work.": [
+  "ソフトウェア開発を支える役割。"
+ ],
+ "A team prototype exploring visual assistance for drivers through eye-tracking, image processing and simulation.": [
+  "アイトラッキング、画像処理、およびシミュレーションを通じて、ドライバーのための視覚支援を探索するチームのプロトタイプです。"
+ ],
+ "A team recording of webcam tracking beside the Gazebo driver view. The camera perspective shifts while the traffic light changes from red through yellow to green.": [
+  "Gazeboのドライバービューと並べて表示されたWebカメラのトラッキング映像です。信号が赤から黄、緑へと変わる際、カメラの視点が変化します。"
+ ],
+ "A technology found in repository material. The repository context describes the contribution.": [
+  "リポジトリの素材から見つかった技術です。リポジトリのコンテキストに貢献内容が記載されています。"
+ ],
+ "AI 학습 가이드": [
+  "AI学習ガイド"
+ ],
+ "AI 학습 가이드 닫기": [
+  "AI学習ガイドを閉じる"
+ ],
+ "AI 학습 가이드‖Neural networks, language models, retrieval and tool use. An illustrated study guide, in Korean.": [
+  "AI学習ガイド",
+  "ニューラルネットワーク、言語モデル、検索、ツール利用を解説する、韓国語の図解付き学習ガイドです。"
+ ],
+ "AI-directed": [
+  "AIによる指示"
+ ],
+ "About": [
+  "プロフィール"
+ ],
+ "About me": [
+  "自己紹介"
+ ],
+ "All frames": [
+  "すべてのフレーム"
+ ],
+ "All notes": [
+  "すべてのノート"
+ ],
+ "All projects": [
+  "すべてのプロジェクト"
+ ],
+ "Allow": [
+  "許可"
+ ],
+ "Allow optional visitor/session cookies": [
+  "オプションの訪問者/セッションクッキーを許可"
+ ],
+ "Another tab changed this preference. Reopen the panel and choose again.": [
+  "別のタブでこの設定が変更されました。パネルを再表示して選択し直してください。"
+ ],
+ "BCX 2024 · Team project": [
+  "BCX 2024 · チームプロジェクト"
+ ],
+ "Back home": [
+  "ホームへ戻る"
+ ],
+ "Back to home": [
+  "ホームへ戻る"
+ ],
+ "Back to top": [
+  "トップへ戻る"
+ ],
+ "Black cat": [
+  "黒猫"
+ ],
+ "Breadcrumb": [
+  "パンくずリスト"
+ ],
+ "Built the operator interface for an eBike safety prototype in React.": [
+  "eBike安全プロトタイプのオペレーターインターフェースをReactで構築しました。"
+ ],
+ "Business card": [
+  "名刺"
+ ],
+ "Cat": [
+  "猫"
+ ],
+ "Change the wallpaper, the look and the pet here": [
+  "壁紙、外観、ペットをここで変更できます"
+ ],
+ "Close": [
+  "閉じる"
+ ],
+ "Close Not found and go to the desktop": [
+  "Not found を閉じてデスクトップへ移動"
+ ],
+ "Close Notes and go to the desktop": [
+  "ノートを閉じてデスクトップへ戻る"
+ ],
+ "Close the list": [
+  "リストを閉じる"
+ ],
+ "Color Saves Life": [
+  "Color Saves Life"
+ ],
+ "Color Saves Life project evidence": [
+  "Color Saves Life プロジェクトの証拠"
+ ],
+ "Color Saves Life team prototype demo": [
+  "Color Saves Life チームのプロトタイプ・デモ"
+ ],
+ "Confetti": [
+  "紙吹雪"
+ ],
+ "Contribution details": [
+  "貢献の詳細"
+ ],
+ "Copied": [
+  "コピーしました"
+ ],
+ "Copy email address": [
+  "メールアドレスをコピー"
+ ],
+ "Copying…": [
+  "コピー中…"
+ ],
+ "Day": [
+  "昼"
+ ],
+ "Decline": [
+  "拒否"
+ ],
+ "Design practice": [
+  "デザインの実践"
+ ],
+ "Desktop": [
+  "デスクトップ"
+ ],
+ "Developed system and network configuration screens with input validation and safe defaults.": [
+  "入力バリデーションと安全なデフォルト値を備えたシステム・ネットワーク設定画面を開発しました。"
+ ],
+ "Display settings": [
+  "表示設定"
+ ],
+ "Do not note my visits": [
+  "訪問を記録しない"
+ ],
+ "Documentation / source index": [
+  "ドキュメント / ソースインデックス"
+ ],
+ "Education": [
+  "学歴"
+ ],
+ "Empty repository": [
+  "空のリポジトリ"
+ ],
+ "Enable motion": [
+  "動きを有効にする"
+ ],
+ "Engineering practice ·": [
+  "エンジニアリングの実践 ·"
+ ],
+ "Error 404: this page doesn't exist or has been moved.": [
+  "エラー 404: このページは存在しないか、移動しました。"
+ ],
+ "Expand branch": [
+  "ブランチを展開"
+ ],
+ "Experience": [
+  "職務経歴"
+ ],
+ "Experience / project practice": [
+  "経験 / プロジェクトの実践"
+ ],
+ "Exposed the camera’s device-reported white-balance settings in the operator UI.": [
+  "カメラデバイスが返すホワイトバランス設定をオペレーターUIに表示できるようにしました。"
+ ],
+ "Figma & UI design": [
+  "Figma & UIデザイン"
+ ],
+ "Finish the pending withdrawal before opting in again.": [
+  "再度登録する前に、保留中の出金を完了してください。"
+ ],
+ "For each visit this site notes the pages opened, the time on them and how far they were read, links and buttons pressed, the approximate town and country, the kind of device, browser and language, and the site or link you came by. Only Kwanho sees this, to understand what visitors look for. It is deleted after 90 days.": [
+  "このサイトを訪問すると、開かれたページ、滞在時間、読み進めた範囲、クリックしたリンクやボタン、おおよその都市と国、デバイスの種類、ブラウザ、言語、および流入元サイトが記録されます。これらは訪問者が何を求めているかを把握するために、Kwanhoのみが確認できるものであり、90日後に削除されます。"
+ ],
+ "For each visit this site notes the pages you open and for how long, the town you are roughly in, your kind of device and the link you came by. No name, no IP address. May a cookie also count you when you come back? Decline and nothing more is noted.": [
+  "このサイトを訪問する際、閲覧したページと滞在時間、おおよその所在地、デバイスの種類、および流入元リンクを記録します。氏名やIPアドレスは取得しません。再訪時にクッキーで識別することを許可しますか？ 拒否すると、これ以上の記録は行われません。"
+ ],
+ "Fork / reference": [
+  "Fork / 参照"
+ ],
+ "Fox": [
+  "キツネ"
+ ],
+ "Frames to keep.": [
+  "保存すべきフレーム。"
+ ],
+ "Full size Not found window": [
+  "フルサイズの Not found ウィンドウ"
+ ],
+ "Full size Notes window": [
+  "フルサイズのノートウィンドウ"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "Go home": [
+  "ホームへ"
+ ],
+ "Grey cat": [
+  "灰色の猫"
+ ],
+ "Happy 2027!": [
+  "2027年、ハッピーな一年になりますように！"
+ ],
+ "Happy New Year 2027": [
+  "2027年、あけましておめでとうございます"
+ ],
+ "Has photographs": [
+  "写真あり"
+ ],
+ "Hello, my name is": [
+  "こんにちは、私の名前は"
+ ],
+ "Home": [
+  "ホーム"
+ ],
+ "Husky": [
+  "ハスキー"
+ ],
+ "Images from the team's public prototype.": [
+  "チームの公開プロトタイプの画像です。"
+ ],
+ "Inside the prototype": [
+  "プロトタイプ内部"
+ ],
+ "Inspect repositories for this skill": [
+  "このスキルのリポジトリを確認"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "Integrated communication modules behind explicit data contracts between components.": [
+  "コンポーネント間に明確なデータコントラクトを設けて通信モジュールを統合しました。"
+ ],
+ "It does not store your name, your IP address or anything you type, and it does not follow you to other sites. A visit has a random number that is forgotten when you close the page.": [
+  "氏名、IPアドレス、入力した内容は保存されず、他のサイトへの追跡も行われません。訪問にはランダムな番号が割り振られますが、ページを閉じると破棄されます。"
+ ],
+ "KLA‖A public-source study guide to inspection, metrology and the company. Korean original, June 2026.": [
+  "KLA",
+  "検査、計測、および企業に関する公開ソースの学習ガイド。韓国語オリジナル、2026年6月."
+ ],
+ "Korean original": [
+  "韓国語の原文"
+ ],
+ "Kwanho": [
+  "Kwanho"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Language": [
+  "言語"
+ ],
+ "Languages": [
+  "言語"
+ ],
+ "Leuven, Belgium": [
+  "ベルギー・ルーヴェン"
+ ],
+ "Light": [
+  "ライト"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Loading source records…": [
+  "ソースレコードを読み込み中…"
+ ],
+ "Local gallery preview using supplied portraits. Add a photograph collection or a travel folder to publish this page; photographer credits are not inferred.": [
+  "提供されたポートレートを使用したローカルギャラリーのプレビューです。このページを公開するには、写真コレクションまたは旅行フォルダを追加してください。撮影者のクレジットは自動では付与されません。"
+ ],
+ "Look": [
+  "外観"
+ ],
+ "Main navigation": [
+  "メインナビゲーション"
+ ],
+ "Map": [
+  "マップ"
+ ],
+ "Moved.": [
+  "移動しました"
+ ],
+ "My contribution: the plugin-based Python client, integration and presentation.": [
+  "私の担当：プラグインベースのPythonクライアント、統合、およびプレゼンテーション。"
+ ],
+ "Next photograph": [
+  "次の写真"
+ ],
+ "Next wallpaper": [
+  "次の壁紙"
+ ],
+ "Night": [
+  "夜"
+ ],
+ "No skills match this search.": [
+  "一致するスキルはありません。"
+ ],
+ "No source files in this repository at the review date.": [
+  "レビュー時点でこのリポジトリにソースファイルはありません。"
+ ],
+ "Node arrangement reset.": [
+  "ノード配置をリセット"
+ ],
+ "None": [
+  "なし"
+ ],
+ "Not found": [
+  "見つかりません"
+ ],
+ "Not found.": [
+  "見つかりません。"
+ ],
+ "Notes": [
+  "ノート"
+ ],
+ "On the map": [
+  "地図上"
+ ],
+ "Open full-size pipeline": [
+  "フルサイズのパイプラインを開く"
+ ],
+ "Open image": [
+  "画像を開く"
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "オプションのCookieでは、ランダムな識別子を使って日次のリピートブラウザ数とセッション数を集計します。これらの数値は同意した訪問者のみが対象です。同意はいつでもここで取り消せます。"
+ ],
+ "Optional visitor counting is at capacity today.": [
+  "今日の訪問者カウントのオプション上限に達しました。"
+ ],
+ "Optional visitor statistics are unavailable.": [
+  "オプションの訪問者統計は利用できません。"
+ ],
+ "Original team recording": [
+  "元のチーム録画"
+ ],
+ "Overview of the current connections.": [
+  "現在の接続の概要"
+ ],
+ "Owner tools": [
+  "管理者ツール"
+ ],
+ "Pause motion": [
+  "アニメーションを一時停止"
+ ],
+ "Peeled off": [
+  "はがす"
+ ],
+ "Pet": [
+  "ペット"
+ ],
+ "Pet the black cat": [
+  "黒猫をなでる"
+ ],
+ "Pet the fox": [
+  "キツネをなでる"
+ ],
+ "Pet the grey cat": [
+  "グレーの猫をなでる"
+ ],
+ "Pet the husky": [
+  "ハスキーをなでる"
+ ],
+ "Pet the puppy": [
+  "子犬をなでる"
+ ],
+ "Pet the robot": [
+  "ロボットをなでる"
+ ],
+ "Photo collections": [
+  "フォトコレクション"
+ ],
+ "Photographs, collected along the way.": [
+  "これまでの旅で集めた写真。"
+ ],
+ "Photos": [
+  "フォト"
+ ],
+ "Plain": [
+  "無地"
+ ],
+ "Play demo": [
+  "デモを再生"
+ ],
+ "Play the 16-second team demo": [
+  "16秒のチームデモを再生"
+ ],
+ "Preference setup is at capacity. Try later.": [
+  "設定の保存容量がいっぱいです。後でもう一度お試しください。"
+ ],
+ "Preferences changed. Reopen this panel before opting in.": [
+  "設定が変更されました。登録前にこのパネルを再度開いてください。"
+ ],
+ "Preferences could not be opened.": [
+  "設定を開けませんでした。"
+ ],
+ "Previous photograph": [
+  "前の写真"
+ ],
+ "Privacy & statistics": [
+  "プライバシーと統計"
+ ],
+ "Privacy and cookies": [
+  "プライバシーとクッキー"
+ ],
+ "Profile": [
+  "プロフィール"
+ ],
+ "Profile skill": [
+  "スキルプロフィール"
+ ],
+ "Projects": [
+  "プロジェクト"
+ ],
+ "Prototype views": [
+  "プロトタイプのビュー"
+ ],
+ "Public project work; separate from employment experience.": [
+  "公開プロジェクト。職務経歴とは別扱いです。"
+ ],
+ "Puppy": [
+  "子犬"
+ ],
+ "Read the CV": [
+  "CVを読む"
+ ],
+ "Reduced motion": [
+  "動きを抑える"
+ ],
+ "Refactored serial device control and logging into a shared equipment layer.": [
+  "シリアルデバイス制御とロギングを共通の装置レイヤーへリファクタリングしました。"
+ ],
+ "Related languages and tools": [
+  "関連する言語とツール"
+ ],
+ "Remove visitor cookies": [
+  "訪問者クッキーを削除"
+ ],
+ "Retro": [
+  "レトロ"
+ ],
+ "Retry withdrawal": [
+  "再試行"
+ ],
+ "Robot": [
+  "ロボット"
+ ],
+ "Sea": [
+  "海"
+ ],
+ "Selected. 12 source files.": [
+  "選択済み。12個のソースファイル。"
+ ],
+ "Selected. 3 linked repositories.": [
+  "選択済み。3つのリンクされたリポジトリ。"
+ ],
+ "Show all repositories": [
+  "すべてのリポジトリを表示"
+ ],
+ "Show fewer files": [
+  "表示を減らす"
+ ],
+ "Skills": [
+  "スキル"
+ ],
+ "Skip to content": [
+  "コンテンツへスキップ"
+ ],
+ "Snow": [
+  "雪"
+ ],
+ "Something broke": [
+  "エラーが発生しました"
+ ],
+ "Something broke.": [
+  "エラーが発生しました。"
+ ],
+ "Source details could not be loaded.": [
+  "ソースの詳細を読み込めませんでした。"
+ ],
+ "Source updated by sync. Contribution and technology changes need review.": [
+  "ソースは同期により更新されました。貢献内容や技術スタックの変更を確認してください。"
+ ],
+ "Space": [
+  "宇宙"
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "このデプロイでは統計機能が無効になっています。"
+ ],
+ "Statistics are temporarily unavailable.": [
+  "統計データは現在利用できません。"
+ ],
+ "Stickers": [
+  "ステッカー"
+ ],
+ "Stuck on": [
+  "貼る"
+ ],
+ "Sunset": [
+  "夕暮れ"
+ ],
+ "Switch between Light and Retro": [
+  "ライトとレトロを切り替え"
+ ],
+ "TSV 적층": [
+  "TSV積層"
+ ],
+ "Table of contents": [
+  "目次"
+ ],
+ "Team repository": [
+  "チームのリポジトリ"
+ ],
+ "The bowl is full": [
+  "ボウルがいっぱいです"
+ ],
+ "The map couldn't open.": [
+  "マップを開けませんでした。"
+ ],
+ "The page could not be loaded. Try again, or head back to the home page.": [
+  "ページを読み込めませんでした。再試行するか、ホームページに戻ってください。"
+ ],
+ "The preference changed while saving. Reopen the panel.": [
+  "保存中に設定が変更されました。パネルを再表示してください。"
+ ],
+ "The preference could not be saved.": [
+  "設定を保存できませんでした。"
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "これらの設定では、タブ間で選択内容を一貫させるために必須の制御用Cookieを使用します。同意の取り消しは設定用Cookieに記録されます。サーバーが利用できない場合でも、封印された取り消し専用トークンにより、アクセス集計を再開することなく再試行できます。"
+ ],
+ "This browser could not play the clip. Open the original recording above.": [
+  "このブラウザではクリップを再生できません。上の元の録画を開いてください。"
+ ],
+ "This guide was written and organised with AI assistance in June 2026. It is study material based on public information": [
+  "このガイドは2026年6月にAIの支援を受けて執筆・構成されました。公開情報に基づく学習教材です。"
+ ],
+ "This request is not allowed.": [
+  "このリクエストは許可されていません。"
+ ],
+ "This study guide was originally written and organised with AI assistance in June 2026. It is kept here as reference material in its original language.": [
+  "This study guide was originally written and organised with AI assistance in June 2026. It is kept here as reference material in its original language."
+ ],
+ "Time of day": [
+  "時間帯"
+ ],
+ "Too many preference requests. Try shortly.": [
+  "設定リクエストが多すぎます。しばらく経ってから再度お試しください。"
+ ],
+ "Travel": [
+  "旅行"
+ ],
+ "Travel map": [
+  "旅行マップ"
+ ],
+ "Try again": [
+  "再試行"
+ ],
+ "Try the map again": [
+  "マップを再試行"
+ ],
+ "Turning the globe…": [
+  "地球儀を回転中…"
+ ],
+ "UI design": [
+  "UIデザイン"
+ ],
+ "Updated ‖⟦⟧": [
+  "更新 "
+ ],
+ "View experience context": [
+  "経験のコンテキストを表示"
+ ],
+ "View frame": [
+  "フレームを表示"
+ ],
+ "Visit statistics": [
+  "アクセス統計"
+ ],
+ "Visitor counting is off. Server withdrawal is pending; retry when available.": [
+  "訪問者カウントが無効になっています。サーバーの引き出し待ちのため、準備ができ次第再度お試しください。"
+ ],
+ "Visitor counting is off. Server withdrawal is waiting to finish.": [
+  "訪問者カウントはオフです。サーバーの取り出し処理を待機しています。"
+ ],
+ "Wafer": [
+  "ウェハー"
+ ],
+ "Wallpaper": [
+  "壁紙"
+ ],
+ "Work with this skill": [
+  "このスキルを扱う"
+ ],
+ "Working familiarity with Figma and basic UI design.": [
+  "Figmaおよび基本的なUIデザインの実務経験。"
+ ],
+ "You can still use the place index and editing controls.": [
+  "場所のインデックスと編集コントロールは引き続き利用可能です。"
+ ],
+ "Your browser's privacy signal disables collection.": [
+  "ブラウザのプライバシー信号により、収集が無効になっています。"
+ ],
+ "Your visits are not noted on this browser.": [
+  "このブラウザでは訪問履歴は記録されません。"
+ ],
+ "Zoom in": [
+  "ズームイン"
+ ],
+ "Zoom out": [
+  "ズームアウト"
+ ],
+ "Zoomed in at the pointer.": [
+  "ポインタの位置をズームイン"
+ ],
+ "Zoomed out at the pointer.": [
+  "ポインタの位置をズームアウト"
+ ],
+ "arf": [
+  "クン"
+ ],
+ "awoo": [
+  "アウゥ"
+ ],
+ "beep": [
+  "ピッ"
+ ],
+ "boop": [
+  "ポヨッ"
+ ],
+ "chomp": [
+  "クゥンッ"
+ ],
+ "contents/": [
+  "contents/"
+ ],
+ "digital.auto &": [
+  "digital.auto &"
+ ],
+ "draft: true": [
+  "draft: true"
+ ],
+ "index.md": [
+  "index.md"
+ ],
+ "kwanho.dev menu": [
+  "kwanho.dev メニュー"
+ ],
+ "linked repositories": [
+  "リンクされたリポジトリ"
+ ],
+ "meow": [
+  "ニャー"
+ ],
+ "mobility challenge": [
+  "mobility challenge"
+ ],
+ "mrrp": [
+  "ミャー"
+ ],
+ "nom": [
+  "モグッ"
+ ],
+ "purr": [
+  "ゴロゴロ"
+ ],
+ "the CV": [
+  "履歴書"
+ ],
+ "woof": [
+  "ワン"
+ ],
+ "yip": [
+  "キャン"
+ ],
+ "yip yip": [
+  "キャンキャン"
+ ],
+ "갈고 닦기": [
+  "研磨"
+ ],
+ "감광막": [
+  "感光膜"
+ ],
+ "개발 자료": [
+  "開発資料"
+ ],
+ "개발 자료 접기": [
+  "開発資料を閉じる"
+ ],
+ "검사 / 계측‖Inspection / Metrology": [
+  "検査 / 計測",
+  "Inspection / Metrology"
+ ],
+ "결정 키우기": [
+  "決定を育てる"
+ ],
+ "결함 검출": [
+  "欠陥検出"
+ ],
+ "고장률": [
+  "故障率"
+ ],
+ "고치기": [
+  "修正"
+ ],
+ "공정 피드백": [
+  "工程フィードバック"
+ ],
+ "광원": [
+  "光源"
+ ],
+ "글": [
+  "記事"
+ ],
+ "글 목록": [
+  "記事一覧"
+ ],
+ "글쓰기": [
+  "書く"
+ ],
+ "금속 선": [
+  "金属配線"
+ ],
+ "기초 이론 가이드": [
+  "基礎理論ガイド"
+ ],
+ "기초 이론 가이드‖Transistors, fabrication, inspection and packaging. An illustrated study guide, in Korean.": [
+  "基礎理論ガイド",
+  "トランジスタ、製造、検査、およびパッケージング。韓国語による図解付き学習ガイド。"
+ ],
+ "깎을 층": [
+  "削る層"
+ ],
+ "노치가 있는 완성품": [
+  "ノッチのある完成品"
+ ],
+ "노트": [
+  "ノート"
+ ],
+ "등방성: 주로 습식": [
+  "等方性：主にウェットプロセス"
+ ],
+ "렌즈: 무늬를 줄임": [
+  "レンズ：パターンを縮小"
+ ],
+ "마모 고장": [
+  "摩耗故障"
+ ],
+ "마스크(회로 도면)": [
+  "マスク（回路図）"
+ ],
+ "마지막 업데이트": [
+  "最終更新"
+ ],
+ "만들기": [
+  "作成"
+ ],
+ "만들지 못했습니다.": [
+  "作成できませんでした。"
+ ],
+ "메모리": [
+  "メモリ"
+ ],
+ "목록 닫기": [
+  "リストを閉じる"
+ ],
+ "반도체": [
+  "半導体"
+ ],
+ "반도체 접기": [
+  "半導体の折りたたみ"
+ ],
+ "방식": [
+  "方式"
+ ],
+ "범프": [
+  "バンプ"
+ ],
+ "분류": [
+  "分類"
+ ],
+ "비어 있음": [
+  "空欄"
+ ],
+ "빛을 받은 곳만": [
+  "光が当たった部分のみ"
+ ],
+ "새로 만들기": [
+  "新規作成"
+ ],
+ "서버에 연결하지 못했습니다.": [
+  "サーバーに接続できませんでした。"
+ ],
+ "설정값과 실제값": [
+  "設定値と実際の値"
+ ],
+ "설정값과 실제값 닫기": [
+  "設定値と実効値（閉じる）"
+ ],
+ "설정값과 실제값‖Sending a value to a device is only part of changing it.": [
+  "設定値と実効値",
+  "デバイスに値を送ることは、値を変更するプロセスのほんの一部に過ぎません。"
+ ],
+ "성질이 바뀜": [
+  "性質が変わる"
+ ],
+ "수율‖Yield": [
+  "歩留まり",
+  "Yield"
+ ],
+ "시간": [
+  "時間"
+ ],
+ "식각": [
+  "エッチング"
+ ],
+ "아직 글이 없습니다.": [
+  "まだ記事がありません。"
+ ],
+ "안에 만들기": [
+  "中に作成"
+ ],
+ "약품이 사방으로 파고듦": [
+  "薬品が全方向に浸透する"
+ ],
+ "에 쓰면 여기에 나타납니다.": [
+  "に書くとここに表示されます。"
+ ],
+ "역할": [
+  "役割"
+ ],
+ "열어 둔 글": [
+  "公開中の記事"
+ ],
+ "영문 소문자, 숫자, 붙임표만 쓸 수 있습니다.": [
+  "英小文字、数字、ハイフンのみ使用可能です。"
+ ],
+ "예: machine-learning": [
+  "例: machine-learning"
+ ],
+ "예시": [
+  "例"
+ ],
+ "와이어 본딩": [
+  "ワイヤボンディング"
+ ],
+ "완성": [
+  "完成"
+ ],
+ "우발 고장": [
+  "偶発故障"
+ ],
+ "원인 찾아 장비 조정 → 수율↑": [
+  "原因特定と装置調整 → 歩留まり向上"
+ ],
+ "위치": [
+  "位置"
+ ],
+ "이 글의 차례": [
+  "この記事の目次"
+ ],
+ "이 폴더는 비어 있습니다.": [
+  "このフォルダは空です。"
+ ],
+ "이름": [
+  "名前"
+ ],
+ "이미지 획득": [
+  "画像の取得"
+ ],
+ "이방성: 반응성 이온 식각": [
+  "異方性：反応性イオンエッチング"
+ ],
+ "이온이 바닥을 먼저 두드림": [
+  "イオンが底面を優先的に叩く"
+ ],
+ "자르기": [
+  "エッチング"
+ ],
+ "전공정 / 후공정‖Front-end / Back-end": [
+  "前工程 / 後工程",
+  "Front-end / Back-end"
+ ],
+ "정상 패턴과 비교, 이상 탐지": [
+  "正常パターンとの比較による異常検知"
+ ],
+ "종류": [
+  "種類"
+ ],
+ "주소 (영문)": [
+  "アドレス (英字)"
+ ],
+ "준비 중": [
+  "準備中"
+ ],
+ "줄을 지우세요.": [
+  "行を削除してください。"
+ ],
+ "초기 고장": [
+  "初期故障"
+ ],
+ "초안": [
+  "下書き"
+ ],
+ "초안입니다. 공개 사이트에는 나오지 않습니다. 다 쓰면": [
+  "下書きです。公開サイトには表示されません。書き終えたら"
+ ],
+ "출처:": [
+  "出典:"
+ ],
+ "취소": [
+  "キャンセル"
+ ],
+ "칩을 관통하는 전극": [
+  "チップ貫通電極"
+ ],
+ "폴더": [
+  "フォルダ"
+ ],
+ "플립칩": [
+  "フリップチップ"
+ ],
+ "하는 일": [
+  "担当業務"
+ ],
+ "하위 글": [
+  "下の記事"
+ ],
+ "한 호흡에 외우는 전체 흐름:": [
+  "一気読みするための全体像:"
+ ],
+ "핵심 용어 사전": [
+  "重要用語集"
+ ],
+ "핵심:": [
+  "核心:"
+ ],
+ "회사": [
+  "会社"
+ ],
+ "회사 접기": [
+  "閉じる"
+ ],
+ "회사 펼치기": [
+  "会社を展開"
+ ]
+}

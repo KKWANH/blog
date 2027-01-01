@@ -9,4 +9,4 @@ Pixel art by other people, all released as CC0 (public domain, no attribution ne
 | `husky.png` | Hellkipz, after Shepardskin | https://opengameart.org/content/husky-sprites |
 | `fox-*` | hdst | https://opengameart.org/content/fox-animated |
 
-The coat colours of the orange and grey cat and the lying-down poses are changes made here.
+The robot has no file here: it is an original drawing in `scripts/build-pets.mjs`. The coat colours of the orange and grey cat and the lying-down poses are changes made here.

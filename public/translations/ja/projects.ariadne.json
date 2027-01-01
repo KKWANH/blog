@@ -1,137 +1,41 @@
 {
- "Home": [
-  "ホーム"
+ "AI-built experiment": [
+  "AIによる実験"
  ],
- "Notes": [
-  "ノート"
+ "An AI-built workspace I configured.": [
+  "私が構成した、AIによるワークスペースです。"
  ],
- "About": [
-  "プロフィール"
+ "Ariadne": [
+  "Ariadne"
  ],
- "Map": [
-  "マップ"
+ "Ariadne was an experiment in directing AI to build a document workspace. My contribution was choosing what to assemble, giving instructions and configuring the result.": [
+  "Ariadneは、AIにドキュメント用ワークスペースを構築させるための実験です。私の役割は、何を組み立てるかを選択し、指示を与え、結果を構成することでした。"
  ],
- "CV": [
-  "CV"
+ "Close Ariadne and go to the desktop": [
+  "Ariadneを閉じてデスクトップに戻る"
  ],
- "Projects": [
-  "プロジェクト"
+ "Development is on hold.‖ The repository remains available with the implementation and setup instructions.": [
+  "開発は一時停止しています。",
+  "リポジトリは実装とセットアップ手順とともに公開されています。"
  ],
- "Get in touch": [
-  "お問い合わせ"
+ "Full size Ariadne window": [
+  "Ariadneの全画面表示"
  ],
- "contact@kwanho.dev": [
-  "contact@kwanho.dev"
+ "If a remote model provider is selected, relevant document content may be sent to that provider.": [
+  "リモートモデルプロバイダーを選択した場合、関連するドキュメントの内容がそのプロバイダーに送信されることがあります。"
  ],
- "Copy email address": [
-  "メールアドレスをコピー"
+ "Open the project site‖ or ‖read the source and setup instructions on GitHub": [
+  "プロジェクトサイトを開く",
+  " または ",
+  "GitHubでソースとセットアップ手順を読む"
  ],
- "GitHub": [
-  "GitHub"
+ "Scope of my contribution": [
+  "私の貢献範囲"
  ],
- "LinkedIn": [
-  "LinkedIn"
+ "The implementation was generated with AI. My work was direction and configuration, rather than implementing the retrieval system.": [
+  "実装はAIによって生成されました。私の役割は、検索システムの構築ではなく、指示と構成でした。"
  ],
- "Instagram": [
-  "Instagram"
- ],
- "CV (PDF)": [
-  "CV (PDF)"
- ],
- "Owner tools": [
-  "管理者ツール"
- ],
- "Kwanho Kim": [
-  "Kwanho Kim"
- ],
- "Privacy & statistics": [
-  "プライバシーと統計"
- ],
- "Visit statistics": [
-  "アクセス統計"
- ],
- "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
-  "有効な場合、このサイトは公開ページの閲覧数、GoogleやLinkedInなどの大まかな参照元、ページ間の遷移数の合計を集計します。不明なサイトは「その他の外部サイト」としてまとめてカウントされます。統計データにはIPアドレス、URLクエリ文字列、個人の閲覧履歴は保存されません。"
- ],
- "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
-  "オプションのCookieでは、ランダムな識別子を使って日次のリピートブラウザ数とセッション数を集計します。これらの数値は同意した訪問者のみが対象です。同意はいつでもここで取り消せます。"
- ],
- "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
-  "これらの設定では、タブ間で選択内容を一貫させるために必須の制御用Cookieを使用します。同意の取り消しは設定用Cookieに記録されます。サーバーが利用できない場合でも、封印された取り消し専用トークンにより、アクセス集計を再開することなく再試行できます。"
- ],
- "Statistics are not enabled on this deployment.": [
-  "このデプロイでは統計機能が無効になっています。"
- ],
- "Close": [
-  "閉じる"
- ],
- "Pause motion": [
-  "アニメーションを一時停止"
- ],
- "Desktop": [
-  "デスクトップ"
- ],
- "Business card": [
-  "名刺"
- ],
- "Next wallpaper": [
-  "次の壁紙"
- ],
- "Switch between Light and Retro": [
-  "ライトとレトロを切り替え"
- ],
- "Look": [
-  "外観"
- ],
- "Light": [
-  "ライト"
- ],
- "Retro": [
-  "レトロ"
- ],
- "Wallpaper": [
-  "壁紙"
- ],
- "Day": [
-  "昼"
- ],
- "Sunset": [
-  "夕暮れ"
- ],
- "Night": [
-  "夜"
- ],
- "Snow": [
-  "雪"
- ],
- "Sea": [
-  "海"
- ],
- "Space": [
-  "宇宙"
- ],
- "Wafer": [
-  "ウェハー"
- ],
- "Confetti": [
-  "紙吹雪"
- ],
- "Travel map": [
-  "旅行マップ"
- ],
- "Plain": [
-  "無地"
- ],
- "Cat": [
-  "猫"
- ],
- "At home": [
-  "自宅"
- ],
- "Out": [
-  "外出"
- ],
- "Time of day": [
-  "時間帯"
+ "The repository describes the application's features and setup. Those descriptions are separate from my own engineering experience.": [
+  "リポジトリにはアプリケーションの機能とセットアップ手順が記載されています。これらの説明は、私自身のエンジニアリング経験とは切り離されたものです。"
  ]
 }

@@ -1,161 +1,61 @@
 {
- "Home": [
-  "ホーム"
+ "A matching readback confirms something about the device's reported configuration. It does not establish that an image is correct, that a value will survive a restart, or that every supported device behaves identically.": [
+  "一致する読み取り結果は、デバイスが報告する構成について何らかの事実を確認するものです。しかし、それが画像の正しさを保証するものでも、値が再起動を生き延びることを保証するものでも、あるいはすべての対応デバイスが同一の挙動を示すことを保証するものでもありません。"
  ],
- "Notes": [
-  "ノート"
+ "A setting is not a readback": [
+  "設定は読み取りではない"
  ],
- "About": [
-  "プロフィール"
+ "A useful message is specific: “The setting was sent, but its current value could not be read.” Keep the last confirmed value distinct from a newly requested one. If the application offers a retry, make clear whether it repeats the read or the write.": [
+  "有用なメッセージは具体的であるべきです。例えば、「設定は送信されましたが、現在の値を読み取ることができませんでした」といったものです。最後に確認された値を、新しく要求された値とは区別して保持してください。アプリケーションに再試行のオプションがある場合は、読み取りを繰り返すのか、書き込みを繰り返すのかを明確にする必要があります。"
  ],
- "Map": [
-  "マップ"
+ "A user enters a value in a camera settings panel and presses Apply. The call returns without an error. What should the panel show?": [
+  "ユーザーがカメラの設定パネルで値を入力し、適用（Apply）を押します。関数はエラーなしで返されました。このとき、パネルには何を表示すべきでしょうか？"
  ],
- "CV": [
-  "CV"
+ "Check the device's mode": [
+  "デバイスのモードを確認してください"
  ],
- "글 목록": [
-  "記事一覧"
+ "Keep the request and the readback separate": [
+  "リクエストと読み取りを分けて管理してください"
  ],
- "노트": [
-  "ノート"
+ "Keeping the number the user typed is tempting. But the device may have rounded it, clamped it to a limit or rejected it in its current mode. A successful call and an unchanged input field do not, by themselves, tell the user which value is now in use.": [
+  "ユーザーが入力した数値をそのまま表示するのは一見正解に思えます。しかし、デバイス側で丸められたり、制限値にクランプされたり、現在のモードでは拒否されたりしている可能性があります。関数が成功し、入力フィールドが変わらないという事実だけでは、現在どの値が適用されているかをユーザーに伝えることはできません。"
  ],
- "반도체": [
-  "半導体"
+ "Know what the readback proves": [
+  "読み取り結果が何を証明するのかを把握しましょう。"
  ],
- "기초 이론 가이드": [
-  "基礎理論ガイド"
+ "Public reference": [
+  "公開リファレンス"
  ],
- "회사": [
-  "会社"
+ "Sending a value to a device is only part of changing it.": [
+  "デバイスに値を送ることは、状態を変更するプロセスのほんの一部に過ぎません。"
  ],
- "개발 자료": [
-  "開発資料"
+ "Some settings depend on other settings. A manual value may be unavailable while automatic adjustment is enabled. A parameter may only be writable when acquisition has stopped.": [
+  "設定によっては、他の設定に依存するものがあります。自動調整が有効な間は手動入力が利用できない場合や、撮影が停止している時のみ書き込み可能なパラメータもあります。"
  ],
- "설정값과 실제값": [
-  "設定値と実際の値"
+ "The example here is generic. The numbers are illustrative and do not describe a particular camera or equipment configuration.": [
+  "ここでの例は一般的なものです。数値は例示的なものであり、特定のカメラや機器の構成を示すものではありません。"
  ],
- "AI 학습 가이드": [
-  "AI学習ガイド"
+ "The relevant question is which operations the device allows in its current state. The interface should explain a known restriction before the user tries to apply an impossible change. The device response still needs checking: state can change between reading a capability and sending a command.": [
+  "重要な点は、デバイスの現在の状態においてどの操作が許可されているかです。インターフェースは、ユーザーが不可能な変更を試みる前に、既知の制限を説明する必要があります。デバイスのレスポンスは依然として確認が必要です。能力の読み取りとコマンドの送信の間に、状態が変化する可能性があるからです。"
  ],
- "Get in touch": [
-  "お問い合わせ"
+ "The software should keep the requested value long enough to compare it with the readback. Updating a cached field before the device responds makes that comparison harder.": [
+  "ソフトウェアは、読み取った値と比較するために、要求した値を十分な時間保持する必要があります。デバイスの応答前にキャッシュされたフィールドを更新してしまうと、その比較が難しくなります。"
  ],
- "contact@kwanho.dev": [
-  "contact@kwanho.dev"
+ "The ‖GenICam standard‖ provides background on camera feature access and control. A particular device's documentation remains the source for its supported ranges, access modes and acquisition restrictions.": [
+  "",
+  "GenICam standard",
+  " はカメラの機能へのアクセスと制御に関する背景情報を提供します。特定のデバイスのサポート範囲、アクセスモード、および取得制限については、引き続きそのデバイスのドキュメントを参照してください。"
  ],
- "Copy email address": [
-  "メールアドレスをコピー"
+ "This distinction matters beyond cameras. Motor controllers, network devices and laboratory instruments can all have a gap between a command being sent and a state being confirmed.": [
+  "この区別はカメラだけに適用されるものではありません。モーターコントローラー、ネットワークデバイス、実験装置など、コマンドの送信と状態の確認の間にタイムラグが生じるものはすべてに当てはまります。"
  ],
- "GitHub": [
-  "GitHub"
+ "Those questions need their own checks. Inspect an acquired frame for image behaviour. Restart and read again for persistence. Exercise another supported backend for compatibility. A simulator can help test how the application handles a response; it does not replace a check on the device.": [
+  "これらの質問には個別のチェックが必要です。取得したフレームの画像挙動を確認してください。再起動して持続性を確認してください。互換性を確認するために別のサポートされているバックエンドを試してください。シミュレーターはアプリケーションのレスポンス処理のテストに役立ちますが、デバイス上でのチェックに代わるものではありません。"
  ],
- "LinkedIn": [
-  "LinkedIn"
+ "Treat a failed read as a separate outcome": [
+  "読み取りの失敗を別の結果として扱います。"
  ],
- "Instagram": [
-  "Instagram"
- ],
- "CV (PDF)": [
-  "CV (PDF)"
- ],
- "Owner tools": [
-  "管理者ツール"
- ],
- "Kwanho Kim": [
-  "Kwanho Kim"
- ],
- "Privacy & statistics": [
-  "プライバシーと統計"
- ],
- "Visit statistics": [
-  "アクセス統計"
- ],
- "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
-  "有効な場合、このサイトは公開ページの閲覧数、GoogleやLinkedInなどの大まかな参照元、ページ間の遷移数の合計を集計します。不明なサイトは「その他の外部サイト」としてまとめてカウントされます。統計データにはIPアドレス、URLクエリ文字列、個人の閲覧履歴は保存されません。"
- ],
- "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
-  "オプションのCookieでは、ランダムな識別子を使って日次のリピートブラウザ数とセッション数を集計します。これらの数値は同意した訪問者のみが対象です。同意はいつでもここで取り消せます。"
- ],
- "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
-  "これらの設定では、タブ間で選択内容を一貫させるために必須の制御用Cookieを使用します。同意の取り消しは設定用Cookieに記録されます。サーバーが利用できない場合でも、封印された取り消し専用トークンにより、アクセス集計を再開することなく再試行できます。"
- ],
- "Statistics are not enabled on this deployment.": [
-  "このデプロイでは統計機能が無効になっています。"
- ],
- "Close": [
-  "閉じる"
- ],
- "Pause motion": [
-  "アニメーションを一時停止"
- ],
- "Desktop": [
-  "デスクトップ"
- ],
- "Business card": [
-  "名刺"
- ],
- "Next wallpaper": [
-  "次の壁紙"
- ],
- "Switch between Light and Retro": [
-  "ライトとレトロを切り替え"
- ],
- "Look": [
-  "外観"
- ],
- "Light": [
-  "ライト"
- ],
- "Retro": [
-  "レトロ"
- ],
- "Wallpaper": [
-  "壁紙"
- ],
- "Day": [
-  "昼"
- ],
- "Sunset": [
-  "夕暮れ"
- ],
- "Night": [
-  "夜"
- ],
- "Snow": [
-  "雪"
- ],
- "Sea": [
-  "海"
- ],
- "Space": [
-  "宇宙"
- ],
- "Wafer": [
-  "ウェハー"
- ],
- "Confetti": [
-  "紙吹雪"
- ],
- "Travel map": [
-  "旅行マップ"
- ],
- "Plain": [
-  "無地"
- ],
- "Cat": [
-  "猫"
- ],
- "At home": [
-  "自宅"
- ],
- "Out": [
-  "外出"
- ],
- "마지막 업데이트": [
-  "最終更新"
- ],
- "Time of day": [
-  "時間帯"
+ "Writing can succeed while the following read fails. Calling the entire operation a success hides the uncertainty. Calling it a failed write can be misleading too: the device may already have changed.": [
+  "書き込みに成功しても、その後の読み取りが失敗することがあります。操作全体を「成功」と呼ぶことは不確実性を隠してしまいます。一方で、これを「書き込み失敗」と呼ぶのも誤解を招く可能性があります。デバイスの状態はすでに変化しているかもしれないからです。"
  ]
 }

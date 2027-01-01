@@ -1,36 +1,36 @@
 {
- "Home": [
-  "홈"
- ],
- "Notes": [
-  "노트"
- ],
- "About": [
-  "소개"
- ],
- "Map": [
-  "지도"
- ],
- "CV": [
-  "이력서"
+ "A matching readback confirms something about the device's reported configuration. It does not establish that an image is correct, that a value will survive a restart, or that every supported device behaves identically.": [
+  "리드백이 일치하면 장치가 보고한 설정에 대해서는 확인할 수 있습니다. 그렇다고 이미지가 올바르다거나, 재시작 후에도 값이 유지된다거나, 지원하는 모든 장치가 똑같이 동작한다는 사실까지 입증되는 것은 아닙니다."
  ],
  "A setting is not a readback": [
   "설정은 리드백이 아닙니다"
  ],
- "Sending a value to a device is only part of changing it.": [
-  "장치에 값을 전송하는 것은 값을 변경하는 과정의 일부일 뿐입니다."
+ "A useful message is specific: “The setting was sent, but its current value could not be read.” Keep the last confirmed value distinct from a newly requested one. If the application offers a retry, make clear whether it repeats the read or the write.": [
+  "유용한 메시지는 구체적입니다. “설정은 전송했지만 현재 값을 읽지 못했습니다.” 마지막으로 확인된 값과 새로 요청한 값은 구분해서 유지해야 합니다. 애플리케이션이 재시도 기능을 제공한다면 다시 읽기를 시도하는지, 다시 쓰기를 시도하는지 분명하게 밝혀야 합니다."
  ],
  "A user enters a value in a camera settings panel and presses Apply. The call returns without an error. What should the panel show?": [
   "사용자가 카메라 설정 패널에 값을 입력하고 적용을 누릅니다. 호출은 오류 없이 반환됩니다. 이때 패널에는 무엇을 보여 주어야 할까요?"
  ],
- "Keeping the number the user typed is tempting. But the device may have rounded it, clamped it to a limit or rejected it in its current mode. A successful call and an unchanged input field do not, by themselves, tell the user which value is now in use.": [
-  "사용자가 입력한 숫자를 그대로 남겨 두고 싶기 마련입니다. 하지만 장치가 값을 반올림했거나 한계값으로 제한했거나 현재 모드에서 거부했을 수도 있습니다. 호출이 성공했고 입력 필드가 바뀌지 않았다는 사실만으로는 지금 어떤 값이 실제로 적용되어 있는지 사용자에게 알려 주지 못합니다."
- ],
- "The example here is generic. The numbers are illustrative and do not describe a particular camera or equipment configuration.": [
-  "여기 나오는 예시는 일반적인 상황을 상정한 것입니다. 숫자는 설명을 위한 것이며 특정 카메라나 장비 구성을 뜻하지 않습니다."
+ "Check the device's mode": [
+  "장치 모드 확인하기"
  ],
  "Keep the request and the readback separate": [
   "요청 값과 리드백 분리하기"
+ ],
+ "Keeping the number the user typed is tempting. But the device may have rounded it, clamped it to a limit or rejected it in its current mode. A successful call and an unchanged input field do not, by themselves, tell the user which value is now in use.": [
+  "사용자가 입력한 숫자를 그대로 남겨 두고 싶기 마련입니다. 하지만 장치가 값을 반올림했거나 한계값으로 제한했거나 현재 모드에서 거부했을 수도 있습니다. 호출이 성공했고 입력 필드가 바뀌지 않았다는 사실만으로는 지금 어떤 값이 실제로 적용되어 있는지 사용자에게 알려 주지 못합니다."
+ ],
+ "Know what the readback proves": [
+  "리드백이 입증하는 범위 알기"
+ ],
+ "Public reference": [
+  "공개 참고 자료"
+ ],
+ "Sending a value to a device is only part of changing it.": [
+  "장치에 값을 전송하는 것은 값을 변경하는 과정의 일부일 뿐입니다."
+ ],
+ "Some settings depend on other settings. A manual value may be unavailable while automatic adjustment is enabled. A parameter may only be writable when acquisition has stopped.": [
+  "일부 설정은 다른 설정에 의존합니다. 자동 조정이 켜져 있는 동안에는 수동 값을 사용하지 못할 수도 있습니다. 어떤 파라미터는 취득이 중지된 상태에서만 쓸 수 있는 경우도 있습니다."
  ],
  "Suppose a user requests a gain of ‖⟦1.237⟧‖. A device with coarser steps might report ‖⟦1.24⟧‖ after the write.": [
   "사용자가 게인 값으로 ",
@@ -41,165 +41,30 @@
   "이 차이는 유용한 정보입니다. 인터페이스에서 실제 적용된 값을 보여 주고 조정 이유를 설명할 수 있습니다. 계속해서 ",
   "을 표시하면, 장치가 사양대로 동작했는데도 나중에 카메라와 비교했을 때 오류처럼 보일 수 있습니다."
  ],
- "The software should keep the requested value long enough to compare it with the readback. Updating a cached field before the device responds makes that comparison harder.": [
-  "소프트웨어는 요청한 값을 리드백과 비교할 수 있을 만큼 충분히 유지해야 합니다. 장치가 응답하기 전에 캐시된 필드를 먼저 갱신하면 그 비교가 어려워집니다."
- ],
- "Check the device's mode": [
-  "장치 모드 확인하기"
- ],
- "Some settings depend on other settings. A manual value may be unavailable while automatic adjustment is enabled. A parameter may only be writable when acquisition has stopped.": [
-  "일부 설정은 다른 설정에 의존합니다. 자동 조정이 켜져 있는 동안에는 수동 값을 사용하지 못할 수도 있습니다. 어떤 파라미터는 취득이 중지된 상태에서만 쓸 수 있는 경우도 있습니다."
+ "The example here is generic. The numbers are illustrative and do not describe a particular camera or equipment configuration.": [
+  "여기 나오는 예시는 일반적인 상황을 상정한 것입니다. 숫자는 설명을 위한 것이며 특정 카메라나 장비 구성을 뜻하지 않습니다."
  ],
  "The relevant question is which operations the device allows in its current state. The interface should explain a known restriction before the user tries to apply an impossible change. The device response still needs checking: state can change between reading a capability and sending a command.": [
   "중요한 질문은 장치가 현재 상태에서 어떤 작업을 허용하느냐입니다. 사용자가 불가능한 변경을 시도하기 전에 인터페이스가 알려진 제한 사항을 먼저 안내해야 합니다. 그래도 장치 응답은 반드시 확인해야 합니다. 지원 여부를 읽은 시점과 명령을 보낸 시점 사이에 상태가 바뀔 수 있기 때문입니다."
  ],
- "Treat a failed read as a separate outcome": [
-  "읽기 실패를 별도 결과로 처리하기"
- ],
- "Writing can succeed while the following read fails. Calling the entire operation a success hides the uncertainty. Calling it a failed write can be misleading too: the device may already have changed.": [
-  "쓰기는 성공했지만 이어지는 읽기가 실패할 수 있습니다. 이때 전체 작업을 성공이라고 표시하면 불확실성이 가려집니다. 반대로 쓰기 실패라고 표시하는 것도 오해를 불러일으킬 수 있습니다. 장치 상태가 이미 바뀌었을 수 있기 때문입니다."
- ],
- "A useful message is specific: “The setting was sent, but its current value could not be read.” Keep the last confirmed value distinct from a newly requested one. If the application offers a retry, make clear whether it repeats the read or the write.": [
-  "유용한 메시지는 구체적입니다. “설정은 전송했지만 현재 값을 읽지 못했습니다.” 마지막으로 확인된 값과 새로 요청한 값은 구분해서 유지해야 합니다. 애플리케이션이 재시도 기능을 제공한다면 다시 읽기를 시도하는지, 다시 쓰기를 시도하는지 분명하게 밝혀야 합니다."
- ],
- "This distinction matters beyond cameras. Motor controllers, network devices and laboratory instruments can all have a gap between a command being sent and a state being confirmed.": [
-  "이 구분은 카메라만의 문제가 아닙니다. 모터 컨트롤러, 네트워크 장치, 실험실 계측기에서도 모두 명령이 전송된 시점과 상태가 확인된 시점 사이에 간극이 생길 수 있습니다."
- ],
- "Know what the readback proves": [
-  "리드백이 입증하는 범위 알기"
- ],
- "A matching readback confirms something about the device's reported configuration. It does not establish that an image is correct, that a value will survive a restart, or that every supported device behaves identically.": [
-  "리드백이 일치하면 장치가 보고한 설정에 대해서는 확인할 수 있습니다. 그렇다고 이미지가 올바르다거나, 재시작 후에도 값이 유지된다거나, 지원하는 모든 장치가 똑같이 동작한다는 사실까지 입증되는 것은 아닙니다."
- ],
- "Those questions need their own checks. Inspect an acquired frame for image behaviour. Restart and read again for persistence. Exercise another supported backend for compatibility. A simulator can help test how the application handles a response; it does not replace a check on the device.": [
-  "이런 문제들은 각각 따로 확인해야 합니다. 이미지 동작은 취득한 프레임을 검사해 확인합니다. 값의 유지 여부는 재시작한 뒤 다시 읽어 확인합니다. 호환성은 지원하는 다른 백엔드에서도 실행해 확인합니다. 시뮬레이터는 애플리케이션이 응답을 어떻게 처리하는지 테스트하는 데 도움이 되지만, 실제 장치에서의 확인을 대신할 수는 없습니다."
- ],
- "Public reference": [
-  "공개 참고 자료"
+ "The software should keep the requested value long enough to compare it with the readback. Updating a cached field before the device responds makes that comparison harder.": [
+  "소프트웨어는 요청한 값을 리드백과 비교할 수 있을 만큼 충분히 유지해야 합니다. 장치가 응답하기 전에 캐시된 필드를 먼저 갱신하면 그 비교가 어려워집니다."
  ],
  "The ‖GenICam standard‖ provides background on camera feature access and control. A particular device's documentation remains the source for its supported ranges, access modes and acquisition restrictions.": [
   "",
   "GenICam 표준",
   "은 카메라 기능 접근과 제어에 대한 배경 지식을 제공합니다. 개별 장치의 지원 범위, 접근 모드, 취득 제한 사항은 여전히 해당 장치의 문서를 기준으로 삼아야 합니다."
  ],
- "Get in touch": [
-  "연락하기"
+ "This distinction matters beyond cameras. Motor controllers, network devices and laboratory instruments can all have a gap between a command being sent and a state being confirmed.": [
+  "이 구분은 카메라만의 문제가 아닙니다. 모터 컨트롤러, 네트워크 장치, 실험실 계측기에서도 모두 명령이 전송된 시점과 상태가 확인된 시점 사이에 간극이 생길 수 있습니다."
  ],
- "contact@kwanho.dev": [
-  "contact@kwanho.dev"
+ "Those questions need their own checks. Inspect an acquired frame for image behaviour. Restart and read again for persistence. Exercise another supported backend for compatibility. A simulator can help test how the application handles a response; it does not replace a check on the device.": [
+  "이런 문제들은 각각 따로 확인해야 합니다. 이미지 동작은 취득한 프레임을 검사해 확인합니다. 값의 유지 여부는 재시작한 뒤 다시 읽어 확인합니다. 호환성은 지원하는 다른 백엔드에서도 실행해 확인합니다. 시뮬레이터는 애플리케이션이 응답을 어떻게 처리하는지 테스트하는 데 도움이 되지만, 실제 장치에서의 확인을 대신할 수는 없습니다."
  ],
- "Copy email address": [
-  "이메일 주소 복사"
+ "Treat a failed read as a separate outcome": [
+  "읽기 실패를 별도 결과로 처리하기"
  ],
- "GitHub": [
-  "GitHub"
- ],
- "LinkedIn": [
-  "LinkedIn"
- ],
- "Instagram": [
-  "Instagram"
- ],
- "CV (PDF)": [
-  "이력서 (PDF)"
- ],
- "Owner tools": [
-  "관리자 도구"
- ],
- "Kwanho Kim": [
-  "Kwanho Kim"
- ],
- "Last updated: ‖⟦⟧": [
-  "마지막 업데이트: "
- ],
- "Privacy & statistics": [
-  "개인정보 및 통계"
- ],
- "Visit statistics": [
-  "방문 통계"
- ],
- "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
-  "활성화하면 이 사이트는 공개 페이지 조회수, Google이나 LinkedIn 같은 대략적인 유입 경로, 페이지 간 이동 합계를 집계합니다. 알 수 없는 사이트는 “기타 외부” 항목에 함께 집계됩니다. 통계에는 IP 주소, URL 쿼리 문자열 또는 개별 방문 기록이 저장되지 않습니다."
- ],
- "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
-  "선택적 쿠키는 무작위 식별자를 사용해 일일 재방문 브라우저 수와 세션을 집계합니다. 해당 수치는 동의한 방문자만 포함합니다. 언제든지 여기에서 동의를 철회할 수 있습니다."
- ],
- "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
-  "이 설정은 탭 간에 선택 상태를 일관되게 유지하기 위해 필수 제어 쿠키를 사용합니다. 환경설정 쿠키는 동의 철회 여부를 기억합니다. 서버를 사용할 수 없는 경우, 방문자 집계를 재개하지 않고 재시도할 수 있도록 봉인된 철회 전용 토큰을 사용합니다."
- ],
- "Statistics are not enabled on this deployment.": [
-  "이 배포 환경에서는 통계가 활성화되어 있지 않습니다."
- ],
- "Close": [
-  "닫기"
- ],
- "Pause motion": [
-  "움직임 일시정지"
- ],
- "Desktop": [
-  "데스크톱"
- ],
- "Business card": [
-  "명함"
- ],
- "Next wallpaper": [
-  "다음 배경화면"
- ],
- "Switch between Light and Retro": [
-  "라이트와 레트로 전환"
- ],
- "Look": [
-  "테마"
- ],
- "Light": [
-  "라이트"
- ],
- "Retro": [
-  "레트로"
- ],
- "Wallpaper": [
-  "배경화면"
- ],
- "Day": [
-  "낮"
- ],
- "Sunset": [
-  "노을"
- ],
- "Night": [
-  "밤"
- ],
- "Snow": [
-  "눈"
- ],
- "Sea": [
-  "바다"
- ],
- "Space": [
-  "우주"
- ],
- "Wafer": [
-  "웨이퍼"
- ],
- "Confetti": [
-  "컨페티"
- ],
- "Travel map": [
-  "여행 지도"
- ],
- "Plain": [
-  "단색"
- ],
- "Cat": [
-  "고양이"
- ],
- "At home": [
-  "집에 있음"
- ],
- "Out": [
-  "외출 중"
- ],
- "Time of day": [
-  "시간대"
+ "Writing can succeed while the following read fails. Calling the entire operation a success hides the uncertainty. Calling it a failed write can be misleading too: the device may already have changed.": [
+  "쓰기는 성공했지만 이어지는 읽기가 실패할 수 있습니다. 이때 전체 작업을 성공이라고 표시하면 불확실성이 가려집니다. 반대로 쓰기 실패라고 표시하는 것도 오해를 불러일으킬 수 있습니다. 장치 상태가 이미 바뀌었을 수 있기 때문입니다."
  ]
 }

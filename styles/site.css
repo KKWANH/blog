@@ -216,11 +216,13 @@ html[data-motion="on"] .desk-icons a:is(:hover, :focus-visible) > svg { transfor
 @keyframes pet-hop { 30% { transform: translateY(-12px); } 60%, 100% { transform: none; } }
 @keyframes pet-land { 0% { transform: scale(1.18, .75); } 60% { transform: scale(.96, 1.05); } }
 @keyframes pet-held { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes pet-eat { to { transform: scaleY(.84); } }
 @keyframes pet-doze { 50% { transform: scale(1.02, .94); } }
 html[data-motion="on"] .desk-pet {
   &[data-act="happy"] > span { animation: pet-hop .7s ease-out infinite; }
   &[data-act="land"] > span { transform-origin: 50% 100%; animation: pet-land 260ms ease-out; }
   &[data-act="held"] > span { transform-origin: 50% 0; animation: pet-held 340ms ease-in-out infinite alternate; }
+  &[data-act="eat"] > span { transform-origin: 50% 100%; animation: pet-eat 310ms ease-in-out infinite alternate; }
   &[data-act="sleep"] > span { transform-origin: 50% 100%; animation: pet-doze 3s ease-in-out infinite; }
 }
 
@@ -230,6 +232,30 @@ html[data-motion="on"] .desk-pet {
 .new-year:active svg { transform: scale(1.08, .88); }
 .new-year:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: 3px; }
 .desk-window[data-full="true"] .new-year { display: none; }
+/* The food bowl (components/desktop/pet-bowl.tsx). The food sinks with every bite. */
+.pet-bowl { position: absolute; z-index: 2; left: 46px; bottom: 100%; padding-top: 11px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pet-bowl svg { display: block; transform-origin: 50% 100%; transition: transform 140ms ease-out; }
+.pet-bowl:active svg { transform: scale(1.06, .9); }
+.pet-bowl:focus-visible { outline: 2px solid var(--warm-accent); outline-offset: 2px; }
+.pet-food { transform: translateY(4px); transition: transform 260ms steps(4); }
+.pet-bowl[data-full="true"] .pet-food { transform: none; }
+.pet-bowl[data-full="true"][data-left="3"] .pet-food { transform: translateY(1px); }
+.pet-bowl[data-full="true"][data-left="2"] .pet-food { transform: translateY(2px); }
+.pet-bowl[data-full="true"][data-left="1"] .pet-food { transform: translateY(3px); }
+.pet-bowl[data-full="true"][data-left="0"] .pet-food { transform: translateY(4px); }
+.desk-window[data-full="true"] .pet-bowl { display: none; }
+@media (hover: hover) { html[data-motion="on"] .pet-bowl:hover svg { transform: translateY(-2px); } }
+
+/* Points at the display settings on the first two visits. */
+.display-hinted { position: relative; }
+.display-hint { position: absolute; z-index: 41; right: -4px; bottom: calc(100% + 14px); width: max-content; max-width: min(250px, 100vw - 32px); padding: 9px 13px; border-radius: 9px; background: #17191c; color: #fff; font-size: .84rem; font-weight: 600; line-height: 1.45; box-shadow: 0 12px 30px -10px #17191c99; pointer-events: none; }
+.display-hint::after { content: ''; position: absolute; right: 17px; top: 100%; border: 7px solid transparent; border-top-color: #17191c; border-bottom: 0; }
+.display-hinted[data-hint="true"] .bar-menu > button { background: #ffe27a; color: #17191c; border-radius: 8px; }
+@keyframes display-ring { from { box-shadow: 0 0 0 0 #ffc92ed9; } to { box-shadow: 0 0 0 13px #ffc92e00; } }
+@keyframes hint-in { from { opacity: 0; transform: translateY(6px); } }
+html[data-motion="on"] .display-hinted[data-hint="true"] .bar-menu > button { animation: display-ring 1.3s ease-out 6; }
+html[data-motion="on"] .display-hint { animation: hint-in 220ms ease-out; }
+
 @keyframes new-year-spark { 50% { fill: #ff5d2e; } }
 html[data-motion="on"] .new-year-spark { animation: new-year-spark 700ms steps(1) infinite; }
 @media (hover: hover) { html[data-motion="on"] .new-year:hover svg { transform: translateY(-3px); } }
@@ -411,7 +437,7 @@ html[data-motion="on"] .translate-notice i { animation: translate-bar 500ms line
 /* On paper a page is only its text: no wallpaper, window or menus. */
 @media print {
   .desk-page, .page-window.page-window, .window-body, .desk { display: block !important; width: auto !important; height: auto !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; overflow: visible !important; }
-  .desk-page::before, .desk-page::after, .page-window > .desk-bar, .bar-buttons, .desk-pet, .new-year, .new-year-sky, .desk-icons, .translate-notice, .notes-side, .notes-tabs, .notes-menu, .note-toc { display: none !important; }
+  .desk-page::before, .desk-page::after, .page-window > .desk-bar, .bar-buttons, .desk-pet, .pet-bowl, .display-hint, .new-year, .new-year-sky, .desk-icons, .translate-notice, .notes-side, .notes-tabs, .notes-menu, .note-toc { display: none !important; }
   .notes-frame, .note-page { display: block !important; padding: 0 !important; }
 }
 @media (max-width: 700px) {

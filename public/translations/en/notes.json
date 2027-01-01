@@ -1,26 +1,5 @@
 {
- "글 목록": [
-  "Posts"
- ],
- "노트": [
-  "Notes"
- ],
- "반도체": [
-  "Semiconductors"
- ],
- "기초 이론 가이드": [
-  "Foundations guide"
- ],
- "회사": [
-  "Companies"
- ],
- "개발 자료": [
-  "Dev resources"
- ],
- "설정값과 실제값": [
-  "Setpoints and actuals"
- ],
- "AI 학습 가이드": [
-  "AI learning guide"
+ "반도체와 소프트웨어를 공부하며 적어 둔 글입니다.": [
+  "Notes written while studying semiconductors and software."
  ]
 }

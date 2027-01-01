@@ -1,95 +1,44 @@
 {
- "Home": [
-  "Start"
- ],
- "Notes": [
-  "Notizen"
- ],
- "About": [
-  "Über mich"
- ],
- "Map": [
-  "Karte"
- ],
- "CV": [
-  "Lebenslauf"
- ],
- "About me": [
-  "Über mich"
- ],
- "Business card": [
-  "Visitenkarte"
- ],
- "Experience": [
-  "Berufserfahrung"
- ],
- "Projects": [
-  "Projekte"
- ],
- "Education": [
-  "Ausbildung"
- ],
- "Skills": [
-  "Kenntnisse"
- ],
- "Read the CV": [
-  "Lebenslauf lesen"
- ],
- "Email Kwanho": [
-  "E-Mail an Kwanho"
- ],
- "Save contact": [
-  "Kontakt speichern"
- ],
- "LinkedIn": [
-  "LinkedIn"
- ],
- "GitHub": [
-  "GitHub"
- ],
- "View portrait": [
-  "Porträt ansehen"
- ],
- "Scroll the portraits · Tap to expand": [
-  "Porträts scrollen · Zum Vergrößern tippen"
- ],
  "1.5+ yrs‖ in industry, ‖6+ yrs‖ of writing software.": [
   "1,5+ Jahre",
   " in der Industrie, ",
   "6+ Jahre",
   " Softwareentwicklung."
  ],
- "C++ Engineer‖KLA": [
-  "C++-Entwickler",
-  "KLA"
+ "1st place, digital.auto & mobility challenge": [
+  "1. Platz, digital.auto & mobility challenge"
  ],
- "ICOS Division · Zeta team‖Leuven, Belgium": [
-  "ICOS Division · Zeta-Team",
-  "Leuven, Belgien"
+ "Academic Credit Bank System": [
+  "Academic Credit Bank System"
  ],
- "Designing and implementing fault recovery for the equipment’s lift mechanism in C++, with team review (in progress).": [
-  "Entwurf und Implementierung der Fehlerwiederherstellung für den Hubmechanismus der Anlage in C++ mit Team-Review (in Arbeit)."
+ "Artificial Intelligence": [
+  "Künstliche Intelligenz"
  ],
- "Exposed the camera’s device-reported white-balance settings in the operator UI.": [
-  "Die von der Kamera gemeldeten Weißabgleich-Einstellungen in der Bedienoberfläche bereitgestellt."
+ "Aug 2020": [
+  "Aug. 2020"
  ],
- "Refactored serial device control and logging into a shared equipment layer.": [
-  "Serielle Gerätesteuerung und Logging in eine gemeinsame Anlagenschicht refaktoriert."
+ "Aug 2022": [
+  "Aug. 2022"
  ],
- "Aug 2026–Present‖5 mos": [
+ "Aug 2025–Mar 2026‖8 mos": [
+  "Aug. 2025–März 2026",
+  "8 Mon."
+ ],
+ "Aug 2026–Present‖6 mos": [
   "Aug. 2026–heute",
-  "5 Mon."
+  "6 Mon."
  ],
- "Research & Software Engineer‖Pickit 3D": [
-  "Forschungs- & Softwareentwickler",
-  "Pickit 3D"
+ "Automotive and mobility software, Wolfsburg": [
+  "Software für Automobil und Mobilität, Wolfsburg"
  ],
- "System design & integration‖Leuven, Belgium": [
-  "Systemdesign & Integration",
-  "Leuven, Belgien"
+ "Bachelor’s degrees": [
+  "Bachelorabschlüsse"
  ],
- "Traced a field communication failure to a port conflict, shipped the fix and documented checks against recurrence.": [
-  "Einen Kommunikationsausfall im Feld auf einen Portkonflikt zurückgeführt, die Behebung ausgeliefert und Prüfungen zur Vermeidung künftiger Ausfälle dokumentiert."
+ "Bosch": [
+  "Bosch"
+ ],
+ "Built a V2X demonstrator for safety-critical scenarios; defined message interfaces and validated end-to-end behaviour in test runs.": [
+  "Einen V2X-Demonstrator für sicherheitskritische Szenarien aufgebaut; Nachrichtenschnittstellen definiert und das End-to-End-Verhalten in Testläufen validiert."
  ],
  "Built a reusable Python WebSocket client with reconnect, backoff and message validation, shared across internal tools.": [
   "Einen wiederverwendbaren Python-WebSocket-Client mit Reconnect, Backoff und Nachrichtenvalidierung entwickelt, der in internen Tools gemeinsam genutzt wird."
@@ -97,266 +46,18 @@
  "Built a timezone-aware log download and conversion workflow with a multilingual UI for incident triage.": [
   "Einen Workflow zum Herunterladen und Konvertieren von Logs mit Zeitzonenunterstützung und mehrsprachiger Oberfläche für die Incident-Triage entwickelt."
  ],
- "Developed system and network configuration screens with input validation and safe defaults.": [
-  "Ansichten für die System- und Netzwerkkonfiguration mit Eingabevalidierung und sicheren Standardwerten entwickelt."
- ],
- "Aug 2025–Mar 2026‖8 mos": [
-  "Aug. 2025–März 2026",
-  "8 Mon."
- ],
- "V2X Communication Intern‖Bosch": [
-  "Praktikant V2X-Kommunikation",
-  "Bosch"
- ],
- "Vehicle communication‖Hildesheim, Germany": [
-  "Fahrzeugkommunikation",
-  "Hildesheim, Deutschland"
- ],
- "Built a V2X demonstrator for safety-critical scenarios; defined message interfaces and validated end-to-end behaviour in test runs.": [
-  "Einen V2X-Demonstrator für sicherheitskritische Szenarien aufgebaut; Nachrichtenschnittstellen definiert und das End-to-End-Verhalten in Testläufen validiert."
- ],
- "Integrated communication modules behind explicit data contracts between components.": [
-  "Kommunikationsmodule hinter expliziten Datenverträgen zwischen Komponenten integriert."
- ],
- "Built the operator interface for an eBike safety prototype in React.": [
-  "Die Bedienoberfläche für einen eBike-Sicherheitsprototyp in React entwickelt."
- ],
- "Jun–Nov 2024‖6 mos": [
-  "Juni–Nov. 2024",
-  "6 Mon."
- ],
- "Mechatronics": [
-  "Mechatronik"
- ],
- "Feb 2026–Present": [
-  "Feb. 2026–heute"
- ],
- "Artificial Intelligence": [
-  "Künstliche Intelligenz"
- ],
  "Business Administration": [
   "Betriebswirtschaftslehre"
  ],
- "Computer Engineering": [
-  "Technische Informatik"
- ],
- "SEA:ME": [
-  "SEA:ME"
- ],
- "Jul 2023–Jun 2024": [
-  "Juli 2023–Juni 2024"
- ],
- "Completed": [
-  "Abgeschlossen"
- ],
- "My own rating of how well I know each one.": [
-  "Meine eigene Einschätzung, wie gut ich sie jeweils beherrsche."
- ],
- "Strong": [
-  "Sehr gut"
- ],
- "Comfortable": [
-  "Gut vertraut"
- ],
- "Learning now": [
-  "Lerne ich gerade"
- ],
- "See all 39 skills and where I used them": [
-  "Alle 39 Skills ansehen und wo ich sie eingesetzt habe"
- ],
- "Desktop": [
-  "Desktop"
- ],
- "contact@kwanho.dev": [
-  "contact@kwanho.dev"
- ],
- "Instagram": [
-  "Instagram"
- ],
- "Next wallpaper": [
-  "Nächstes Hintergrundbild"
- ],
- "Switch between Light and Retro": [
-  "Zwischen Hell und Retro wechseln"
- ],
- "Owner tools": [
-  "Inhaber-Tools"
- ],
- "Look": [
-  "Aussehen"
- ],
- "Light": [
-  "Hell"
- ],
- "Retro": [
-  "Retro"
- ],
- "Wallpaper": [
-  "Hintergrundbild"
- ],
- "Day": [
-  "Tag"
- ],
- "Sunset": [
-  "Sonnenuntergang"
- ],
- "Night": [
-  "Nacht"
- ],
- "Snow": [
-  "Schnee"
- ],
- "Sea": [
-  "Meer"
- ],
- "Space": [
-  "Weltraum"
- ],
- "Wafer": [
-  "Wafer"
- ],
- "Confetti": [
-  "Konfetti"
- ],
- "Travel map": [
-  "Reisekarte"
- ],
- "Plain": [
-  "Schlicht"
- ],
- "Cat": [
-  "Katze"
- ],
- "Pause motion": [
-  "Bewegung pausieren"
- ],
- "Privacy & statistics": [
-  "Datenschutz & Statistiken"
- ],
- "Opening project material…": [
-  "Projektmaterial wird geöffnet…"
- ],
- "Close the full list": [
-  "Vollständige Liste schließen"
- ],
- "Opening the skills…": [
-  "Skills werden geöffnet…"
- ],
- "On this page": [
-  "Auf dieser Seite"
- ],
- "Software engineer at KLA, working on device software, machine interfaces and failure recovery.": [
-  "Software-Engineer bei KLA mit Schwerpunkt auf Gerätesoftware, Maschinenschnittstellen und Fehlerbehebung."
+ "C++ Engineer‖KLA": [
+  "C++-Entwickler",
+  "KLA"
  ],
  "Card & QR code": [
   "Karte und QR-Code"
  ],
- "Copy summary": [
-  "Zusammenfassung kopieren"
- ],
- "Software interfaces": [
-  "Softwareschnittstellen"
- ],
- "Fault recovery": [
-  "Fehlerbehebung"
- ],
- "Each one opens to photos and diagrams.": [
-  "Jedes Projekt lässt sich öffnen und zeigt Fotos und Diagramme."
- ],
- "Team project at the BCX hackathon, February 2024": [
-  "Teamprojekt beim BCX-Hackathon, Februar 2024"
- ],
- "1st place, digital.auto & mobility challenge": [
-  "1. Platz, digital.auto & mobility challenge"
- ],
- "Driver visual-assistance prototype with eye tracking, image processing and simulation.": [
-  "Prototyp einer visuellen Fahrerassistenz mit Eye-Tracking, Bildverarbeitung und Simulation."
- ],
- "See how it works‖: Color Saves Life": [
-  "So funktioniert es",
-  ": Color Saves Life"
- ],
- "SEA:ME automotive project": [
-  "SEA:ME-Automobilprojekt"
- ],
- "Digital speedometer on a Raspberry Pi, built with CAN bus, D-Bus and Qt/QML.": [
-  "Digitaler Tacho auf einem Raspberry Pi, umgesetzt mit CAN-Bus, D-Bus und Qt/QML."
- ],
- "Earprint‖Explore a YouTube Music library through artists, listening patterns and recommendations. Personal project, on hold.": [
-  "Earprint",
-  "Eine YouTube-Music-Bibliothek nach Künstlern, Hörgewohnheiten und Empfehlungen erkunden. Persönliches Projekt, derzeit pausiert."
- ],
- "Bachelor’s degrees": [
-  "Bachelorabschlüsse"
- ],
- "Korea National Open University, Prime College": [
-  "Korea National Open University, Prime College"
- ],
- "Korea National Open University": [
-  "Korea National Open University"
- ],
- "Academic Credit Bank System": [
-  "Academic Credit Bank System"
- ],
- "Feb 2025": [
-  "Feb. 2025"
- ],
- "Aug 2022": [
-  "Aug. 2022"
- ],
- "Aug 2020": [
-  "Aug. 2020"
- ],
- "Training programs": [
-  "Weiterbildungen"
- ],
- "Automotive and mobility software, Wolfsburg": [
-  "Software für Automobil und Mobilität, Wolfsburg"
- ],
- "Software engineering, Seoul and Wolfsburg": [
-  "Softwareentwicklung, Seoul und Wolfsburg"
- ],
- "Processes & pipes": [
-  "Prozesse und Pipes"
- ],
- "Network programming": [
-  "Netzwerkprogrammierung"
- ],
- "UI design basics": [
-  "Grundlagen des UI-Designs"
- ],
- "Updated ‖⟦⟧": [
-  "Aktualisiert "
- ],
- "Pet": [
-  "Haustier"
- ],
- "Black cat": [
-  "Schwarze Katze"
- ],
- "Grey cat": [
-  "Graue Katze"
- ],
- "Husky": [
-  "Husky"
- ],
- "Puppy": [
-  "Welpe"
- ],
- "Fox": [
-  "Fuchs"
- ],
- "None": [
-  "Keins"
- ],
- "Stickers": [
-  "Sticker"
- ],
- "Stuck on": [
-  "Aufgeklebt"
- ],
- "Peeled off": [
-  "Abgezogen"
+ "Close the full list": [
+  "Vollständige Liste schließen"
  ],
  "Close‖: Color Saves Life": [
   "Schließen",
@@ -366,92 +67,216 @@
   "Schließen",
   ": PiRacer Instrument Cluster"
  ],
- "See how it works‖: PiRacer Instrument Cluster": [
-  "So funktioniert es",
-  ": PiRacer Instrument Cluster"
+ "Comfortable": [
+  "Gut vertraut"
  ],
- "KLA": [
-  "KLA"
+ "Completed": [
+  "Abgeschlossen"
  ],
- "Pickit 3D": [
-  "Pickit 3D"
+ "Computer Engineering": [
+  "Technische Informatik"
  ],
- "Bosch": [
-  "Bosch"
+ "Copy summary": [
+  "Zusammenfassung kopieren"
  ],
- "Color Saves Life": [
-  "Color Saves Life"
+ "Designing and implementing fault recovery for the equipment’s lift mechanism in C++, with team review (in progress).": [
+  "Entwurf und Implementierung der Fehlerwiederherstellung für den Hubmechanismus der Anlage in C++ mit Team-Review (in Arbeit)."
  ],
- "PiRacer Instrument Cluster": [
-  "PiRacer Instrument Cluster"
- ],
- "C++": [
-  "C++"
- ],
- "Python": [
-  "Python"
- ],
- "WebSocket": [
-  "WebSocket"
- ],
- "React": [
-  "React"
- ],
- "C": [
-  "C"
- ],
- "Git": [
-  "Git"
- ],
- "Shell / Bash": [
-  "Shell / Bash"
- ],
- "JavaScript": [
-  "JavaScript"
- ],
- "TypeScript": [
-  "TypeScript"
- ],
- "HTML": [
-  "HTML"
- ],
- "CSS": [
-  "CSS"
- ],
- "CARLA": [
-  "CARLA"
+ "Digital speedometer on a Raspberry Pi, built with CAN bus, D-Bus and Qt/QML.": [
+  "Digitaler Tacho auf einem Raspberry Pi, umgesetzt mit CAN-Bus, D-Bus und Qt/QML."
  ],
  "Docker": [
   "Docker"
  ],
- "Linux": [
-  "Linux"
- ],
  "Docker Compose": [
   "Docker Compose"
+ ],
+ "Driver visual-assistance prototype with eye tracking, image processing and simulation.": [
+  "Prototyp einer visuellen Fahrerassistenz mit Eye-Tracking, Bildverarbeitung und Simulation."
+ ],
+ "Each one opens to photos and diagrams.": [
+  "Jedes Projekt lässt sich öffnen und zeigt Fotos und Diagramme."
+ ],
+ "Earprint‖Explore a YouTube Music library through artists, listening patterns and recommendations. Personal project, on hold.": [
+  "Earprint",
+  "Eine YouTube-Music-Bibliothek nach Künstlern, Hörgewohnheiten und Empfehlungen erkunden. Persönliches Projekt, derzeit pausiert."
+ ],
+ "Email Kwanho": [
+  "E-Mail an Kwanho"
+ ],
+ "Fault recovery": [
+  "Fehlerbehebung"
+ ],
+ "Fault recovery‖Comfortable": [
+  "Fehlerbehebung",
+  "Gut vertraut"
+ ],
+ "Feb 2025": [
+  "Feb. 2025"
+ ],
+ "Feb 2026–Present": [
+  "Feb. 2026–heute"
  ],
  "Figma": [
   "Figma"
  ],
- "C#": [
-  "C#"
+ "Git": [
+  "Git"
+ ],
+ "ICOS Division · Zeta team‖Leuven, Belgium": [
+  "ICOS Division · Zeta-Team",
+  "Leuven, Belgien"
  ],
  "Java": [
   "Java"
  ],
- "NGINX": [
-  "NGINX"
+ "JavaScript": [
+  "JavaScript"
  ],
- "Unity": [
-  "Unity"
+ "Jul 2023–Jun 2024": [
+  "Juli 2023–Juni 2024"
+ ],
+ "Jun–Nov 2024‖6 mos": [
+  "Juni–Nov. 2024",
+  "6 Mon."
+ ],
+ "Korea National Open University": [
+  "Korea National Open University"
+ ],
+ "Korea National Open University, Prime College": [
+  "Korea National Open University, Prime College"
+ ],
+ "Learning now": [
+  "Lerne ich gerade"
+ ],
+ "Linux": [
+  "Linux"
  ],
  "Matplotlib": [
   "Matplotlib"
  ],
- "MNE": [
-  "MNE"
+ "Mechatronics": [
+  "Mechatronik"
  ],
- "Time of day": [
-  "Tageszeit"
+ "My own rating of how well I know each one.": [
+  "Meine eigene Einschätzung, wie gut ich sie jeweils beherrsche."
+ ],
+ "Network programming": [
+  "Netzwerkprogrammierung"
+ ],
+ "Network programming‖Comfortable": [
+  "Netzwerkprogrammierung",
+  "Gut vertraut"
+ ],
+ "On this page": [
+  "Auf dieser Seite"
+ ],
+ "Opening project material…": [
+  "Projektmaterial wird geöffnet…"
+ ],
+ "Opening the skills…": [
+  "Skills werden geöffnet…"
+ ],
+ "PiRacer Instrument Cluster": [
+  "PiRacer Instrument Cluster"
+ ],
+ "Pickit 3D": [
+  "Pickit 3D"
+ ],
+ "Processes & pipes": [
+  "Prozesse und Pipes"
+ ],
+ "Processes & pipes‖Comfortable": [
+  "Prozesse und Pipes",
+  "Gut vertraut"
+ ],
+ "Python": [
+  "Python"
+ ],
+ "React": [
+  "React"
+ ],
+ "Research & Software Engineer‖Pickit 3D": [
+  "Forschungs- & Softwareentwickler",
+  "Pickit 3D"
+ ],
+ "SEA:ME automotive project": [
+  "SEA:ME-Automobilprojekt"
+ ],
+ "Save contact": [
+  "Kontakt speichern"
+ ],
+ "Scroll the portraits · Tap to expand": [
+  "Porträts scrollen · Zum Vergrößern tippen"
+ ],
+ "See all 39 skills and where I used them": [
+  "Alle 39 Skills ansehen und wo ich sie eingesetzt habe"
+ ],
+ "See how it works‖: Color Saves Life": [
+  "So funktioniert es",
+  ": Color Saves Life"
+ ],
+ "See how it works‖: PiRacer Instrument Cluster": [
+  "So funktioniert es",
+  ": PiRacer Instrument Cluster"
+ ],
+ "Shell / Bash": [
+  "Shell / Bash"
+ ],
+ "Software engineer at KLA, working on device software, machine interfaces and failure recovery.": [
+  "Software-Engineer bei KLA mit Schwerpunkt auf Gerätesoftware, Maschinenschnittstellen und Fehlerbehebung."
+ ],
+ "Software engineering, Seoul and Wolfsburg": [
+  "Softwareentwicklung, Seoul und Wolfsburg"
+ ],
+ "Software interfaces": [
+  "Softwareschnittstellen"
+ ],
+ "Software interfaces‖Comfortable": [
+  "Softwareschnittstellen",
+  "Gut vertraut"
+ ],
+ "Strong": [
+  "Sehr gut"
+ ],
+ "System design & integration‖Leuven, Belgium": [
+  "Systemdesign & Integration",
+  "Leuven, Belgien"
+ ],
+ "Team project at the BCX hackathon, February 2024": [
+  "Teamprojekt beim BCX-Hackathon, Februar 2024"
+ ],
+ "Traced a field communication failure to a port conflict, shipped the fix and documented checks against recurrence.": [
+  "Einen Kommunikationsausfall im Feld auf einen Portkonflikt zurückgeführt, die Behebung ausgeliefert und Prüfungen zur Vermeidung künftiger Ausfälle dokumentiert."
+ ],
+ "Training programs": [
+  "Weiterbildungen"
+ ],
+ "TypeScript": [
+  "TypeScript"
+ ],
+ "UI design basics": [
+  "Grundlagen des UI-Designs"
+ ],
+ "UI design basics‖Comfortable": [
+  "Grundlagen des UI-Designs",
+  "Gut vertraut"
+ ],
+ "Unity": [
+  "Unity"
+ ],
+ "V2X Communication Intern‖Bosch": [
+  "Praktikant V2X-Kommunikation",
+  "Bosch"
+ ],
+ "Vehicle communication‖Hildesheim, Germany": [
+  "Fahrzeugkommunikation",
+  "Hildesheim, Deutschland"
+ ],
+ "View portrait": [
+  "Porträt ansehen"
+ ],
+ "WebSocket": [
+  "WebSocket"
  ]
 }

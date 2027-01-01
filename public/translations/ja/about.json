@@ -1,57 +1,6 @@
 {
- "Home": [
-  "ホーム"
- ],
- "Notes": [
-  "ノート"
- ],
- "About": [
-  "プロフィール"
- ],
- "Map": [
-  "マップ"
- ],
- "CV": [
-  "CV"
- ],
- "About me": [
-  "自己紹介"
- ],
- "Business card": [
-  "名刺"
- ],
- "Experience": [
-  "職務経歴"
- ],
- "Projects": [
-  "プロジェクト"
- ],
- "Education": [
-  "学歴"
- ],
- "Skills": [
-  "スキル"
- ],
- "Read the CV": [
-  "CVを読む"
- ],
- "Email Kwanho": [
-  "Kwanhoにメール"
- ],
- "Save contact": [
-  "連絡先を保存"
- ],
- "LinkedIn": [
-  "LinkedIn"
- ],
- "GitHub": [
-  "GitHub"
- ],
- "View portrait": [
-  "ポートレートを見る"
- ],
- "Scroll the portraits · Tap to expand": [
-  "ポートレートをスクロール · タップで拡大"
+ "0 matching repositories": [
+  "一致するリポジトリは0件"
  ],
  "1.5+ yrs‖ in industry, ‖6+ yrs‖ of writing software.": [
   "1.5年以上",
@@ -59,37 +8,97 @@
   "6年以上",
   "のソフトウェア開発経験があります。"
  ],
- "C++ Engineer‖KLA": [
-  "C++エンジニア",
-  "KLA"
+ "1st place, digital.auto & mobility challenge": [
+  "1位、digital.auto & mobility challenge"
  ],
- "ICOS Division · Zeta team‖Leuven, Belgium": [
-  "ICOS部門 · Zetaチーム",
-  "ベルギー・ルーヴェン"
+ "35 matching repositories": [
+  "35件の照合するリポジトリ"
  ],
- "Designing and implementing fault recovery for the equipment’s lift mechanism in C++, with team review (in progress).": [
-  "装置のリフト機構向けの障害復旧機能をC++で設計・実装し、チームレビューを受けながら進めています（進行中）。"
+ "36 matching repositories": [
+  "36件の該当するリポジトリ"
  ],
- "Exposed the camera’s device-reported white-balance settings in the operator UI.": [
-  "カメラデバイスが返すホワイトバランス設定をオペレーターUIに表示できるようにしました。"
+ "36 repositories reviewed individually": [
+  "36のリポジトリを個別にレビュー"
  ],
- "Refactored serial device control and logging into a shared equipment layer.": [
-  "シリアルデバイス制御とロギングを共通の装置レイヤーへリファクタリングしました。"
+ "42 Inception service configuration": [
+  "42 Inception サービス設定"
  ],
- "Aug 2026–Present‖5 mos": [
+ "42SEOUL_kkim's inception. ubuntu_init shell script has prepared.": [
+  "42SEOUL_kkimの立ち上げ。ubuntu_init シェルスクリプトを用意しました。"
+ ],
+ "A real-time digital speedometer instrument cluster running on Raspberry Pi and Qt/QML, receiving telemetry from a speed sensor via CAN bus and an inter-process D-Bus broker.": [
+  "Raspberry PiとQt/QML上で動作するリアルタイムのデジタルスピードメーター・インストルメントクラスター。CANバス経由で速度センサーからテレメトリを受信し、プロセス間通信用D-Busブローカーを介してデータをやり取りします。"
+ ],
+ "About Kwanho Kim": [
+  "Kim Kwanho について"
+ ],
+ "Academic Credit Bank System": [
+  "Academic Credit Bank System"
+ ],
+ "Accessible documentation/configuration and available source were reviewed. Some source files could not be inspected.": [
+  "アクセス可能なドキュメント/設定および利用可能なソースを確認しました。一部のソースファイルは確認できませんでした。"
+ ],
+ "Algorithm exercises and small Java programs": [
+  "アルゴリズム演習と小規模なJavaプログラム"
+ ],
+ "All (": [
+  "すべて ("
+ ],
+ "All 36 repos": [
+  "すべての36のリポジトリ"
+ ],
+ "All contexts": [
+  "すべてのコンテキスト"
+ ],
+ "Also show 22 repository technologies": [
+  "リポジトリで使用されている22の技術も表示"
+ ],
+ "Application and device software": [
+  "アプリケーションおよびデバイス用ソフトウェア"
+ ],
+ "Architecture": [
+  "アーキテクチャ"
+ ],
+ "Architecture documentation": [
+  "アーキテクチャ・ドキュメント"
+ ],
+ "Artificial Intelligence": [
+  "人工知能"
+ ],
+ "Assembled hardware": [
+  "組み立てられたハードウェア"
+ ],
+ "Aug 2020": [
+  "2020年8月"
+ ],
+ "Aug 2022": [
+  "2022年8月"
+ ],
+ "Aug 2025–Mar 2026‖8 mos": [
+  "2025年8月〜2026年3月",
+  "8か月"
+ ],
+ "Aug 2026–Present‖6 mos": [
   "2026年8月〜現在",
-  "5か月"
+  "6ヶ月"
  ],
- "Research & Software Engineer‖Pickit 3D": [
-  "リサーチ & ソフトウェアエンジニア",
-  "Pickit 3D"
+ "Automotive and mobility software, Wolfsburg": [
+  "自動車・モビリティソフトウェア、ヴォルフスブルク"
  ],
- "System design & integration‖Leuven, Belgium": [
-  "システム設計 & インテグレーション",
-  "ベルギー・ルーヴェン"
+ "BCI coursework README and setup dependencies": [
+  "BCI課題のREADMEとセットアップの依存関係"
  ],
- "Traced a field communication failure to a port conflict, shipped the fix and documented checks against recurrence.": [
-  "現場で発生した通信障害の原因をポート競合と特定し、修正をリリースしたうえで再発防止の確認手順をドキュメント化しました。"
+ "Bachelor’s degrees": [
+  "学士号"
+ ],
+ "Basic design familiarity, owner stated": [
+  "基本的な設計の習熟度、所有者による記載"
+ ],
+ "Bosch": [
+  "Bosch"
+ ],
+ "Built a V2X demonstrator for safety-critical scenarios; defined message interfaces and validated end-to-end behaviour in test runs.": [
+  "セーフティクリティカルなシナリオ向けのV2Xデモンストレーターを構築し、メッセージインターフェースを定義してテスト走行でエンドツーエンドの動作を検証しました。"
  ],
  "Built a reusable Python WebSocket client with reconnect, backoff and message validation, shared across internal tools.": [
   "再接続・バックオフ・メッセージ検証機能を備えた再利用可能なPython製WebSocketクライアントを作成し、社内ツール全体で共有しました。"
@@ -97,266 +106,46 @@
  "Built a timezone-aware log download and conversion workflow with a multilingual UI for incident triage.": [
   "インシデントのトリアージ向けに、多言語UIを備えたタイムゾーン対応のログダウンロード・変換ワークフローを構築しました。"
  ],
- "Developed system and network configuration screens with input validation and safe defaults.": [
-  "入力バリデーションと安全なデフォルト値を備えたシステム・ネットワーク設定画面を開発しました。"
- ],
- "Aug 2025–Mar 2026‖8 mos": [
-  "2025年8月〜2026年3月",
-  "8か月"
- ],
- "V2X Communication Intern‖Bosch": [
-  "V2X通信インターン",
-  "Bosch"
- ],
- "Vehicle communication‖Hildesheim, Germany": [
-  "車両通信",
-  "ドイツ・ヒルデスハイム"
- ],
- "Built a V2X demonstrator for safety-critical scenarios; defined message interfaces and validated end-to-end behaviour in test runs.": [
-  "セーフティクリティカルなシナリオ向けのV2Xデモンストレーターを構築し、メッセージインターフェースを定義してテスト走行でエンドツーエンドの動作を検証しました。"
- ],
- "Integrated communication modules behind explicit data contracts between components.": [
-  "コンポーネント間に明確なデータコントラクトを設けて通信モジュールを統合しました。"
- ],
- "Built the operator interface for an eBike safety prototype in React.": [
-  "eBike安全プロトタイプのオペレーターインターフェースをReactで構築しました。"
- ],
- "Jun–Nov 2024‖6 mos": [
-  "2024年6月〜11月",
-  "6か月"
- ],
- "Mechatronics": [
-  "メカトロニクス"
- ],
- "Feb 2026–Present": [
-  "2026年2月〜現在"
- ],
- "Artificial Intelligence": [
-  "人工知能"
- ],
  "Business Administration": [
   "経営学"
  ],
- "Computer Engineering": [
-  "コンピュータ工学"
+ "C cub3D graphics coursework": [
+  "C cub3Dグラフィックスの課題"
  ],
- "SEA:ME": [
-  "SEA:ME"
+ "C#‖Experience / practice": [
+  "C#",
+  "経験 / 実績"
  ],
- "Jul 2023–Jun 2024": [
-  "2023年7月〜2024年6月"
+ "C++ Engineer‖KLA": [
+  "C++エンジニア",
+  "KLA"
  ],
- "Completed": [
-  "修了"
+ "C++/QT5 based multithread racing game (Super Mario Kart)": [
+  "C++/QT5ベースのマルチスレッド・レーシングゲーム（Super Mario Kart）"
  ],
- "My own rating of how well I know each one.": [
-  "それぞれの習熟度に対する自己評価です。"
+ "C/C++ project build files": [
+  "C/C++ プロジェクトビルドファイル"
  ],
- "Strong": [
-  "得意"
+ "C/pthreads coursework": [
+  "C/pthreadsの課題"
  ],
- "Comfortable": [
-  "使い慣れている技術"
- ],
- "Learning now": [
-  "学習中"
- ],
- "See all 39 skills and where I used them": [
-  "全39のスキルと使用箇所を見る"
- ],
- "Desktop": [
-  "デスクトップ"
- ],
- "contact@kwanho.dev": [
-  "contact@kwanho.dev"
- ],
- "Instagram": [
-  "Instagram"
- ],
- "Next wallpaper": [
-  "次の壁紙"
- ],
- "Switch between Light and Retro": [
-  "ライトとレトロを切り替え"
- ],
- "Owner tools": [
-  "管理者ツール"
- ],
- "Look": [
-  "外観"
- ],
- "Light": [
-  "ライト"
- ],
- "Retro": [
-  "レトロ"
- ],
- "Wallpaper": [
-  "壁紙"
- ],
- "Day": [
-  "昼"
- ],
- "Sunset": [
-  "夕暮れ"
- ],
- "Night": [
-  "夜"
- ],
- "Snow": [
-  "雪"
- ],
- "Sea": [
-  "海"
- ],
- "Space": [
-  "宇宙"
- ],
- "Wafer": [
-  "ウェハー"
- ],
- "Confetti": [
-  "紙吹雪"
- ],
- "Travel map": [
-  "旅行マップ"
- ],
- "Plain": [
-  "無地"
- ],
- "Cat": [
-  "猫"
- ],
- "Pause motion": [
-  "アニメーションを一時停止"
- ],
- "Privacy & statistics": [
-  "プライバシーと統計"
- ],
- "Opening project material…": [
-  "プロジェクト資料を開いています…"
- ],
- "Close the full list": [
-  "一覧を閉じる"
- ],
- "Opening the skills…": [
-  "スキル一覧を開いています…"
- ],
- "On this page": [
-  "このページの内容"
- ],
- "Software engineer at KLA, working on device software, machine interfaces and failure recovery.": [
-  "KLAのソフトウェアエンジニアとして、デバイスソフトウェア、装置インターフェース、障害復旧を担当しています。"
+ "CAN · D-Bus · RPi": [
+  "CAN · D-Bus · RPi"
  ],
  "Card & QR code": [
   "名刺とQRコード"
  ],
- "Copy summary": [
-  "概要をコピー"
+ "Center selected node": [
+  "選択したノードを中央に"
  ],
- "Software interfaces": [
-  "ソフトウェアインターフェース"
+ "Close About me and go to the desktop": [
+  "About me を閉じてデスクトップへ戻る"
  ],
- "Fault recovery": [
-  "障害復旧"
+ "Close map": [
+  "マップを閉じる"
  ],
- "Each one opens to photos and diagrams.": [
-  "開くと写真と図が表示されます。"
- ],
- "Team project at the BCX hackathon, February 2024": [
-  "BCXハッカソンのチームプロジェクト、2024年2月"
- ],
- "1st place, digital.auto & mobility challenge": [
-  "1位、digital.auto & mobility challenge"
- ],
- "Driver visual-assistance prototype with eye tracking, image processing and simulation.": [
-  "視線追跡、画像処理、シミュレーションを使った運転者向け視覚支援の試作品です。"
- ],
- "See how it works‖: Color Saves Life": [
-  "詳しく見る",
-  ": Color Saves Life"
- ],
- "SEA:ME automotive project": [
-  "SEA:MEの自動車プロジェクト"
- ],
- "Digital speedometer on a Raspberry Pi, built with CAN bus, D-Bus and Qt/QML.": [
-  "CANバス、D-Bus、Qt/QMLで作ったRaspberry Piのデジタル速度計です。"
- ],
- "Earprint‖Explore a YouTube Music library through artists, listening patterns and recommendations. Personal project, on hold.": [
-  "Earprint",
-  "YouTube Musicのライブラリをアーティスト、聴取傾向、おすすめから見ていきます。個人プロジェクトで、現在は休止中です。"
- ],
- "Bachelor’s degrees": [
-  "学士号"
- ],
- "Korea National Open University, Prime College": [
-  "Korea National Open University, Prime College"
- ],
- "Korea National Open University": [
-  "Korea National Open University"
- ],
- "Academic Credit Bank System": [
-  "Academic Credit Bank System"
- ],
- "Feb 2025": [
-  "2025年2月"
- ],
- "Aug 2022": [
-  "2022年8月"
- ],
- "Aug 2020": [
-  "2020年8月"
- ],
- "Training programs": [
-  "研修プログラム"
- ],
- "Automotive and mobility software, Wolfsburg": [
-  "自動車・モビリティソフトウェア、ヴォルフスブルク"
- ],
- "Software engineering, Seoul and Wolfsburg": [
-  "ソフトウェア工学、ソウルとヴォルフスブルク"
- ],
- "Processes & pipes": [
-  "プロセスとパイプ"
- ],
- "Network programming": [
-  "ネットワークプログラミング"
- ],
- "UI design basics": [
-  "UIデザインの基礎"
- ],
- "Updated ‖⟦⟧": [
-  "更新 "
- ],
- "Pet": [
-  "ペット"
- ],
- "Black cat": [
-  "黒猫"
- ],
- "Grey cat": [
-  "灰色の猫"
- ],
- "Husky": [
-  "ハスキー"
- ],
- "Puppy": [
-  "子犬"
- ],
- "Fox": [
-  "キツネ"
- ],
- "None": [
-  "なし"
- ],
- "Stickers": [
-  "ステッカー"
- ],
- "Stuck on": [
-  "貼る"
- ],
- "Peeled off": [
-  "はがす"
+ "Close the full list": [
+  "一覧を閉じる"
  ],
  "Close‖: Color Saves Life": [
   "閉じる",
@@ -366,92 +155,918 @@
   "閉じる",
   ": PiRacer Instrument Cluster"
  ],
- "See how it works‖: PiRacer Instrument Cluster": [
-  "詳しく見る",
-  ": PiRacer Instrument Cluster"
+ "Collapse Communication interfaces": [
+  "通信インターフェースを閉じる"
  ],
- "KLA": [
-  "KLA"
+ "Collapse Data & vision libraries": [
+  "データとビジョンライブラリ"
  ],
- "Pickit 3D": [
-  "Pickit 3D"
+ "Collapse Design & prototyping": [
+  "デザインとプロトタイピング"
  ],
- "Bosch": [
-  "Bosch"
+ "Collapse Engineering foundations": [
+  "エンジニアリングの基礎"
  ],
- "Color Saves Life": [
-  "Color Saves Life"
+ "Collapse Languages": [
+  "言語を閉じる"
  ],
- "PiRacer Instrument Cluster": [
-  "PiRacer Instrument Cluster"
+ "Collapse Tools & platforms": [
+  "ツールとプラットフォーム"
  ],
- "C++": [
-  "C++"
+ "Collapse UI & web": [
+  "UIとWeb"
  ],
- "Python": [
-  "Python"
+ "Collapse branch": [
+  "ブランチを閉じる"
  ],
- "WebSocket": [
-  "WebSocket"
+ "Collapse to overview": [
+  "概要に折りたたむ"
  ],
- "React": [
-  "React"
+ "Color Saves Life! Software enhancing driving exprience for color-disabled people. Plugin-based structure, easy-to-deploy new features.": [
+  "Color Saves Life! 色覚に制約のある方の運転体験を向上させるソフトウェア。プラグインベースの構造で、新機能の導入が容易です。"
  ],
- "C": [
-  "C"
+ "Comfortable": [
+  "使い慣れている技術"
  ],
- "Git": [
-  "Git"
+ "Comfortable (": [
+  "実務経験あり（"
  ],
- "Shell / Bash": [
-  "Shell / Bash"
+ "Comfortable‖Framework": [
+  "実務経験あり",
+  "フレームワーク"
  ],
- "JavaScript": [
-  "JavaScript"
+ "Comfortable‖Language": [
+  "実務経験あり",
+  "言語"
  ],
- "TypeScript": [
-  "TypeScript"
+ "Comfortable‖Platform": [
+  "実務経験あり",
+  "プラットフォーム"
  ],
- "HTML": [
-  "HTML"
+ "Comfortable‖Tool": [
+  "実務経験あり",
+  "ツール"
  ],
- "CSS": [
-  "CSS"
+ "Communication clients and prototypes": [
+  "通信クライアントおよびプロトタイプ"
  ],
- "CARLA": [
-  "CARLA"
+ "Communication interfaces": [
+  "通信インターフェース"
+ ],
+ "Communication interfaces‖4 technologies": [
+  "通信インターフェース",
+  "4つの技術"
+ ],
+ "Communication interfaces‖7 technologies": [
+  "通信インターフェース",
+  "7 technologies"
+ ],
+ "Completed": [
+  "修了"
+ ],
+ "Computer Engineering": [
+  "コンピュータ工学"
+ ],
+ "Computer-vision library; BCX and SEA:ME repository context, with owner-selected familiarity": [
+  "コンピュータビジョンライブラリ; BCXおよびSEA:MEリポジトリのコンテキスト、所有者が選択した習熟度"
+ ],
+ "Concepts and implementation experience, connected to the languages and tools used.": [
+  "使用した言語やツールに関連する、コンセプトと実装の経験。"
+ ],
+ "Concurrency": [
+  "並行処理"
+ ],
+ "Concurrency‖Used before": [
+  "並行処理",
+  "以前に使用"
+ ],
+ "Concurrency‖Used before‖C/pthreads coursework": [
+  "並行処理",
+  "経験あり",
+  "C/pthreadsの課題"
+ ],
+ "Copy summary": [
+  "概要をコピー"
+ ],
+ "Data & vision libraries": [
+  "データとビジョンライブラリ"
+ ],
+ "Data & vision libraries‖5 technologies": [
+  "データとビジョンライブラリ",
+  "5つの技術"
+ ],
+ "Data & vision libraries‖9 technologies": [
+  "データとビジョンライブラリ",
+  "9 technologies"
+ ],
+ "Data structures": [
+  "データ構造"
+ ],
+ "Data structures‖Engineering practice": [
+  "データ構造",
+  "エンジニアリングの実践"
+ ],
+ "Declared data-science course dependencies": [
+  "データサイエンスコースの依存関係"
+ ],
+ "Design & prototyping": [
+  "設計とプロトタイピング"
+ ],
+ "Design & prototyping‖3 technologies": [
+  "デザインとプロトタイピング",
+  "3つの技術"
+ ],
+ "Design & prototyping‖4 technologies": [
+  "デザインとプロトタイピング",
+  "4 technologies"
+ ],
+ "Designing and implementing fault recovery for the equipment’s lift mechanism in C++, with team review (in progress).": [
+  "装置のリフト機構向けの障害復旧機能をC++で設計・実装し、チームレビューを受けながら進めています（進行中）。"
+ ],
+ "Digital cluster UI": [
+  "デジタルクラスターUI"
+ ],
+ "Digital speedometer on a Raspberry Pi, built with CAN bus, D-Bus and Qt/QML.": [
+  "CANバス、D-Bus、Qt/QMLで作ったRaspberry Piのデジタル速度計です。"
+ ],
+ "Django‖Repository technology": [
+  "Django",
+  "リポジトリ技術"
  ],
  "Docker": [
   "Docker"
  ],
- "Linux": [
-  "Linux"
- ],
  "Docker Compose": [
   "Docker Compose"
+ ],
+ "Documented team-prototype environment": [
+  "ドキュメント化されたチームプロトタイプ環境"
+ ],
+ "Drag to move · Background click: overview · Double-click: zoom · Ctrl/⌘ + wheel or pinch": [
+  "ドラッグで移動 · 背景クリック: 概要 · ダブルクリック: ズーム · Ctrl/⌘ + ホイールまたはピンチ"
+ ],
+ "Drag to move; Shift and arrow keys also move this node.": [
+  "ドラッグで移動。Shiftと矢印キーでもこのノードを移動できます。"
+ ],
+ "Driver visual-assistance prototype with eye tracking, image processing and simulation.": [
+  "視線追跡、画像処理、シミュレーションを使った運転者向け視覚支援の試作品です。"
+ ],
+ "Driver’s view in the simulation, with a green traffic light ahead": [
+  "シミュレーション内の運転席からの視点、前方に緑色の信号が見える"
+ ],
+ "Each one opens to photos and diagrams.": [
+  "開くと写真と図が表示されます。"
+ ],
+ "Earlier C# game/prototype practice": [
+  "以前の C# ゲーム/プロトタイプ制作の練習"
+ ],
+ "Earlier Unity project practice": [
+  "初期のUnityプロジェクトの練習"
+ ],
+ "Earlier Unity/C# project practice.": [
+  "以前のUnity/C#プロジェクトの練習。"
+ ],
+ "Early Unity menu/scene prototype; broad gameplay implementation is not established.": [
+  "初期のUnityメニュー/シーンのプロトタイプ。広範囲なゲームプレイの実装は未確立。"
+ ],
+ "Earprint‖Explore a YouTube Music library through artists, listening patterns and recommendations. Personal project, on hold.": [
+  "Earprint",
+  "YouTube Musicのライブラリをアーティスト、聴取傾向、おすすめから見ていきます。個人プロジェクトで、現在は休止中です。"
+ ],
+ "Email Kwanho": [
+  "Kwanhoにメール"
+ ],
+ "Engineering foundations": [
+  "エンジニアリングの基礎"
+ ],
+ "Engineering foundations‖6 technologies": [
+  "エンジニアリングの基礎",
+  "6つの技術"
+ ],
+ "Engineering foundations‖7 technologies": [
+  "エンジニアリングの基礎",
+  "7 technologies"
+ ],
+ "Engineering practice": [
+  "エンジニアリングの実践"
+ ],
+ "Expand Communication interfaces": [
+  "通信インターフェースを展開"
+ ],
+ "Expand Data & vision libraries": [
+  "データ＆ビジョンライブラリを展開"
+ ],
+ "Expand Design & prototyping": [
+  "デザイン & プロトタイピングを展開"
+ ],
+ "Expand Engineering foundations": [
+  "エンジニアリング基礎を展開"
+ ],
+ "Expand Languages": [
+  "言語を展開"
+ ],
+ "Expand Tools & platforms": [
+  "ツール & プラットフォームを展開"
+ ],
+ "Expand UI & web": [
+  "UI & Webを展開"
+ ],
+ "Expand every branch": [
+  "すべてのブランチを展開"
+ ],
+ "Expand map": [
+  "マップを拡張"
+ ],
+ "Experience & practice": [
+  "経験と実績"
+ ],
+ "Familiarity labels are self-assessed. Select an icon for its work or project context.": [
+  "習熟度のラベルは自己評価です。仕事やプロジェクトの文脈に合わせてアイコンを選択してください。"
+ ],
+ "Fault handling and reconnect behaviour": [
+  "フォルト処理と再接続の挙動"
+ ],
+ "Fault recovery": [
+  "障害復旧"
+ ],
+ "Fault recovery‖Comfortable": [
+  "障害復旧",
+  "使い慣れている技術"
+ ],
+ "Fault recovery‖Comfortable‖Fault handling and reconnect behaviour": [
+  "フォルトリカバリ",
+  "習熟",
+  "フォルト処理と再接続の挙動"
+ ],
+ "Fault recovery‖Experience / practice": [
+  "障害復旧",
+  "経験 / 実践"
+ ],
+ "Feb 2025": [
+  "2025年2月"
+ ],
+ "Feb 2026–Present": [
+  "2026年2月〜現在"
  ],
  "Figma": [
   "Figma"
  ],
- "C#": [
-  "C#"
+ "Filter skills by self-assessed familiarity": [
+  "習熟度でスキルを絞り込む"
+ ],
+ "Find a skill": [
+  "スキルを探す"
+ ],
+ "Find a skill or tool": [
+  "スキルやツールを探す"
+ ],
+ "Find any skill or repository": [
+  "スキルやリポジトリを探す"
+ ],
+ "First warm-up module of SEA:ME, learning basic github, qt, and c++": [
+  "SEAMEの最初のウォームアップモジュール、GitHub、Qt、およびC++の基礎の学習"
+ ],
+ "Fit visible map": [
+  "表示範囲に合わせる"
+ ],
+ "Fourth warmup module of SEAME, first qt-based projet": [
+  "SEAMEの4番目のウォームアップモジュール、最初のQtベースのプロジェクト"
+ ],
+ "Full size About me window": [
+  "フルサイズの About me ウィンドウ"
+ ],
+ "Git": [
+  "Git"
+ ],
+ "HTTP API integration and REST-style interfaces": [
+  "HTTP API統合およびRESTスタイルのインターフェース"
+ ],
+ "HTTP, sockets and event-loop practice in the webserv team project": [
+  "WebサーバチームプロジェクトにおけるHTTP、ソケット、およびイベントループの練習"
+ ],
+ "ICOS Division · Zeta team‖Leuven, Belgium": [
+  "ICOS部門 · Zetaチーム",
+  "ベルギー・ルーヴェン"
+ ],
+ "Icon list": [
+  "アイコンリスト"
+ ],
+ "Icon list‖ skills by group and level": [
+  "アイコンリスト",
+  "グループとレベル別のスキル"
+ ],
+ "Images from the project documentation. ‖Project repository": [
+  "プロジェクトドキュメントの画像。",
+  "プロジェクトリポジトリ"
+ ],
+ "Include repository stacks": [
+  "リポジトリスタックを含める"
+ ],
+ "Interactive skill map. Drag to pan, pinch or Control plus wheel to zoom. Arrow keys pan; plus and minus zoom; Home fits the map. Shift and arrow keys move a focused node.": [
+  "インタラクティブなスキルマップです。ドラッグで移動、ピンチまたは Control + ホイールでズームできます。矢印キーで移動、プラスとマイナスでズーム、Homeキーで全体表示になります。Shift + 矢印キーで選択中のノードを移動できます。"
+ ],
+ "Interactive skills and repository map": [
+  "インタラクティブなスキルとリポジトリマップ"
  ],
  "Java": [
   "Java"
  ],
- "NGINX": [
-  "NGINX"
+ "JavaScript": [
+  "JavaScript"
  ],
- "Unity": [
-  "Unity"
+ "JavaScript‖Experience / practice": [
+  "JavaScript",
+  "経験 / 実績"
+ ],
+ "Java‖Experience / practice": [
+  "Java",
+  "経験 / 実績"
+ ],
+ "Jul 2023–Jun 2024": [
+  "2023年7月〜2024年6月"
+ ],
+ "Jun–Nov 2024‖6 mos": [
+  "2024年6月〜11月",
+  "6か月"
+ ],
+ "Key work: Multi-process IPC design with D-Bus, CAN sensor integration, and Qt/QML digital gauge dashboard.": [
+  "主な取り組み：D-Busを用いたマルチプロセスIPC設計、CANセンサーの統合、およびQt/QMLによるデジタルゲージ・ダッシュボードの構築。"
+ ],
+ "Korea National Open University": [
+  "Korea National Open University"
+ ],
+ "Korea National Open University, Prime College": [
+  "Korea National Open University, Prime College"
+ ],
+ "Kwanho Kim against a green background": [
+  "背景の緑の前に立つ Kim Kwanho"
+ ],
+ "Kwanho Kim‖Skills & projects": [
+  "Kwanho Kim",
+  "スキルとプロジェクト"
+ ],
+ "Kwanho on a train, hand on chin, looking out of the window": [
+  "電車に乗っているKwanho、顎に手を当てて窓の外を眺めている様子"
+ ],
+ "Kwanho photographing his reflection with a camera": [
+  "カメラで自分の姿を撮影している Kim Kwanho"
+ ],
+ "Languages‖6 technologies": [
+  "言語",
+  "6つの技術"
+ ],
+ "Languages‖7 technologies": [
+  "言語",
+  "7 technologies"
+ ],
+ "Learning": [
+  "学習"
+ ],
+ "Learning / project practice": [
+  "学習 / プロジェクト実践"
+ ],
+ "Learning / project practice‖ files": [
+  "学習 / プロジェクト実践",
+  " ファイル"
+ ],
+ "Learning now": [
+  "学習中"
+ ],
+ "Learning/team adaptation of a credited upstream Qt racing project.": [
+  "クレジットのあるアップストリームのQtレーシングプロジェクトの学習/チームへの適応。"
+ ],
+ "Learning/team project; inspect the stated contribution and source.": [
+  "学習/チームプロジェクト；記載された貢献内容とソースを確認しました。"
+ ],
+ "Learning/template repository; technology presence is not a production-expertise claim.": [
+  "学習・テンプレート用リポジトリです。技術の習得状況を示すものであり、実務経験を保証するものではありません。"
+ ],
+ "Learning‖Framework": [
+  "学習中",
+  "フレームワーク"
+ ],
+ "Learning‖Language": [
+  "学習中",
+  "言語"
+ ],
+ "Learning‖Library": [
+  "学習中",
+  "ライブラリ"
+ ],
+ "Learning‖Tool": [
+  "学習中",
+  "ツール"
+ ],
+ "Linked repos": [
+  "リンクされたリポジトリ"
+ ],
+ "Linux": [
+  "Linux"
+ ],
+ "Machine learning with BCI dataset(MNE), 42's subject.": [
+  "BCIデータセット（MNE）を用いた機械学習、42の被験者。"
+ ],
+ "Map open in expanded view.": [
+  "マップを拡大表示します。"
+ ],
+ "Map overview: click to recenter, Enter to fit all": [
+  "マップの概要：クリックで再中央揃え、Enterで全体表示"
+ ],
+ "Map zoom": [
+  "マップのズーム"
  ],
  "Matplotlib": [
   "Matplotlib"
  ],
- "MNE": [
-  "MNE"
+ "Mechatronics": [
+  "メカトロニクス"
  ],
- "Time of day": [
-  "時間帯"
+ "Message contracts, device interfaces and integration work": [
+  "メッセージ契約、デバイスインターフェース、および統合作業"
+ ],
+ "Mind map": [
+  "マインドマップ"
+ ],
+ "Mind map‖How skills connect to work and projects": [
+  "マインドマップ",
+  "スキルが仕事やプロジェクトとどのように結びついているか"
+ ],
+ "Minishell: fork, exec, pipes and signals": [
+  "Minishell: fork, exec, pipes, および signals"
+ ],
+ "Move, zoom and expand the connections. Escape returns to the profile.": [
+  "移動、ズーム、接続の拡張が可能です。Escapeキーでプロフィールに戻ります。"
+ ],
+ "My own rating of how well I know each one.": [
+  "それぞれの習熟度に対する自己評価です。"
+ ],
+ "Network programming": [
+  "ネットワークプログラミング"
+ ],
+ "Network programming‖Comfortable": [
+  "ネットワークプログラミング",
+  "使い慣れている技術"
+ ],
+ "Network programming‖Comfortable‖HTTP, sockets and event-loop practice in the webserv team project": [
+  "ネットワークプログラミング",
+  "習熟",
+  "WebサーバーチームプロジェクトでのHTTP、ソケット、イベントループの実践"
+ ],
+ "Next portrait": [
+  "次のポートレート"
+ ],
+ "No matching skill or repository.": [
+  "一致するスキルまたはリポジトリはありません。"
+ ],
+ "No repositories match this search.": [
+  "この検索に一致するリポジトリはありません。"
+ ],
+ "On this page": [
+  "このページの内容"
+ ],
+ "Open a branch, move its nodes, or search for a specific technology or project.": [
+  "ブランチを開く、ノードを移動する、または特定の技術やプロジェクトを検索してください。"
+ ],
+ "Open digital cluster ui image": [
+  "デジタルクラスターのUI画像"
+ ],
+ "Open full image": [
+  "画像全体を表示"
+ ],
+ "Open repository": [
+  "リポジトリを開く"
+ ],
+ "Open the camera portrait": [
+  "カメラのポートレートを開く"
+ ],
+ "Open the professional portrait": [
+  "プロフェッショナルなポートレートを開く"
+ ],
+ "Open the train portrait": [
+  "電車のポートレートを開く"
+ ],
+ "Opening project material…": [
+  "プロジェクト資料を開いています…"
+ ],
+ "Opening repository records…": [
+  "リポジトリレコードを開いています…"
+ ],
+ "Opening the interactive map…": [
+  "インタラクティブマップを開いています…"
+ ],
+ "Opening the skills…": [
+  "スキル一覧を開いています…"
+ ],
+ "Operator and configuration interfaces": [
+  "操作および設定用インターフェース"
+ ],
+ "Owner-confirmed team project; challenge award and bounded contribution.": [
+  "チームプロジェクト（オーナー確認済み）。チャレンジ賞を受賞し、限定的な範囲での貢献。"
+ ],
+ "PiRacer Instrument Cluster": [
+  "PiRacer Instrument Cluster"
+ ],
+ "PiRacer digital speedometer dashboard with RPM and battery levels": [
+  "RPMとバッテリー残量を表示するPiRacerのデジタルスピードメーター・ダッシュボード"
+ ],
+ "PiRacer instrument cluster Qt application running on RPi and receiving speed data from a speed sensor via CAN": [
+  "RPi上で動作し、CAN経由で速度センサーからデータを受信するPiRacer用計器パネルのQtアプリケーション"
+ ],
+ "PiRacer instrument cluster project evidence": [
+  "PiRacer インスツルメントクラスタープロジェクトの証拠"
+ ],
+ "PiRacer views": [
+  "PiRacerのビュー"
+ ],
+ "Pickit 3D": [
+  "Pickit 3D"
+ ],
+ "Pickit communication client": [
+  "Pickit 通信クライアント"
+ ],
+ "Plotting dependencies in data-science coursework": [
+  "データサイエンスの課題におけるプロットの依存関係"
+ ],
+ "Portraits": [
+  "ポートレート"
+ ],
+ "Portraits of Kwanho": [
+  "Kim Kwanho のポートレート"
+ ],
+ "Previous portrait": [
+  "前のポートレート"
+ ],
+ "Processes & pipes": [
+  "プロセスとパイプ"
+ ],
+ "Processes & pipes‖Comfortable": [
+  "プロセスとパイプ",
+  "使い慣れている技術"
+ ],
+ "Processes & pipes‖Comfortable‖Minishell: fork, exec, pipes and signals": [
+  "プロセスとパイプ",
+  "習熟",
+  "Minishell: fork, exec, パイプ、およびシグナル"
+ ],
+ "Profile skills": [
+  "スキル一覧"
+ ],
+ "Programming language listed in the CV": [
+  "履歴書に記載されているプログラミング言語"
+ ],
+ "Project practice": [
+  "プロジェクトの実践"
+ ],
+ "Project repository": [
+  "プロジェクトリポジトリ"
+ ],
+ "Project repository‖ files": [
+  "プロジェクトリポジトリ",
+  " ファイル"
+ ],
+ "Python": [
+  "Python"
+ ],
+ "Qt instrument-cluster signal receiver": [
+  "Qt インストルメントクラスター信号受信"
+ ],
+ "Raycasting": [
+  "レイキャスティング"
+ ],
+ "Raycasting‖Used before": [
+  "レイキャスティング",
+  "以前に使用"
+ ],
+ "Raycasting‖Used before‖C cub3D graphics coursework": [
+  "レイキャスティング",
+  "経験あり",
+  "C cub3Dグラフィックスの課題"
+ ],
+ "React": [
+  "React"
+ ],
+ "React‖Experience / practice": [
+  "React",
+  "経験 / 実績"
+ ],
+ "Repositories": [
+  "リポジトリ"
+ ],
+ "Repositories‖ public repos, reviewed one by one": [
+  "リポジトリ",
+  "公開リポジトリを一つずつ確認"
+ ],
+ "Repository": [
+  "リポジトリ"
+ ],
+ "Repository context": [
+  "リポジトリのコンテキスト"
+ ],
+ "Repository or technology": [
+  "リポジトリまたは技術"
+ ],
+ "Repository technologies": [
+  "リポジトリの技術"
+ ],
+ "Repository technology": [
+  "リポジトリ技術"
+ ],
+ "Research & Software Engineer‖Pickit 3D": [
+  "リサーチ & ソフトウェアエンジニア",
+  "Pickit 3D"
+ ],
+ "Reset node arrangement": [
+  "ノードの配置をリセット"
+ ],
+ "SEA:ME PiRacer assembly and instrument projects": [
+  "SEA:ME PiRacer 組み立ておよびインストルメントプロジェクト"
+ ],
+ "SEA:ME automotive project": [
+  "SEA:MEの自動車プロジェクト"
+ ],
+ "SEA:ME instrument-cluster prototype": [
+  "SEA:ME インストルメントクラスターのプロトタイプ"
+ ],
+ "SEA:ME lane-keeping simulation project": [
+  "SEA:ME 車線維持シミュレーションプロジェクト"
+ ],
+ "SEA:ME team-project context": [
+  "SEA:ME チームプロジェクトの文脈"
+ ],
+ "SEA:ME · Automotive mobility project": [
+  "SEA:ME · 自動車モビリティプロジェクト"
+ ],
+ "Save contact": [
+  "連絡先を保存"
+ ],
+ "Scroll the portraits · Tap to expand": [
+  "ポートレートをスクロール · タップで拡大"
+ ],
+ "Search repository catalogue": [
+  "リポジトリカタログを検索"
+ ],
+ "Search skill map": [
+  "スキルマップを検索"
+ ],
+ "Second warmup module of SEAME, learning basic OOP with c++": [
+  "SEAMEの2番目のウォームアップモジュール、C++による基礎的なOOPの学習"
+ ],
+ "See all 39 skills and where I used them": [
+  "全39のスキルと使用箇所を見る"
+ ],
+ "See how it works‖: Color Saves Life": [
+  "詳しく見る",
+  ": Color Saves Life"
+ ],
+ "See how it works‖: PiRacer Instrument Cluster": [
+  "詳しく見る",
+  ": PiRacer Instrument Cluster"
+ ],
+ "Select a repository to inspect its review.": [
+  "リポジトリを選択してレビューを確認してください。"
+ ],
+ "Selected map item": [
+  "選択中のマップアイテム"
+ ],
+ "Selected repository review": [
+  "選択したリポジトリのレビュー"
+ ],
+ "Self-assessed familiarity: Comfortable": [
+  "習熟度：対応可能"
+ ],
+ "Self-assessed familiarity: Learning": [
+  "習熟度：学習中"
+ ],
+ "Self-assessed familiarity: Strong": [
+  "習熟度：習熟"
+ ],
+ "Self-assessed familiarity: Used before": [
+  "自己評価：使用経験あり"
+ ],
+ "Setup scripts and shell configuration": [
+  "セットアップスクリプトとシェル設定"
+ ],
+ "Shell / Bash": [
+  "Shell / Bash"
+ ],
+ "Shell / Bash‖Experience / practice": [
+  "Shell / Bash",
+  "経験 / 実績"
+ ],
+ "Shell and pthreads coursework": [
+  "Shellとpthreadsの課題"
+ ],
+ "Show all 10 files": [
+  "すべての10つのファイルを表示"
+ ],
+ "Show all 11 files": [
+  "すべての11つのファイルを表示"
+ ],
+ "Show all 13 files": [
+  "すべての13つのファイルを表示"
+ ],
+ "Show all 17 files": [
+  "すべての17ファイルを表示"
+ ],
+ "Show all 6 files": [
+  "すべての6つのファイルを表示"
+ ],
+ "Show all 7 files": [
+  "すべての7つのファイルを表示"
+ ],
+ "Show all 8 files": [
+  "すべての8つのファイルを表示"
+ ],
+ "Show all 9 files": [
+  "すべての9ファイルを表示"
+ ],
+ "Skills & project map": [
+  "スキルとプロジェクトマップ"
+ ],
+ "Skills & repositories": [
+  "スキルとリポジトリ"
+ ],
+ "Skills presentation": [
+  "スキル一覧"
+ ],
+ "Software engineer at KLA, working on device software, machine interfaces and failure recovery.": [
+  "KLAのソフトウェアエンジニアとして、デバイスソフトウェア、装置インターフェース、障害復旧を担当しています。"
+ ],
+ "Software engineering, Seoul and Wolfsburg": [
+  "ソフトウェア工学、ソウルとヴォルフスブルク"
+ ],
+ "Software interfaces": [
+  "ソフトウェアインターフェース"
+ ],
+ "Software interfaces‖Comfortable": [
+  "ソフトウェアインターフェース",
+  "使い慣れている技術"
+ ],
+ "Software interfaces‖Comfortable‖Message contracts, device interfaces and integration work": [
+  "ソフトウェアインターフェース",
+  "習熟",
+  "メッセージ契約、デバイスインターフェース、および統合作業"
+ ],
+ "Software interfaces‖Experience / practice": [
+  "ソフトウェアインターフェース",
+  "経験 / 実践"
+ ],
+ "Source files": [
+  "ソースファイル"
+ ],
+ "Strong": [
+  "得意"
+ ],
+ "Strong (": [
+  "得意（"
+ ],
+ "Strong‖Language": [
+  "得意",
+  "言語"
+ ],
+ "Strong‖Tool": [
+  "得意",
+  "ツール"
+ ],
+ "System design & integration‖Leuven, Belgium": [
+  "システム設計 & インテグレーション",
+  "ベルギー・ルーヴェン"
+ ],
+ "Team project at the BCX hackathon, February 2024": [
+  "BCXハッカソンのチームプロジェクト、2024年2月"
+ ],
+ "The BCX team simulation prototype": [
+  "BCX チームのシミュレーションプロトタイプ"
+ ],
+ "The PiRacer instrument cluster Qt application project is aimed at creating a real-time speedometer for a racing car": [
+  "PiRacerのインストルメントクラスターQtアプリケーションプロジェクトは、レーシングカー用のリアルタイム速度計の作成を目的としています。"
+ ],
+ "The assembled PiRacer car from above, with its boards, wiring and breadboard": [
+  "上空から見た組み立て済みのPiRacer、基板、配線、ブレッドボードを含む"
+ ],
+ "Third warmup module of SEAME, learning smart pointer": [
+  "SEAMEの3番目のウォームアップモジュール、スマートポインタの学習"
+ ],
+ "Tools & platforms": [
+  "ツール & プラットフォーム"
+ ],
+ "Tools & platforms‖16 technologies": [
+  "ツールとプラットフォーム",
+  "16 technologies"
+ ],
+ "Tools & platforms‖9 technologies": [
+  "ツールとプラットフォーム",
+  "9つの技術"
+ ],
+ "Traced a field communication failure to a port conflict, shipped the fix and documented checks against recurrence.": [
+  "現場で発生した通信障害の原因をポート競合と特定し、修正をリリースしたうえで再発防止の確認手順をドキュメント化しました。"
+ ],
+ "Training programs": [
+  "研修プログラム"
+ ],
+ "TypeScript": [
+  "TypeScript"
+ ],
+ "UI & web": [
+  "UI & web"
+ ],
+ "UI & web‖11 technologies": [
+  "UI & Web",
+  "11 technologies"
+ ],
+ "UI & web‖6 technologies": [
+  "UIとWeb",
+  "6つの技術"
+ ],
+ "UI design basics": [
+  "UIデザインの基礎"
+ ],
+ "UI design basics‖Comfortable": [
+  "UIデザインの基礎",
+  "使い慣れている技術"
+ ],
+ "UI design basics‖Comfortable‖Basic design familiarity, owner stated": [
+  "UIデザインの基礎",
+  "習熟",
+  "基本的なデザインの知識（自己申告）"
+ ],
+ "Unity": [
+  "Unity"
+ ],
+ "Used before": [
+  "以前に使用"
+ ],
+ "Used before (": [
+  "経験あり（"
+ ],
+ "Used before‖Framework": [
+  "経験あり",
+  "フレームワーク"
+ ],
+ "Used before‖Interface": [
+  "経験あり",
+  "インターフェース"
+ ],
+ "Used before‖Library": [
+  "経験あり",
+  "ライブラリ"
+ ],
+ "Used before‖Platform": [
+  "経験あり",
+  "プラットフォーム"
+ ],
+ "Used before‖Tool": [
+  "経験あり",
+  "ツール"
+ ],
+ "V2X Communication Intern‖Bosch": [
+  "V2X通信インターン",
+  "Bosch"
+ ],
+ "Vehicle communication‖Hildesheim, Germany": [
+  "車両通信",
+  "ドイツ・ヒルデスハイム"
+ ],
+ "Version control and public project source": [
+  "バージョン管理および公開プロジェクトのソース"
+ ],
+ "View portrait": [
+  "ポートレートを見る"
+ ],
+ "Web and Django coursework": [
+  "WebおよびDjangoのコースワーク"
+ ],
+ "WebSocket": [
+  "WebSocket"
+ ],
+ "Working familiarity, owner stated": [
+  "実務レベルの習熟度、オーナーによる記載"
+ ],
+ "hands-on experience in assembling and testing a PiRacer": [
+  "PiRacerの組み立てとテストの実践経験"
+ ],
+ "inspected files": [
+  "確認したファイル"
+ ],
+ "repositories.": [
+  "リポジトリ。"
+ ],
+ "repositories. ‖Showing": [
+  "リポジトリ。 ",
+  "表示中"
+ ],
+ "source files recorded · ‖ technologies and reference topics.": [
+  "ソースファイルを記録 · ",
+  "技術およびリファレンス項目。"
+ ],
+ "technologies. Select a node to inspect its work and repository connections.": [
+  "技術。ノードを選択して、その役割とリポジトリの接続を確認してください。"
+ ],
+ "the first project of SEAME/Embedded, [PiRacer / PiRacerPro / PiRacerEvo / PiRacerMicro]": [
+  "SEAME/Embeddedの最初のプロジェクト、[PiRacer / PiRacerPro / PiRacerEvo / PiRacerMicro]"
+ ],
+ "x86-64 ASM‖Repository technology": [
+  "x86-64 ASM",
+  "Repository technology"
  ]
 }

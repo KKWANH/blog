@@ -1,0 +1,147 @@
+{
+ "1st‖ place": [
+  "1位",
+  "獲得"
+ ],
+ "Artificial Intelligence‖Bachelor’s, Korea National Open University": [
+  "人工知能",
+  "学士、韓国放送大学"
+ ],
+ "Bosch‖V2X Communication Intern": [
+  "Bosch",
+  "V2X通信インターン"
+ ],
+ "Built a V2X demonstrator for safety-critical scenarios; validated end-to-end messaging in test runs.": [
+  "安全に重要なシナリオ向けのV2Xデモ機を構築し、テスト走行においてエンドツーエンドのメッセージングを検証。"
+ ],
+ "Built a reusable Python WebSocket client with reconnect, backoff and message validation.": [
+  "再接続、バックオフ、メッセージ検証機能を備えた再利用可能なPython WebSocketクライアントを構築。"
+ ],
+ "Built a timezone-aware log download and conversion workflow with a multilingual UI for triage.": [
+  "トラブルシューティング用の多言語対応UIを備えた、タイムゾーンを考慮したログのダウンロードおよび変換ワークフローを構築。"
+ ],
+ "Built the driver-assistance Python client, integrated eye tracking with simulation and delivered the demo.": [
+  "運転支援用Pythonクライアントを構築し、シミュレーションへのアイトラッキング統合およびデモの提供を担当しました。"
+ ],
+ "Business Administration‖Bachelor’s, Academic Credit Bank System": [
+  "経営学",
+  "学士、学士学位取得制度"
+ ],
+ "C++ device software & integration": [
+  "C++ デバイスソフトウェアおよび統合"
+ ],
+ "C++ engineer building device software for semiconductor inspection equipment at KLA, after robot-vision integration at Pickit 3D and V2X prototyping at Bosch. Focus: serial device control, fault recovery, and logging that makes field failures diagnosable.": [
+  "KLAでは半導体検査装置向けのデバイスソフトウェアを開発するC++エンジニアとして従事。Pickit 3Dでのロボット・ビジョン統合や、BoschでのV2Xプロトタイピングの経験も保有。シリアルデバイス制御、フォルトリカバリ、およびフィールドでの故障診断を可能にするロギングに注力しています。"
+ ],
+ "C++17 (primary; studying C++23/26), C, Python; TypeScript / JavaScript, Bash": [
+  "C++17 (メイン、C++23/26を学習中), C, Python; TypeScript / JavaScript, Bash"
+ ],
+ "CV — Kwanho Kim": [
+  "CV — Kwanho Kim"
+ ],
+ "Close CV and go to the desktop": [
+  "履歴書を閉じてデスクトップに戻る"
+ ],
+ "Computer Engineering‖Bachelor’s, Academic Credit Bank System": [
+  "コンピュータ工学",
+  "学士、学士学位取得制度"
+ ],
+ "Copy text": [
+  "テキストをコピー"
+ ],
+ "Designing and implementing fault recovery for the equipment’s lift mechanism in C++‖ (in progress).": [
+  "装置の昇降メカニズムにおけるフォルトリカバリの設計およびC++による実装",
+  "（進行中）。"
+ ],
+ "Device software": [
+  "デバイスソフトウェア"
+ ],
+ "Download PDF": [
+  "PDFをダウンロード"
+ ],
+ "Full size CV window": [
+  "フルサイズの履歴書を表示"
+ ],
+ "Git, Make; AI coding agents (Claude Code, Devin) for refactoring and tests": [
+  "Git, Make; リファクタリングやテストのためのAIコーディングエージェント (Claude Code, Devin)"
+ ],
+ "Integration": [
+  "統合"
+ ],
+ "KLA‖C++ Engineer": [
+  "KLA",
+  "C++エンジニア"
+ ],
+ "Korean: Native, English: Fluent (IELTS 7.5, 2025), Japanese: Learner": [
+  "韓国語：ネイティブ, 英語：流暢 (IELTS 7.5, 2025), 日本語：学習中"
+ ],
+ "Kwanho Kim CV": [
+  "Kwanho Kim の履歴書"
+ ],
+ "Mechatronics‖Bachelor’s in progress, KNOU Prime College": [
+  "メカトロニクス",
+  "学士課程（在籍中）、KNOU Prime College"
+ ],
+ "Mobility prototypes‖Hildesheim, Germany": [
+  "モビリティプロトタイプ",
+  "ドイツ、ヒルデスハイム"
+ ],
+ "One page, A4": [
+  "1ページ、A4サイズ"
+ ],
+ "Operator UIs": [
+  "オペレーターUI"
+ ],
+ "Pickit 3D‖Research & Software Engineer": [
+  "Pickit 3D",
+  "リサーチ＆ソフトウェアエンジニア"
+ ],
+ "Print": [
+  "印刷"
+ ],
+ "Project": [
+  "プロジェクト"
+ ],
+ "Qt/QML, React": [
+  "Qt/QML, React"
+ ],
+ "REST, WebSocket, D-Bus, ROS 1/2; Docker; CARLA simulation": [
+  "REST, WebSocket, D-Bus, ROS 1/2; Docker; CARLA simulation"
+ ],
+ "Robotics & 3D vision‖Leuven, Belgium": [
+  "ロボティクス＆3Dビジョン",
+  "ベルギー、ルーベン"
+ ],
+ "SEA:ME‖Automotive & Mobility‖Wolfsburg": [
+  "SEA:ME",
+  "自動車 & モビリティ",
+  "ウルフスブルク"
+ ],
+ "Semiconductor inspection‖Leuven, Belgium": [
+  "半導体検査",
+  "ベルギー、ルーベン"
+ ],
+ "Serial device control, logging and diagnostics; fault-recovery design; CAN (basic)": [
+  "シリアルデバイスの制御、ロギング、診断、故障回復設計、CAN (基礎)"
+ ],
+ "Software Engineer": [
+  "ソフトウェアエンジニア"
+ ],
+ "Software engineering‖Seoul / Wolfsburg": [
+  "ソフトウェアエンジニアリング",
+  "ソウル / ウルフスブルク"
+ ],
+ "Tooling & AI": [
+  "ツールとAI"
+ ],
+ "Traced a field communication failure to a port conflict, fixed it and documented recurrence checks.": [
+  "フィールドでの通信障害の原因がポートの競合であることを特定し、修正および再発防止策を文書化しました。"
+ ],
+ "Training": [
+  "トレーニング"
+ ],
+ "digital.auto & mobility challenge‖Bosch ConnectedExperience 2024 hackathon": [
+  "digital.auto & mobility challenge",
+  "Bosch ConnectedExperience 2024 hackathon"
+ ]
+}

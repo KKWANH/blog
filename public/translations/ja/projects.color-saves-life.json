@@ -1,137 +1,40 @@
 {
- "Home": [
-  "ホーム"
+ "An eye-tracking and simulation prototype from BCX 2024.": [
+  "BCX 2024における、アイトラッキングとシミュレーションのプロトタイプ。"
  ],
- "Notes": [
-  "ノート"
+ "Close Color Saves Life and go to the desktop": [
+  "Color Saves Lifeを閉じてデスクトップに戻る"
  ],
- "About": [
-  "プロフィール"
+ "Color Saves Life was a team project at Bosch ConnectedExperience in Berlin in February 2024. The prototype explored visual assistance for drivers using simulation, image processing and eye-tracking.": [
+  "Color Saves Lifeは、2024年2月にベルリンで開催されたBosch ConnectedExperienceのチームプロジェクトです。このプロトタイプは、シミュレーション、画像処理、およびアイトラッキングを用いたドライバー向けの視覚支援を探索したものです。"
  ],
- "Map": [
-  "マップ"
+ "Explore the team project on GitHub": [
+  "GitHubでチームプロジェクトを見る"
  ],
- "CV": [
-  "CV"
+ "Full size Color Saves Life window": [
+  "Color Saves Lifeを全画面表示"
  ],
- "Projects": [
-  "プロジェクト"
+ "Hackathon": [
+  "ハッカソン"
  ],
- "Get in touch": [
-  "お問い合わせ"
+ "I built a plugin-based Python client, integrated eye-tracking with the simulation pipeline and presented the team's work.": [
+  "私はプラグインベースのPythonクライアントを構築し、シミュレーションパイプラインへのアイトラッキングの統合を行い、チームの成果を発表しました。"
  ],
- "contact@kwanho.dev": [
-  "contact@kwanho.dev"
+ "My contribution": [
+  "私の貢献"
  ],
- "Copy email address": [
-  "メールアドレスをコピー"
+ "Scope": [
+  "スコープ"
  ],
- "GitHub": [
-  "GitHub"
+ "The plugin structure gave each processing feature a separate place in the client. The team used ROS 2 and Gazebo for the prototype environment.": [
+  "プラグイン構造を採用することで、各処理機能をクライアント側で独立した場所に配置しました。プロトタイプ環境にはROS 2とGazeboを使用しました。"
  ],
- "LinkedIn": [
-  "LinkedIn"
+ "The team won ‖first place in the digital.auto & mobility challenge‖ at BCX 2024.": [
+  "チームは BCX 2024 の ",
+  "first place in the digital.auto & mobility challenge",
+  " で優勝しました。"
  ],
- "Instagram": [
-  "Instagram"
- ],
- "CV (PDF)": [
-  "CV (PDF)"
- ],
- "Owner tools": [
-  "管理者ツール"
- ],
- "Kwanho Kim": [
-  "Kwanho Kim"
- ],
- "Privacy & statistics": [
-  "プライバシーと統計"
- ],
- "Visit statistics": [
-  "アクセス統計"
- ],
- "When enabled, this site counts public page views, coarse referral sources such as Google or LinkedIn, and page-to-page totals. Unknown sites share an “Other external” bucket. The statistics do not store IP addresses, URL query strings or individual browsing histories.": [
-  "有効な場合、このサイトは公開ページの閲覧数、GoogleやLinkedInなどの大まかな参照元、ページ間の遷移数の合計を集計します。不明なサイトは「その他の外部サイト」としてまとめてカウントされます。統計データにはIPアドレス、URLクエリ文字列、個人の閲覧履歴は保存されません。"
- ],
- "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
-  "オプションのCookieでは、ランダムな識別子を使って日次のリピートブラウザ数とセッション数を集計します。これらの数値は同意した訪問者のみが対象です。同意はいつでもここで取り消せます。"
- ],
- "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
-  "これらの設定では、タブ間で選択内容を一貫させるために必須の制御用Cookieを使用します。同意の取り消しは設定用Cookieに記録されます。サーバーが利用できない場合でも、封印された取り消し専用トークンにより、アクセス集計を再開することなく再試行できます。"
- ],
- "Statistics are not enabled on this deployment.": [
-  "このデプロイでは統計機能が無効になっています。"
- ],
- "Close": [
-  "閉じる"
- ],
- "Pause motion": [
-  "アニメーションを一時停止"
- ],
- "Desktop": [
-  "デスクトップ"
- ],
- "Business card": [
-  "名刺"
- ],
- "Next wallpaper": [
-  "次の壁紙"
- ],
- "Switch between Light and Retro": [
-  "ライトとレトロを切り替え"
- ],
- "Look": [
-  "外観"
- ],
- "Light": [
-  "ライト"
- ],
- "Retro": [
-  "レトロ"
- ],
- "Wallpaper": [
-  "壁紙"
- ],
- "Day": [
-  "昼"
- ],
- "Sunset": [
-  "夕暮れ"
- ],
- "Night": [
-  "夜"
- ],
- "Snow": [
-  "雪"
- ],
- "Sea": [
-  "海"
- ],
- "Space": [
-  "宇宙"
- ],
- "Wafer": [
-  "ウェハー"
- ],
- "Confetti": [
-  "紙吹雪"
- ],
- "Travel map": [
-  "旅行マップ"
- ],
- "Plain": [
-  "無地"
- ],
- "Cat": [
-  "猫"
- ],
- "At home": [
-  "自宅"
- ],
- "Out": [
-  "外出"
- ],
- "Time of day": [
-  "時間帯"
+ "This was a hackathon prototype. It was not validated for use in a vehicle on public roads. The repository includes the project structure, demonstration material and setup instructions.": [
+  "これはハッカソンのプロトタイプであり、公道走行の車両での使用には検証されていません。リポジトリにはプロジェクトの構成、デモ資料、およびセットアップ手順が含まれています。"
  ]
 }

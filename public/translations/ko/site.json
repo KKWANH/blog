@@ -1,0 +1,728 @@
+{
+ ", separate from my work at KLA": [
+  ", KLA에서 하는 일과는 관계가 없습니다"
+ ],
+ ". Listed under technical skills in": [
+  ". 기술 항목으로 적혀 있습니다:"
+ ],
+ "/index.md": [
+  "/index.md"
+ ],
+ "16 seconds · Silent": [
+  "16초 · 소리 없음"
+ ],
+ "1st place": [
+  "1위"
+ ],
+ "2 min‖ read": [
+  "2분",
+  " 읽기"
+ ],
+ "A supporting part of my software work.": [
+  "소프트웨어 일을 돕는 정도입니다."
+ ],
+ "A team prototype exploring visual assistance for drivers through eye-tracking, image processing and simulation.": [
+  "시선 추적, 영상 처리, 시뮬레이션으로 운전자의 시야를 돕는 방법을 살펴본 팀 시제품입니다."
+ ],
+ "A team recording of webcam tracking beside the Gazebo driver view. The camera perspective shifts while the traffic light changes from red through yellow to green.": [
+  "웹캠 시선 추적과 Gazebo 운전자 시점을 나란히 녹화한 팀 영상입니다. 신호등이 빨강에서 노랑, 초록으로 바뀌는 동안 카메라 시점이 움직입니다."
+ ],
+ "A technology found in repository material. The repository context describes the contribution.": [
+  "저장소 자료에서 찾은 기술입니다. 맡은 일은 저장소 설명에 있습니다."
+ ],
+ "AI 학습 가이드‖Neural networks, language models, retrieval and tool use. An illustrated study guide, in Korean.": [
+  "AI 학습 가이드",
+  "신경망, 언어 모델, 검색, 도구 사용. 그림으로 보는 한국어 학습 자료입니다."
+ ],
+ "AI-directed": [
+  "AI에게 맡겨 만듦"
+ ],
+ "About": [
+  "소개"
+ ],
+ "About me": [
+  "소개"
+ ],
+ "All frames": [
+  "모든 사진"
+ ],
+ "All notes": [
+  "모든 노트"
+ ],
+ "All projects": [
+  "모든 프로젝트"
+ ],
+ "Allow": [
+  "허용"
+ ],
+ "Allow optional visitor/session cookies": [
+  "방문자와 세션 쿠키 허용 (선택)"
+ ],
+ "Another tab changed this preference. Reopen the panel and choose again.": [
+  "다른 탭에서 이 설정을 바꿨습니다. 창을 다시 열고 선택하세요."
+ ],
+ "BCX 2024 · Team project": [
+  "BCX 2024 · 팀 프로젝트"
+ ],
+ "Back home": [
+  "홈으로"
+ ],
+ "Back to home": [
+  "홈으로 돌아가기"
+ ],
+ "Back to top": [
+  "맨 위로"
+ ],
+ "Black cat": [
+  "검은 고양이"
+ ],
+ "Breadcrumb": [
+  "현재 위치"
+ ],
+ "Built the operator interface for an eBike safety prototype in React.": [
+  "React로 eBike 안전 프로토타입의 작업자 인터페이스를 구축했습니다."
+ ],
+ "Business card": [
+  "명함"
+ ],
+ "Cat": [
+  "고양이"
+ ],
+ "Change the wallpaper, the look and the pet here": [
+  "여기에서 배경화면, 모양, 동물을 바꿀 수 있습니다"
+ ],
+ "Close": [
+  "닫기"
+ ],
+ "Close Not found and go to the desktop": [
+  "창을 닫고 바탕 화면으로"
+ ],
+ "Close Notes and go to the desktop": [
+  "노트를 닫고 바탕 화면으로"
+ ],
+ "Close the list": [
+  "목록 닫기"
+ ],
+ "Coding": [
+  "코딩"
+ ],
+ "Color Saves Life": [
+  "Color Saves Life"
+ ],
+ "Color Saves Life project evidence": [
+  "Color Saves Life 프로젝트 자료"
+ ],
+ "Color Saves Life team prototype demo": [
+  "Color Saves Life 팀 시제품 시연"
+ ],
+ "Companies": [
+  "회사"
+ ],
+ "Confetti": [
+  "컨페티"
+ ],
+ "Contribution details": [
+  "맡은 일 자세히"
+ ],
+ "Copied": [
+  "복사했습니다"
+ ],
+ "Copy email address": [
+  "이메일 주소 복사"
+ ],
+ "Copying…": [
+  "복사하는 중…"
+ ],
+ "Day": [
+  "낮"
+ ],
+ "Decline": [
+  "거절"
+ ],
+ "Design practice": [
+  "디자인 작업"
+ ],
+ "Desktop": [
+  "데스크톱"
+ ],
+ "Developed system and network configuration screens with input validation and safe defaults.": [
+  "입력값 검증과 안전한 기본값을 적용한 시스템 및 네트워크 설정 화면을 개발했습니다."
+ ],
+ "Display settings": [
+  "화면 설정"
+ ],
+ "Do not note my visits": [
+  "내 방문을 적지 않기"
+ ],
+ "Documentation / source index": [
+  "문서와 소스 목록"
+ ],
+ "Education": [
+  "학력"
+ ],
+ "Empty repository": [
+  "빈 저장소"
+ ],
+ "Enable motion": [
+  "움직임 켜기"
+ ],
+ "Engineering practice ·": [
+  "엔지니어링 실무 ·"
+ ],
+ "Error 404: this page doesn't exist or has been moved.": [
+  "오류 404: 없는 페이지이거나 옮겨진 페이지입니다."
+ ],
+ "Expand branch": [
+  "가지 펼치기"
+ ],
+ "Experience": [
+  "경력"
+ ],
+ "Experience / project practice": [
+  "업무와 프로젝트 경험"
+ ],
+ "Exposed the camera’s device-reported white-balance settings in the operator UI.": [
+  "카메라 장치가 보고하는 화이트 밸런스 설정을 작업자 UI에 노출했습니다."
+ ],
+ "Figma & UI design": [
+  "Figma와 UI 디자인"
+ ],
+ "Finish the pending withdrawal before opting in again.": [
+  "다시 동의하기 전에 진행 중인 철회를 먼저 끝내세요."
+ ],
+ "For each visit this site notes the pages opened, the time on them and how far they were read, links and buttons pressed, the approximate town and country, the kind of device, browser and language, and the site or link you came by. Only Kwanho sees this, to understand what visitors look for. It is deleted after 90 days.": [
+  "방문할 때마다 연 페이지, 머문 시간과 읽은 깊이, 누른 링크와 버튼, 대략적인 도시와 나라, 기기와 브라우저 종류, 언어, 어디에서 왔는지를 적습니다. 방문자가 무엇을 찾는지 알기 위한 것이며 관호만 봅니다. 90일 뒤에 지웁니다."
+ ],
+ "For each visit this site notes the pages you open and for how long, the town you are roughly in, your kind of device and the link you came by. No name, no IP address. May a cookie also count you when you come back? Decline and nothing more is noted.": [
+  "방문할 때마다 연 페이지와 머문 시간, 대략적인 도시, 기기 종류, 타고 온 링크를 적습니다. 이름과 IP 주소는 적지 않습니다. 다시 오셨을 때 쿠키로 함께 세어도 될까요? 거절하시면 더는 아무것도 적지 않습니다."
+ ],
+ "Fork / reference": [
+  "포크 / 참고용"
+ ],
+ "Fox": [
+  "여우"
+ ],
+ "Frames to keep.": [
+  "간직할 장면들."
+ ],
+ "Full size Not found window": [
+  "찾을 수 없음 창 전체 화면"
+ ],
+ "Full size Notes window": [
+  "노트 창 전체 화면"
+ ],
+ "GitHub": [
+  "GitHub"
+ ],
+ "Go home": [
+  "홈으로"
+ ],
+ "Grey cat": [
+  "회색 고양이"
+ ],
+ "Happy 2027!": [
+  "2027년 새해 복 많이 받으세요!"
+ ],
+ "Happy New Year 2027": [
+  "2027년 새해 복 많이 받으세요"
+ ],
+ "Has photographs": [
+  "사진 있음"
+ ],
+ "Hello, my name is": [
+  "안녕하세요, 제 이름은"
+ ],
+ "Home": [
+  "홈"
+ ],
+ "Husky": [
+  "허스키"
+ ],
+ "Images from the team's public prototype.": [
+  "팀이 공개한 시제품의 이미지입니다."
+ ],
+ "Inside the prototype": [
+  "시제품 들여다보기"
+ ],
+ "Inspect repositories for this skill": [
+  "이 기술을 쓴 저장소 보기"
+ ],
+ "Instagram": [
+  "Instagram"
+ ],
+ "Integrated communication modules behind explicit data contracts between components.": [
+  "컴포넌트 간 명시적인 데이터 계약을 기반으로 통신 모듈을 통합했습니다."
+ ],
+ "It does not store your name, your IP address or anything you type, and it does not follow you to other sites. A visit has a random number that is forgotten when you close the page.": [
+  "이름, IP 주소, 입력한 내용은 저장하지 않고 다른 사이트까지 따라가지도 않습니다. 방문마다 임의의 번호가 붙지만 페이지를 닫으면 사라집니다."
+ ],
+ "KLA‖A public-source study guide to inspection, metrology and the company. Korean original, June 2026.": [
+  "KLA",
+  "공개 자료를 바탕으로 정리한 검사·계측 및 기업 학습 가이드입니다. 한국어 원문, 2026년 6월."
+ ],
+ "Korean original": [
+  "한국어 원문"
+ ],
+ "Kwanho": [
+  "관호"
+ ],
+ "Kwanho Kim": [
+  "Kwanho Kim"
+ ],
+ "Language": [
+  "언어"
+ ],
+ "Languages": [
+  "언어"
+ ],
+ "Leuven, Belgium": [
+  "벨기에 루벤"
+ ],
+ "Light": [
+  "라이트"
+ ],
+ "LinkedIn": [
+  "LinkedIn"
+ ],
+ "Loading source records…": [
+  "소스 기록을 불러오는 중…"
+ ],
+ "Local gallery preview using supplied portraits. Add a photograph collection or a travel folder to publish this page; photographer credits are not inferred.": [
+  "제공된 인물 사진으로 만든 로컬 미리보기입니다. 사진 모음이나 여행 폴더를 추가하면 이 페이지가 공개됩니다. 촬영자는 추정해서 적지 않습니다."
+ ],
+ "Look": [
+  "테마"
+ ],
+ "Main navigation": [
+  "주 메뉴"
+ ],
+ "Map": [
+  "지도"
+ ],
+ "Moved.": [
+  "옮겼습니다."
+ ],
+ "My contribution: the plugin-based Python client, integration and presentation.": [
+  "맡은 일: 플러그인 방식의 Python 클라이언트, 통합, 발표."
+ ],
+ "New technology": [
+  "신기술"
+ ],
+ "Next photograph": [
+  "다음 사진"
+ ],
+ "Next wallpaper": [
+  "다음 배경화면"
+ ],
+ "Night": [
+  "밤"
+ ],
+ "No skills match this search.": [
+  "검색과 맞는 기술이 없습니다."
+ ],
+ "No source files in this repository at the review date.": [
+  "검토한 날 이 저장소에는 소스 파일이 없었습니다."
+ ],
+ "Node arrangement reset.": [
+  "배치를 처음으로 되돌렸습니다."
+ ],
+ "None": [
+  "없음"
+ ],
+ "Not found": [
+  "찾을 수 없음"
+ ],
+ "Not found.": [
+  "찾을 수 없습니다."
+ ],
+ "Notes": [
+  "노트"
+ ],
+ "On the map": [
+  "지도에서 보기"
+ ],
+ "Open full-size pipeline": [
+  "전체 크기 구성도 열기"
+ ],
+ "Open image": [
+  "이미지 열기"
+ ],
+ "Optional cookies use a random identifier to count daily returning browsers and sessions. Those figures cover only visitors who opt in. You can withdraw here at any time.": [
+  "선택적 쿠키는 무작위 식별자를 사용해 일일 재방문 브라우저 수와 세션을 집계합니다. 해당 수치는 동의한 방문자만 포함합니다. 언제든지 여기에서 동의를 철회할 수 있습니다."
+ ],
+ "Optional visitor counting is at capacity today.": [
+  "오늘은 선택 방문자 집계가 가득 찼습니다."
+ ],
+ "Optional visitor statistics are unavailable.": [
+  "선택 방문자 통계를 쓸 수 없습니다."
+ ],
+ "Original team recording": [
+  "팀 원본 영상"
+ ],
+ "Overview of the current connections.": [
+  "현재 연결을 한눈에 봅니다."
+ ],
+ "Owner tools": [
+  "관리자 도구"
+ ],
+ "Pause motion": [
+  "움직임 일시정지"
+ ],
+ "Peeled off": [
+  "떼기"
+ ],
+ "Pet": [
+  "펫"
+ ],
+ "Pet the black cat": [
+  "검은 고양이 쓰다듬기"
+ ],
+ "Pet the fox": [
+  "여우 쓰다듬기"
+ ],
+ "Pet the grey cat": [
+  "회색 고양이 쓰다듬기"
+ ],
+ "Pet the husky": [
+  "허스키 쓰다듬기"
+ ],
+ "Pet the puppy": [
+  "강아지 쓰다듬기"
+ ],
+ "Pet the robot": [
+  "로봇 쓰다듬기"
+ ],
+ "Photo collections": [
+  "사진 모음"
+ ],
+ "Photographs, collected along the way.": [
+  "다니면서 모은 사진입니다."
+ ],
+ "Photos": [
+  "사진"
+ ],
+ "Plain": [
+  "단색"
+ ],
+ "Play demo": [
+  "시연 재생"
+ ],
+ "Play the 16-second team demo": [
+  "16초짜리 팀 시연 영상 재생"
+ ],
+ "Preference setup is at capacity. Try later.": [
+  "지금은 설정을 준비할 수 없습니다. 나중에 다시 시도하세요."
+ ],
+ "Preferences changed. Reopen this panel before opting in.": [
+  "설정이 바뀌었습니다. 동의하기 전에 이 창을 다시 여세요."
+ ],
+ "Preferences could not be opened.": [
+  "설정을 열지 못했습니다."
+ ],
+ "Previous photograph": [
+  "이전 사진"
+ ],
+ "Privacy & statistics": [
+  "개인정보 및 통계"
+ ],
+ "Privacy and cookies": [
+  "개인정보와 쿠키"
+ ],
+ "Process steps": [
+  "공정"
+ ],
+ "Profile": [
+  "프로필"
+ ],
+ "Profile skill": [
+  "프로필에 있는 기술"
+ ],
+ "Projects": [
+  "프로젝트"
+ ],
+ "Prototype views": [
+  "시제품 화면"
+ ],
+ "Public project work; separate from employment experience.": [
+  "공개된 프로젝트이며 회사 일과는 별개입니다."
+ ],
+ "Puppy": [
+  "강아지"
+ ],
+ "Read the CV": [
+  "이력서 보기"
+ ],
+ "Reduced motion": [
+  "움직임 줄임"
+ ],
+ "Refactored serial device control and logging into a shared equipment layer.": [
+  "시리얼 장치 제어 및 로깅 코드를 공통 장비 계층으로 리팩토링했습니다."
+ ],
+ "Related languages and tools": [
+  "관련 언어와 도구"
+ ],
+ "Remove visitor cookies": [
+  "방문자 쿠키 지우기"
+ ],
+ "Retro": [
+  "레트로"
+ ],
+ "Retry withdrawal": [
+  "철회 다시 시도"
+ ],
+ "Robot": [
+  "로봇"
+ ],
+ "Sea": [
+  "바다"
+ ],
+ "Selected. 12 source files.": [
+  "골랐습니다. 소스 파일 12개."
+ ],
+ "Selected. 3 linked repositories.": [
+  "골랐습니다. 연결된 저장소 3개."
+ ],
+ "Setting and readback": [
+  "설정값과 실제값"
+ ],
+ "Show all repositories": [
+  "모든 저장소 보기"
+ ],
+ "Show fewer files": [
+  "파일 적게 보기"
+ ],
+ "Skills": [
+  "기술"
+ ],
+ "Skip to content": [
+  "본문으로 건너뛰기"
+ ],
+ "Snow": [
+  "눈"
+ ],
+ "Something broke": [
+  "문제가 생겼습니다"
+ ],
+ "Something broke.": [
+  "문제가 생겼습니다."
+ ],
+ "Source details could not be loaded.": [
+  "소스 정보를 불러오지 못했습니다."
+ ],
+ "Source updated by sync. Contribution and technology changes need review.": [
+  "동기화로 소스가 바뀌었습니다. 맡은 일과 기술 변경을 확인해야 합니다."
+ ],
+ "Space": [
+  "우주"
+ ],
+ "Statistics are not enabled on this deployment.": [
+  "이 배포 환경에서는 통계가 활성화되어 있지 않습니다."
+ ],
+ "Statistics are temporarily unavailable.": [
+  "지금은 통계를 쓸 수 없습니다."
+ ],
+ "Stickers": [
+  "스티커"
+ ],
+ "Stuck on": [
+  "붙이기"
+ ],
+ "Study guide": [
+  "학습 가이드"
+ ],
+ "Sunset": [
+  "노을"
+ ],
+ "Switch between Light and Retro": [
+  "라이트와 레트로 전환"
+ ],
+ "Table of contents": [
+  "차례"
+ ],
+ "Team repository": [
+  "팀 저장소"
+ ],
+ "The bowl is full": [
+  "밥그릇이 찼습니다"
+ ],
+ "The map couldn't open.": [
+  "지도를 열지 못했습니다."
+ ],
+ "The page could not be loaded. Try again, or head back to the home page.": [
+  "페이지를 불러오지 못했습니다. 다시 시도하거나 홈으로 돌아가세요."
+ ],
+ "The preference changed while saving. Reopen the panel.": [
+  "저장하는 동안 설정이 바뀌었습니다. 창을 다시 여세요."
+ ],
+ "The preference could not be saved.": [
+  "설정을 저장하지 못했습니다."
+ ],
+ "These settings use a necessary control cookie to keep choices consistent across tabs. A preference cookie remembers withdrawal. If the server is unavailable, a sealed, revocation-only token allows a retry without resuming visitor counting.": [
+  "이 설정은 탭 간에 선택 상태를 일관되게 유지하기 위해 필수 제어 쿠키를 사용합니다. 환경설정 쿠키는 동의 철회 여부를 기억합니다. 서버를 사용할 수 없는 경우, 방문자 집계를 재개하지 않고 재시도할 수 있도록 봉인된 철회 전용 토큰을 사용합니다."
+ ],
+ "This browser could not play the clip. Open the original recording above.": [
+  "이 브라우저에서는 영상을 재생할 수 없습니다. 위의 원본 영상을 열어 보세요."
+ ],
+ "This guide was written and organised with AI assistance in June 2026. It is study material based on public information": [
+  "2026년 6월에 AI의 도움을 받아 쓰고 정리했습니다. 공개된 정보로 만든 학습 자료이며"
+ ],
+ "This request is not allowed.": [
+  "허용되지 않은 요청입니다."
+ ],
+ "This study guide was originally written and organised with AI assistance in June 2026. It is kept here as reference material in its original language.": [
+  "이 스터디 가이드는 2026년 6월 AI의 도움을 받아 작성·정리되었으며, 원문 그대로 참고 자료로 보관되어 있습니다."
+ ],
+ "Thoughts": [
+  "생각"
+ ],
+ "Time of day": [
+  "시간대"
+ ],
+ "Too many preference requests. Try shortly.": [
+  "설정 요청이 너무 많습니다. 잠시 뒤에 다시 시도하세요."
+ ],
+ "Travel": [
+  "여행"
+ ],
+ "Travel map": [
+  "여행 지도"
+ ],
+ "Try again": [
+  "다시 시도"
+ ],
+ "Try the map again": [
+  "지도 다시 열기"
+ ],
+ "Turning the globe…": [
+  "지구본을 돌리는 중…"
+ ],
+ "UI design": [
+  "UI 디자인"
+ ],
+ "Updated ‖⟦⟧": [
+  "업데이트 "
+ ],
+ "View experience context": [
+  "어디에서 썼는지 보기"
+ ],
+ "View frame": [
+  "사진 보기"
+ ],
+ "Visit statistics": [
+  "방문 통계"
+ ],
+ "Visitor counting is off. Server withdrawal is pending; retry when available.": [
+  "방문자 집계는 꺼졌습니다. 서버 철회가 남아 있으니 나중에 다시 시도하세요."
+ ],
+ "Visitor counting is off. Server withdrawal is waiting to finish.": [
+  "방문자 집계는 꺼졌습니다. 서버에서 철회가 끝나기를 기다리고 있습니다."
+ ],
+ "Wafer": [
+  "웨이퍼"
+ ],
+ "Wallpaper": [
+  "배경화면"
+ ],
+ "Work with this skill": [
+  "이 기술로 한 일"
+ ],
+ "Working familiarity with Figma and basic UI design.": [
+  "Figma와 기본적인 UI 디자인을 다룰 수 있습니다."
+ ],
+ "You can still use the place index and editing controls.": [
+  "장소 목록과 편집 도구는 그대로 쓸 수 있습니다."
+ ],
+ "Your browser's privacy signal disables collection.": [
+  "브라우저의 개인정보 보호 신호에 따라 수집하지 않습니다."
+ ],
+ "Your visits are not noted on this browser.": [
+  "이 브라우저의 방문은 적지 않습니다."
+ ],
+ "Zoom in": [
+  "확대"
+ ],
+ "Zoom out": [
+  "축소"
+ ],
+ "Zoomed in at the pointer.": [
+  "포인터 위치에서 확대했습니다."
+ ],
+ "Zoomed out at the pointer.": [
+  "포인터 위치에서 축소했습니다."
+ ],
+ "arf": [
+  "왈"
+ ],
+ "awoo": [
+  "아우우"
+ ],
+ "beep": [
+  "삐빅"
+ ],
+ "boop": [
+  "삐"
+ ],
+ "chomp": [
+  "와구"
+ ],
+ "contents/": [
+  "contents/"
+ ],
+ "digital.auto &": [
+  "digital.auto &"
+ ],
+ "draft: true": [
+  "draft: true"
+ ],
+ "index.md": [
+  "index.md"
+ ],
+ "kwanho.dev menu": [
+  "kwanho.dev 메뉴"
+ ],
+ "linked repositories": [
+  "개의 연결된 저장소"
+ ],
+ "meow": [
+  "야옹"
+ ],
+ "mobility challenge": [
+  "모빌리티 챌린지"
+ ],
+ "mrrp": [
+  "먀"
+ ],
+ "nom": [
+  "냠"
+ ],
+ "purr": [
+  "그르릉"
+ ],
+ "the CV": [
+  "CV"
+ ],
+ "woof": [
+  "멍"
+ ],
+ "yip": [
+  "캥"
+ ],
+ "yip yip": [
+  "캥캥"
+ ],
+ "검사 / 계측‖Inspection / Metrology": [
+  "검사 / 계측",
+  "Inspection / Metrology"
+ ],
+ "기초 이론 가이드‖Transistors, fabrication, inspection and packaging. An illustrated study guide, in Korean.": [
+  "기초 이론 가이드",
+  "트랜지스터, 제조, 검사, 패키징. 그림으로 보는 한국어 학습 자료입니다."
+ ],
+ "설정값과 실제값‖Sending a value to a device is only part of changing it.": [
+  "설정값과 실제값",
+  "장치에 값을 보내는 것은 설정을 바꾸는 일의 일부일 뿐입니다."
+ ],
+ "예: machine-learning": [
+  "예: machine-learning"
+ ]
+}

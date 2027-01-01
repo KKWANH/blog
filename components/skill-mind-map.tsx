@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent } from 'react'
 import { ArrowUpRight, ChevronDown, ChevronRight, Expand, FolderGit2, LocateFixed, Minus, Plus, RotateCcw, Search, UserRound, X } from 'lucide-react'
 import { CareerIcon } from '@/components/career-icons'
 import { RepositoryInspector } from '@/components/repository-inspector'
@@ -9,8 +9,11 @@ import { useSkillPreferences } from '@/components/skill-profile-provider'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { useMotion } from '@/components/motion-provider'
 import type { CareerSkill } from '@/lib/profile'
-import { mapGroups, resolveMapTechnologies, repositoriesForTechnology, reviewedRepositories, repositoryCatalogue, repositoryTechnologyCount } from '@/lib/repository-catalogue'
+import { mapGroups, mapTechnologies as allMapTechnologies, resolveMapTechnologies, repositoriesForTechnology, reviewedRepositories, repositoryCatalogue, repositoryTechnologyCount } from '@/lib/repository-catalogue'
 import { boundsOf, createMindMap, edgePath, type MapPoint, type MindMapNode, type MapBounds } from '@/lib/mind-map-layout'
+
+/** Languages, tools and repositories keep their names in every language; practices such as fault recovery are words. */
+const isName = (node: MindMapNode) => node.kind === 'repo' || (node.kind === 'skill' && allMapTechnologies.find((tech) => tech.id === node.techId)?.kind !== 'practice')
 
 type Camera = { x: number; y: number; zoom: number }
 type Gesture = {
@@ -34,6 +37,7 @@ export default function SkillMindMap({ selectedSkill, onSelectSkill, onViewEvide
   const { enabled } = useMotion()
   const { profile: skillProfile } = useSkillPreferences()
   const mapTechnologies = useMemo(() => resolveMapTechnologies(skillProfile).filter((tech) => tech.visibility !== 'hidden'), [skillProfile])
+  const moveHint = useId()
   const [expanded, setExpanded] = useState(() => new Set(selectedSkill ? [mapTechnologies.find((tech) => tech.id === selectedSkill)?.group ?? 'languages'] : []))
   const [activeTech, setActiveTech] = useState<string | null>(selectedSkill)
   const [pinnedRepository, setPinnedRepository] = useState<string | null>(null)
@@ -210,7 +214,7 @@ export default function SkillMindMap({ selectedSkill, onSelectSkill, onViewEvide
     setPinnedRepository(null)
     setSelectedId(`skill:${id}`)
     onSelectSkill(tech.personal ? tech.id : null)
-    setAnnouncement(`${tech.label} selected. ${repositoriesForTechnology(id, true).length} linked repositories.`)
+    setAnnouncement(`Selected. ${repositoriesForTechnology(id, true).length} linked repositories.`)
     if (focus) requestFit(`skill:${id}`)
   }
 
@@ -226,7 +230,7 @@ export default function SkillMindMap({ selectedSkill, onSelectSkill, onViewEvide
     setPinnedRepository(name)
     setSelectedId(`repo:${name}`)
     onSelectSkill(null)
-    setAnnouncement(`${name} selected. ${repo.sourceCount} source files.`)
+    setAnnouncement(`Selected. ${repo.sourceCount} source files.`)
     if (focus) requestFit(`repo:${name}`)
   }
 
@@ -335,7 +339,7 @@ export default function SkillMindMap({ selectedSkill, onSelectSkill, onViewEvide
       const members = node.kind === 'root' ? nodes : node.kind === 'group' ? nodes.filter((item) => item.id === node.id || (item.kind === 'skill' && item.group === node.group)) : [node]
       const dx = event.key === 'ArrowRight' ? 24 : event.key === 'ArrowLeft' ? -24 : 0, dy = event.key === 'ArrowDown' ? 24 : event.key === 'ArrowUp' ? -24 : 0
       setPositions((current) => ({ ...current, ...Object.fromEntries(members.map((member) => [member.id, { x: member.x + dx, y: member.y + dy }])) }))
-      setAnnouncement(`${node.label} moved.`)
+      setAnnouncement('Moved.')
       return
     }
     const steps: Record<string, MapPoint> = { ArrowLeft: { x: 55, y: 0 }, ArrowRight: { x: -55, y: 0 }, ArrowUp: { x: 0, y: 55 }, ArrowDown: { x: 0, y: -55 } }
@@ -383,7 +387,7 @@ export default function SkillMindMap({ selectedSkill, onSelectSkill, onViewEvide
             const visibleHeight = Math.min(y + height, size.height - 64) - Math.max(y, 0)
             const visible = dragging === node.id || (visibleWidth >= Math.min(24, width) && visibleHeight >= Math.min(24, height))
             return <div key={node.id} className="mind-map-node" data-node-id={node.id} data-kind={node.kind} data-selected={selectedId === node.id} data-connected={connected.has(node.id)} data-dragging={dragging === node.id} aria-hidden={!visible} style={{ left: node.x, top: node.y, width: node.width, minHeight: node.height, visibility: visible ? 'visible' : 'hidden' }}>
-            <button className="map-node-face" type="button" tabIndex={visible ? 0 : -1} data-node-button={node.id} aria-pressed={selectedId === node.id} aria-expanded={node.kind === 'group' ? node.expanded : undefined} aria-label={node.kind === 'group' ? `${node.expanded ? 'Collapse' : 'Expand'} ${node.label}` : `${node.label}. ${node.detail}. Drag to move; Shift and arrow keys also move this node.`} onFocus={(event) => {
+            <button className="map-node-face" type="button" tabIndex={visible ? 0 : -1} data-node-button={node.id} aria-pressed={selectedId === node.id} aria-expanded={node.kind === 'group' ? node.expanded : undefined} aria-label={node.kind === 'group' ? `${node.expanded ? 'Collapse' : 'Expand'} ${node.label}` : undefined} aria-describedby={node.kind === 'group' ? undefined : moveHint} onFocus={(event) => {
               if (gesture.current || !viewport.current) return
               const area = viewport.current.getBoundingClientRect(), item = event.currentTarget.getBoundingClientRect()
               if (item.left < area.left + 12 || item.right > area.right - 12 || item.top < area.top + 42 || item.bottom > area.bottom - 64) {
@@ -391,7 +395,7 @@ export default function SkillMindMap({ selectedSkill, onSelectSkill, onViewEvide
               }
             }} onClick={(event) => { if (event.detail === 0) selectNode(node) }}>
               {node.kind === 'skill' ? <CareerIcon skill={node.techId!} /> : node.kind === 'repo' ? <FolderGit2 aria-hidden="true" /> : node.kind === 'root' ? <UserRound aria-hidden="true" /> : null}
-              <span><strong>{node.label}</strong>{node.kind === 'skill' && node.personal && node.level ? <SkillLevelBadge level={node.level} compact /> : node.kind !== 'skill' || !node.personal ? <small>{node.detail}</small> : null}</span>
+              <span><strong translate={isName(node) ? 'no' : undefined}>{node.label}</strong>{node.kind === 'skill' && node.personal && node.level ? <SkillLevelBadge level={node.level} compact /> : node.kind !== 'skill' || !node.personal ? <small>{node.detail}</small> : null}</span>
             </button>
             {node.kind === 'group' ? <span className="map-branch-toggle" aria-hidden="true">{node.expanded ? <Minus /> : <Plus />}</span> : null}
           </div>})}
@@ -421,19 +425,19 @@ export default function SkillMindMap({ selectedSkill, onSelectSkill, onViewEvide
           </svg>
         </button>
         {selectedRepository ? <RepositoryInspector key={selectedRepository.name} repository={selectedRepository} onTechnology={(id) => selectTechnology(id)} /> : selectedTechnology ? <>
-          <div className="map-inspector-title"><CareerIcon skill={selectedTechnology.id} /><h3>{selectedTechnology.label}</h3></div>
+          <div className="map-inspector-title"><CareerIcon skill={selectedTechnology.id} /><h3 translate={selectedTechnology.kind === 'practice' ? undefined : 'no'}>{selectedTechnology.label}</h3></div>
           <p className="map-inspector-source">{selectedTechnology.personal ? 'Experience / project practice' : 'Repository technology'}</p>
           {selectedTechnology.personal ? <SkillLevelBadge level={selectedTechnology.level} /> : null}
           {selectedTechnology.kind === 'practice' ? <p className="map-practice-note">Engineering practice · {selectedTechnology.detail}</p> : null}
-          {selectedTechnology.related?.length ? <div className="map-family-links" aria-label="Related languages and tools">{selectedTechnology.related.map((id) => mapTechnologies.find((tech) => tech.id === id)).filter((tech) => Boolean(tech)).map((tech) => <button type="button" key={tech!.id} onClick={() => selectTechnology(tech!.id)}><CareerIcon skill={tech!.id} />{tech!.label}</button>)}</div> : null}
+          {selectedTechnology.related?.length ? <div className="map-family-links" aria-label="Related languages and tools">{selectedTechnology.related.map((id) => mapTechnologies.find((tech) => tech.id === id)).filter((tech) => Boolean(tech)).map((tech) => <button type="button" key={tech!.id} onClick={() => selectTechnology(tech!.id)}><CareerIcon skill={tech!.id} /><span translate={tech!.kind === 'practice' ? undefined : 'no'}>{tech!.label}</span></button>)}</div> : null}
           <p>{selectedTechnology.detail}</p>
           {selectedTechnology.personal ? <button type="button" className="map-context-action" onClick={openEvidence}>View experience context <ArrowUpRight aria-hidden="true" /></button> : <p className="repository-review-note">A technology found in repository material. The repository context describes the contribution.</p>}
           <h4>{related.length} linked repositories</h4>
-          <div className="map-related-repositories">{related.map((repo) => <button type="button" key={repo.name} onClick={() => selectRepository(repo.name)}><span>{repo.name}<small>{repo.scope === 'reference' ? 'Fork / reference' : repo.scope === 'ai-directed' ? 'AI-directed' : repo.scope === 'learning' ? 'Project practice' : 'Repository'}</small></span><ChevronRight aria-hidden="true" /></button>)}</div>
+          <div className="map-related-repositories">{related.map((repo) => <button type="button" key={repo.name} onClick={() => selectRepository(repo.name)}><span><span translate="no">{repo.name}</span><small>{repo.scope === 'reference' ? 'Fork / reference' : repo.scope === 'ai-directed' ? 'AI-directed' : repo.scope === 'learning' ? 'Project practice' : 'Repository'}</small></span><ChevronRight aria-hidden="true" /></button>)}</div>
         </> : selectedNode?.kind === 'group' ? <>
           <h3>{selectedNode.label}</h3><p>{selectedNode.count} technologies. Select a node to inspect its work and repository connections.</p>
           <button type="button" className="map-context-action" onClick={() => toggleGroup(selectedNode.group!)}>{selectedNode.expanded ? 'Collapse branch' : 'Expand branch'}<ChevronDown aria-hidden="true" /></button>
-          <div className="map-family-links">{mapTechnologies.filter((tech) => tech.group === selectedNode.group && (allTechnologies || tech.personal)).map((tech) => <button type="button" key={tech.id} onClick={() => selectTechnology(tech.id)}><CareerIcon skill={tech.id} />{tech.label}</button>)}</div>
+          <div className="map-family-links">{mapTechnologies.filter((tech) => tech.group === selectedNode.group && (allTechnologies || tech.personal)).map((tech) => <button type="button" key={tech.id} onClick={() => selectTechnology(tech.id)}><CareerIcon skill={tech.id} /><span translate={tech.kind === 'practice' ? undefined : 'no'}>{tech.label}</span></button>)}</div>
         </> : <>
           <h3>Skills &amp; repositories</h3><p>Open a branch, move its nodes, or search for a specific technology or project.</p>
           <dl className="map-summary"><div><dt>Profile skills</dt><dd>{mapTechnologies.filter((tech) => tech.personal).length}</dd></div><div><dt>Repositories</dt><dd>{repositoryCatalogue.count}</dd></div><div><dt>Repository technologies</dt><dd>{repositoryTechnologyCount}</dd></div><div><dt>Source files</dt><dd>{repositoryCatalogue.inspectedFiles}</dd></div></dl>
@@ -442,6 +446,7 @@ export default function SkillMindMap({ selectedSkill, onSelectSkill, onViewEvide
         <button type="button" className="map-collapse-action" onClick={() => { setExpanded(new Set()); setActiveTech(null); setPinnedRepository(null); setAllRepositories(false); setSelectedId('root'); requestFit('all') }}>Collapse to overview</button>
       </aside>
     </div>
+    <p className="sr-only" id={moveHint}>Drag to move; Shift and arrow keys also move this node.</p>
     <p className="sr-only" role="status">{announcement}</p>
   </div>
 

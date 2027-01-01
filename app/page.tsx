@@ -4,6 +4,7 @@ import { CompanyMark } from '@/components/company-mark'
 import { Desk } from '@/components/desktop/desk'
 import { DeskWindow } from '@/components/desktop/desk-window'
 import { DeskPet } from '@/components/desktop/desk-pet'
+import { PetBowl } from '@/components/desktop/pet-bowl'
 import { NewYear } from '@/components/desktop/new-year'
 import { LooseStickers } from '@/components/desktop/loose-stickers'
 import { Sticker } from '@/components/desktop/sticker'
@@ -38,6 +39,7 @@ export default async function HomePage() {
           </div>
           <Sticker name="hello" className="hello-sticker" />
           <NewYear />
+          <PetBowl />
         </DeskWindow>
 
         <DeskWindow title="Work" status={`${experience.length} jobs`} className="desk-work">

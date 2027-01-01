@@ -47,7 +47,26 @@ const pets = {
 // Asleep: the eye takes the colour of the coat.
 for (const name of ['cat', 'shadow', 'grey']) { const eye = coat[{ cat: 'orange', shadow: 'black', grey: 'grey' }[name]]; pets[name].sleep = pets[name].sleep.map((grid) => paint(grid, { [eye['#5fa030']]: eye['#1c1c1c'] })) }
 pets.husky.sleep = pets.husky.sleep.map((grid) => paint(grid, { '#1b15fe': '#555555' }))
-const facesRight = new Set(process.env.PETS_RIGHT?.split(',') ?? ['fox'])
+// The robot is drawn here: a tin head with a screen for a face, on two small feet. It faces right.
+const tin = { o: '#2b3038', m: '#c3cad4', d: '#8b95a5', w: '#eef1f5', s: '#17324a', e: '#6fe3ff', r: '#d9412a', y: '#ffc92e' }
+const robot = ({ eyes = 'open', feet = [0, 0], lamp = 'r', arm = 0 } = {}) => {
+  const rows = [
+    `.......${lamp}........`, '.......o........', '..oooooooooooo..', '.owmmmmmmmmmmdo.', '.ommssssssssmdo.', '.omssssssssssdo.', '.omssssssssssdo.', '.ommssssssssmdo.', '.odddddddddddoo.', '..oooooooooooo..',
+    '...owmmmmmmdo...', '...ommrymmmdo...', '...odddddddoo...', '....oo....oo....', '....oo....oo....', '....ooo...ooo...',
+  ].map((row) => row.split(''))
+  const eye = { open: ['ee', 'ee'], shut: ['..', 'ee'], talk: ['ee', '..'] }[eyes]
+  for (const x of [6, 9]) eye.forEach((line, y) => line.split('').forEach((one, at) => { if (one === 'e') rows[5 + y][x + at] = 'e' }))
+  rows[11][2] = rows[11 + arm][1] = rows[11][12] = rows[11 - arm][13] = 'o'
+  // A raised foot leaves the floor by one pixel.
+  feet.forEach((high, side) => { if (high) { const from = side ? 10 : 4; for (let x = from; x < from + 3; x++) { rows[14][x] = rows[15][x]; rows[15][x] = '.' } } })
+  return rows.map((row) => row.map((one) => tin[one] ?? null))
+}
+const steps = [robot({ feet: [1, 0] }), robot(), robot({ feet: [0, 1], arm: -1 }), robot()]
+pets.robot = {
+  sit: [robot(), robot(), robot(), robot({ lamp: 'y' })], look: [robot(), robot({ eyes: 'shut' })], talk: [robot({ eyes: 'talk', lamp: 'y' }), robot()],
+  walk: steps, run: steps, sleep: [robot({ eyes: 'shut', lamp: 'd' })],
+}
+const facesRight = new Set(process.env.PETS_RIGHT?.split(',') ?? ['fox', 'robot'])
 
 fs.mkdirSync(path.join(root, 'public/pets'), { recursive: true })
 const index = {}

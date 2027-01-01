@@ -46,7 +46,7 @@ export function SkillExplorer({ selected, onSelect, onViewEvidence }: { selected
     return <button key={skill.id} data-skill-id={skill.id} data-kind={skill.kind} type="button" aria-pressed={selected === skill.id} aria-controls={skill.personal ? 'career-evidence' : undefined} title={skill.detail} data-repository-stack={!skill.personal} onClick={() => {
       if (skill.personal) onSelect(selected === skill.id ? null : skill.id)
       else openTechnology(skill.id)
-    }}><CareerIcon skill={skill.id} /><span className="skill-item-copy"><span className="skill-item-heading">{skill.label}{skill.personal ? <SkillLevelBadge level={skill.level} /> : null}</span><small>{skill.kind === 'practice' ? skill.detail : skill.personal ? skill.kind ? skillKindLabels[skill.kind] : 'Profile skill' : 'Repository context'}</small></span></button>
+    }}><CareerIcon skill={skill.id} /><span className="skill-item-copy"><span className="skill-item-heading"><span translate={skill.kind === 'practice' ? undefined : 'no'}>{skill.label}</span>{skill.personal ? <SkillLevelBadge level={skill.level} /> : null}</span><small>{skill.kind === 'practice' ? skill.detail : skill.personal ? skill.kind ? skillKindLabels[skill.kind] : 'Profile skill' : 'Repository context'}</small></span></button>
   }
   const levelPriority: Record<string, number> = {
     strong: 1,

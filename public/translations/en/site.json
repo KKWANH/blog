@@ -1,0 +1,320 @@
+{
+ "2026년 6월에 AI의 도움을 받아 공개 자료로 정리한 글입니다.": [
+  "Compiled from public sources with AI assistance in June 2026."
+ ],
+ "2부 요약:": [
+  "Part 2 summary:"
+ ],
+ "AI 학습 가이드": [
+  "AI learning guide"
+ ],
+ "AI 학습 가이드‖Neural networks, language models, retrieval and tool use. An illustrated study guide, in Korean.": [
+  "AI learning guide",
+  "Neural networks, language models, retrieval and tool use. An illustrated study guide, in Korean."
+ ],
+ "AI 학습 가이드‖닫기": [
+  "AI learning guide",
+  "close"
+ ],
+ "C++와 언어, 도구를 다룹니다.": [
+  "C++, languages and tools."
+ ],
+ "TSV 적층": [
+  "TSV stacking"
+ ],
+ "갈고 닦기": [
+  "Grinding and polishing"
+ ],
+ "감광막": [
+  "Photoresist"
+ ],
+ "개발 자료": [
+  "Dev resources"
+ ],
+ "개발 자료‖접기": [
+  "Dev resources",
+  "collapse"
+ ],
+ "검사 / 계측‖Inspection / Metrology": [
+  "Inspection / metrology",
+  "Inspection / Metrology"
+ ],
+ "결정 키우기": [
+  "Growing the crystal"
+ ],
+ "결함 검출": [
+  "Defect Detection"
+ ],
+ "고장률": [
+  "Failure rate"
+ ],
+ "고치기": [
+  "Edit"
+ ],
+ "공정": [
+  "Process steps"
+ ],
+ "공정 피드백": [
+  "Process Feedback"
+ ],
+ "광원": [
+  "Light source"
+ ],
+ "글": [
+  "Page"
+ ],
+ "글 목록": [
+  "Posts"
+ ],
+ "글쓰기": [
+  "Write"
+ ],
+ "금속 선": [
+  "Metal wires"
+ ],
+ "기초 이론 가이드": [
+  "Foundations guide"
+ ],
+ "기초 이론 가이드‖Transistors, fabrication, inspection and packaging. An illustrated study guide, in Korean.": [
+  "Foundations guide",
+  "Transistors, fabrication, inspection and packaging. An illustrated study guide, in Korean."
+ ],
+ "깎을 층": [
+  "Layer to etch"
+ ],
+ "노치가 있는 완성품": [
+  "Finished wafer with a notch"
+ ],
+ "노트": [
+  "Notes"
+ ],
+ "등방성: 주로 습식": [
+  "Isotropic: mostly wet"
+ ],
+ "렌즈: 무늬를 줄임": [
+  "Lens: shrinks the pattern"
+ ],
+ "마모 고장": [
+  "Wear-out failures"
+ ],
+ "마스크(회로 도면)": [
+  "Mask (circuit drawing)"
+ ],
+ "마지막 업데이트": [
+  "Last updated"
+ ],
+ "만들기": [
+  "Create"
+ ],
+ "만들지 못했습니다.": [
+  "It could not be created."
+ ],
+ "메모리": [
+  "Memory"
+ ],
+ "목록 닫기": [
+  "Close the list"
+ ],
+ "반도체": [
+  "Semiconductors"
+ ],
+ "반도체‖접기": [
+  "Semiconductors",
+  "collapse"
+ ],
+ "방식": [
+  "How it works"
+ ],
+ "범프": [
+  "Bumps"
+ ],
+ "분류": [
+  "Classification"
+ ],
+ "비어 있음": [
+  "Empty"
+ ],
+ "빛을 받은 곳만": [
+  "Only where light hits,"
+ ],
+ "새로 만들기": [
+  "Create new"
+ ],
+ "생각": [
+  "Thoughts"
+ ],
+ "서버에 연결하지 못했습니다.": [
+  "The server could not be reached."
+ ],
+ "설정값과 실제값": [
+  "Setpoints and actuals"
+ ],
+ "설정값과 실제값‖Sending a value to a device is only part of changing it.": [
+  "Setpoints and actuals",
+  "Sending a value to a device is only part of changing it."
+ ],
+ "설정값과 실제값‖닫기": [
+  "Setpoints and actuals",
+  "close"
+ ],
+ "성질이 바뀜": [
+  "the resist changes"
+ ],
+ "수율‖Yield": [
+  "Yield",
+  "Yield"
+ ],
+ "시간": [
+  "Time"
+ ],
+ "식각": [
+  "Etching"
+ ],
+ "신기술": [
+  "New technology"
+ ],
+ "아직 글이 없습니다.": [
+  "No pages yet."
+ ],
+ "아직 바뀌고 있는 기술입니다. 양산인지 연구 단계인지 나누어 적습니다.": [
+  "Technology that is still changing. Each note says whether it is in mass production or still research."
+ ],
+ "안에 만들기": [
+  "Create inside"
+ ],
+ "약품이 사방으로 파고듦": [
+  "Chemicals eat in every direction"
+ ],
+ "에 쓰면 여기에 나타납니다.": [
+  "and it will appear here."
+ ],
+ "역할": [
+  "Role"
+ ],
+ "열어 둔 글": [
+  "Open pages"
+ ],
+ "영문 소문자, 숫자, 붙임표만 쓸 수 있습니다.": [
+  "Use only lowercase letters, numbers and hyphens."
+ ],
+ "예: machine-learning": [
+  "For example: machine-learning"
+ ],
+ "예시": [
+  "Examples"
+ ],
+ "와이어 본딩": [
+  "Wire bonding"
+ ],
+ "완성": [
+  "Complete"
+ ],
+ "우발 고장": [
+  "Random failures"
+ ],
+ "원인 찾아 장비 조정 → 수율↑": [
+  "Identify cause and adjust equipment → Yield ↑"
+ ],
+ "웨이퍼 한 장이 칩이 되는 순서입니다. 글 하나를 마칠 때마다 스티커가 한 장 붙습니다.": [
+  "The steps that turn a wafer into a chip. Each finished article adds a sticker."
+ ],
+ "위치": [
+  "Location"
+ ],
+ "이 글의 차례": [
+  "In this article"
+ ],
+ "이 폴더는 비어 있습니다.": [
+  "This folder is empty."
+ ],
+ "이름": [
+  "Name"
+ ],
+ "이미지 획득": [
+  "Image Acquisition"
+ ],
+ "이방성: 반응성 이온 식각": [
+  "Anisotropic: reactive ion etching"
+ ],
+ "이온이 바닥을 먼저 두드림": [
+  "Ions hit the bottom first"
+ ],
+ "일하고 공부하다 든 생각을 가볍게 적습니다.": [
+  "Short notes on things that came up while working and studying."
+ ],
+ "자르기": [
+  "Slicing"
+ ],
+ "전공정 / 후공정‖Front-end / Back-end": [
+  "Front-end / back-end",
+  "Front-end / Back-end"
+ ],
+ "정상 패턴과 비교, 이상 탐지": [
+  "Comparison with normal patterns, anomaly detection"
+ ],
+ "종류": [
+  "Type"
+ ],
+ "주소 (영문)": [
+  "Address (English)"
+ ],
+ "준비 중": [
+  "Coming soon"
+ ],
+ "줄을 지우세요.": [
+  "in the file."
+ ],
+ "초기 고장": [
+  "Early failures"
+ ],
+ "초안": [
+  "Draft"
+ ],
+ "초안입니다. 공개 사이트에는 나오지 않습니다. 다 쓰면": [
+  "This is a draft. It is not shown on the public site. When it is finished, delete the line"
+ ],
+ "출처:": [
+  "Source:"
+ ],
+ "취소": [
+  "Cancel"
+ ],
+ "칩을 관통하는 전극": [
+  "Electrodes through the chip"
+ ],
+ "코딩": [
+  "Coding"
+ ],
+ "폴더": [
+  "Folder"
+ ],
+ "플립칩": [
+  "Flip chip"
+ ],
+ "하는 일": [
+  "Role"
+ ],
+ "하위 글": [
+  "Subpages"
+ ],
+ "한 호흡에 외우는 전체 흐름:": [
+  "The whole flow in one breath:"
+ ],
+ "핵심 용어 사전": [
+  "Core glossary"
+ ],
+ "핵심:": [
+  "Key:"
+ ],
+ "회사": [
+  "Companies"
+ ],
+ "회사‖접기": [
+  "Companies",
+  "collapse"
+ ],
+ "회사‖펼치기": [
+  "Companies",
+  "expand"
+ ]
+}

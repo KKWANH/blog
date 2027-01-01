@@ -5,13 +5,15 @@ import { useMotion } from '@/components/motion-provider'
 import { PetPicture, petSheet } from '@/components/desktop/pet-picture'
 import { petNames } from '@/lib/display'
 
-type Act = 'sit' | 'look' | 'walk' | 'run' | 'ready' | 'sleep' | 'talk' | 'happy' | 'held' | 'air' | 'land'
+type Act = 'sit' | 'look' | 'walk' | 'run' | 'ready' | 'sleep' | 'talk' | 'happy' | 'held' | 'air' | 'land' | 'eat'
 type Ledge = { node: Element; left: number; right: number; top: number }
 const SCALE = 3, GRAVITY = 1700
 /** Milliseconds per frame, and the drawing to use when a pet has none of its own for an action. */
-const paces: Partial<Record<Act, number>> = { sit: 240, look: 700, talk: 170, walk: 105, run: 70, happy: 170, air: 140, held: 90 }
-const stand: Partial<Record<Act, string[]>> = { walk: ['walk', 'run'], run: ['run', 'walk'], air: ['run', 'walk'], held: ['run', 'walk'], ready: ['ready', 'sit'], land: ['ready', 'sit'], happy: ['talk', 'sit'], talk: ['talk', 'look'], look: ['look', 'sit'] }
-const says: Record<string, string[]> = { husky: ['woof', 'awoo'], puppy: ['woof', 'arf'], fox: ['yip', 'yip yip'] }
+const paces: Partial<Record<Act, number>> = { sit: 240, look: 700, talk: 170, walk: 105, run: 70, happy: 170, air: 140, held: 90, eat: 200 }
+const stand: Partial<Record<Act, string[]>> = { walk: ['walk', 'run'], run: ['run', 'walk'], air: ['run', 'walk'], held: ['run', 'walk'], ready: ['ready', 'sit'], land: ['ready', 'sit'], happy: ['talk', 'sit'], talk: ['talk', 'look'], look: ['look', 'sit'], eat: ['ready', 'sit'] }
+const says: Record<string, string[]> = { husky: ['woof', 'awoo'], puppy: ['woof', 'arf'], fox: ['yip', 'yip yip'], robot: ['beep', 'boop'] }
+/** What it has to say about food. A robot does not eat. */
+const yum: Record<string, string> = { husky: 'chomp', puppy: 'chomp', fox: 'chomp' }
 const between = (low: number, high: number) => low + Math.random() * (high - low)
 const clamp = (value: number, low: number, high: number) => Math.min(Math.max(low, high), Math.max(low, value))
 
@@ -31,7 +33,7 @@ export default function Pet({ kind }: { kind: string }) {
     const node = frame.current!, desk = node.closest('.desk')!, page = node.closest('.desk-page')!, bar = page.querySelector('.notebook-header')!
     const pick = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]
     const pointer = { x: -1, at: 0 }
-    let timer = 0, tick = 0, dragged = false
+    let timer = 0, tick = 0, dragged = false, hungry = false
 
     const ledges = (): Ledge[] => Array.from(page.querySelectorAll('.desk-window, .notebook-header'), (ledge) => { const box = ledge.getBoundingClientRect(); return { node: ledge, left: box.left, right: box.right, top: box.top } })
     const here = () => { const box = (spot.current.node ?? bar).getBoundingClientRect(); return { left: box.left, width: box.width, top: box.top, x: box.left + spot.current.x } }
@@ -61,8 +63,8 @@ export default function Pet({ kind }: { kind: string }) {
       tick = requestAnimationFrame(loop)
     }
 
-    function walk(to: number, fast = false, then?: () => void) {
-      const speed = fast ? 190 : sheet.acts.walk ? 52 : 90, start = spot.current.x, way = Math.sign(to - start) || 1
+    function walk(to: number, fast = false, then?: () => void, dash = 190) {
+      const speed = fast ? dash : sheet.acts.walk ? 52 : 90, start = spot.current.x, way = Math.sign(to - start) || 1
       setLeft(way < 0); pose(fast ? 'run' : 'walk')
       run((seconds) => {
         spot.current.x += way * speed * seconds
@@ -95,18 +97,43 @@ export default function Pet({ kind }: { kind: string }) {
       spot.current = { node: ledge.node, x: x - ledge.left }
       rest()
       const hard = speed > 1050
-      pose('land', hard ? '!' : '', hard ? 700 : 260, () => pose('sit', '', between(700, 1800)))
+      pose('land', hard ? '!' : '', hard ? 700 : 260, () => { if (hungry || (kind !== 'robot' && bowl())) dine(); else pose('sit', '', between(700, 1800)) })
       if (!enabled) setAct('sit')
+    }
+    const bowl = () => page.querySelector<HTMLElement>('.pet-bowl[data-full="true"]')
+    /** The bowl is full: across its window at a run, from anywhere else in one leap. A robot only wonders what it is. */
+    function dine() {
+      const dish = bowl(), ledge = dish?.closest('.desk-window')
+      hungry = false
+      if (!dish || !ledge || !dish.offsetWidth) return pose('sit', '', 1000)
+      if (kind === 'robot') return pose('look', '?', 2600)
+      const box = dish.getBoundingClientRect(), edge = ledge.getBoundingClientRect(), from = here()
+      const side = from.x < box.left + box.width / 2 && spot.current.node === ledge ? -1 : 1
+      const beside = box.left + box.width / 2 + side * (box.width / 2 + HALF - 8)
+      if (spot.current.node !== ledge) { hungry = true; return leap({ node: ledge, left: edge.left, right: edge.right, top: edge.top }, clamp(beside + 70, edge.left + HALF, edge.right - HALF), '!') }
+      walk(beside - edge.left, true, () => {
+        setLeft(side > 0)
+        let bites = 0
+        const bite = () => {
+          if (!bowl()) return pose('sit', '', 900)
+          if (bites++ < 4) { dish.dataset.left = String(4 - bites); return pose('eat', bites % 2 ? yum[kind] ?? 'nom' : '', 620, bite) }
+          dispatchEvent(new Event('desk:bowl-empty'))
+          pose('happy', '♥', 1900)
+        }
+        bite()
+      }, 420)
+    }
+    function leap(target: Ledge, x: number, words = '') {
+      const from = here(), peak = Math.max(4, Math.min(from.top, target.top) - 34), up = Math.sqrt(2 * GRAVITY * Math.max(20, from.top - peak))
+      const time = up / GRAVITY + Math.sqrt(2 * Math.max(20, target.top - peak) / GRAVITY)
+      setLeft(x < from.x)
+      pose('ready', words, 320, () => fly(from.x, from.top, (x - from.x) / time, -up, target.node))
     }
     function jump() {
       const from = here()
       const target = pick(ledges().filter((ledge) => ledge.node !== spot.current.node && ledge.top > TALL + 4 && ledge.top <= bar.getBoundingClientRect().top + 1 && from.top - ledge.top < 460 && Math.max(ledge.left - from.x, from.x - ledge.right, 0) < 420))
       if (!target) return pose('talk', '?', 1400)
-      const x = clamp(from.x + between(-90, 90), target.left + HALF + 6, target.right - HALF - 6)
-      const peak = Math.max(4, Math.min(from.top, target.top) - 34), up = Math.sqrt(2 * GRAVITY * Math.max(20, from.top - peak))
-      const time = up / GRAVITY + Math.sqrt(2 * Math.max(20, target.top - peak) / GRAVITY)
-      setLeft(x < from.x)
-      pose('ready', '', 320, () => fly(from.x, from.top, (x - from.x) / time, -up, target.node))
+      leap(target, clamp(from.x + between(-90, 90), target.left + HALF + 6, target.right - HALF - 6))
     }
 
     function decide() {
@@ -115,6 +142,7 @@ export default function Pet({ kind }: { kind: string }) {
       const now = here()
       // Scrolled out of sight or behind a full window: wait, do not work.
       if (page.querySelector('.desk-window[data-full="true"]') || now.top < 0 || now.top > innerHeight) return pose('sit', '', 4000)
+      if (kind !== 'robot' && bowl()) return dine()
       const near = performance.now() - pointer.at < 5000 && Math.abs(pointer.x - now.x) > 70 && pointer.x > now.left && pointer.x < now.left + now.width
       const chance = Math.random()
       const wide = now.width > sheet.width * SCALE * 3
@@ -135,6 +163,21 @@ export default function Pet({ kind }: { kind: string }) {
       if (['held', 'air'].includes(node.dataset.act ?? '')) return
       stop(); setAct(enabled ? 'happy' : 'sit'); setSay((event as CustomEvent<string>).detail)
       timer = window.setTimeout(() => { setSay(''); decide() }, 6000)
+    }
+
+    /** Filled just now. In the air or in the hand it has to wait until it lands. */
+    const called = () => {
+      if (['held', 'air'].includes(node.dataset.act ?? '')) { hungry = true; return }
+      stop()
+      if (enabled) return dine()
+      // Without motion it is simply there, and then the bowl is empty.
+      if (kind === 'robot') { setSay('?'); timer = window.setTimeout(() => setSay(''), 2600); return }
+      const dish = bowl(), ledge = dish?.closest('.desk-window')
+      if (!dish || !ledge) return
+      const box = dish.getBoundingClientRect()
+      spot.current = { node: ledge, x: box.right + HALF - 8 - ledge.getBoundingClientRect().left }
+      rest(); setLeft(true); setSay('♥')
+      timer = window.setTimeout(() => { setSay(''); dispatchEvent(new Event('desk:bowl-empty')) }, 2200)
     }
 
     function take(event: PointerEvent) {
@@ -173,18 +216,19 @@ export default function Pet({ kind }: { kind: string }) {
     resized.observe(page)
     addEventListener('resize', resting)
     addEventListener('desk:pet-say', speak)
+    addEventListener('desk:bowl-full', called)
     addEventListener('pointermove', watch, { passive: true })
     node.addEventListener('pointerdown', take)
     return () => {
       stop(); moved.disconnect(); resized.disconnect()
-      removeEventListener('resize', resting); removeEventListener('desk:pet-say', speak); removeEventListener('pointermove', watch); node.removeEventListener('pointerdown', take)
+      removeEventListener('resize', resting); removeEventListener('desk:pet-say', speak); removeEventListener('desk:bowl-full', called); removeEventListener('pointermove', watch); node.removeEventListener('pointerdown', take)
     }
   }, [enabled, kind, sheet, HALF, TALL])
 
   const picture = (stand[act] ?? [act]).find((name) => sheet.acts[name]) ?? 'sit'
   const name = petNames.find(([value]) => value === kind)?.[1].toLowerCase() ?? 'cat'
   return (
-    <button ref={frame} type="button" className="desk-pet" data-act={act} style={{ visibility: 'hidden', width: sheet.width * SCALE, height: TALL, margin: `${-TALL}px 0 0 ${-sheet.width * SCALE / 2}px` }} translate="no" aria-label={`Pet the ${name}`} onClick={() => pat.current()}>
+    <button ref={frame} type="button" className="desk-pet" data-act={act} style={{ visibility: 'hidden', width: sheet.width * SCALE, height: TALL, margin: `${-TALL}px 0 0 ${-sheet.width * SCALE / 2}px` }} aria-label={`Pet the ${name}`} onClick={() => pat.current()}>
       <span style={left ? { scale: '-1 1' } : undefined}><PetPicture kind={kind} act={picture} scale={SCALE} pace={enabled ? paces[act] : 0} /></span>
       {say ? <b aria-hidden="true">{say}</b> : null}
     </button>

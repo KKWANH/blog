@@ -8,7 +8,7 @@ export const wallpapers = [
   ['wafer', 'Wafer'], ['confetti', 'Confetti'], ['map', 'Travel map'], ['plain', 'Plain'],
 ] as const
 /** The drawings are public/pets/*.png (scripts/build-pets.mjs); "none" loads no pet code at all. */
-export const petNames = [['cat', 'Cat'], ['shadow', 'Black cat'], ['grey', 'Grey cat'], ['husky', 'Husky'], ['puppy', 'Puppy'], ['fox', 'Fox'], ['none', 'None']] as const
+export const petNames = [['cat', 'Cat'], ['shadow', 'Black cat'], ['grey', 'Grey cat'], ['husky', 'Husky'], ['puppy', 'Puppy'], ['fox', 'Fox'], ['robot', 'Robot'], ['none', 'None']] as const
 export const wallpaperImage = (name: string) => name === 'plain' ? undefined : name === 'map' ? 'url(/wallpaper.svg)' : `url(/wallpapers/${name}.png)`
 
 export function currentDisplay() {
